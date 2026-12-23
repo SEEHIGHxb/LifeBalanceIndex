@@ -2,7 +2,7 @@
 // that area (shared/questionnaire/areas.js), with a count on each question, ending in the app's recap.
 // The keeper's lines stay one or two short sentences (owner, 2026-11-26: the game must not run past
 // people's attention and reading energy), and there is one line between groups, not after every answer.
-import { AREAS } from "../questionnaire/areas.js";
+import { AREAS, bestFirst } from "../questionnaire/areas.js";
 
 // By chat. areas: the app's areas the keeper asks, in order (default: the chat's own id).
 // Nim's first, between and close lines and her WHO-5 lead are the approved ones
@@ -124,7 +124,7 @@ function questionStep(group, raw, i, lines, count) {
     type: "question", id: itemId(group.key, i), face: "calm", count,
     lead: (Array.isArray(own) ? own[i] : own) ?? group.leads?.[i] ?? group.lead,
     statement: item.statement ?? item.field, field: Boolean(item.field),
-    options: item.options ?? group.options, input: item.input, when: item.when
+    options: bestFirst(group.key, item.options ?? group.options), input: item.input, when: item.when
   };
 }
 

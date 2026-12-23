@@ -19,7 +19,7 @@ but not a minor version.
 ## [2.116.0] - unreleased · v195
 
 ### Added
-- On a computer, Asterism opens as painted places you can look around in: a new welcome at the Star Dial, then one place for each of the eight areas, each with a keeper who asks the journey's own questions in a chat. Finish a place and its star lights in the night sky; finish all of them and the Overview opens. Phones and small windows keep the Landing.
+- On a computer, Asterism opens as painted places you can look around in: a new welcome at the Star Dial, then one place for each of the eight areas, each with a keeper who asks the journey's own questions in a chat. A keeper lists the answer that scores best on top; the journey's form keeps its order, and an answer is worth the same either way. Finish a place and its star lights in the night sky; finish all of them and the Overview opens. Phones and small windows keep the Landing.
 - The places and the journey share one set of answers. What a keeper is told is already filled in on the form, what the form is told shows in the chat, and either way can finish the journey. "The direct way" on every place leads to the app's own pages.
 - The welcome at the Star Dial keeps Restore from a backup and Privacy & Data.
 - `asterism/` holds the places (see its README). Its pictures have an offline copy of their own (`ART_CACHE` in `sw.js`), stored as places are visited and kept across releases that do not change them.

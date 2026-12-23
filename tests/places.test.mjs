@@ -32,6 +32,7 @@ const { ASPECT_KEYS } = await import("../aspects.js");
 const { AREAS } = await import("../asterism/shared/questionnaire/areas.js");
 const { characterFromAnswers } = await import("../asterism/shared/stars/characters.js");
 const { PLACES } = await import("../asterism/shared/places.js");
+const { keeperChat } = await import("../asterism/shared/lumi-chat/keeper-chat.js");
 
 const saved = (key) => JSON.parse(kept.get(key) ?? "null");
 const item = (raw) => (typeof raw === "string" ? { statement: raw } : raw);
@@ -77,6 +78,30 @@ test("the keepers ask the journey's questionnaires, item for item", () => {
   }
 });
 
+test("a chat lists the answer that scores best on top, by the app's own scoring", async () => {
+  const { submitFromChats } = await import("../places-submit.js");
+  const score = (chats, area) => {
+    stateManager.resetState();
+    kept.clear();
+    submitFromChats(chats);
+    return stateManager.state.aspects[area];
+  };
+  const middling = answers.chatsFromForm(wholeForm({ pick: 1 }));
+  let asked = 0, moved = 0;
+  for (const chat of ASPECT_KEYS) {
+    for (const { id, options } of keeperChat(chat).steps.filter((s) => s.type === "question" && s.options)) {
+      const scores = options.map(({ v }) => score({ ...middling, [chat]: { ...middling[chat], answers: { ...middling[chat].answers, [id]: v } } }, chat));
+      scores.forEach((n, i) => assert.ok(i === 0 || n <= scores[i - 1], `${chat} ${id}: ${scores}`));
+      if (scores[0] > scores.at(-1)) moved += 1;
+      asked += 1;
+    }
+  }
+  assert.ok(asked > 50 && moved > 40, `${moved} of ${asked} questions move the score`);
+  const top = (chat, id) => keeperChat(chat).steps.find((s) => s.id === id).options[0].l;
+  assert.deepEqual([top("personalGoals", "gse-1"), top("finance", "cfpb-1"), top("finance", "cfpb-4"), top("finance", "cfpb-5"), top("mental", "st5-1")],
+    ["Exactly true", "Not at all", "Always", "Never", "Rarely / Not at all"]);
+});
+
 test("every question a keeper asks has its control in the journey, and the other way round", () => {
   const journey = read("views/journey.js");
   const reached = new Set();
@@ -103,6 +128,16 @@ test("a form's numbers are asked within the same bounds", async () => {
         assert.ok(asked.input.max === undefined || asked.input.max === bounds.max, id);
       });
     }
+  }
+});
+
+test("days are counted in days, not in people", async () => {
+  // The app's Thai for a bare "1" is "1 คน", from the questions about friends.
+  const { TH } = await import("../asterism/words/th.js");
+  for (const id of ["activity-1", "activity-3", "activity-5"]) {
+    const { options } = keeperChat("physical").steps.find((s) => s.id === id);
+    assert.deepEqual(options.map((o) => o.l), ["7 days", "6 days", "5 days", "4 days", "3 days", "2 days", "1 day", "None"]);
+    for (const { tpl } of options.slice(0, -1)) assert.equal(TH[tpl], "{n} วัน");
   }
 });
 

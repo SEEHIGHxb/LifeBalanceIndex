@@ -153,7 +153,9 @@ const VOLUNTEER_STEPS = [
 // then one tap for how long a usual session lasts, asked only for a kind with days. A chat asks the
 // same as two answers a kind: its days (none to seven), then its length. A kind with no days stores
 // 0 minutes, as the app's hidden box does. Labels: the app's minutesLabel ("{n} min", "{n} h").
-const DAY_COUNT = [{ v: 0, l: "None" }, ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ v: n, l: String(n) }))];
+// The bare "1" and "2" are people in the app's Thai (the network questions), so the days say so.
+const DAY_COUNT = [{ v: 0, l: "None" }, ...[1, 2, 3, 4, 5, 6, 7].map((n) =>
+  ({ v: n, l: n === 1 ? "1 day" : `${n} days`, tpl: n === 1 ? "{n} day" : "{n} days", vars: { n } }))];
 const minutes = (m) => (m === 120 ? { v: m, l: "2 h or more", tpl: "{n} h or more", vars: { n: 2 } }
   : m >= 60 ? { v: m, l: `${m / 60} h`, tpl: "{n} h", vars: { n: m / 60 } }
   : { v: m, l: `${m} min`, tpl: "{n} min", vars: { n: m } });
@@ -187,6 +189,17 @@ const isComplete = (values) => values.length > 0 && values.every((v) => v !== nu
 function highCount(values, floor = 3) {
   if (!isComplete(values)) return null;
   return values.filter((v) => Number(v) >= floor).length;
+}
+
+// A chat lists the answer that scores best on top and the one that scores least last (owner, 2026-12-23), however the
+// question is worded: "Exactly true" for "I can always solve...", "Not at all" for "I am just getting by". The choices
+// stay written in the app's order here, and an answer keeps its value. A higher value scores better but in these three
+// (stress, broken sleep, loneliness); the opening questions are not scored and keep the app's order.
+const LOWER_IS_BETTER = new Set(["st5", "jss", "ucla"]);
+export function bestFirst(groupKey, options) {
+  if (!options || groupKey === "about") return options;
+  const up = LOWER_IS_BETTER.has(groupKey) ? 1 : -1;
+  return [...options].sort((a, b) => up * (a.v - b.v));
 }
 
 // groups: the app's screens in order, one instrument or set of fields each. lead: the app's own

@@ -34,7 +34,7 @@ function link(tag, text, more = {}) {
   return Object.assign(document.createElement(tag), { className: "welcome-link", textContent: text, ...more });
 }
 
-function addLinks(note) {
+function addLinks(doors) {
   const row = Object.assign(document.createElement("p"), { id: "welcome-links" });
   if (!answersKept()) {
     const input = Object.assign(document.createElement("input"), { type: "file", accept: "application/json,.json", hidden: true });
@@ -48,15 +48,15 @@ function addLinks(note) {
     row.append(button, input, said);
   }
   row.append(link("a", t("Privacy & Data"), { href: new URL("privacy.html", APP).href }));
-  note.after(row);
+  doors.after(row);
 }
 
-const welcomeNote = document.getElementById("note");
-if (welcomeNote) addLinks(welcomeNote);
+const welcomeDoors = document.querySelector("#welcome .doors");
+if (welcomeDoors) addLinks(welcomeDoors);
 
 // The place first, then the app's worker, which stores a copy of the app.
 const ready = () => (window.region ?? window.welcome)?.ready;
 Promise.resolve(ready()).catch(() => {}).then(() => keepFresh(APP));
 
 // A first visit to the new address: bring the answers from the old one.
-if (welcomeNote && shouldBringAnswers(location.hostname, localStorage)) bringAnswers({ reload: openOverview });
+if (welcomeDoors && shouldBringAnswers(location.hostname, localStorage)) bringAnswers({ reload: openOverview });

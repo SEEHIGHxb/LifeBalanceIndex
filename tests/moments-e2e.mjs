@@ -183,36 +183,16 @@ try {
     const page = await context.newPage();
     page.on("pageerror", err => problems.push(`welcome uncaught: ${err.message}`));
     await page.goto(BASE, { waitUntil: "networkidle" });
-    await page.waitForSelector(".living-welcome", { timeout: 10000 });
-    await page.click('#wl-region-picker [data-explore="6"]');
-    if (!(await page.locator("#wl-region-name").textContent()).includes("Wildwood")) {
-      problems.push("welcome: the region picker did not update the landscape");
+    await page.waitForSelector(".dial-welcome", { timeout: 10000 });
+    const waving = () => page.evaluate(() => document.querySelector(".dial-lumi").getAnimations().length);
+    if (reduced ? await waving() : !(await waving())) {
+      problems.push(`welcome: Lumi ${reduced ? "waved under reduced motion" : "did not wave"}`);
     }
-    await page.click('[data-variant="threads"]');
-    await page.waitForTimeout(700);
-    if (!(await page.locator("#wl-thread-canvas").evaluate(c => c.width > 0 && c.height > 0))) {
-      problems.push("welcome: Eight Threads did not draw");
-    }
-    const button = page.locator("#wl-motion");
-    if (reduced) {
-      if (!(await button.isDisabled()) || (await button.getAttribute("aria-pressed")) !== "false") {
-        problems.push("welcome: reduced motion did not disable animation");
-      }
-    } else {
-      await button.click();
-      if ((await button.getAttribute("aria-pressed")) !== "false") {
-        problems.push("welcome: Pause motion did not stop animation");
-      }
-    }
-    await page.waitForTimeout(150);
-    const still = await page.locator("#wl-thread-canvas").evaluate(c => c.toDataURL());
-    await page.waitForTimeout(200);
-    if (still !== await page.locator("#wl-thread-canvas").evaluate(c => c.toDataURL())) {
-      problems.push("welcome: the paused or reduced canvas kept moving");
-    }
-    await page.click('.hero a[href="#/journey"]');
+    await page.waitForTimeout(reduced ? 100 : 2800);
+    if (await waving()) problems.push("welcome: Lumi's wave did not end");
+    await page.click(".dial-begin");
     await page.waitForSelector("#onboarding-form");
-    if (!(await page.locator("#site-header").isVisible()) || await page.locator(".living-welcome").count()) {
+    if (!(await page.locator("#site-header").isVisible()) || await page.locator(".dial-welcome").count()) {
       problems.push("welcome: the original journey chrome did not return");
     }
     await context.close();
@@ -638,4 +618,4 @@ if (problems.length) {
   console.error("MOMENTS E2E FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log("moments e2e passed: the welcome explores regions and draws Eight Threads, its pause and reduced motion stop the canvas, the original journey opens, every answer moves the same way, The Market wipes and bursts and lands, The Highlands types its name, The Still Water wipes and bursts too, Home's star warps into its own page and flies back (the care notice too), a region page bursts nothing and opens the next at its top, Goals' stickers stick on, the review wipes between regions and bursts at its end, Side by Side slides the picked star, Lumi stays off, and reduced motion moves nothing");
+console.log("moments e2e passed: Lumi waves once on the welcome and not under reduced motion, the journey opens, every answer moves the same way, The Market wipes and bursts and lands, The Highlands types its name, The Still Water wipes and bursts too, Home's star warps into its own page and flies back (the care notice too), a region page bursts nothing and opens the next at its top, Goals' stickers stick on, the review wipes between regions and bursts at its end, Side by Side slides the picked star, Lumi stays off, and reduced motion moves nothing");

@@ -132,13 +132,12 @@ test("the years filed are listed newest first", () => {
 
 // --- the text pages -------------------------------------------------------------
 
-// The owner, 2026-09-26: the call to begin belongs on the first screen, not
-// three sections down, and the menu's Start opens the assessment.
-test("the Landing's first screen has the call to begin", async () => {
+// The owner, 2026-09-26: the call to begin belongs on the first screen; since
+// 2026-12-23 the welcome is that one screen.
+test("the welcome's one door begins the journey, or goes on with it", async () => {
   const { landingMarkup } = await import("../views/landing.js");
-  const hero = landingMarkup().match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] || "";
-  assert.match(hero, /<a class="primary" href="#\/journey">Start the journey/);
-  assert.match(landingMarkup({ resume: true }).match(/<section class="hero"[\s\S]*?<\/section>/)[0], />Continue the journey\s*</);
+  assert.match(landingMarkup(), /<a class="dial-begin" href="#\/journey">Begin the journey<\/a>/);
+  assert.match(landingMarkup({ resume: true }), /<a class="dial-begin" href="#\/journey">Continue the journey<\/a>/);
 });
 
 test("before the journey the menu's Start opens the assessment and About the Landing", async () => {
@@ -155,24 +154,6 @@ test("the Landing offers to restore a backup before the journey", async () => {
   const out = landingMarkup();
   assert.match(out, /<button type="button" id="btn-restore-backup"[^>]*>Restore from a backup<\/button>/);
   assert.match(out, /<input type="file" id="restore-file-input" accept="application\/json,\.json" class="d-none"/);
-});
-
-// v151, the owner: each region's picture and words were two cards that slid in
-// separately and drifted apart. Now one card each, pinning and stacking in CSS,
-// beside a rail of the eight emblems.
-test("the Landing keeps all eight regions in one connected explorer", async () => {
-  const { landingMarkup } = await import("../views/landing.js");
-  const out = landingMarkup();
-  assert.equal((out.match(/class="region-tab"/g) || []).length, 8);
-  CHAPTERS.forEach(c => assert.ok(out.includes(c.region)));
-  assert.match(out, /id="wl-explore-camera"/);
-  assert.match(out, /data-variant="atlas"/);
-  assert.match(out, /data-variant="threads"/);
-  assert.match(out, /A sample picture, not your assessment/);
-  assert.doesNotMatch(out, /journey-dialog|data-answer=|data-action="review"/, "welcome must not replace the real journey or weekly review");
-  const css = read("css/welcome.css");
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /html\[data-reduce-motion\] \.living-welcome/);
 });
 
 test("Profile is a text page that keeps every field and control", () => {

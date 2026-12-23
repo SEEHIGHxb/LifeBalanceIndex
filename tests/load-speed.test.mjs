@@ -4,7 +4,7 @@
 // (1.3 MB of 1.8 MB) downloaded though none is on the first screen.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { posix } from "node:path";
 import { installDom } from "./dom-stub.mjs";
 
@@ -74,15 +74,15 @@ test("the first screen's two fonts are preloaded", () => {
   }
 });
 
-test("the welcome loads its hero first and leaves lower artwork lazy", async () => {
+test("the welcome loads one small painting, first", async () => {
   const { landingMarkup } = await import("../views/landing.js");
   const out = landingMarkup();
   const photos = [...out.matchAll(/<img [^>]*src="\.\/assets\/welcome\/[^"]+"[^>]*>/g)].map(m => m[0]);
-  assert.equal(photos.length, 4, "hero, region close scene, sample Atlas and Threads backdrop");
+  assert.equal(photos.length, 1);
   assert.match(photos[0], /fetchpriority="high"/);
-  for (const img of photos.slice(1)) assert.match(img, /loading="lazy"/);
+  for (const file of ["star-dial-tall.webp", "star-dial-wide.webp"]) assert.ok(statSync(new URL(`assets/welcome/${file}`, ROOT)).size < 220 * 1024, `${file} is heavy for a phone`);
   const sw = read("sw.js");
-  for (const file of ["atlas.webp", "market.webp", "threads.webp"]) assert.ok(sw.includes(`"./assets/welcome/${file}"`));
+  for (const file of ["star-dial-tall.webp", "star-dial-wide.webp", "lumi-wave.webp"]) assert.ok(sw.includes(`"./assets/welcome/${file}"`));
   assert.ok(sw.includes('"./css/welcome.css"'));
 });
 

@@ -3,7 +3,7 @@
 // built), with Lumi at her place, and two doors. "Begin the journey" fades
 // into the Star Dial's scene (place.html?place=star-dial), where Lumi asks the opening questions; "The direct
 // way" goes to the app's own pages (in the mock-up the direct-route card only says where each would go). The
-// words are the app's approved welcome (life-balance-index/views/welcome-content.js, Draft 06), EN and TH.
+// words are one headline and one line (the owner, 2026-12-23: no text that is not needed), as on the phone.
 import { t, lang, setLang, missingThai } from "../words/i18n.js";
 import { prefersReducedMotion } from "../shared/motion.js";
 import { openDirectRoute } from "../shared/direct-route.js";
@@ -23,15 +23,13 @@ const POSE = new URL(`./puppets/${DIAL.wave}/poses/wave/`, import.meta.url);
 const WORDS = {
   brand: "Asterism",
   title: "Asterism: Life Balance Index",
-  eyebrow: "A small journey through your everyday life",
   headline: ["Your life.", "A wider view."],
-  description: "Explore eight parts of your life. Notice what supports you, what needs care, and where a small change could begin.",
+  line: "Explore eight parts of your life. No account needed.",
   begin: "Begin the journey",
-  direct: "The direct way",
-  note: "No account needed. Go at your own pace."
+  direct: "The direct way"
 };
 // A returning visitor (quality round 1: they saw the first visit's words with their progress kept): the begin
-// door continues, and the note says how far they are. places: the eight with a star (not the opening chat).
+// door continues, and the line says how far they are. places: the eight with a star (not the opening chat).
 function returning() {
   const kept = PLACES.map((place) => ({ place, p: progressOf(place) })).filter(({ p }) => p);
   if (!kept.some(({ p }) => p.answered || p.done)) return null;
@@ -55,13 +53,11 @@ function phrased(el, text) {
 function writeWords() {
   document.title = t(WORDS.title);
   $("brand").textContent = t(WORDS.brand);
-  phrased($("eyebrow"), t(WORDS.eyebrow));
   $("headline").replaceChildren(...WORDS.headline.map((line) => Object.assign(document.createElement("span"), { textContent: t(line) })));
-  phrased($("description"), t(WORDS.description));
   const back = returning();
   $("begin").textContent = t(back ? "Continue the journey" : WORDS.begin);
   $("direct").textContent = t(WORDS.direct);
-  phrased($("note"), !back ? t(WORDS.note)
+  phrased($("line"), !back ? t(WORDS.line)
     : back.done === back.total ? t("All eight places done. Come back to them any time.")
     : back.done ? t("{n} of {m} places done. Pick up where you left off.", { n: back.done, m: back.total })
     : t("Pick up where you left off."));
@@ -194,6 +190,6 @@ window.welcome = {
   ready,
   lang,
   missingThai,
-  translateAll: () => [WORDS.brand, WORDS.eyebrow, ...WORDS.headline, WORDS.description, WORDS.begin, WORDS.direct, WORDS.note, ...MOTION_WORDS].forEach((w) => t(w)),
+  translateAll: () => [WORDS.brand, ...WORDS.headline, WORDS.line, WORDS.begin, WORDS.direct, ...MOTION_WORDS].forEach((w) => t(w)),
   world: () => world?.report() ?? null
 };

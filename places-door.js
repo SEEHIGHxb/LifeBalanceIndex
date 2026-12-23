@@ -1,8 +1,8 @@
 // places-door.js - which visitors get the painted places (asterism/), and when.
 //
-// A computer opens on the new welcome; a phone, a tablet or a small window
-// keeps the Landing (views/landing.js), as the places are drawn for a wide
-// screen and a mouse. A classic script at the top of the page, so a computer
+// A computer opens on the places' welcome; a phone, a tablet or a small window
+// gets the same scene as a still page (views/landing.js), as the places are
+// drawn for a wide screen and a mouse. A classic script at the top of the page, so a computer
 // leaves for the welcome before the app's own code is asked for; app.js asks
 // the same question again when a link inside the app leads to the Landing.
 window.placesDoor = {

@@ -1,0 +1,75 @@
+{
+ "sheet": "fah-side-2.png",
+ "size": [
+  365,
+  724
+ ],
+ "foot": [
+  182.5,
+  711
+ ],
+ "top": 16,
+ "headWidth": 202,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp",
+  "5.webp"
+ ],
+ "cycle": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "stand": 1,
+ "stride": 185.5,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 696
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 70.0,
+   "head": 27.5,
+   "height": 691
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 43.1,
+   "head": 44.7,
+   "height": 682
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 68.5,
+   "head": 21.7,
+   "height": 692
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 36.9,
+   "head": 41.8,
+   "height": 685
+  }
+ ]
+}

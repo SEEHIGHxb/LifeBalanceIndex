@@ -1,0 +1,75 @@
+{
+ "sheet": "lumi-dial-side-1.png",
+ "size": [
+  352,
+  681
+ ],
+ "foot": [
+  176.0,
+  668
+ ],
+ "top": 16,
+ "headWidth": 202,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp",
+  "5.webp"
+ ],
+ "cycle": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "stand": 1,
+ "stride": 163.0,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 653
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 76.6,
+   "head": 11.6,
+   "height": 651
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 44.5,
+   "head": 42.8,
+   "height": 636
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 80.3,
+   "head": 22.4,
+   "height": 649
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 51.7,
+   "head": 36.4,
+   "height": 642
+  }
+ ]
+}

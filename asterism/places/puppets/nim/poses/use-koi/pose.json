@@ -1,0 +1,95 @@
+{
+ "sheet": "still-water-koi-2.png",
+ "size": [
+  453,
+  693
+ ],
+ "foot": [
+  226.5,
+  680
+ ],
+ "top": 16,
+ "headWidth": 200,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "back",
+ "lineup": [
+  {
+   "shift": [
+    -1,
+    -1
+   ],
+   "feet": 15.7,
+   "still": 16.1,
+   "head": 21.6,
+   "height": 663,
+   "reach": 664
+  },
+  {
+   "shift": [
+    0,
+    -1
+   ],
+   "feet": 17.9,
+   "still": 17.8,
+   "head": 16.6,
+   "height": 663,
+   "reach": 664
+  },
+  {
+   "shift": [
+    2,
+    -1
+   ],
+   "feet": 39.7,
+   "still": 61.8,
+   "head": 93.9,
+   "height": 503,
+   "reach": 504
+  },
+  {
+   "shift": [
+    1,
+    -1
+   ],
+   "feet": 41.6,
+   "still": 58.5,
+   "head": 95.7,
+   "height": 488,
+   "reach": 489
+  },
+  {
+   "shift": [
+    0,
+    -1
+   ],
+   "feet": 15.9,
+   "still": 16.5,
+   "head": 18.9,
+   "height": 663,
+   "reach": 664
+  }
+ ]
+}

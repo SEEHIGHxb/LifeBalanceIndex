@@ -1,0 +1,219 @@
+{
+  "source": [
+    "codex-out/colour-pieces-2/market-sheet-a-2.png",
+    "codex-out/colour-pieces-2/market-sheet-b-1.png"
+  ],
+  "sprites": {
+    "gull-stand": {
+      "file": "gull-stand.png",
+      "size": [
+        221,
+        190
+      ],
+      "anchor": [
+        110.5,
+        193.0
+      ]
+    },
+    "gull-crouch": {
+      "file": "gull-crouch.png",
+      "size": [
+        269,
+        199
+      ],
+      "anchor": [
+        134.5,
+        204.0
+      ]
+    },
+    "gull-up": {
+      "file": "gull-up.png",
+      "size": [
+        274,
+        296
+      ],
+      "anchor": [
+        136.5,
+        340.0
+      ]
+    },
+    "gull-down": {
+      "file": "gull-down.png",
+      "size": [
+        300,
+        197
+      ],
+      "anchor": [
+        150.0,
+        195.0
+      ]
+    },
+    "gull-land": {
+      "file": "gull-land.png",
+      "size": [
+        283,
+        306
+      ],
+      "anchor": [
+        141.0,
+        310.0
+      ]
+    },
+    "cat-sleep": {
+      "file": "cat-sleep.png",
+      "size": [
+        274,
+        150
+      ],
+      "anchor": [
+        272.0,
+        147.0
+      ]
+    },
+    "cat-stretch": {
+      "file": "cat-stretch.png",
+      "size": [
+        426,
+        226
+      ],
+      "anchor": [
+        423.0,
+        226.0
+      ]
+    },
+    "cat-yawn": {
+      "file": "cat-yawn.png",
+      "size": [
+        235,
+        276
+      ],
+      "anchor": [
+        233.0,
+        275.0
+      ]
+    },
+    "carp-swim": {
+      "file": "carp-swim.png",
+      "size": [
+        416,
+        192
+      ],
+      "anchor": [
+        208.5,
+        96.0
+      ]
+    },
+    "carp-turn": {
+      "file": "carp-turn.png",
+      "size": [
+        389,
+        274
+      ],
+      "anchor": [
+        194.5,
+        137.0
+      ]
+    },
+    "carp-leap": {
+      "file": "carp-leap.png",
+      "size": [
+        306,
+        304
+      ],
+      "anchor": [
+        152.5,
+        152.5
+      ]
+    },
+    "splash": {
+      "file": "splash.png",
+      "size": [
+        361,
+        145
+      ],
+      "anchor": [
+        181.0,
+        72.5
+      ]
+    }
+  },
+  "fit": {
+    "gull-1": {
+      "sprite": "gull-stand",
+      "at": [
+        60.0,
+        464.8
+      ],
+      "k": 0.2715,
+      "flip": false,
+      "score": 37.8,
+      "explained": 0.47
+    },
+    "gull-2": {
+      "sprite": "gull-stand",
+      "at": [
+        201.0,
+        439.7
+      ],
+      "k": 0.2353,
+      "flip": false,
+      "score": 37.4,
+      "explained": 0.36
+    },
+    "gull-3": {
+      "sprite": "gull-stand",
+      "at": [
+        373.0,
+        414.6
+      ],
+      "k": 0.2081,
+      "flip": false,
+      "score": 36.4,
+      "explained": 0.62
+    },
+    "cat": {
+      "sprite": "cat-sleep",
+      "at": [
+        1359.4,
+        391.1
+      ],
+      "k": 0.2993,
+      "flip": false,
+      "score": 19.3,
+      "explained": 0.8
+    },
+    "carp-1": {
+      "sprite": "carp-swim",
+      "at": [
+        392.0,
+        679.0
+      ],
+      "k": 0.155,
+      "flip": true,
+      "score": null,
+      "explained": null
+    },
+    "carp-2": {
+      "sprite": "carp-swim",
+      "at": [
+        504.0,
+        683.0
+      ],
+      "k": 0.175,
+      "flip": false,
+      "score": null,
+      "explained": null
+    },
+    "carp-3": {
+      "sprite": "carp-swim",
+      "at": [
+        579.0,
+        657.0
+      ],
+      "k": 0.14,
+      "flip": false,
+      "score": null,
+      "explained": null
+    }
+  }
+}

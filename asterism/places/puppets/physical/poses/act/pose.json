@@ -1,0 +1,90 @@
+{
+ "sheet": "kao-act-2.png",
+ "size": [
+  378,
+  789
+ ],
+ "foot": [
+  189.0,
+  776
+ ],
+ "top": 88,
+ "headWidth": 210,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.45
+  ],
+  [
+   2,
+   1.2
+  ],
+  [
+   3,
+   1.4
+  ],
+  [
+   4,
+   0.5
+  ]
+ ],
+ "ends": "wave",
+ "lineup": [
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 6.9,
+   "head": 8.8,
+   "height": 689,
+   "reach": 689
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 19.0,
+   "head": 19.5,
+   "height": 690,
+   "reach": 690
+  },
+  {
+   "shift": [
+    2,
+    1
+   ],
+   "still": 55.9,
+   "head": 74.1,
+   "height": 761,
+   "reach": 760
+  },
+  {
+   "shift": [
+    2,
+    0
+   ],
+   "still": 21.4,
+   "head": 89.5,
+   "height": 735,
+   "reach": 735
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 21.4,
+   "head": 24.7,
+   "height": 689,
+   "reach": 689
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+  "source": [
+    "codex-out/colour-pieces-2/still-water-sheet-a-2.png",
+    "codex-out/colour-pieces-2/still-water-sheet-b-1.png"
+  ],
+  "sprites": {
+    "egret-stand": {
+      "file": "egret-stand.png",
+      "size": [
+        287,
+        358
+      ],
+      "anchor": [
+        2.0,
+        355.0
+      ]
+    },
+    "egret-step": {
+      "file": "egret-step.png",
+      "size": [
+        393,
+        335
+      ],
+      "anchor": [
+        3.0,
+        332.0
+      ]
+    },
+    "egret-poise": {
+      "file": "egret-poise.png",
+      "size": [
+        275,
+        361
+      ],
+      "anchor": [
+        3.0,
+        358.0
+      ]
+    },
+    "egret-strike": {
+      "file": "egret-strike.png",
+      "size": [
+        366,
+        247
+      ],
+      "anchor": [
+        2.0,
+        244.0
+      ]
+    },
+    "kingfisher-perch": {
+      "file": "kingfisher-perch.png",
+      "size": [
+        253,
+        210
+      ],
+      "anchor": [
+        126.5,
+        226.0
+      ]
+    },
+    "kingfisher-dive": {
+      "file": "kingfisher-dive.png",
+      "size": [
+        196,
+        256
+      ],
+      "anchor": [
+        97.5,
+        253.0
+      ]
+    },
+    "kingfisher-fly": {
+      "file": "kingfisher-fly.png",
+      "size": [
+        332,
+        304
+      ],
+      "anchor": [
+        167.0,
+        336.0
+      ]
+    },
+    "kingfisher-fish": {
+      "file": "kingfisher-fish.png",
+      "size": [
+        267,
+        210
+      ],
+      "anchor": [
+        133.5,
+        226.0
+      ]
+    },
+    "koi-white": {
+      "file": "koi-white.png",
+      "size": [
+        276,
+        99
+      ],
+      "anchor": [
+        138.5,
+        49.5
+      ]
+    },
+    "koi-white-turn": {
+      "file": "koi-white-turn.png",
+      "size": [
+        225,
+        146
+      ],
+      "anchor": [
+        112.5,
+        73.0
+      ]
+    },
+    "koi-black": {
+      "file": "koi-black.png",
+      "size": [
+        277,
+        97
+      ],
+      "anchor": [
+        138.0,
+        49.0
+      ]
+    },
+    "koi-black-turn": {
+      "file": "koi-black-turn.png",
+      "size": [
+        234,
+        153
+      ],
+      "anchor": [
+        117.5,
+        76.5
+      ]
+    },
+    "ripple": {
+      "file": "ripple.png",
+      "size": [
+        218,
+        113
+      ],
+      "anchor": [
+        109.0,
+        56.5
+      ]
+    }
+  },
+  "fit": {
+    "egret": {
+      "sprite": "egret-stand",
+      "at": [
+        186.4,
+        494.3
+      ],
+      "k": 0.223,
+      "flip": false,
+      "score": 26.6,
+      "explained": 0.61
+    },
+    "kingfisher": {
+      "sprite": "kingfisher-perch",
+      "at": [
+        367.5,
+        533.4
+      ],
+      "k": 0.2174,
+      "flip": false,
+      "score": 23.4,
+      "explained": 0.75
+    },
+    "koi-white": {
+      "sprite": "koi-white",
+      "at": [
+        717.0,
+        511.0
+      ],
+      "k": 0.3026,
+      "flip": false,
+      "score": null,
+      "explained": null
+    },
+    "koi-black": {
+      "sprite": "koi-black",
+      "at": [
+        765.0,
+        548.0
+      ],
+      "k": 0.3125,
+      "flip": false,
+      "score": null,
+      "explained": null
+    }
+  }
+}

@@ -15,6 +15,8 @@ import { readDraft, clearDraft } from "./draft.js";
 import { bindLumi, closeLumi, setLumiAvailable } from "./views/lumi.js";
 import { httpsUpgradeUrl } from "./secure-context.js";
 import { bringAnswers, shouldBringAnswers } from "./moved.js";
+import { keepFresh } from "./release.js";
+import { forgetChats } from "./places-progress.js";
 
 const TOAST_DURATION_MS = 1600;
 const TABS = ["dashboard", "review", "quests", "leaderboard"];
@@ -234,6 +236,8 @@ function renderFirstRun() {
   document.getElementById("journey-progress").classList.add("d-none");
   syncMenuRoute(onJourney ? "journey" : "");
   if (!onJourney) {
+    // A computer's Landing is the places' welcome (places-door.js).
+    if (window.placesDoor?.open(false)) return Promise.resolve(false);
     return views.show("landing", ({ renderLanding }) => {
       renderLanding("main-view", { resume: readDraft("onboarding") !== null });
       setupLandingRestore();
@@ -287,6 +291,9 @@ function confirmReset() {
 
   const wipe = () => {
     stateManager.resetState();
+    // What the places' keepers were told goes with it.
+    clearDraft("onboarding");
+    forgetChats();
     window.location.hash = "";
     close();
     initializeApp();
@@ -308,6 +315,7 @@ function renderActiveTab() {
   endRoute();
   const state = stateManager.state;
   const route = routeFromHash();
+  if (window.placesDoor?.open(true)) return Promise.resolve(false);
   const activeTab = route.type === "tab" ? route.tab : null;
   // Mark the current route in the menu and the quick links (aria-current).
   syncMenuRoute(routePath(route));
@@ -494,6 +502,7 @@ function bindFileImport(fileInput) {
       stateManager.importState(await file.text());
       // A half-answered journey on this device is moot once a backup is in.
       clearDraft("onboarding");
+      forgetChats();
       showToast(t("Data imported successfully."));
       initializeApp();
     } catch (err) {
@@ -683,70 +692,8 @@ window.addEventListener("hashchange", () => {
   });
 });
 
-// PWA: offline support and instant return visits via the cache-first service
-// worker (sw.js says why it stopped being network-first in v119).
-//
-// THE SCRIPT URL CARRIES THE VERSION, and that is load-bearing rather than
-// tidy. The site sits behind a CDN that served `/sw.js` with
-// `Cache-Control: max-age=14400` and answered `cf-cache-status: HIT`, so for
-// four hours after a release the browser's update check fetched the PREVIOUS
-// worker, found it byte-identical to the one it already had, and installed
-// nothing. The old worker then answered every request from its own precache,
-// which pinned the whole app to the previous release while the HTML served
-// from the edge already asked for the new one. v82 shipped and was invisible.
-//
-// A versioned query makes the script a new URL on every release, so the CDN
-// has nothing to hit and the browser sees a genuinely different worker. A
-// registration is keyed by SCOPE, not by script URL, so this updates the
-// existing one rather than adding a second; skipWaiting and clients.claim in
-// sw.js then hand over without waiting for every other tab to close.
-//
-// updateViaCache: "none" closes the browser-side half of the same hole — it
-// keeps the HTTP cache away from the worker script and its imports.
-//
-// This cannot fix the CDN rule itself. `/sw.js` wants to be served no-store;
-// the versioned query is what makes a release land while it is not.
-if ("serviceWorker" in navigator) {
-  whenReady("load", () => document.readyState === "complete", () => {
-    navigator.serviceWorker
-      .register(`./sw.js?v=${APP_VERSION}`, { updateViaCache: "none" })
-      .then(checkForRelease)
-      .catch(err => {
-        console.error("Service worker registration failed:", err);
-      });
-  });
-}
-
-// THE RELEASE CHECK. A cache-first page is the release its worker cached, and
-// it registers that release's own worker URL above, which the CDN may hold
-// for four hours. So after the page is up, one tiny request asks which
-// release is live: version.js at a query the edge has never seen, no-store so
-// neither the browser nor the worker answers it. A newer number registers that
-// release's worker, which caches the new copy whole and takes over.
-//
-// The page on screen is then reloaded into the new release only if nobody has
-// touched it yet; otherwise the new release opens next time. A reload under a
-// hand already answering would be worse than one more visit on the old copy.
-let pageTouched = false;
-for (const type of ["pointerdown", "keydown"]) {
-  window.addEventListener(type, () => { pageTouched = true; }, { once: true, capture: true });
-}
-
-function checkForRelease() {
-  return fetch(`./version.js?live=${Date.now()}`, { cache: "no-store" })
-    .then(res => (res.ok ? res.text() : ""))
-    .then(src => {
-      const live = src.match(/APP_VERSION\s*=\s*"(\d+)"/)?.[1];
-      if (!live || Number(live) <= Number(APP_VERSION)) return;
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (!pageTouched) window.location.reload();
-      }, { once: true });
-      return navigator.serviceWorker.register(`./sw.js?v=${live}`, { updateViaCache: "none" });
-    })
-    // Offline, or a weak signal: the cached release keeps serving, and the
-    // next visit asks again. Nothing is lost by not knowing.
-    .catch(err => console.warn("Release check skipped:", err.message));
-}
+// Offline support and the release check (release.js), once the page is up.
+whenReady("load", () => document.readyState === "complete", () => keepFresh());
 
 // Once the document is parsed; at once when it already is. For a Thai reader
 // this module runs only after i18n.js has fetched the dictionary (a top-level

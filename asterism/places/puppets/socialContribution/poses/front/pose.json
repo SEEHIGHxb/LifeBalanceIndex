@@ -1,0 +1,54 @@
+{
+ "sheet": "pun-frontback-1.png",
+ "size": [
+  319,
+  707
+ ],
+ "foot": [
+  159.5,
+  694
+ ],
+ "top": 16,
+ "headWidth": 213,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp"
+ ],
+ "cycle": [
+  2,
+  1,
+  3,
+  1
+ ],
+ "stand": 1,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 679
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 31.1,
+   "head": 14.0,
+   "height": 678
+  },
+  {
+   "shift": [
+    2,
+    0
+   ],
+   "still": 36.7,
+   "head": 22.3,
+   "height": 676
+  }
+ ]
+}

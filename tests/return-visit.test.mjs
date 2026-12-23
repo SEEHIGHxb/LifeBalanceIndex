@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const sw = read("sw.js");
-const app = read("app.js");
+const release = read("release.js");
 
 test("a returning visitor is answered from the cache before the network", () => {
   assert.match(
@@ -25,14 +25,14 @@ test("the precache is all or nothing, so cache-first can never serve half a rele
 });
 
 test("the page asks the network which release is live, past the worker and the CDN", () => {
-  assert.match(app, /fetch\(`\.\/version\.js\?live=\$\{Date\.now\(\)\}`, \{ cache: "no-store" \}\)/,
+  assert.match(release, /fetch\(new URL\(`version\.js\?live=\$\{Date\.now\(\)\}`, base\), \{ cache: "no-store" \}\)/,
     "a unique query passes the CDN; no-store passes the browser cache");
   assert.match(sw, /if \(req\.cache === "no-store"\) return;/,
     "the worker must let the release check through, or it answers with its own old version.js");
-  assert.match(app, /register\(`\.\/sw\.js\?v=\$\{live\}`/, "a newer release registers that release's worker");
+  assert.match(release, /register\(new URL\(`sw\.js\?v=\$\{live\}`, base\)/, "a newer release registers that release's worker");
 });
 
 test("a new release reloads the page only if nobody has touched it", () => {
-  assert.match(app, /if \(!pageTouched\) window\.location\.reload\(\)/);
-  assert.match(app, /\["pointerdown", "keydown"\]/);
+  assert.match(release, /if \(!pageTouched\) window\.location\.reload\(\)/);
+  assert.match(release, /\["pointerdown", "keydown"\]/);
 });

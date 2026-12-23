@@ -1,0 +1,75 @@
+{
+ "sheet": "nim-side-1.png",
+ "size": [
+  352,
+  711
+ ],
+ "foot": [
+  176.0,
+  698
+ ],
+ "top": 16,
+ "headWidth": 193,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp",
+  "5.webp"
+ ],
+ "cycle": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "stand": 1,
+ "stride": 168.0,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 683
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 77.8,
+   "head": 17.6,
+   "height": 679
+  },
+  {
+   "shift": [
+    2,
+    0
+   ],
+   "still": 46.8,
+   "head": 36.4,
+   "height": 671
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 77.2,
+   "head": 14.1,
+   "height": 680
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 41.9,
+   "head": 31.0,
+   "height": 674
+  }
+ ]
+}

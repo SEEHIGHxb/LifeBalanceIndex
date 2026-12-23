@@ -2,7 +2,10 @@
   "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
   "vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": false },
   "files": {
-    "ignore": ["assets/**", "docs/**", ".claude/**"]
+    "ignore": [
+      "assets/**", "docs/**", ".claude/**",
+      "asterism/places/**", "asterism/words/**", "asterism/shared/**", "asterism/vendor/**", "asterism/assets/**"
+    ]
   },
   "formatter": { "enabled": false },
   "organizeImports": { "enabled": false },

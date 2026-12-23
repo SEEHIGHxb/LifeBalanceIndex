@@ -1,0 +1,75 @@
+{
+ "sheet": "lumi-market-side-2.png",
+ "size": [
+  371,
+  702
+ ],
+ "foot": [
+  185.5,
+  689
+ ],
+ "top": 16,
+ "headWidth": 203,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp",
+  "5.webp"
+ ],
+ "cycle": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "stand": 1,
+ "stride": 178.5,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 674
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 101.8,
+   "head": 12.2,
+   "height": 673
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 51.1,
+   "head": 46.2,
+   "height": 653
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 109.2,
+   "head": 14.9,
+   "height": 672
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 68.3,
+   "head": 40.1,
+   "height": 659
+  }
+ ]
+}

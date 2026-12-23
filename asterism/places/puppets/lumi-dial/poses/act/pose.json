@@ -1,0 +1,90 @@
+{
+ "sheet": "lumi-dial-act-3.png",
+ "size": [
+  381,
+  706
+ ],
+ "foot": [
+  190.5,
+  693
+ ],
+ "top": 17,
+ "headWidth": 262,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.45
+  ],
+  [
+   2,
+   1.2
+  ],
+  [
+   3,
+   1.4
+  ],
+  [
+   4,
+   0.5
+  ]
+ ],
+ "ends": "wave",
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 6.2,
+   "head": 6.0,
+   "height": 677,
+   "reach": 677
+  },
+  {
+   "shift": [
+    4,
+    0
+   ],
+   "still": 18.9,
+   "head": 35.4,
+   "height": 676,
+   "reach": 676
+  },
+  {
+   "shift": [
+    2,
+    0
+   ],
+   "still": 17.7,
+   "head": 56.8,
+   "height": 674,
+   "reach": 674
+  },
+  {
+   "shift": [
+    4,
+    0
+   ],
+   "still": 20.8,
+   "head": 49.3,
+   "height": 672,
+   "reach": 672
+  },
+  {
+   "shift": [
+    3,
+    0
+   ],
+   "still": 15.0,
+   "head": 14.4,
+   "height": 678,
+   "reach": 678
+  }
+ ]
+}

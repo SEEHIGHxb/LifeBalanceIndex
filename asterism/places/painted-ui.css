@@ -1,0 +1,118 @@
+/* A3's text boxes in the painted kit's style (owner, 2026-11-20: "compatible with 2.5 art style
+   rather than the 3D button or box"). Flat paper in the kit's soft tones with a faint grain, a thin
+   warm-brown ink line drawn a little unevenly (the #ink-edge filter in index.html), soft painted
+   shadows instead of the hard bevel, and no gloss. A code-drawn stand-in until painted frames
+   exist (codex-briefs/12-still-water-text-boxes.md). A2 keeps shared/mockup.css as it is.
+
+   Each box draws its paper on a ::before layer behind its content, so the uneven edge never
+   touches the words. */
+:root {
+  --paper: #f6efdf;
+  --paper-warm: #efe3c8;
+  --paper-tag: #e9d7ae;      /* name tags and the prompt: a pale ochre wash */
+  --paper-sage: #dfe5d0;     /* answer numbers */
+  --ink-line: #6b5644;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.25  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  --soft-shadow: 0 6px 16px rgba(60, 46, 32, 0.14);
+}
+
+/* The paper layer, shared by every box. The title, labels, prompt, chat box and name tag are
+   already placed (fixed or absolute); the rest become relative so their paper sits on them. */
+#title, .place, #prompt, #lang, #map-button, #motion, .route-panel, .lumi-box, .lumi-name, .lumi-card, .lumi-choice,
+.lumi-button, .route-links button, .route-close {
+  isolation: isolate;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+}
+#lang, #map-button, #motion, .route-panel, .lumi-choice, .lumi-button, .route-links button, .route-close { position: relative; }
+#title::before, .place::before, #prompt::before, #lang::before, #map-button::before, #motion::before, .route-panel::before, .lumi-box::before,
+.lumi-name::before, .lumi-card::before, .lumi-choice::before, .lumi-button::before,
+.route-links button::before, .route-close::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--grain), var(--paper);
+  border: 1.5px solid var(--ink-line); border-radius: 10px;
+  box-shadow: var(--soft-shadow);
+  filter: url(#ink-edge);
+}
+
+/* Big panels: a little more room for the uneven edge. */
+.lumi-box::before, .lumi-card::before, .route-panel::before { border-width: 2px; border-radius: 16px; }
+#title { border-radius: 10px; }
+#title::before { background: var(--grain), rgba(246, 239, 223, 0.94); }
+
+/* Place labels and the prompt: small paper tags. They move every frame, so each gets its own layer
+   (the edge filter is then drawn once, not on every move). */
+.place, #prompt { will-change: transform; }
+.place { padding: 5px 13px; border-radius: 8px; color: var(--ink); }
+.place::before { border-radius: 8px; background: var(--grain), rgba(246, 239, 223, 0.92); box-shadow: 0 3px 8px rgba(60, 46, 32, 0.12); }
+.place:hover::before, .place:focus-visible::before { background: var(--grain), var(--paper-warm); }
+#prompt { color: var(--ink); padding: 6px 14px; }
+#prompt::before { background: var(--grain), var(--paper-tag); border-radius: 8px; }
+#lang, #map-button, #motion { color: var(--ink); border-radius: 10px; }
+#lang::before, #map-button::before, #motion::before { border-radius: 10px; background: var(--grain), rgba(246, 239, 223, 0.94); }
+
+/* Nim's chat. */
+.lumi-chat::before { background: linear-gradient(to top, rgba(60, 46, 32, 0.2), transparent); }
+.lumi-chat.is-asking { background: rgba(60, 46, 32, 0.18); }
+.lumi-chat.is-reacting { background: rgba(60, 46, 32, 0.08); }
+.lumi-portrait { filter: drop-shadow(0 6px 12px rgba(60, 46, 32, 0.16)); }
+.lumi-name { color: var(--ink); padding: 5px 20px; rotate: -1.5deg; }
+.lumi-name::before { background: var(--grain), var(--paper-tag); border-radius: 8px; }
+.lumi-statement { background: none; }
+.lumi-card .lumi-statement { color: var(--ink); }
+.lumi-card.is-muted::before { box-shadow: none; border-color: rgba(107, 86, 68, 0.4); }
+.lumi-next { color: var(--ink-line); }
+.lumi-choice { color: var(--ink); }
+.lumi-choice:hover::before, .lumi-choice:focus-visible::before { background: var(--grain), var(--paper-warm); }
+.lumi-choice[aria-pressed="true"]::before { background: var(--grain), var(--paper-tag); }
+.lumi-key { background: var(--paper-sage); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-line); }
+.lumi-input { border: 1.5px solid var(--ink-line); background: var(--grain), rgba(255, 252, 244, 0.97); box-shadow: var(--soft-shadow); }
+.lumi-send { justify-content: center; }
+.lumi-error { padding: 4px 10px; border-radius: 8px; background: rgba(255, 250, 240, 0.94); }
+
+/* Buttons in the cards and the chat's summary. */
+.lumi-button, .route-links button, .route-close { color: var(--ink) !important; }
+.lumi-button:not(.is-quiet)::before, .route-links button::before { background: var(--grain), var(--paper-tag); }
+.lumi-button:hover::before, .route-links button:hover::before, .route-close:hover::before { background: var(--grain), var(--paper-warm); }
+
+/* The cards' dimming wash: warm and light, like the painting's haze. */
+.route-card { background: rgba(70, 56, 42, 0.24); }
+.island-kicker { color: #4d6e68 !important; }   /* the kit's muted teal, darkened to 4.9:1 on the paper */
+
+/* Quality round 1 (2026-12-18). The chat box takes the keys: its focus is its own ink line drawn darker,
+   not a browser ring through the portrait. The night sky's keeper line and Lumi's ending box are on the
+   same paper as every other box. */
+.lumi-box:focus-visible { outline: none; }
+.lumi-box:focus-visible::before { border-width: 3px; border-color: var(--ink); }
+.night-said, .night-ending-box { isolation: isolate; background: none !important; box-shadow: none !important; }
+.night-ending-box { position: relative; }
+.night-said::before, .night-ending-box::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--grain), var(--paper);
+  border: 2px solid var(--ink-line); border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(30, 26, 50, 0.25);
+  filter: url(#ink-edge);
+}
+
+/* A world's cut-outs wait unseen until each stands in its place (region-world.js): before that they lay at full
+   size in a heap at the top left (quality round 3). */
+.world-waiting :is(.world-piece, .world-shadow) { visibility: hidden !important; }
+
+/* The Star Dial's lit sockets (star-dial.js): brief 33's painted lit glass over each painted socket,
+   a soft glow in the region's colour behind it, and the short pointer standing on the dial. */
+.dial-glows { position: fixed; inset: 0; pointer-events: none; }
+.dial-glows > img { position: absolute; user-select: none; }
+.dial-glows > [hidden] { display: none; }
+.dial-glow {
+  position: absolute; border-radius: 50%; opacity: 0; mix-blend-mode: screen; transition: opacity 0.8s ease;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 45%, #ffffff) 0%,
+    color-mix(in srgb, var(--glow) 70%, transparent) 40%, transparent 100%);
+}
+.dial-glow.is-lit { opacity: 0.75; }
+@media (prefers-reduced-motion: reduce) { .dial-glow { transition: none; } }
+
+/* Quality round 3 (2026-12-22). The sign card's way out of the trip is its quietest button; text that fell
+   short on contrast or left one word on a line of its own. */
+.place-card [data-act="direct"]::before { background: var(--grain), var(--paper) !important; }
+#eyebrow { color: #4d6e68 !important; }
+.island-blurb { text-wrap: balance; }
+#title small, .map-state, .map-area { font-size: clamp(13px, 0.8vw, 16px) !important; }

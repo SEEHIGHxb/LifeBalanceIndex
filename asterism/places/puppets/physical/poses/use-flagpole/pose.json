@@ -1,0 +1,100 @@
+{
+ "sheet": "highlands-flagpole-2.png",
+ "size": [
+  437,
+  686
+ ],
+ "foot": [
+  218.5,
+  673
+ ],
+ "top": 16,
+ "headWidth": 197,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "side",
+ "lineup": [
+  {
+   "shift": [
+    22,
+    1
+   ],
+   "feet": 8.2,
+   "still": 7.7,
+   "head": 8.9,
+   "height": 658,
+   "reach": 657
+  },
+  {
+   "shift": [
+    21,
+    1
+   ],
+   "feet": 15.5,
+   "still": 30.5,
+   "head": 35.4,
+   "height": 656,
+   "reach": 655
+  },
+  {
+   "shift": [
+    -28,
+    3
+   ],
+   "feet": 84.3,
+   "still": 83.1,
+   "head": 48.7,
+   "height": 642,
+   "reach": 639
+  },
+  {
+   "shift": [
+    -24,
+    0
+   ],
+   "feet": 78.8,
+   "still": 84.0,
+   "head": 70.8,
+   "height": 644,
+   "reach": 644
+  },
+  {
+   "shift": [
+    18,
+    0
+   ],
+   "feet": 21.5,
+   "still": 72.4,
+   "head": 51.5,
+   "height": 653,
+   "reach": 653
+  }
+ ],
+ "moved": {
+  "why": "after the cut, drawings 2 and 3 were moved right by hand so the palms meet the pole (quality round 3)",
+  "2": 78,
+  "3": 100
+ }
+}

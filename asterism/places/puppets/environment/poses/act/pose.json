@@ -1,0 +1,90 @@
+{
+ "sheet": "ton-act-1.png",
+ "size": [
+  396,
+  670
+ ],
+ "foot": [
+  198.0,
+  657
+ ],
+ "top": 17,
+ "headWidth": 192,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.45
+  ],
+  [
+   2,
+   1.2
+  ],
+  [
+   3,
+   1.4
+  ],
+  [
+   4,
+   0.5
+  ]
+ ],
+ "ends": "wave",
+ "lineup": [
+  {
+   "shift": [
+    0,
+    1
+   ],
+   "still": 6.5,
+   "head": 7.3,
+   "height": 642,
+   "reach": 641
+  },
+  {
+   "shift": [
+    8,
+    0
+   ],
+   "still": 20.0,
+   "head": 36.7,
+   "height": 642,
+   "reach": 642
+  },
+  {
+   "shift": [
+    7,
+    1
+   ],
+   "still": 19.3,
+   "head": 75.3,
+   "height": 642,
+   "reach": 641
+  },
+  {
+   "shift": [
+    7,
+    0
+   ],
+   "still": 18.6,
+   "head": 63.8,
+   "height": 642,
+   "reach": 642
+  },
+  {
+   "shift": [
+    8,
+    0
+   ],
+   "still": 18.9,
+   "head": 38.9,
+   "height": 642,
+   "reach": 642
+  }
+ ]
+}

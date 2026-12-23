@@ -1,0 +1,54 @@
+{
+ "sheet": "lumi-dial-frontback-1.png",
+ "size": [
+  302,
+  662
+ ],
+ "foot": [
+  151.0,
+  649
+ ],
+ "top": 16,
+ "headWidth": 229,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp"
+ ],
+ "cycle": [
+  2,
+  1,
+  3,
+  1
+ ],
+ "stand": 1,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 634
+  },
+  {
+   "shift": [
+    -2,
+    0
+   ],
+   "still": 43.8,
+   "head": 10.8,
+   "height": 634
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 37.8,
+   "head": 10.2,
+   "height": 634
+  }
+ ]
+}

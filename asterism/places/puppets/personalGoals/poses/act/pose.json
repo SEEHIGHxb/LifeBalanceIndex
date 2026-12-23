@@ -1,0 +1,90 @@
+{
+ "sheet": "fah-act-3.png",
+ "size": [
+  370,
+  727
+ ],
+ "foot": [
+  185.0,
+  714
+ ],
+ "top": 19,
+ "headWidth": 230,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.45
+  ],
+  [
+   2,
+   1.2
+  ],
+  [
+   3,
+   1.4
+  ],
+  [
+   4,
+   0.5
+  ]
+ ],
+ "ends": "wave",
+ "lineup": [
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 12.0,
+   "head": 11.3,
+   "height": 699,
+   "reach": 699
+  },
+  {
+   "shift": [
+    -3,
+    0
+   ],
+   "still": 22.5,
+   "head": 48.0,
+   "height": 699,
+   "reach": 699
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 20.3,
+   "head": 62.7,
+   "height": 699,
+   "reach": 699
+  },
+  {
+   "shift": [
+    -2,
+    0
+   ],
+   "still": 21.4,
+   "head": 71.0,
+   "height": 699,
+   "reach": 699
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 21.9,
+   "head": 58.8,
+   "height": 699,
+   "reach": 699
+  }
+ ]
+}

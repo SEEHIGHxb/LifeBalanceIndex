@@ -1,0 +1,95 @@
+{
+ "sheet": "crossroads-well-2.png",
+ "size": [
+  364,
+  704
+ ],
+ "foot": [
+  182.0,
+  691
+ ],
+ "top": 18,
+ "headWidth": 203,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "back",
+ "lineup": [
+  {
+   "shift": [
+    -14,
+    0
+   ],
+   "feet": 12.2,
+   "still": 11.9,
+   "head": 16.5,
+   "height": 676,
+   "reach": 676
+  },
+  {
+   "shift": [
+    -14,
+    0
+   ],
+   "feet": 11.7,
+   "still": 12.4,
+   "head": 36.3,
+   "height": 675,
+   "reach": 675
+  },
+  {
+   "shift": [
+    -14,
+    0
+   ],
+   "feet": 13.2,
+   "still": 14.2,
+   "head": 33.5,
+   "height": 671,
+   "reach": 671
+  },
+  {
+   "shift": [
+    -14,
+    -1
+   ],
+   "feet": 14.0,
+   "still": 17.9,
+   "head": 35.6,
+   "height": 651,
+   "reach": 652
+  },
+  {
+   "shift": [
+    -13,
+    0
+   ],
+   "feet": 11.4,
+   "still": 13.2,
+   "head": 13.5,
+   "height": 675,
+   "reach": 675
+  }
+ ]
+}

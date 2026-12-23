@@ -1,0 +1,90 @@
+{
+ "sheet": "lumi-market-act-3.png",
+ "size": [
+  356,
+  705
+ ],
+ "foot": [
+  178.0,
+  692
+ ],
+ "top": 16,
+ "headWidth": 262,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.45
+  ],
+  [
+   2,
+   1.2
+  ],
+  [
+   3,
+   1.4
+  ],
+  [
+   4,
+   0.5
+  ]
+ ],
+ "ends": "wave",
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 4.9,
+   "head": 7.1,
+   "height": 675,
+   "reach": 675
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 20.0,
+   "head": 33.9,
+   "height": 676,
+   "reach": 676
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 21.3,
+   "head": 35.0,
+   "height": 676,
+   "reach": 676
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 22.6,
+   "head": 37.4,
+   "height": 676,
+   "reach": 676
+  },
+  {
+   "shift": [
+    -2,
+    0
+   ],
+   "still": 20.1,
+   "head": 8.1,
+   "height": 675,
+   "reach": 675
+  }
+ ]
+}

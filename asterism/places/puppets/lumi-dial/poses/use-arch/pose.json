@@ -1,0 +1,95 @@
+{
+ "sheet": "star-dial-arch-1.png",
+ "size": [
+  340,
+  682
+ ],
+ "foot": [
+  170.0,
+  669
+ ],
+ "top": 36,
+ "headWidth": 229,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "back",
+ "lineup": [
+  {
+   "shift": [
+    8,
+    0
+   ],
+   "feet": 20.9,
+   "still": 22.8,
+   "head": 21.3,
+   "height": 634,
+   "reach": 634
+  },
+  {
+   "shift": [
+    7,
+    0
+   ],
+   "feet": 22.1,
+   "still": 33.1,
+   "head": 22.8,
+   "height": 635,
+   "reach": 635
+  },
+  {
+   "shift": [
+    -3,
+    1
+   ],
+   "feet": 75.6,
+   "still": 61.2,
+   "head": 41.5,
+   "height": 654,
+   "reach": 653
+  },
+  {
+   "shift": [
+    7,
+    0
+   ],
+   "feet": 21.9,
+   "still": 30.8,
+   "head": 52.2,
+   "height": 637,
+   "reach": 637
+  },
+  {
+   "shift": [
+    7,
+    0
+   ],
+   "feet": 21.3,
+   "still": 27.2,
+   "head": 20.7,
+   "height": 635,
+   "reach": 635
+  }
+ ]
+}

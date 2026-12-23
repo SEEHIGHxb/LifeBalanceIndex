@@ -1,0 +1,95 @@
+{
+ "sheet": "wildwood-buffalo-2.png",
+ "size": [
+  450,
+  676
+ ],
+ "foot": [
+  225.0,
+  663
+ ],
+ "top": 16,
+ "headWidth": 171,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "side",
+ "lineup": [
+  {
+   "shift": [
+    8,
+    -1
+   ],
+   "feet": 8.0,
+   "still": 9.6,
+   "head": 13.9,
+   "height": 647,
+   "reach": 648
+  },
+  {
+   "shift": [
+    7,
+    -1
+   ],
+   "feet": 13.4,
+   "still": 47.7,
+   "head": 90.1,
+   "height": 581,
+   "reach": 582
+  },
+  {
+   "shift": [
+    7,
+    -1
+   ],
+   "feet": 12.3,
+   "still": 43.6,
+   "head": 88.6,
+   "height": 576,
+   "reach": 577
+  },
+  {
+   "shift": [
+    7,
+    -1
+   ],
+   "feet": 13.1,
+   "still": 53.7,
+   "head": 88.5,
+   "height": 561,
+   "reach": 562
+  },
+  {
+   "shift": [
+    9,
+    0
+   ],
+   "feet": 8.4,
+   "still": 12.9,
+   "head": 19.8,
+   "height": 646,
+   "reach": 646
+  }
+ ]
+}

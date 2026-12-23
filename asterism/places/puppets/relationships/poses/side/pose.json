@@ -1,0 +1,75 @@
+{
+ "sheet": "aun-side-2.png",
+ "size": [
+  355,
+  713
+ ],
+ "foot": [
+  177.5,
+  700
+ ],
+ "top": 16,
+ "headWidth": 189,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp",
+  "5.webp"
+ ],
+ "cycle": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "stand": 1,
+ "stride": 187.5,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 685
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 59.5,
+   "head": 20.4,
+   "height": 682
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 41.5,
+   "head": 43.0,
+   "height": 673
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 58.0,
+   "head": 20.4,
+   "height": 682
+  },
+  {
+   "shift": [
+    -2,
+    0
+   ],
+   "still": 38.0,
+   "head": 44.6,
+   "height": 673
+  }
+ ]
+}

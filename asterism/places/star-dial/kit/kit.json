@@ -1,0 +1,1010 @@
+{
+ "source": "codex-out/star-dial-kit",
+ "pieces": {
+  "star-1": {
+   "file": "pieces/star-1.webp",
+   "size": [
+    44,
+    46
+   ],
+   "foot": [
+    22.0,
+    32
+   ],
+   "base": [
+    20,
+    24
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    200,
+    213
+   ]
+  },
+  "star-2": {
+   "file": "pieces/star-2.webp",
+   "size": [
+    47,
+    47
+   ],
+   "foot": [
+    24.0,
+    32
+   ],
+   "base": [
+    22,
+    26
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    387,
+    213
+   ]
+  },
+  "star-3": {
+   "file": "pieces/star-3.webp",
+   "size": [
+    55,
+    57
+   ],
+   "foot": [
+    27.0,
+    42
+   ],
+   "base": [
+    25,
+    29
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    624,
+    207
+   ]
+  },
+  "star-4": {
+   "file": "pieces/star-4.webp",
+   "size": [
+    60,
+    62
+   ],
+   "foot": [
+    29.0,
+    45
+   ],
+   "base": [
+    27,
+    31
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    818,
+    203
+   ]
+  },
+  "star-5": {
+   "file": "pieces/star-5.webp",
+   "size": [
+    77,
+    80
+   ],
+   "foot": [
+    38.5,
+    62
+   ],
+   "base": [
+    36,
+    42
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    1067,
+    186
+   ]
+  },
+  "star-6": {
+   "file": "pieces/star-6.webp",
+   "size": [
+    76,
+    80
+   ],
+   "foot": [
+    38.0,
+    62
+   ],
+   "base": [
+    36,
+    41
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    1277,
+    187
+   ]
+  },
+  "bank-1": {
+   "file": "pieces/bank-1.webp",
+   "size": [
+    451,
+    130
+   ],
+   "foot": [
+    228.0,
+    107
+   ],
+   "base": [
+    118,
+    334
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    41,
+    399
+   ]
+  },
+  "bank-2": {
+   "file": "pieces/bank-2.webp",
+   "size": [
+    471,
+    114
+   ],
+   "foot": [
+    237.0,
+    93
+   ],
+   "base": [
+    133,
+    344
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    531,
+    411
+   ]
+  },
+  "bank-3": {
+   "file": "pieces/bank-3.webp",
+   "size": [
+    458,
+    125
+   ],
+   "foot": [
+    238.0,
+    102
+   ],
+   "base": [
+    126,
+    345
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    1037,
+    405
+   ]
+  },
+  "wisp-1": {
+   "file": "pieces/wisp-1.webp",
+   "size": [
+    203,
+    347
+   ],
+   "foot": [
+    98.0,
+    309
+   ],
+   "base": [
+    56,
+    139
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    185,
+    603
+   ]
+  },
+  "wisp-2": {
+   "file": "pieces/wisp-2.webp",
+   "size": [
+    200,
+    346
+   ],
+   "foot": [
+    97.5,
+    308
+   ],
+   "base": [
+    50,
+    145
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    664,
+    607
+   ]
+  },
+  "wisp-3": {
+   "file": "pieces/wisp-3.webp",
+   "size": [
+    202,
+    338
+   ],
+   "foot": [
+    93.5,
+    301
+   ],
+   "base": [
+    49,
+    135
+   ],
+   "from": "sheet-b-1",
+   "at": [
+    1146,
+    612
+   ]
+  },
+  "plate-railing": {
+   "file": "pieces/plate-railing-2x.webp",
+   "size": [
+    1752,
+    594
+   ],
+   "foot": [
+    876.0,
+    594
+   ],
+   "base": [
+    0,
+    1752
+   ],
+   "from": "plate-clean",
+   "box": [
+    -12,
+    644,
+    864,
+    941
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-railing.webp",
+    "size": [
+     876,
+     297
+    ],
+    "foot": [
+     438.0,
+     297
+    ],
+    "base": [
+     0,
+     876
+    ]
+   }
+  },
+  "plate-sign": {
+   "file": "pieces/plate-sign-2x.webp",
+   "size": [
+    656,
+    498
+   ],
+   "foot": [
+    328.0,
+    498
+   ],
+   "base": [
+    48,
+    130
+   ],
+   "from": "plate-clean",
+   "box": [
+    1282,
+    633,
+    1610,
+    882
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-sign.webp",
+    "size": [
+     328,
+     249
+    ],
+    "foot": [
+     164.0,
+     249
+    ],
+    "base": [
+     24,
+     65
+    ]
+   }
+  },
+  "plate-dial-7": {
+   "file": "pieces/plate-dial-7-2x.webp",
+   "size": [
+    762,
+    44
+   ],
+   "foot": [
+    381.0,
+    44
+   ],
+   "base": [
+    292,
+    468
+   ],
+   "from": "plate-clean",
+   "box": [
+    748,
+    679,
+    1129,
+    701
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-dial-7.webp",
+    "size": [
+     381,
+     22
+    ],
+    "foot": [
+     190.5,
+     22
+    ],
+    "base": [
+     146,
+     234
+    ]
+   }
+  },
+  "plate-dial-6": {
+   "file": "pieces/plate-dial-6-2x.webp",
+   "size": [
+    1134,
+    72
+   ],
+   "foot": [
+    567.0,
+    72
+   ],
+   "base": [
+    210,
+    920
+   ],
+   "from": "plate-clean",
+   "box": [
+    656,
+    649,
+    1223,
+    685
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-dial-6.webp",
+    "size": [
+     567,
+     36
+    ],
+    "foot": [
+     283.5,
+     36
+    ],
+    "base": [
+     105,
+     460
+    ]
+   }
+  },
+  "plate-dial-5": {
+   "file": "pieces/plate-dial-5-2x.webp",
+   "size": [
+    1324,
+    72
+   ],
+   "foot": [
+    662.0,
+    72
+   ],
+   "base": [
+    108,
+    1218
+   ],
+   "from": "plate-clean",
+   "box": [
+    608,
+    619,
+    1270,
+    655
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-dial-5.webp",
+    "size": [
+     662,
+     36
+    ],
+    "foot": [
+     331.0,
+     36
+    ],
+    "base": [
+     54,
+     609
+    ]
+   }
+  },
+  "plate-dial-4": {
+   "file": "pieces/plate-dial-4-2x.webp",
+   "size": [
+    1408,
+    72
+   ],
+   "foot": [
+    704.0,
+    72
+   ],
+   "base": [
+    48,
+    1358
+   ],
+   "from": "plate-clean",
+   "box": [
+    587,
+    589,
+    1291,
+    625
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-dial-4.webp",
+    "size": [
+     704,
+     36
+    ],
+    "foot": [
+     352.0,
+     36
+    ],
+    "base": [
+     24,
+     679
+    ]
+   }
+  },
+  "plate-dial-3": {
+   "file": "pieces/plate-dial-3-2x.webp",
+   "size": [
+    1420,
+    72
+   ],
+   "foot": [
+    710.0,
+    72
+   ],
+   "base": [
+    8,
+    1412
+   ],
+   "from": "plate-clean",
+   "box": [
+    584,
+    559,
+    1294,
+    595
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-dial-3.webp",
+    "size": [
+     710,
+     36
+    ],
+    "foot": [
+     355.0,
+     36
+    ],
+    "base": [
+     4,
+     706
+    ]
+   }
+  },
+  "plate-dial-2": {
+   "file": "pieces/plate-dial-2-2x.webp",
+   "size": [
+    1412,
+    72
+   ],
+   "foot": [
+    706.0,
+    72
+   ],
+   "base": [
+    0,
+    1412
+   ],
+   "from": "plate-clean",
+   "box": [
+    586,
+    529,
+    1292,
+    565
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-dial-2.webp",
+    "size": [
+     706,
+     36
+    ],
+    "foot": [
+     353.0,
+     36
+    ],
+    "base": [
+     0,
+     706
+    ]
+   }
+  },
+  "plate-dial-1": {
+   "file": "pieces/plate-dial-1-2x.webp",
+   "size": [
+    1332,
+    240
+   ],
+   "foot": [
+    666.0,
+    240
+   ],
+   "base": [
+    0,
+    1332
+   ],
+   "from": "plate-clean",
+   "box": [
+    606,
+    415,
+    1272,
+    535
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-dial-1.webp",
+    "size": [
+     666,
+     120
+    ],
+    "foot": [
+     333.0,
+     120
+    ],
+    "base": [
+     0,
+     666
+    ]
+   }
+  },
+  "plate-table": {
+   "file": "pieces/plate-table-2x.webp",
+   "size": [
+    462,
+    342
+   ],
+   "foot": [
+    231.0,
+    342
+   ],
+   "base": [
+    250,
+    272
+   ],
+   "from": "plate-clean",
+   "box": [
+    202,
+    501,
+    433,
+    672
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-table.webp",
+    "size": [
+     231,
+     171
+    ],
+    "foot": [
+     115.5,
+     171
+    ],
+    "base": [
+     125,
+     136
+    ]
+   }
+  },
+  "plate-colonnade": {
+   "file": "pieces/plate-colonnade-2x.webp",
+   "size": [
+    692,
+    1434
+   ],
+   "foot": [
+    346.0,
+    1434
+   ],
+   "base": [
+    0,
+    66
+   ],
+   "from": "plate-clean",
+   "box": [
+    -12,
+    -12,
+    334,
+    705
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-colonnade.webp",
+    "size": [
+     346,
+     717
+    ],
+    "foot": [
+     173.0,
+     717
+    ],
+    "base": [
+     0,
+     33
+    ]
+   }
+  },
+  "plate-house": {
+   "file": "pieces/plate-house-2x.webp",
+   "size": [
+    828,
+    818
+   ],
+   "foot": [
+    414.0,
+    818
+   ],
+   "base": [
+    256,
+    460
+   ],
+   "from": "plate-clean",
+   "box": [
+    197,
+    16,
+    611,
+    425
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-house.webp",
+    "size": [
+     414,
+     409
+    ],
+    "foot": [
+     207.0,
+     409
+    ],
+    "base": [
+     128,
+     230
+    ]
+   }
+  },
+  "plate-balustrade-right": {
+   "size": [
+    160,
+    229
+   ],
+   "foot": [
+    123.0,
+    225
+   ],
+   "base": [
+    87,
+    160
+   ],
+   "box": [
+    1604.0,
+    338.0,
+    1684.0,
+    452.5
+   ],
+   "from": "plate-clean-2x",
+   "standin": true,
+   "file": "pieces/plate-balustrade-right.webp"
+  },
+  "plate-gate-5": {
+   "size": [
+    311,
+    436
+   ],
+   "foot": [
+    283.5,
+    432
+   ],
+   "base": [
+    261,
+    307
+   ],
+   "box": [
+    1481.0,
+    213.5,
+    1636.5,
+    431.5
+   ],
+   "from": "plate-clean-2x",
+   "standin": true,
+   "file": "pieces/plate-gate-5.webp"
+  },
+  "plate-gate-4": {
+   "size": [
+    293,
+    407
+   ],
+   "foot": [
+    252.5,
+    403
+   ],
+   "base": [
+    217,
+    289
+   ],
+   "box": [
+    1384.0,
+    208.0,
+    1530.5,
+    411.5
+   ],
+   "from": "plate-clean-2x",
+   "standin": true,
+   "file": "pieces/plate-gate-4.webp"
+  },
+  "plate-gate-3": {
+   "size": [
+    299,
+    393
+   ],
+   "foot": [
+    258.0,
+    389
+   ],
+   "base": [
+    222,
+    295
+   ],
+   "box": [
+    1284.0,
+    203.0,
+    1433.5,
+    399.5
+   ],
+   "from": "plate-clean-2x",
+   "standin": true,
+   "file": "pieces/plate-gate-3.webp"
+  },
+  "plate-gate-2": {
+   "size": [
+    287,
+    375
+   ],
+   "foot": [
+    235.5,
+    371
+   ],
+   "base": [
+    189,
+    283
+   ],
+   "box": [
+    1190.0,
+    200.0,
+    1333.5,
+    387.5
+   ],
+   "from": "plate-clean-2x",
+   "standin": true,
+   "file": "pieces/plate-gate-2.webp"
+  },
+  "plate-gate-1": {
+   "size": [
+    275,
+    360
+   ],
+   "foot": [
+    220.0,
+    356
+   ],
+   "base": [
+    170,
+    271
+   ],
+   "box": [
+    1099.0,
+    198.5,
+    1236.5,
+    378.5
+   ],
+   "from": "plate-clean-2x",
+   "standin": true,
+   "file": "pieces/plate-gate-1.webp"
+  },
+  "plate-gates-left": {
+   "size": [
+    662,
+    379
+   ],
+   "foot": [
+    40.0,
+    375
+   ],
+   "base": [
+    13,
+    68
+   ],
+   "box": [
+    575.5,
+    192.0,
+    906.5,
+    381.5
+   ],
+   "from": "plate-clean-2x",
+   "standin": true,
+   "file": "pieces/plate-gates-left.webp"
+  },
+  "plate-balustrade-back": {
+   "size": [
+    455,
+    149
+   ],
+   "foot": [
+    227.0,
+    145
+   ],
+   "base": [
+    4,
+    451
+   ],
+   "box": [
+    887.0,
+    288.0,
+    1114.5,
+    362.5
+   ],
+   "from": "plate-clean-2x",
+   "standin": true,
+   "file": "pieces/plate-balustrade-back.webp"
+  },
+  "door-1": {
+   "file": "pieces/door-1.webp",
+   "size": [
+    131,
+    259
+   ],
+   "box": [
+    625.0,
+    231.0,
+    690.5,
+    360.5
+   ]
+  },
+  "door-2": {
+   "file": "pieces/door-2.webp",
+   "size": [
+    136,
+    248
+   ],
+   "box": [
+    716.0,
+    230.0,
+    784.0,
+    354.0
+   ]
+  },
+  "door-3": {
+   "file": "pieces/door-3.webp",
+   "size": [
+    132,
+    241
+   ],
+   "box": [
+    809.0,
+    229.5,
+    875.0,
+    350.0
+   ]
+  },
+  "door-4": {
+   "file": "pieces/door-4.webp",
+   "size": [
+    136,
+    254
+   ],
+   "box": [
+    1133.5,
+    232.5,
+    1201.5,
+    359.5
+   ]
+  },
+  "door-5": {
+   "file": "pieces/door-5.webp",
+   "size": [
+    139,
+    264
+   ],
+   "box": [
+    1228.0,
+    235.5,
+    1297.5,
+    367.5
+   ]
+  },
+  "door-6": {
+   "file": "pieces/door-6.webp",
+   "size": [
+    144,
+    278
+   ],
+   "box": [
+    1324.5,
+    240.0,
+    1396.5,
+    379.0
+   ]
+  },
+  "door-7": {
+   "file": "pieces/door-7.webp",
+   "size": [
+    144,
+    295
+   ],
+   "box": [
+    1423.0,
+    247.0,
+    1495.0,
+    394.5
+   ]
+  },
+  "door-8": {
+   "file": "pieces/door-8.webp",
+   "size": [
+    156,
+    319
+   ],
+   "box": [
+    1515.0,
+    255.5,
+    1593.0,
+    415.0
+   ]
+  }
+ },
+ "tiles": {
+  "marble": {
+   "file": "tile-marble.webp",
+   "from": "tile-marble-2",
+   "seam": {
+    "before": [
+     2.87,
+     3.41
+    ],
+    "after": [
+     0.93,
+     0.91
+    ]
+   }
+  }
+ },
+ "far": {
+  "file": "far-2x.webp",
+  "from": "far-2",
+  "soft": "far.webp"
+ }
+}

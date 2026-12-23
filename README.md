@@ -178,6 +178,9 @@ Headings are set in **Source Serif 4**, body text in **Inter**, and Thai in
 | `sw.js` / `manifest.webmanifest` | PWA: offline service worker and install manifest |
 | `surveys.js` | Survey instrument question banks and option scales |
 | `ui.js` | Barrel that re-exports the view modules under `views/` |
+| `asterism/` | The painted places: a computer's welcome and the nine places with their keepers' chats (its own README) |
+| `places-*.js` | The places joined to the app: who gets them, one set of answers with the journey, the hand-over |
+| `release.js` | The offline worker's registration and the check for a newer release |
 | `chart.js` | The aspects' labels, their order, and the `radarPoints` geometry the story card uses |
 | `story-card.js` | Canvas renderer for the 1080×1920 shareable story card |
 | `tests/` | Node test suite for assessment/scoring logic |

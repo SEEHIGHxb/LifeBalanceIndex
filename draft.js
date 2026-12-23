@@ -89,17 +89,34 @@ export function saveDraft(name, formEl, extra = {}) {
       store.removeItem(keyFor(name));
       return false;
     }
-    store.setItem(keyFor(name), JSON.stringify({
-      v: APP_VERSION,
-      schema: DRAFT_SCHEMA,
-      at: new Date().toISOString(),
-      named,
-      ids,
-      ...extra
-    }));
+    write(store, name, { named, ids }, extra);
     return true;
   } catch {
     // A full or blocked quota must never stop someone filling the form in.
+    return false;
+  }
+}
+
+function write(store, name, { named, ids }, extra) {
+  store.setItem(keyFor(name), JSON.stringify({
+    v: APP_VERSION,
+    schema: DRAFT_SCHEMA,
+    at: new Date().toISOString(),
+    named,
+    ids,
+    ...extra
+  }));
+}
+
+// A draft written without its form on screen: the answers the places' keepers
+// were given (places-progress.js), so the journey opens with them filled in.
+export function putDraft(name, form, extra = {}) {
+  const store = storage();
+  if (!store || (Object.keys(form.named).length === 0 && Object.keys(form.ids).length === 0)) return false;
+  try {
+    write(store, name, form, extra);
+    return true;
+  } catch {
     return false;
   }
 }

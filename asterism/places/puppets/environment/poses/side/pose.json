@@ -1,0 +1,75 @@
+{
+ "sheet": "ton-side-2.png",
+ "size": [
+  384,
+  676
+ ],
+ "foot": [
+  192.0,
+  663
+ ],
+ "top": 16,
+ "headWidth": 171,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp",
+  "5.webp"
+ ],
+ "cycle": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "stand": 1,
+ "stride": 170.0,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 648
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 71.3,
+   "head": 34.8,
+   "height": 641
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 35.3,
+   "head": 40.2,
+   "height": 637
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 73.0,
+   "head": 22.0,
+   "height": 643
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 35.0,
+   "head": 38.8,
+   "height": 638
+  }
+ ]
+}

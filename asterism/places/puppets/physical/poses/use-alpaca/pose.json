@@ -1,0 +1,95 @@
+{
+ "sheet": "highlands-alpaca-1.png",
+ "size": [
+  389,
+  688
+ ],
+ "foot": [
+  194.5,
+  675
+ ],
+ "top": 18,
+ "headWidth": 197,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "side",
+ "lineup": [
+  {
+   "shift": [
+    22,
+    1
+   ],
+   "feet": 11.3,
+   "still": 9.5,
+   "head": 14.5,
+   "height": 660,
+   "reach": 659
+  },
+  {
+   "shift": [
+    22,
+    1
+   ],
+   "feet": 17.0,
+   "still": 16.8,
+   "head": 38.7,
+   "height": 655,
+   "reach": 654
+  },
+  {
+   "shift": [
+    22,
+    1
+   ],
+   "feet": 20.7,
+   "still": 22.4,
+   "head": 40.1,
+   "height": 654,
+   "reach": 653
+  },
+  {
+   "shift": [
+    23,
+    1
+   ],
+   "feet": 20.1,
+   "still": 38.1,
+   "head": 67.4,
+   "height": 644,
+   "reach": 643
+  },
+  {
+   "shift": [
+    22,
+    1
+   ],
+   "feet": 16.7,
+   "still": 31.4,
+   "head": 48.8,
+   "height": 654,
+   "reach": 653
+  }
+ ]
+}

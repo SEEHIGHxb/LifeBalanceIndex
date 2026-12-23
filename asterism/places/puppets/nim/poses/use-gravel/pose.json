@@ -1,0 +1,95 @@
+{
+ "sheet": "still-water-gravel-1.png",
+ "size": [
+  498,
+  711
+ ],
+ "foot": [
+  249.0,
+  698
+ ],
+ "top": 16,
+ "headWidth": 193,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "side",
+ "lineup": [
+  {
+   "shift": [
+    14,
+    0
+   ],
+   "feet": 7.9,
+   "still": 6.7,
+   "head": 15.2,
+   "height": 682,
+   "reach": 682
+  },
+  {
+   "shift": [
+    14,
+    1
+   ],
+   "feet": 13.7,
+   "still": 35.0,
+   "head": 41.2,
+   "height": 682,
+   "reach": 681
+  },
+  {
+   "shift": [
+    25,
+    1
+   ],
+   "feet": 32.6,
+   "still": 62.3,
+   "head": 74.1,
+   "height": 669,
+   "reach": 668
+  },
+  {
+   "shift": [
+    27,
+    1
+   ],
+   "feet": 36.5,
+   "still": 57.0,
+   "head": 62.2,
+   "height": 674,
+   "reach": 673
+  },
+  {
+   "shift": [
+    27,
+    1
+   ],
+   "feet": 30.1,
+   "still": 31.4,
+   "head": 37.5,
+   "height": 677,
+   "reach": 676
+  }
+ ]
+}

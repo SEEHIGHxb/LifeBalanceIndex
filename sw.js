@@ -21,7 +21,16 @@
 // while the version is unchanged.
 const IS_DEV = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 
-const CACHE_NAME = "lifequest-v193";
+const CACHE_NAME = "lifequest-v195";
+
+// The painted places (asterism/) are 84 MB of pictures, so they are not in the
+// shell: each one is kept as it is first visited. Their pictures and fonts go
+// in a cache of their own, named after their contents (tests/places.test.mjs
+// checks the name, and says the new one when a picture changes), so a release
+// that leaves them alone does not make a reader fetch them again. Their code
+// is kept with the release, as it imports the app's own modules.
+const ART_CACHE = "asterism-art-244b9a8b852e";
+const ART_PATH = /\/asterism\/.+\.(webp|png|woff2)$/;
 
 const APP_SHELL = [
   "./",
@@ -49,7 +58,14 @@ const APP_SHELL = [
   "./season.js",
   "./sanitize.js",
   "./draft.js",
+  "./scales.js",
   "./scoring.js",
+  "./places-door.js",
+  "./places-answers.js",
+  "./places-progress.js",
+  "./places-submit.js",
+  "./onboarding-payload.js",
+  "./release.js",
   "./connections.js",
   "./view-loader.js",
   "./lang-preload.js",
@@ -110,7 +126,7 @@ const APP_SHELL = [
   "./i18n.js",
   "./th.js",
   "./manifest.webmanifest",
-  "./assets/lumi.png?v=193",
+  "./assets/lumi.png?v=195",
   // The eight region chapter plates. 0.73 MB for the set, which is why they
   // are band-cropped JPEGs and not the 10.3 MB of source PNGs they came from.
   "./assets/regions/market.jpg",
@@ -185,7 +201,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME && k !== ART_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -216,7 +232,7 @@ self.addEventListener("activate", (event) => {
 // is what makes a deploy reach anyone who already has the app open.
 function versioned(url) {
   const u = new URL(url);
-  u.searchParams.set("v", CACHE_NAME);
+  u.searchParams.set("v", cacheFor(url));
   return u.toString();
 }
 
@@ -227,7 +243,7 @@ self.addEventListener("fetch", (event) => {
   if (req.cache === "no-store") return;
 
   event.respondWith(
-    caches.open(CACHE_NAME).then(cache =>
+    caches.open(cacheFor(req.url)).then(cache =>
       IS_DEV
         ? fromNetwork(req, cache).then(res => res || fromCache(req, cache))
         : fromCache(req, cache).then(hit => hit || fromNetwork(req, cache))
@@ -251,8 +267,16 @@ function fromNetwork(req, cache) {
     .catch(() => null);
 }
 
+function cacheFor(url) {
+  return ART_PATH.test(new URL(url).pathname) ? ART_CACHE : CACHE_NAME;
+}
+
+// A place not visited yet cannot open offline. index.html would answer at the
+// place's own address, where its relative links lead nowhere, so the reader is
+// sent to the app's: the journey, or the Overview once it is finished.
 function offlineAnswer(req) {
-  return req.mode === "navigate"
-    ? caches.match("./index.html").then(hit => hit || Response.error())
-    : Response.error();
+  if (req.mode !== "navigate") return Response.error();
+  const scope = self.registration.scope;
+  if (req.url.startsWith(new URL("asterism/", scope).href)) return Response.redirect(new URL("#/journey", scope).href);
+  return caches.match("./index.html").then(hit => hit || Response.error());
 }

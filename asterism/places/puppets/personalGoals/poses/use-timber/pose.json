@@ -1,0 +1,95 @@
+{
+ "sheet": "workshop-timber-2.png",
+ "size": [
+  497,
+  724
+ ],
+ "foot": [
+  248.5,
+  711
+ ],
+ "top": 16,
+ "headWidth": 202,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "side",
+ "lineup": [
+  {
+   "shift": [
+    19,
+    0
+   ],
+   "feet": 8.5,
+   "still": 7.4,
+   "head": 7.1,
+   "height": 696,
+   "reach": 696
+  },
+  {
+   "shift": [
+    17,
+    0
+   ],
+   "feet": 17.0,
+   "still": 28.8,
+   "head": 51.2,
+   "height": 694,
+   "reach": 694
+  },
+  {
+   "shift": [
+    18,
+    0
+   ],
+   "feet": 13.6,
+   "still": 19.1,
+   "head": 16.3,
+   "height": 693,
+   "reach": 693
+  },
+  {
+   "shift": [
+    17,
+    0
+   ],
+   "feet": 15.1,
+   "still": 21.7,
+   "head": 105.0,
+   "height": 671,
+   "reach": 671
+  },
+  {
+   "shift": [
+    18,
+    0
+   ],
+   "feet": 13.6,
+   "still": 18.9,
+   "head": 37.9,
+   "height": 689,
+   "reach": 689
+  }
+ ]
+}

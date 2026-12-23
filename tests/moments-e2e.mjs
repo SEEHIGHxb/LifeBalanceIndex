@@ -176,7 +176,8 @@ const browser = await chromium.launch();
 try {
   for (const reduced of [false, true]) {
     const context = await browser.newContext({
-      viewport: { width: 1440, height: 900 },
+      // Narrower than a computer's window, which gets the places' welcome (places-door.js).
+      viewport: { width: 960, height: 900 },
       reducedMotion: reduced ? "reduce" : "no-preference"
     });
     const page = await context.newPage();

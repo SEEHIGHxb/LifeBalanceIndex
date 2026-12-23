@@ -1,0 +1,75 @@
+{
+ "sheet": "tawan-side-1.png",
+ "size": [
+  359,
+  728
+ ],
+ "foot": [
+  179.5,
+  715
+ ],
+ "top": 16,
+ "headWidth": 205,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp",
+  "5.webp"
+ ],
+ "cycle": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "stand": 1,
+ "stride": 178.0,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 700
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 50.8,
+   "head": 13.6,
+   "height": 699
+  },
+  {
+   "shift": [
+    -2,
+    0
+   ],
+   "still": 28.1,
+   "head": 50.8,
+   "height": 686
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 48.2,
+   "head": 19.4,
+   "height": 697
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 28.9,
+   "head": 39.5,
+   "height": 692
+  }
+ ]
+}

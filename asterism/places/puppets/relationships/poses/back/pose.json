@@ -1,0 +1,54 @@
+{
+ "sheet": "aun-frontback-2.png",
+ "size": [
+  315,
+  686
+ ],
+ "foot": [
+  157.5,
+  673
+ ],
+ "top": 17,
+ "headWidth": 194,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp"
+ ],
+ "cycle": [
+  2,
+  1,
+  3,
+  1
+ ],
+ "stand": 1,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 657
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 30.8,
+   "head": 9.8,
+   "height": 657
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 26.4,
+   "head": 11.6,
+   "height": 658
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+  "source": [
+    "codex-out/colour-pieces-2/wildwood-sheet-a-2.png",
+    "codex-out/colour-pieces-2/wildwood-sheet-b-1.png"
+  ],
+  "sprites": {
+    "hornbill-perch": {
+      "file": "hornbill-perch.png",
+      "size": [
+        209,
+        289
+      ],
+      "anchor": [
+        105.0,
+        288.0
+      ]
+    },
+    "hornbill-hop": {
+      "file": "hornbill-hop.png",
+      "size": [
+        278,
+        277
+      ],
+      "anchor": [
+        139.0,
+        292.0
+      ]
+    },
+    "hornbill-call": {
+      "file": "hornbill-call.png",
+      "size": [
+        206,
+        313
+      ],
+      "anchor": [
+        103.0,
+        311.0
+      ]
+    },
+    "egret-stand": {
+      "file": "egret-stand.png",
+      "size": [
+        182,
+        230
+      ],
+      "anchor": [
+        91.0,
+        236.0
+      ]
+    },
+    "egret-lift": {
+      "file": "egret-lift.png",
+      "size": [
+        256,
+        298
+      ],
+      "anchor": [
+        128.5,
+        319.0
+      ]
+    },
+    "egret-fly": {
+      "file": "egret-fly.png",
+      "size": [
+        454,
+        231
+      ],
+      "anchor": [
+        227.0,
+        298.0
+      ]
+    },
+    "egret-land": {
+      "file": "egret-land.png",
+      "size": [
+        264,
+        324
+      ],
+      "anchor": [
+        132.0,
+        321.0
+      ]
+    },
+    "buffalo-rest": {
+      "file": "buffalo-rest.png",
+      "size": [
+        490,
+        213
+      ],
+      "anchor": [
+        2.0,
+        210.0
+      ]
+    },
+    "buffalo-up": {
+      "file": "buffalo-up.png",
+      "size": [
+        495,
+        234
+      ],
+      "anchor": [
+        3.0,
+        232.0
+      ]
+    },
+    "buffalo-turn": {
+      "file": "buffalo-turn.png",
+      "size": [
+        497,
+        244
+      ],
+      "anchor": [
+        3.0,
+        242.0
+      ]
+    }
+  },
+  "fit": {
+    "hornbill": {
+      "sprite": "hornbill-perch",
+      "at": [
+        765.2,
+        321.5
+      ],
+      "k": 0.4689,
+      "flip": false,
+      "score": 50.4,
+      "explained": 0.79
+    },
+    "egret-1": {
+      "sprite": "egret-stand",
+      "at": [
+        1144.0,
+        563.6
+      ],
+      "k": 0.2747,
+      "flip": false,
+      "score": 20.7,
+      "explained": 0.59
+    },
+    "egret-2": {
+      "sprite": "egret-stand",
+      "at": [
+        1314.5,
+        526.3
+      ],
+      "k": 0.2143,
+      "flip": true,
+      "score": 22.8,
+      "explained": 0.72
+    },
+    "buffalo": {
+      "sprite": "buffalo-rest",
+      "at": [
+        1200.0,
+        730.5
+      ],
+      "k": 0.4939,
+      "flip": false,
+      "score": 20.5,
+      "explained": 0.74
+    }
+  }
+}

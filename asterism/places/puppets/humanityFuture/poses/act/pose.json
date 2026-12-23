@@ -1,0 +1,90 @@
+{
+ "sheet": "tawan-act-1.png",
+ "size": [
+  375,
+  728
+ ],
+ "foot": [
+  187.5,
+  715
+ ],
+ "top": 21,
+ "headWidth": 227,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.45
+  ],
+  [
+   2,
+   1.2
+  ],
+  [
+   3,
+   1.4
+  ],
+  [
+   4,
+   0.5
+  ]
+ ],
+ "ends": "wave",
+ "lineup": [
+  {
+   "shift": [
+    0,
+    2
+   ],
+   "still": 5.3,
+   "head": 10.2,
+   "height": 698,
+   "reach": 696
+  },
+  {
+   "shift": [
+    -5,
+    2
+   ],
+   "still": 17.7,
+   "head": 55.0,
+   "height": 700,
+   "reach": 698
+  },
+  {
+   "shift": [
+    -5,
+    2
+   ],
+   "still": 19.5,
+   "head": 75.6,
+   "height": 699,
+   "reach": 697
+  },
+  {
+   "shift": [
+    -4,
+    2
+   ],
+   "still": 20.1,
+   "head": 54.6,
+   "height": 699,
+   "reach": 697
+  },
+  {
+   "shift": [
+    -3,
+    2
+   ],
+   "still": 17.3,
+   "head": 23.5,
+   "height": 700,
+   "reach": 698
+  }
+ ]
+}

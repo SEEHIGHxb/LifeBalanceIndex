@@ -1,0 +1,54 @@
+{
+ "sheet": "fah-frontback-2.png",
+ "size": [
+  296,
+  690
+ ],
+ "foot": [
+  148.0,
+  677
+ ],
+ "top": 16,
+ "headWidth": 195,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp"
+ ],
+ "cycle": [
+  2,
+  1,
+  3,
+  1
+ ],
+ "stand": 1,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 662
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 36.4,
+   "head": 12.1,
+   "height": 661
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 29.4,
+   "head": 13.5,
+   "height": 661
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+  "source": [
+    "codex-out/colour-pieces/highlands-sheet-c-1.png",
+    "codex-out/colour-pieces/highlands-sheet-d-2.png"
+  ],
+  "sprites": {
+    "black-graze": {
+      "file": "black-graze.png",
+      "size": [
+        226,
+        170
+      ],
+      "anchor": [
+        3.0,
+        167.0
+      ]
+    },
+    "black-up": {
+      "file": "black-up.png",
+      "size": [
+        210,
+        235
+      ],
+      "anchor": [
+        2.0,
+        236.0
+      ]
+    },
+    "black-chew": {
+      "file": "black-chew.png",
+      "size": [
+        228,
+        238
+      ],
+      "anchor": [
+        3.0,
+        239.0
+      ]
+    },
+    "white-graze": {
+      "file": "white-graze.png",
+      "size": [
+        228,
+        178
+      ],
+      "anchor": [
+        225.0,
+        176.0
+      ]
+    },
+    "white-step": {
+      "file": "white-step.png",
+      "size": [
+        233,
+        210
+      ],
+      "anchor": [
+        229.0,
+        212.0
+      ]
+    },
+    "white-stand": {
+      "file": "white-stand.png",
+      "size": [
+        203,
+        237
+      ],
+      "anchor": [
+        201.0,
+        239.0
+      ]
+    },
+    "banner-gentle": {
+      "file": "banner-gentle.png",
+      "size": [
+        440,
+        278
+      ],
+      "anchor": [
+        2.0,
+        3.0
+      ],
+      "hoist": 258.0
+    },
+    "banner-snap": {
+      "file": "banner-snap.png",
+      "size": [
+        477,
+        265
+      ],
+      "anchor": [
+        4.0,
+        3.0
+      ],
+      "hoist": 258.0
+    },
+    "banner-ripple": {
+      "file": "banner-ripple.png",
+      "size": [
+        477,
+        317
+      ],
+      "anchor": [
+        3.0,
+        2.0
+      ],
+      "hoist": 258.0
+    },
+    "condor-glide": {
+      "file": "condor-glide.png",
+      "size": [
+        553,
+        153
+      ],
+      "anchor": [
+        277.0,
+        76.0
+      ]
+    },
+    "condor-bank": {
+      "file": "condor-bank.png",
+      "size": [
+        459,
+        345
+      ],
+      "anchor": [
+        229.5,
+        172.5
+      ]
+    },
+    "condor-beat": {
+      "file": "condor-beat.png",
+      "size": [
+        500,
+        213
+      ],
+      "anchor": [
+        250.0,
+        106.5
+      ]
+    }
+  },
+  "fit": {
+    "black": {
+      "sprite": "black-graze",
+      "at": [
+        885.5,
+        506.5
+      ],
+      "k": 0.4912,
+      "flip": false,
+      "score": 15.6,
+      "explained": 0.83
+    },
+    "white": {
+      "sprite": "white-graze",
+      "at": [
+        1188.4,
+        563.0
+      ],
+      "k": 0.5219,
+      "flip": false,
+      "score": 20.9,
+      "explained": 0.79
+    },
+    "banner-1": {
+      "sprite": "banner-gentle",
+      "at": [
+        825.0,
+        153.0
+      ],
+      "k": 0.3609,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "stretch": 1.654
+    },
+    "banner-2": {
+      "sprite": "banner-gentle",
+      "at": [
+        1004.0,
+        222.0
+      ],
+      "k": 0.2943,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "stretch": 2.042
+    },
+    "condor": {
+      "sprite": "condor-bank",
+      "at": [
+        1400.5,
+        76.5
+      ],
+      "k": 0.3642,
+      "flip": false,
+      "score": null,
+      "explained": null
+    }
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- The app's own rule (index.html): no inline script can run. frame-src is the old address, for bringing its answers over (moved.js). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://lbi.plainpoint.net; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#24344d" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+  <title>Asterism: Life Balance Index</title>
+  <link rel="stylesheet" href="./shared/fonts/fonts.css" />
+  <link rel="stylesheet" href="./shared/mockup.css" />
+  <style>
+    /* The app's welcome (welcome.js): the Star Dial's painting framed as on its own page, its stars and
+       clouds moving, with the welcome's words in a box at the bottom where the chat box sits. */
+    html, body { height: 100%; overflow: hidden; background: color-mix(in srgb, #dde5f1 30%, #f6f1e6); }
+    #scene { position: fixed; inset: 0; pointer-events: none; }   /* moved with the frame's y (shared/frame-fit.js) */
+    #standin { position: fixed; left: 0; top: 0; pointer-events: none; background-size: 100% 100%; background-repeat: no-repeat; }
+    #world { position: fixed; left: 0; top: 0; pointer-events: none; }
+    #world[hidden] { display: none; }
+    #life { position: fixed; inset: 0; pointer-events: none; }
+    #life > * { position: absolute; left: 0; top: 0; user-select: none; }
+    #life > [hidden] { display: none; }
+    #life .contact-shadow, #keeper-shadow { border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--pool, 0 0 0) / 0.5), rgb(var(--pool, 0 0 0) / 0.3) 50%, rgb(var(--pool, 0 0 0) / 0)); }
+    #keeper, #keeper-shadow { position: fixed; left: 0; top: 0; user-select: none; pointer-events: none; }
+    #title {
+      position: fixed; top: 16px; left: 16px; z-index: 10; margin: 0; padding: 8px 14px; max-width: calc(100vw - 140px);
+      color: var(--ink); font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: 18px;
+    }
+    #motion { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; cursor: pointer; }
+    #motion svg { display: block; }
+    #hud-buttons { position: fixed; top: 16px; right: 16px; z-index: 40; display: flex; gap: 8px; }
+    #lang { font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; min-width: 56px; padding: 9px 16px; }
+
+    /* The welcome box: the words on the left, the two doors on the right (stacked on a narrow window). */
+    #welcome {
+      position: fixed; left: 50%; bottom: 14px; z-index: 20; translate: -50% 0;
+      width: min(1120px, 94vw); box-sizing: border-box; padding: 18px 30px;
+      display: grid; grid-template-columns: 1fr auto; gap: 8px 36px; align-items: center; color: var(--ink);
+    }
+    #welcome .words { display: grid; gap: 6px; }
+    #eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+    #headline { margin: 0; font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; }
+    #headline span { display: inline-block; margin-right: 0.3em; }
+    #description { margin: 2px 0 0; font-size: 16px; line-height: 1.5; max-width: 62ch; text-wrap: pretty; }
+    #welcome .doors { display: grid; gap: 10px; justify-items: stretch; }
+    #welcome .doors .lumi-button { min-height: 48px; white-space: nowrap; }
+    #note { grid-column: 1; margin: 4px 0 0; font-size: 14px; color: var(--ink-soft); }
+    /* The app's own small ways out (app/start.js): a saved backup, and the privacy page. */
+    #welcome-links { grid-column: 2; justify-self: center; display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 0; font-size: 14px; }
+    .welcome-link {
+      display: inline-flex; align-items: center; min-height: 28px; padding: 0; border: 0; background: none; font: inherit; line-height: 24px; color: var(--ink-soft);
+      text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap;
+    }
+    .welcome-link:hover { color: var(--ink); }
+    @media (max-height: 680px) { #welcome { padding: 12px 26px; } #welcome .words { gap: 3px; } }   /* the owner's side pane: 1333x640 */
+    @media (max-width: 760px) {
+      #welcome { grid-template-columns: 1fr; padding: 18px 20px; } #welcome-links { grid-column: 1; justify-self: start; }
+      #welcome .doors { grid-template-columns: 1fr 1fr; }
+    }
+    html:lang(th) { font-family: "Nunito", "Sarabun", system-ui, sans-serif; }
+    html:lang(th) #headline, html:lang(th) #title { font-family: "Fredoka", "Sarabun", sans-serif; }
+    html:lang(th) #eyebrow { letter-spacing: 0; }
+    html:lang(th) #description { line-height: 1.65; }
+  </style>
+  <link rel="stylesheet" href="./places/painted-ui.css" />
+</head>
+<body>
+  <div id="arrival" class="map-veil is-up" aria-hidden="true"><p class="map-veil-name"></p><p class="map-veil-dots"><i></i><i></i><i></i></p></div>
+  <script src="./app/boot.js"></script>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <filter id="ink-edge" x="-4%" y="-8%" width="108%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="edge" />
+      <feGaussianBlur in="edge" stdDeviation="0.4" />
+    </filter>
+  </svg>
+  <div id="scene" class="scene-layer">
+    <div id="standin" aria-hidden="true"></div>
+    <canvas id="world" aria-hidden="true" hidden></canvas>
+    <div id="life" aria-hidden="true"></div>
+    <div id="keeper-shadow" aria-hidden="true"></div>
+    <img id="keeper" alt="" aria-hidden="true" />
+  </div>
+  <p id="title"><span id="brand">Asterism</span></p>
+  <main id="welcome" class="route-panel">
+    <div class="words">
+      <p id="eyebrow"></p>
+      <h1 id="headline"></h1>
+      <p id="description"></p>
+    </div>
+    <div class="doors">
+      <button id="begin" class="lumi-button" type="button"></button>
+      <button id="direct" class="lumi-button is-quiet" type="button"></button>
+    </div>
+    <p id="note"></p>
+  </main>
+  <div id="hud-buttons"><button id="lang" type="button">ไทย</button></div>
+  <script type="module" src="./places/welcome.js"></script>
+  <script type="module" src="./app/start.js"></script>
+</body>
+</html>

@@ -84,9 +84,11 @@ test("the service worker is registered at a versioned URL", () => {
   // A version in the script URL makes it a new URL per release, which the CDN
   // has nothing to hit. Reverting to a bare path would restore a bug whose only
   // symptom is "the deploy did nothing", days after the commit that caused it.
-  const src = read("app.js");
+  // release.js since v195: app.js and the places in asterism/ both call it.
+  const src = read("release.js");
   const call = src.match(/serviceWorker[\s\S]{0,80}?\.register\(\s*([^,)]+)/);
-  assert.ok(call, "app.js no longer registers a service worker");
+  assert.ok(call, "release.js no longer registers a service worker");
+  assert.match(read("app.js"), /keepFresh\(\)/, "app.js no longer calls it");
   assert.match(
     call[1], /\$\{APP_VERSION\}/,
     "the service worker script URL must carry ${APP_VERSION}. A bare \"./sw.js\" is " +

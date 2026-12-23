@@ -61,6 +61,7 @@ jobs:
           node tests/e2e.mjs http://127.0.0.1:8181
           node tests/motion-budget.mjs http://127.0.0.1:8181
           node tests/moments-e2e.mjs http://127.0.0.1:8181
+          node tests/places-e2e.mjs http://127.0.0.1:8181
 
   deploy:
     # Deploy the static site to GitHub Pages on every green main push.
@@ -109,6 +110,10 @@ jobs:
           cp assets/sprites.svg assets/favicon.svg _site/assets/
           cp assets/emblems/*.webp _site/assets/emblems/
           cp assets/welcome/*.webp _site/assets/welcome/
+          # The painted places (asterism/README.md): every file in it is one
+          # the pages load, so the folder goes whole, its notes left out.
+          cp -r asterism _site/asterism
+          rm _site/asterism/README.md
 
       # The service worker precaches APP_SHELL with cache.addAll, which is
       # atomic: one 404 rejects the whole install and the app silently loses

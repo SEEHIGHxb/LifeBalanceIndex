@@ -1,0 +1,230 @@
+{
+  "source": [
+    "codex-out/colour-pieces/commons-sheet-a-2.png",
+    "codex-out/colour-pieces/commons-sheet-b-2.png"
+  ],
+  "sprites": {
+    "lovebirds-sit": {
+      "file": "lovebirds-sit.png",
+      "size": [
+        352,
+        223
+      ],
+      "anchor": [
+        3.0,
+        221.0
+      ]
+    },
+    "lovebirds-kiss": {
+      "file": "lovebirds-kiss.png",
+      "size": [
+        326,
+        221
+      ],
+      "anchor": [
+        2.0,
+        219.0
+      ]
+    },
+    "lovebirds-flutter": {
+      "file": "lovebirds-flutter.png",
+      "size": [
+        494,
+        272
+      ],
+      "anchor": [
+        3.0,
+        269.0
+      ]
+    },
+    "fowl-peck": {
+      "file": "fowl-peck.png",
+      "size": [
+        400,
+        268
+      ],
+      "anchor": [
+        4.0,
+        267.0
+      ]
+    },
+    "fowl-walk": {
+      "file": "fowl-walk.png",
+      "size": [
+        369,
+        295
+      ],
+      "anchor": [
+        3.0,
+        294.0
+      ]
+    },
+    "fowl-stand": {
+      "file": "fowl-stand.png",
+      "size": [
+        353,
+        314
+      ],
+      "anchor": [
+        2.0,
+        312.0
+      ]
+    },
+    "chick-peck": {
+      "file": "chick-peck.png",
+      "size": [
+        215,
+        151
+      ],
+      "anchor": [
+        2.0,
+        149.0
+      ]
+    },
+    "chick-walk": {
+      "file": "chick-walk.png",
+      "size": [
+        214,
+        185
+      ],
+      "anchor": [
+        3.0,
+        182.0
+      ]
+    },
+    "goat-lie": {
+      "file": "goat-lie.png",
+      "size": [
+        311,
+        258
+      ],
+      "anchor": [
+        3.0,
+        256.0
+      ]
+    },
+    "goat-turn": {
+      "file": "goat-turn.png",
+      "size": [
+        367,
+        221
+      ],
+      "anchor": [
+        2.0,
+        218.0
+      ]
+    },
+    "kid-lie": {
+      "file": "kid-lie.png",
+      "size": [
+        190,
+        168
+      ],
+      "anchor": [
+        188.0,
+        167.0
+      ]
+    },
+    "kid-stand": {
+      "file": "kid-stand.png",
+      "size": [
+        210,
+        215
+      ],
+      "anchor": [
+        206.0,
+        212.0
+      ]
+    },
+    "kid-nuzzle": {
+      "file": "kid-nuzzle.png",
+      "size": [
+        272,
+        154
+      ],
+      "anchor": [
+        270.0,
+        151.0
+      ]
+    }
+  },
+  "fit": {
+    "lovebirds": {
+      "sprite": "lovebirds-sit",
+      "at": [
+        243.8,
+        218.4
+      ],
+      "k": 0.2756,
+      "flip": false,
+      "score": 30.2,
+      "explained": 0.8
+    },
+    "fowl-1": {
+      "sprite": "fowl-peck",
+      "at": [
+        696.2,
+        644.7
+      ],
+      "k": 0.2975,
+      "flip": false,
+      "score": 25.0,
+      "explained": 0.88
+    },
+    "fowl-2": {
+      "sprite": "chick-peck",
+      "at": [
+        911.4,
+        633.4
+      ],
+      "k": 0.3023,
+      "flip": true,
+      "score": 39.2,
+      "explained": 0.53
+    },
+    "fowl-3": {
+      "sprite": "chick-peck",
+      "at": [
+        967.4,
+        665.4
+      ],
+      "k": 0.307,
+      "flip": true,
+      "score": 40.7,
+      "explained": 0.43
+    },
+    "fowl-4": {
+      "sprite": "fowl-peck",
+      "at": [
+        1065.8,
+        613.7
+      ],
+      "k": 0.29,
+      "flip": true,
+      "score": 36.0,
+      "explained": 0.72
+    },
+    "goat": {
+      "sprite": "goat-lie",
+      "at": [
+        137.4,
+        611.0
+      ],
+      "k": 0.4759,
+      "flip": false,
+      "score": 39.5,
+      "explained": 0.74
+    },
+    "kid": {
+      "sprite": "kid-lie",
+      "at": [
+        392.1,
+        613.5
+      ],
+      "k": 0.4526,
+      "flip": false,
+      "score": 36.4,
+      "explained": 0.61
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "sheet": "market-scales-2.png",
+ "size": [
+  372,
+  648
+ ],
+ "foot": [
+  186.0,
+  635
+ ],
+ "top": 18,
+ "headWidth": 230,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.5
+  ],
+  [
+   2,
+   1.1
+  ],
+  [
+   3,
+   1.1
+  ],
+  [
+   4,
+   0.7
+  ]
+ ],
+ "ends": "back",
+ "lineup": [
+  {
+   "shift": [
+    10,
+    0
+   ],
+   "feet": 13.7,
+   "still": 16.2,
+   "head": 18.9,
+   "height": 619,
+   "reach": 619
+  },
+  {
+   "shift": [
+    0,
+    1
+   ],
+   "feet": 30.3,
+   "still": 65.3,
+   "head": 78.1,
+   "height": 505,
+   "reach": 504
+  },
+  {
+   "shift": [
+    -2,
+    0
+   ],
+   "feet": 11.2,
+   "still": 22.1,
+   "head": 36.7,
+   "height": 620,
+   "reach": 620
+  },
+  {
+   "shift": [
+    10,
+    0
+   ],
+   "feet": 12.1,
+   "still": 22.4,
+   "head": 41.5,
+   "height": 619,
+   "reach": 619
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "feet": 12.6,
+   "still": 21.8,
+   "head": 23.3,
+   "height": 620,
+   "reach": 620
+  }
+ ]
+}

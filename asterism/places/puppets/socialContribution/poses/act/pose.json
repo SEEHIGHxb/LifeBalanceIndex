@@ -1,0 +1,90 @@
+{
+ "sheet": "pun-act-1.png",
+ "size": [
+  455,
+  756
+ ],
+ "foot": [
+  227.5,
+  743
+ ],
+ "top": 17,
+ "headWidth": 242,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.45
+  ],
+  [
+   2,
+   1.2
+  ],
+  [
+   3,
+   1.4
+  ],
+  [
+   4,
+   0.5
+  ]
+ ],
+ "ends": "wave",
+ "lineup": [
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 5.8,
+   "head": 9.2,
+   "height": 727,
+   "reach": 727
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 19.7,
+   "head": 41.3,
+   "height": 728,
+   "reach": 728
+  },
+  {
+   "shift": [
+    2,
+    0
+   ],
+   "still": 12.9,
+   "head": 43.7,
+   "height": 727,
+   "reach": 727
+  },
+  {
+   "shift": [
+    4,
+    0
+   ],
+   "still": 16.3,
+   "head": 45.5,
+   "height": 725,
+   "reach": 725
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 14.1,
+   "head": 27.1,
+   "height": 728,
+   "reach": 728
+  }
+ ]
+}

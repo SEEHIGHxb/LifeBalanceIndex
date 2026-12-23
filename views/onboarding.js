@@ -38,9 +38,10 @@ import { stateManager } from "../state.js";
 import { buildProvidedFlags, buildAnsweredFlags } from "../validation.js";
 import { collectInstrument, validateScope, clearScopeErrors } from "./instrument-forms.js";
 import { escapeHtml, scrollIntoViewGently } from "./helpers.js";
-import { applyDraft, saveDraft, clearDraft, instrumentsIn } from "../draft.js";
+import { applyDraft, saveDraft, clearDraft, instrumentsIn, serializeForm } from "../draft.js";
+import { carryChatsIntoDraft, forgetChats, keepFinishedForm } from "../places-progress.js";
 import { bindActivityFields, syncActivityFields } from "./activity-fields.js";
-import { savingsRateFrom } from "../scoring.js";
+import { ONB_NUMERIC_IDS, surveyDataFrom } from "../onboarding-payload.js";
 import { CHAPTERS, allScreens } from "./journey.js";
 import { progressMarkup, paintProgress } from "./journey-progress.js";
 import { mountMotion, writeMotionStyle } from "./motion-mount.js";
@@ -61,23 +62,6 @@ const DRAFT_KEY = "onboarding";
 // over WIPE_MS before the region bursts (the prototype's timing).
 const TYPE_MS_PER_CHAR = 32;
 const WIPE_MS = 700;
-
-// Maps each validated numeric field (validation.js FIELD_CONSTRAINTS keys) to
-// its onboarding input id — used for reading and coverage tracking. The inputs
-// also carry data-field so validateScope range-checks them per screen.
-//
-// familySupport is deliberately absent since v80: it is entered on the
-// Profile page, and its coverage flag stays false until someone does.
-const ONB_NUMERIC_IDS = {
-  income: "onb-income", monthlySavings: "onb-savings",
-  weeklyLearningHours: "onb-learning", weeklyVigorousDays: "onb-vig-days",
-  weeklyVigorousMins: "onb-vig-mins", weeklyModerateDays: "onb-mod-days",
-  weeklyModerateMins: "onb-mod-mins", weeklyWalkingDays: "onb-walk-days",
-  weeklyWalkingMins: "onb-walk-mins", weight: "onb-weight", height: "onb-height",
-  sleepHours: "onb-sleep", vegetablePortions: "onb-veg", waterLiters: "onb-water",
-  singleUsePlastics: "onb-plastics", monthlyDonations: "onb-donations",
-  volunteeringHours: "onb-volunteer"
-};
 
 // Content screens with a chapter ending inserted after the last screen of each
 // chapter. Both kinds render as `.survey-page`, which matters more than it
@@ -511,6 +495,9 @@ export function renderOnboarding(containerId, onComplete) {
   // so the two listeners above see nothing. Skipping that bookkeeping would
   // leave a fully answered assessment recorded as never answered, and every
   // aspect page would show the "estimated" confidence tier over real answers.
+  //
+  // What the places' keepers were told comes in with it (places-progress.js).
+  carryChatsIntoDraft();
   const restored = applyDraft(DRAFT_KEY, form);
   if (restored) {
     for (const id of restored.restoredIds) {
@@ -564,8 +551,10 @@ export function renderOnboarding(containerId, onComplete) {
   // that policy -- every control ships empty, so resetting to defaults is the
   // same thing as clearing. The coverage sets have to be emptied with it, or a
   // discarded draft would keep counting as answered.
+  // The keepers' chats hold the same answers, so they start over too.
   document.getElementById("onb-resume-clear").addEventListener("click", () => {
     clearDraft(DRAFT_KEY);
+    forgetChats();
     form.reset();
     touchedFields.clear();
     touchedInstruments.clear();
@@ -607,55 +596,7 @@ export function renderOnboarding(containerId, onComplete) {
     try {
       const val = (id) => document.getElementById(id).value;
 
-      const surveyData = {
-        name: val("onb-name"),
-        age: val("onb-age"),
-        // No birthday here on purpose. It is not asked during first-run: month
-        // and day only matter once someone has used the app long enough for a
-        // level-year to turn, and submitOnboarding leaves both null when the
-        // keys are absent (sanitizeBirthday rejects non-integers). The Year
-        // screen asks for it when it is still missing (yearreview.js:163) and
-        // the Profile page carries it permanently (profile.js:193).
-        gender: val("onb-gender"),
-        region: val("onb-region"),
-        employment: val("onb-employment"),
-        relationshipStatus: val("onb-relationship"),
-        income: val("onb-income"),
-        // Asked in baht, stored as a rate — the user does no arithmetic and
-        // the stored shape (and therefore the schema) does not move. The
-        // amount itself is deliberately NOT stored: one savings number in the
-        // state means an income edit cannot leave two of them disagreeing.
-        savingsRate: savingsRateFrom(val("onb-savings"), val("onb-income")),
-        height: val("onb-height"),
-        weight: val("onb-weight"),
-        sleepHours: val("onb-sleep"),
-        vegetablePortions: val("onb-veg"),
-        waterLiters: val("onb-water"),
-        weeklyVigorousDays: val("onb-vig-days"),
-        weeklyVigorousMins: val("onb-vig-mins"),
-        weeklyModerateDays: val("onb-mod-days"),
-        weeklyModerateMins: val("onb-mod-mins"),
-        weeklyWalkingDays: val("onb-walk-days"),
-        weeklyWalkingMins: val("onb-walk-mins"),
-        weeklyLearningHours: val("onb-learning"),
-        monthlyDonations: val("onb-donations"),
-        volunteeringHours: val("onb-volunteer"),
-        singleUsePlastics: val("onb-plastics"),
-        cfpb: collectInstrument("cfpb"),
-        jss: collectInstrument("jss"),
-        st5: collectInstrument("st5"),
-        who5: collectInstrument("who5"),
-        lsns: collectInstrument("lsns"),
-        ucla: collectInstrument("ucla"),
-        ras: collectInstrument("ras"),
-        gse: collectInstrument("gse"),
-        citacc: collectInstrument("citacc"),
-        citlearn: collectInstrument("citlearn"),
-        grit: collectInstrument("grit"),
-        ptm: collectInstrument("ptm"),
-        geb: collectInstrument("geb"),
-        lfis: collectInstrument("lfis")
-      };
+      const surveyData = surveyDataFrom(val, collectInstrument);
 
       const coverage = {
         provided: buildProvidedFlags(touchedFields),
@@ -667,6 +608,8 @@ export function renderOnboarding(containerId, onComplete) {
       // draft would be a stale second copy of assessment data, and on a retake
       // it would repopulate the form with the previous run.
       clearDraft(DRAFT_KEY);
+      // The places then show every chat done, with the answers given here.
+      keepFinishedForm(serializeForm(form));
       onComplete();
     } catch (err) {
       console.error("Onboarding submission failed:", err);

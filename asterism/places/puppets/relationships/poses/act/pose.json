@@ -1,0 +1,90 @@
+{
+ "sheet": "aun-act-2.png",
+ "size": [
+  386,
+  721
+ ],
+ "foot": [
+  193.0,
+  708
+ ],
+ "top": 17,
+ "headWidth": 216,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp"
+ ],
+ "play": [
+  [
+   1,
+   0.45
+  ],
+  [
+   2,
+   1.2
+  ],
+  [
+   3,
+   1.4
+  ],
+  [
+   4,
+   0.5
+  ]
+ ],
+ "ends": "wave",
+ "lineup": [
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 4.9,
+   "head": 7.5,
+   "height": 692,
+   "reach": 692
+  },
+  {
+   "shift": [
+    -7,
+    0
+   ],
+   "still": 30.0,
+   "head": 73.2,
+   "height": 692,
+   "reach": 692
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 20.2,
+   "head": 45.4,
+   "height": 693,
+   "reach": 693
+  },
+  {
+   "shift": [
+    -3,
+    0
+   ],
+   "still": 22.7,
+   "head": 52.3,
+   "height": 693,
+   "reach": 693
+  },
+  {
+   "shift": [
+    -5,
+    -1
+   ],
+   "still": 23.7,
+   "head": 66.2,
+   "height": 693,
+   "reach": 694
+  }
+ ]
+}

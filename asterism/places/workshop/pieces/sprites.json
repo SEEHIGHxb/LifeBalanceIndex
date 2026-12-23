@@ -1,0 +1,142 @@
+{
+  "source": [
+    "codex-out/colour-pieces-2/workshop-sheet-a-2.png",
+    "codex-out/colour-pieces-2/workshop-sheet-b-1.png"
+  ],
+  "sprites": {
+    "storks-stand": {
+      "file": "storks-stand.png",
+      "size": [
+        418,
+        317
+      ],
+      "anchor": [
+        209.5,
+        315.0
+      ]
+    },
+    "storks-clatter": {
+      "file": "storks-clatter.png",
+      "size": [
+        393,
+        378
+      ],
+      "anchor": [
+        196.0,
+        376.0
+      ]
+    },
+    "storks-bow": {
+      "file": "storks-bow.png",
+      "size": [
+        431,
+        281
+      ],
+      "anchor": [
+        215.5,
+        279.0
+      ]
+    },
+    "robin-stand": {
+      "file": "robin-stand.png",
+      "size": [
+        237,
+        198
+      ],
+      "anchor": [
+        2.0,
+        196.0
+      ]
+    },
+    "robin-hop": {
+      "file": "robin-hop.png",
+      "size": [
+        241,
+        203
+      ],
+      "anchor": [
+        2.0,
+        230.0
+      ]
+    },
+    "robin-sing": {
+      "file": "robin-sing.png",
+      "size": [
+        231,
+        235
+      ],
+      "anchor": [
+        3.0,
+        232.0
+      ]
+    },
+    "tabby-sleep": {
+      "file": "tabby-sleep.png",
+      "size": [
+        336,
+        178
+      ],
+      "anchor": [
+        333.0,
+        175.0
+      ]
+    },
+    "tabby-stretch": {
+      "file": "tabby-stretch.png",
+      "size": [
+        495,
+        274
+      ],
+      "anchor": [
+        492.0,
+        273.0
+      ]
+    },
+    "tabby-yawn": {
+      "file": "tabby-yawn.png",
+      "size": [
+        300,
+        335
+      ],
+      "anchor": [
+        298.0,
+        335.0
+      ]
+    }
+  },
+  "fit": {
+    "storks": {
+      "sprite": "storks-stand",
+      "at": [
+        865.4,
+        206.5
+      ],
+      "k": 0.2416,
+      "flip": true,
+      "score": 52.8,
+      "explained": 0.3
+    },
+    "robin": {
+      "sprite": "robin-stand",
+      "at": [
+        972.3,
+        502.7
+      ],
+      "k": 0.1435,
+      "flip": false,
+      "score": 40.1,
+      "explained": 0.19
+    },
+    "tabby": {
+      "sprite": "tabby-sleep",
+      "at": [
+        1452.3,
+        552.3
+      ],
+      "k": 0.2321,
+      "flip": false,
+      "score": 31.7,
+      "explained": 0.67
+    }
+  }
+}

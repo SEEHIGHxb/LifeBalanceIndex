@@ -1,0 +1,270 @@
+{
+  "source": [
+    "codex-out/colour-pieces-3/lookout-sheet-a-2.png",
+    "codex-out/colour-pieces-3/lookout-sheet-b-1.png"
+  ],
+  "sprites": {
+    "owl-perch": {
+      "file": "owl-perch.png",
+      "size": [
+        207,
+        231
+      ],
+      "anchor": [
+        103.5,
+        228.0
+      ]
+    },
+    "owl-look": {
+      "file": "owl-look.png",
+      "size": [
+        197,
+        233
+      ],
+      "anchor": [
+        99.0,
+        230.0
+      ]
+    },
+    "owl-ruffle": {
+      "file": "owl-ruffle.png",
+      "size": [
+        315,
+        227
+      ],
+      "anchor": [
+        157.0,
+        225.0
+      ]
+    },
+    "owl-blink": {
+      "file": "owl-blink.png",
+      "size": [
+        206,
+        230
+      ],
+      "anchor": [
+        103.0,
+        227.0
+      ]
+    },
+    "swift-glide": {
+      "file": "swift-glide.png",
+      "size": [
+        131,
+        157
+      ],
+      "anchor": [
+        66.0,
+        78.5
+      ]
+    },
+    "swift-spread": {
+      "file": "swift-spread.png",
+      "size": [
+        132,
+        211
+      ],
+      "anchor": [
+        66.0,
+        105.5
+      ]
+    },
+    "swift-dart": {
+      "file": "swift-dart.png",
+      "size": [
+        162,
+        50
+      ],
+      "anchor": [
+        82.5,
+        25.0
+      ]
+    },
+    "swift-bank": {
+      "file": "swift-bank.png",
+      "size": [
+        118,
+        192
+      ],
+      "anchor": [
+        59.5,
+        96.0
+      ]
+    },
+    "kitea-float": {
+      "file": "kitea-float.png",
+      "size": [
+        373,
+        473
+      ],
+      "anchor": [
+        368.5,
+        470.0
+      ]
+    },
+    "kitea-dip": {
+      "file": "kitea-dip.png",
+      "size": [
+        386,
+        384
+      ],
+      "anchor": [
+        381.0,
+        381.0
+      ]
+    },
+    "kitea-rise": {
+      "file": "kitea-rise.png",
+      "size": [
+        327,
+        509
+      ],
+      "anchor": [
+        322.5,
+        506.0
+      ]
+    },
+    "kiteb-float": {
+      "file": "kiteb-float.png",
+      "size": [
+        259,
+        335
+      ],
+      "anchor": [
+        255.0,
+        333.0
+      ]
+    },
+    "kiteb-dip": {
+      "file": "kiteb-dip.png",
+      "size": [
+        294,
+        284
+      ],
+      "anchor": [
+        289.0,
+        281.0
+      ]
+    },
+    "kiteb-rise": {
+      "file": "kiteb-rise.png",
+      "size": [
+        232,
+        362
+      ],
+      "anchor": [
+        227.5,
+        359.0
+      ]
+    },
+    "kiteb-kite": {
+      "file": "kiteb-kite.png",
+      "size": [
+        102,
+        93
+      ],
+      "anchor": [
+        85.5,
+        42.5
+      ]
+    },
+    "kitea-kite": {
+      "file": "kitea-kite.png",
+      "size": [
+        181,
+        162
+      ],
+      "anchor": [
+        155.0,
+        69.5
+      ]
+    }
+  },
+  "fit": {
+    "owl": {
+      "sprite": "owl-perch",
+      "at": [
+        1431.0,
+        460.1
+      ],
+      "k": 0.3092,
+      "flip": false,
+      "score": 20.5,
+      "explained": 0.92
+    },
+    "swift-1": {
+      "sprite": "swift-glide",
+      "at": [
+        397.1,
+        157.5
+      ],
+      "k": 0.2901,
+      "flip": false,
+      "score": 32.7,
+      "explained": 0.6
+    },
+    "swift-2": {
+      "sprite": "swift-spread",
+      "at": [
+        520.0,
+        97.5
+      ],
+      "k": 0.3182,
+      "flip": false,
+      "score": 33.7,
+      "explained": 0.58
+    },
+    "swift-3": {
+      "sprite": "swift-spread",
+      "at": [
+        599.5,
+        164.5
+      ],
+      "k": 0.2803,
+      "flip": false,
+      "score": 28.9,
+      "explained": 0.65
+    },
+    "kite-1": {
+      "sprite": "kiteb-kite",
+      "at": [
+        240.1,
+        265.0
+      ],
+      "k": 0.9525,
+      "flip": false,
+      "turn": 0.0608,
+      "score": null,
+      "explained": null,
+      "knot": [
+        384.5,
+        550.0
+      ],
+      "string": {
+        "width": 2.59,
+        "colour": "#f2f2f7"
+      }
+    },
+    "kite-2": {
+      "sprite": "kitea-kite",
+      "at": [
+        360.0,
+        330.0
+      ],
+      "k": 0.5047,
+      "flip": false,
+      "turn": 0.0379,
+      "score": null,
+      "explained": null,
+      "knot": [
+        459.5,
+        535.5
+      ],
+      "string": {
+        "width": 2.65,
+        "colour": "#f2f2f7"
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+ "sheet": "pun-side-2.png",
+ "size": [
+  369,
+  731
+ ],
+ "foot": [
+  184.5,
+  718
+ ],
+ "top": 16,
+ "headWidth": 193,
+ "frames": [
+  "1.webp",
+  "2.webp",
+  "3.webp",
+  "4.webp",
+  "5.webp"
+ ],
+ "cycle": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "stand": 1,
+ "stride": 197.5,
+ "lineup": [
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 0.0,
+   "head": 0.0,
+   "height": 703
+  },
+  {
+   "shift": [
+    0,
+    0
+   ],
+   "still": 53.5,
+   "head": 17.2,
+   "height": 699
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 34.5,
+   "head": 31.1,
+   "height": 693
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 54.6,
+   "head": 10.9,
+   "height": 702
+  },
+  {
+   "shift": [
+    -1,
+    0
+   ],
+   "still": 26.4,
+   "head": 28.9,
+   "height": 695
+  }
+ ]
+}

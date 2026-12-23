@@ -1,0 +1,441 @@
+/* Shared mock-up styles: Lumi chat, the direct-route card, small utilities. */
+:root {
+  --cream: #fbf3e2;
+  --focus-halo: 0 0 0 2px #fbf3e2, 0 0 0 7px #fbf3e2;
+  --cream-deep: #f3e4c4;
+  --ink: #4a3828;
+  --ink-soft: #7a6450;
+  --gold: #e3a53b;
+  --gold-deep: #b9792a;
+  --sage: #7f9471;
+  --teal: #3f8f8c;
+  --shade: rgba(42, 30, 20, 0.28);
+  --box-w: min(1120px, 94vw);
+  --box-h: 214px;
+  --gap: 3vh;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+body { margin: 0; background: #e9dcc2; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* One focus ring everywhere (quality round 2; it was teal, ink or gold by screen): an ink line between two cream
+   ones, so it shows on the paper, on the painted places and on the night sky alike. */
+:root :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: var(--focus-halo); }
+
+/* Lumi chat ---------------------------------------------------------- */
+.lumi-chat { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.lumi-chat > * { pointer-events: auto; }
+.lumi-chat::before {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 46vh;
+  background: linear-gradient(to top, rgba(40, 28, 18, 0.32), transparent);
+  pointer-events: none;
+}
+
+.lumi-portrait {
+  position: absolute; z-index: 2;
+  left: calc(50% - var(--box-w) / 2 - 6px);
+  bottom: var(--gap);
+  height: min(46vh, 430px);
+  filter: drop-shadow(0 6px 10px var(--shade));
+  transform-origin: 50% 100%;
+  animation: lumi-breathe 4.2s ease-in-out infinite;
+}
+.lumi-chat.is-reduced .lumi-portrait { animation: none; }
+@keyframes lumi-breathe { 50% { transform: translateY(-4px) scale(1.006); } }
+
+.lumi-box {
+  position: absolute; z-index: 1; box-sizing: border-box;
+  left: 50%; bottom: var(--gap); transform: translateX(-50%);
+  width: var(--box-w); min-height: var(--box-h);
+  padding: 34px 44px 54px calc(min(46vh, 430px) * 0.74 + 24px);
+  background: var(--cream);
+  border: 3px solid var(--gold);
+  border-radius: 22px;
+  box-shadow: 0 0 0 6px rgba(251, 243, 226, 0.55), 0 14px 30px var(--shade);
+  cursor: pointer;
+}
+.lumi-box:focus-visible { outline-offset: 8px; box-shadow: 0 0 0 6px rgba(251, 243, 226, 0.55), 0 14px 30px var(--shade); }   /* its own frame */
+.lumi-chat.no-portrait .lumi-box { padding-left: 44px; }
+.lumi-chat.no-portrait .lumi-name { left: 36px; }
+.lumi-chat.no-portrait .lumi-controls { left: 44px; }
+
+.lumi-name {
+  position: absolute; top: -22px; left: calc(min(46vh, 430px) * 0.74 + 8px);
+  padding: 6px 22px; border-radius: 999px;
+  background: var(--gold); color: #fffaf0;
+  font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: 20px; letter-spacing: 0.02em;
+  box-shadow: 0 3px 0 var(--gold-deep);
+}
+
+.lumi-line { margin: 0; font-size: 22px; line-height: 1.5; min-height: 2.6em; }
+.lumi-statement {
+  margin: 10px 0 0; padding: 10px 16px; border-radius: 12px;
+  background: var(--cream-deep); font-size: 21px; font-weight: 700; line-height: 1.4;
+}
+
+.lumi-next {
+  position: absolute; right: 30px; bottom: 50px; color: var(--gold-deep); font-size: 18px;
+  animation: lumi-nudge 1s ease-in-out infinite;
+}
+.lumi-chat.is-reduced .lumi-next { animation: none; }
+@keyframes lumi-nudge { 50% { transform: translateY(4px); } }
+
+.lumi-controls {
+  position: absolute; left: calc(min(46vh, 430px) * 0.74 + 24px); right: 26px; bottom: 12px;
+  display: flex; gap: 18px; align-items: center; justify-content: flex-end;
+}
+.lumi-small {
+  font: inherit; font-size: 15px; color: var(--ink-soft);
+  background: none; border: 0; padding: 4px 6px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center;
+}
+.lumi-small:disabled { opacity: 0.4; cursor: default; }
+.lumi-controls > :first-child { margin-right: auto; }
+
+.lumi-choices {
+  position: absolute; z-index: 3;
+  right: calc(50% - var(--box-w) / 2 + 18px);
+  bottom: calc(var(--gap) + var(--box-h) + 14px);
+  display: flex; flex-direction: column; gap: 8px; min-width: 300px;
+}
+.lumi-choices:focus { outline: none; }
+.lumi-choice {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  font: inherit; font-size: 19px; font-weight: 700; color: var(--ink);
+  padding: 11px 20px 11px 12px; border-radius: 14px; cursor: pointer;
+  background: var(--cream); border: 2px solid var(--gold);
+  box-shadow: 0 4px 0 var(--gold-deep), 0 8px 16px var(--shade);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.lumi-choice:hover, .lumi-choice:focus-visible { background: #fff6dc; transform: translateX(-6px); }
+.lumi-choice[aria-pressed="true"] { background: #f7e2ad; }
+.lumi-chat.is-reduced .lumi-choice { transition: none; }
+/* A typed answer (a number or a name): the box, Next beside it, and the app's message under them. */
+.lumi-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.lumi-input {
+  min-width: 0; font: inherit; font-size: 20px; font-weight: 700; color: var(--ink);
+  padding: 11px 14px; border-radius: 12px; border: 2px solid var(--gold); background: #fffdf6;
+}
+.lumi-input::placeholder { color: var(--ink-soft); font-weight: 600; }
+.lumi-input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lumi-error { grid-column: 1 / -1; margin: 0; font-size: 15px; font-weight: 700; color: #94452e; }
+.lumi-key {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--sage); color: #fff; font-size: 15px;
+}
+
+.lumi-result h2 { margin: 0 0 8px; font-family: "Fredoka", "Nunito", sans-serif; font-size: 22px; font-weight: 600; }
+.lumi-result ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.lumi-result li { display: flex; justify-content: space-between; gap: 24px; font-size: 17px; }
+.lumi-result-q { color: var(--ink-soft); }
+.lumi-note { margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); }
+/* The buttons keep their own room under the list, the recap or the note (whichever ends the card). */
+.lumi-result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.lumi-button, .route-links button, .route-close {
+  font: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
+  padding: 10px 20px; border-radius: 12px; border: 2px solid var(--gold);
+  background: var(--gold); color: #fffaf0; box-shadow: 0 3px 0 var(--gold-deep);
+}
+.lumi-button.is-quiet, .route-close { background: var(--cream); color: var(--ink); }
+
+/* Focus layout (A2): the box and portrait stay at the bottom; a question's statement
+   and its choices sit in fixed places above, and arrive together. ------------------ */
+.lumi-chat[hidden], .lumi-card[hidden] { display: none; }
+.lumi-chat { transition: background 0.22s ease; }
+.lumi-chat.is-asking { pointer-events: auto; background: rgba(40, 28, 18, 0.28); }
+.lumi-chat.is-reacting { background: rgba(40, 28, 18, 0.12); }
+.lumi-chat.is-asking .lumi-next { display: none; }
+.lumi-chat > .lumi-stage {
+  position: absolute; z-index: 3; top: 7vh; left: 50%; transform: translateX(-50%);
+  width: min(820px, 92vw); display: flex; flex-direction: column; align-items: center; gap: 14px;
+  pointer-events: none;
+}
+.lumi-stage > * { pointer-events: auto; }
+.lumi-card {
+  position: relative;
+  box-sizing: border-box; width: 100%; min-height: 140px; padding: 26px 48px;
+  display: flex; flex-direction: column; justify-content: center; text-align: center;
+  background: var(--cream); border: 3px solid var(--gold); border-radius: 22px;
+  box-shadow: 0 0 0 6px rgba(251, 243, 226, 0.55), 0 14px 30px var(--shade);
+  animation: lumi-fade 0.22s ease-out;
+  transition: opacity 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+/* Reaction lines: the last question stays put but steps back. */
+.lumi-card.is-muted {
+  opacity: 0.55; transform: scale(0.95); pointer-events: none;
+  border-color: var(--cream-deep); box-shadow: none;
+}
+.lumi-card .lumi-statement { margin: 0; padding: 0; background: none; font-size: 30px; line-height: 1.35; text-wrap: balance; }
+.lumi-card .lumi-result { text-align: left; }
+/* A keeper's full chat: "4 of 10" over the statement, and the app's recap to end on. */
+.lumi-count[hidden], .lumi-recap[hidden], .lumi-note[hidden], .lumi-result ul[hidden] { display: none; }
+.lumi-count { margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-soft); }
+.lumi-recap { display: grid; gap: 8px; margin: 0; }
+.lumi-recap p { margin: 0; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+.lumi-recap .lumi-fact { font-size: 15px; color: var(--ink-soft); }
+.lumi-phrase { display: inline-block; max-width: 100%; }
+.lumi-unsaid { visibility: hidden; }   /* the rest of a line being typed: laid out, not yet seen */
+.lumi-stage .lumi-choices {
+  position: relative; inset: auto; width: min(480px, 92vw); min-width: 0;
+}
+.lumi-chat.is-asking .lumi-statement, .lumi-chat.is-asking .lumi-choices:not([hidden]) { animation: lumi-fade 0.22s ease-out; }
+.lumi-chat.is-reduced, .lumi-chat.is-reduced .lumi-card { transition: none; }
+.lumi-chat.is-reduced .lumi-card, .lumi-chat.is-reduced .lumi-statement, .lumi-chat.is-reduced .lumi-choices { animation: none; }
+@keyframes lumi-fade { from { opacity: 0; } }
+/* Short windows: a tighter card, choices and box, so six choices stay clear of the box. */
+@media (max-height: 760px) {
+  .lumi-chat { --box-h: 168px; --gap: 2vh; }
+  .lumi-chat > .lumi-stage { top: 3vh; gap: 10px; }
+  .lumi-card { min-height: 96px; padding: 14px 32px; }
+  .lumi-card .lumi-statement { font-size: 23px; }
+  .lumi-chat.is-asking .lumi-choices { gap: 5px; }
+  .lumi-chat.is-asking .lumi-choice { font-size: 16px; padding: 6px 16px 6px 10px; }
+  .lumi-chat.is-asking .lumi-key { width: 24px; height: 24px; font-size: 13px; }
+  .lumi-box { padding-top: 24px; padding-bottom: 46px; }
+  .lumi-line { font-size: 19px; }
+}
+/* Very short windows: two columns of choices (1 2 / 3 4 / 5 6). */
+@media (max-height: 560px) {
+  .lumi-chat.is-asking .lumi-choices { display: grid; grid-template-columns: 1fr 1fr; width: min(640px, 92vw); }
+}
+
+/* Direct-route card ---------------------------------------------------- */
+.route-card {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+  background: rgba(40, 28, 18, 0.4);
+}
+.route-card[hidden] { display: none; }
+.route-panel {
+  width: min(520px, 90vw); padding: 30px 34px; border-radius: 22px;
+  background: var(--cream); border: 3px solid var(--gold); box-shadow: 0 18px 40px var(--shade);
+}
+.route-panel h2 { margin: 0 0 6px; font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; }
+.route-panel p { margin: 0 0 16px; line-height: 1.5; }
+.route-links[hidden] { display: none !important; }
+.route-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.route-status { min-height: 1.5em; font-size: 15px; color: var(--teal); }
+.route-status:empty { min-height: 0; margin-bottom: 4px; }   /* no blank band until a page button is pressed */
+
+/* Shared hint chip used by the scenes ---------------------------------- */
+.mock-chip {
+  position: fixed; top: 16px; left: 16px; z-index: 40;
+  padding: 8px 14px; border-radius: 999px; font-size: 14px;
+  background: rgba(251, 243, 226, 0.88); color: var(--ink);
+}
+
+/* The world map (shared/map.js): a wide card, the map in a 16:9 frame, each place a button at its spot
+   with its name, its life area and where you stand there. -------------------------------------------- */
+#map-button { font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; min-width: 56px; padding: 9px 16px; }
+.map-card .route-panel.map-panel {
+  width: min(1280px, 94vw, calc((100vh - 150px) * 16 / 9)); padding: 16px 20px 14px;
+  display: grid; gap: 10px; justify-items: center;
+}
+.map-head { justify-self: start; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.map-panel .map-head h2 { margin: 0; }
+.map-panel .map-head p { margin: 0; color: var(--ink-soft); }
+.map-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
+/* The painting (shared/map-paintings.js); paper shows while it loads. */
+.map-art { position: absolute; inset: 0; background: #e9dcc0; }
+.map-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.map-places { position: absolute; inset: 0; }
+/* Each place is a button over its painted box; its dot and name hang below the box, above every box. */
+.map-place {
+  position: absolute; margin: 0; padding: 0; border: 0; border-radius: 24px;
+  background: none; font: inherit; color: var(--ink); cursor: pointer;
+}
+.map-place:not([aria-disabled="true"]):hover { background: radial-gradient(closest-side, rgba(255, 250, 236, 0.32), rgba(255, 250, 236, 0)); }
+.map-place[aria-disabled="true"] { cursor: default; }
+.map-place:focus-visible { outline: none; box-shadow: none; }   /* its name carries the ring */
+.map-place:focus-visible .map-tag { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: var(--focus-halo); }
+.map-mark { position: absolute; z-index: 2; top: 100%; left: 50%; translate: calc(-50% + var(--shift, 0px)) calc(-9px - var(--lift, 0px)); display: grid; justify-items: center; gap: 4px; }
+.map-dot { width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: var(--teal); border: 3px solid var(--cream); box-shadow: 0 2px 5px rgba(60, 46, 32, 0.3); }
+.map-place.is-here .map-dot { background: var(--gold); }
+.map-place.is-later .map-dot { background: #e2d3b4; border: 2px dashed rgba(122, 100, 80, 0.7); box-shadow: none; }
+.map-tag {
+  display: grid; justify-items: center; padding: 3px 10px 4px; border-radius: 8px; white-space: nowrap; line-height: 1.25;
+  background: rgba(251, 243, 226, 0.94); box-shadow: 0 3px 8px rgba(60, 46, 32, 0.14);
+}
+.map-name { font-weight: 700; font-size: 15px; }
+.map-area { font-size: 13px; color: var(--ink-soft); }
+.map-area:empty { display: none; }
+.map-state { font-size: 13px; font-weight: 700; color: var(--teal); }
+.map-place.is-later .map-tag { opacity: 0.78; }
+.map-place.is-later .map-state { color: var(--ink-soft); font-weight: 600; }
+.map-place.is-done .map-state { color: var(--gold-deep); }
+html:lang(th) .map-tag { line-height: 1.5; }   /* Thai marks above and below need the room */
+/* A finished place's mark on the map: your star pattern on a small patch of night sky. */
+.map-place .map-dot.is-star { width: 44px; height: 33px; padding: 1px; border-radius: 10px; background: #3c4466; border: 2px solid var(--cream); box-shadow: 0 2px 6px rgba(60, 46, 32, 0.35); }
+.map-place.is-here .map-dot.is-star { border-color: var(--gold); }
+.map-dot.is-star .star-pattern { width: 100%; height: 100%; }
+
+/* Star patterns (shared/stars/patterns.js): pale gold stars joined by faint lines. */
+.star-pattern { display: block; width: 100%; height: 100%; overflow: visible; }
+.star-pattern .lines line { stroke: rgba(255, 244, 208, 0.9); stroke-width: 1.2; stroke-linecap: round; }
+.star-pattern .halo { fill: rgba(255, 222, 140, 0.5); }
+.star-pattern .core { fill: #fffbef; }
+@keyframes star-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+@keyframes star-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes star-swell { from { transform: scale(0); } 70% { transform: scale(1.5); } to { transform: scale(1); } }
+@keyframes star-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* The star glass (shared/stars/star-glass.js): brief 20's painted telescope, cut from sheet G.
+   It glows, with a spark over it, while a new star waits in the sky. */
+.star-glass { position: fixed; z-index: 6; pointer-events: none; }
+.star-glass img { position: relative; display: block; width: 100%; height: 100%; user-select: none; }
+/* A soft shadow under the tripod's feet (the painting has none). */
+.star-glass::before {
+  content: ""; position: absolute; left: var(--foot-x, 50%); bottom: -2%; width: 78%; height: 7%; translate: -50% 0;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 52, 36, 0.3), rgba(70, 52, 36, 0));
+}
+.glass-spark { position: absolute; right: -4%; top: -6%; width: 22%; height: auto; fill: #fff3c4; opacity: 0; transform-origin: center; }
+.star-glass.is-new img { filter: drop-shadow(0 0 5px rgba(255, 214, 120, 0.9)); }
+.star-glass.is-new .glass-spark { opacity: 1; animation: glass-spark 2.4s ease-in-out infinite; }
+@keyframes glass-spark { 0%, 100% { opacity: 0.55; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
+.place.is-new::after { content: " \2726"; color: var(--gold-deep); }
+/* The chat summary's "See your star": a small patch of night. */
+.lumi-button.is-star { background: #525a94; border-color: #3f4677; box-shadow: 0 3px 0 #3f4677; color: var(--cream); }
+.lumi-button.is-star::before { background: var(--grain), #525a94; }
+
+/* The night sky (shared/stars/sky-star.js): a soft pastel night, a stand-in for brief 20's painting.
+   It comes down from above, as if the visitor looked up. */
+.night-sky {
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; color: var(--cream);
+  background: linear-gradient(180deg, #3b4372 0%, #565d96 42%, #8a80b2 74%, #d9b6bf 100%);
+}
+/* Brief 20's painted sky (sky-star.js adds it once it has loaded; until then, or if it can't load, the
+   stand-in gradient, dust and clouds stay). Anchored at the bottom so the horizon clouds always show. */
+.night-sky.is-painted { background: #5e6599 var(--night-plate) center bottom / cover no-repeat; }
+.night-sky.is-painted .night-dust, .night-sky.is-painted .night-clouds { display: none; }
+.night-sky[hidden] { display: none; }
+.night-sky.is-opening { animation: night-rise 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.night-sky.is-closing { animation: night-sink 0.4s ease-in both; }
+@keyframes night-rise { from { opacity: 0; transform: translateY(-14%); } to { opacity: 1; transform: none; } }
+@keyframes night-sink { to { opacity: 0; transform: translateY(-8%); } }
+.night-dust { position: absolute; inset: 0; width: 100%; height: 100%; }
+.night-dust circle { fill: #fff6dc; }
+.night-dust circle:nth-child(3n) { animation: star-twinkle 5.5s ease-in-out calc(var(--i) * -0.6s) infinite; }
+.night-clouds {
+  position: absolute; left: -5%; right: -5%; bottom: -4%; height: 26%; pointer-events: none;
+  background:
+    radial-gradient(40% 60% at 15% 85%, rgba(246, 222, 228, 0.55), transparent 70%),
+    radial-gradient(35% 55% at 50% 95%, rgba(236, 214, 230, 0.5), transparent 70%),
+    radial-gradient(40% 60% at 85% 85%, rgba(246, 222, 228, 0.55), transparent 70%);
+}
+.night-head { position: absolute; top: 16px; left: 16px; right: 16px; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; text-shadow: 0 1px 6px rgba(36, 34, 70, 0.55); }
+.night-heading h2 { margin: 0; font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: 30px; line-height: 1.15; }
+.night-count { margin: 2px 0 0; font-size: 17px; font-weight: 700; color: #ffe6a8; }
+.night-hint { margin: 2px 0 0; max-width: 36ch; font-size: 15px; opacity: 0.88; }
+.night-back { flex: none; }
+.night-slots { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.night-slot { position: absolute; translate: -50% -50%; }
+/* A place not done yet: a faint ring where its star will be, and its name, quiet. */
+.night-slot.is-dim { display: grid; justify-items: center; gap: 6px; }
+.night-dim { display: block; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid rgba(255, 246, 220, 0.8); box-shadow: 0 0 6px 1px rgba(255, 246, 220, 0.3); }
+.night-dim-name { font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0.92; text-shadow: 0 1px 4px rgba(36, 34, 68, 0.7); }
+.night-star {
+  display: grid; justify-items: center; gap: 2px; padding: 6px 0 10px; border: 0; border-radius: 18px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.night-star:hover { background: rgba(255, 246, 220, 0.08); }
+.night-art { display: block; width: calc(clamp(110px, 13vw, 180px) * var(--fit, 1)); aspect-ratio: 116 / 86; }   /* --fit: sky-star.js makes room */
+.night-art .star-pattern { filter: drop-shadow(0 0 3px rgba(255, 214, 120, 0.9)); }
+.night-star .star { animation: star-twinkle 4.8s ease-in-out calc(var(--i) * -0.7s) infinite; }
+.night-name { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2; }
+.night-place { font-size: 14px; opacity: 0.85; }
+/* A new star: the sky comes down, then each star swells in, the lines draw, and its name appears. */
+.night-star.is-lighting .star { animation: star-fade 0.5s ease-out calc(0.9s + var(--i) * 0.16s) both; }
+.night-star.is-lighting .star circle { transform-box: fill-box; transform-origin: center; animation: star-swell 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.9s + var(--i) * 0.16s) both; }
+.night-star.is-lighting .lines line { stroke-dasharray: 1; animation: star-line 0.45s ease-out calc(2.2s + var(--i) * 0.13s) both; }
+.night-star.is-lighting .night-name, .night-star.is-lighting .night-place { animation: star-fade 0.6s ease-out 3s both; }
+/* Its focus ring waits for it: round an empty patch of sky it read as a stray frame (quality round 2). */
+.night-star.is-lighting:focus-visible { animation: star-ring 0.3s ease-out 3s backwards; }
+@keyframes star-ring { from { outline-color: transparent; box-shadow: 0 0 0 0 transparent; } }
+.night-said {
+  position: absolute; left: 50%; bottom: 5vh; z-index: 2; translate: -50% 0; width: max-content; max-width: min(540px, 88vw); margin: 0;
+  padding: 12px 18px; border-radius: 14px; background: rgba(251, 243, 226, 0.95); color: var(--ink);
+  font-size: 17px; font-weight: 600; line-height: 1.45; text-align: center; text-wrap: balance; box-shadow: 0 6px 16px rgba(30, 26, 50, 0.25);
+}
+.night-said b { margin-right: 4px; color: var(--teal); }
+.night-said-name { white-space: nowrap; }
+.night-sky.is-opening .night-said { animation: star-fade 0.5s ease-out 0.9s both; }
+/* A star's card opens over the keeper's line: the line steps aside rather than show half under the card. */
+body:has(.star-card:not([hidden])) .night-said { visibility: hidden; }
+.night-sky.is-reduced, .night-sky.is-reduced * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .night-sky, .night-sky *, .star-glass .glass-spark { animation: none !important; } }
+html:lang(th) .night-said, html:lang(th) .night-hint { line-height: 1.65; }
+html:lang(th) .night-said { max-width: min(420px, 88vw); }   /* its lines come to two: no wide empty sides, and clear of the Commons' star */
+/* The ending (2026-11-28): your asterism, faint gold lines joining the eight stars, drawn when the last
+   one lights; then Lumi, low in the sky, says the ending. */
+.night-asterism { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+.night-sky.has-asterism .night-asterism { display: block; }
+.night-asterism path { fill: none; stroke: rgba(255, 230, 168, 0.45); stroke-width: 1.5; stroke-dasharray: 2 3; }
+/* It fades in once the stars have lit (a dash "draw" can't work here: with a non-scaling stroke the dashes
+   are screen pixels, so a 100-long dash broke the line into pieces). */
+.night-sky.is-completing .night-asterism { animation: star-fade 1.6s ease-out 2.4s both; }
+.night-ending {
+  position: absolute; left: 50%; bottom: 4vh; z-index: 3; translate: -50% 0; display: flex; align-items: flex-end; gap: 12px;
+  width: min(620px, 92vw); animation: star-fade 0.6s ease-out both;
+}
+.night-ending[hidden] { display: none; }
+.night-ending-face { flex: none; width: clamp(96px, 11vw, 140px); height: auto; aspect-ratio: 5 / 7; object-fit: contain; object-position: bottom; filter: drop-shadow(0 4px 10px rgba(30, 26, 50, 0.35)); }
+.night-ending-box {
+  flex: 1; padding: 14px 18px 16px; border-radius: 16px; background: rgba(251, 243, 226, 0.96); color: var(--ink);
+  box-shadow: 0 6px 18px rgba(30, 26, 50, 0.28);
+}
+.night-ending-name { margin: 0 0 4px; font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: 18px; color: var(--teal); }
+.night-ending-line { margin: 0 0 12px; font-size: 18px; font-weight: 600; line-height: 1.45; }
+.night-ending-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+html:lang(th) .night-ending-line { line-height: 1.65; }
+
+/* Your character's card (shared/stars/star-card.js, round 20): each part in its own section, the type
+   sized by how much it matters. The name is largest, on its patch of night; the tip has a warm box;
+   the research is smaller and folded; the note is smallest. */
+/* Its parts scroll; the note and Close stay at its foot (round 3 review: on a low window they were out of sight). */
+.star-card .route-panel.star-panel { width: min(520px, 92vw); max-height: 92vh; box-sizing: border-box; padding: 18px 0 16px; text-align: left; display: flex; flex-direction: column; }
+.star-scroll { min-height: 0; overflow: auto; padding: 0 22px 14px; display: grid; gap: 16px; }
+.star-head { padding: 16px 18px 18px; border-radius: 16px; text-align: center; color: var(--cream); background: linear-gradient(180deg, #3b4372 0%, #565d96 60%, #7d76aa 100%); }
+.star-panel .star-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ffe6a8; }
+.star-head .star-art { width: 128px; height: 95px; margin: 6px auto 4px; }
+.star-head .star-art .star-pattern { filter: drop-shadow(0 0 3px rgba(255, 214, 120, 0.9)); }
+.star-panel .star-name { margin: 0; font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: 34px; line-height: 1.1; color: var(--cream); }
+.star-panel .star-line { margin: 6px auto 0; max-width: 34ch; font-size: 17px; line-height: 1.5; text-wrap: balance; }
+.star-panel .star-help { margin: 0; padding: 12px 16px; list-style: none; border-radius: 12px; background: rgba(63, 143, 140, 0.12); display: grid; gap: 6px; font-size: 16px; }
+.star-panel .star-help a { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.star-panel .star-help[hidden] { display: none; }
+.star-panel .star-section { margin: 0; }
+.star-panel .star-label { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+.star-panel .star-sides { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.star-panel .star-side { padding: 10px 12px; border-radius: 12px; background: rgba(63, 143, 140, 0.09); }
+.star-side-label { display: block; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+.star-side-value { display: block; margin-top: 2px; font-size: 18px; font-weight: 800; line-height: 1.3; }
+.star-panel .star-try { padding: 12px 16px 14px; border-radius: 12px; background: #fbeccb; border-left: 4px solid var(--gold); }
+.star-panel .star-try .star-label { color: var(--gold-deep); }
+.star-panel .star-tip { margin: 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.star-more summary { width: fit-content; margin-left: -8px; padding: 2px 8px; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--teal); }
+.star-more[open] summary { margin-bottom: 8px; }
+.star-panel .star-cast { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+.star-panel .star-research { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.star-foot { flex: none; margin: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 12px; border-top: 1px solid rgba(74, 56, 40, 0.14); }
+.star-panel .star-note { margin: 0; text-wrap: balance; font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
+.star-foot .route-close { flex: none; }
+html:lang(th) .star-panel .star-kicker, html:lang(th) .star-panel .star-label { letter-spacing: 0; text-transform: none; font-size: 14px; }
+html:lang(th) .star-panel p, html:lang(th) .star-panel li, html:lang(th) .star-side-label, html:lang(th) .star-side-value { line-height: 1.65; }
+@media (max-width: 420px) { .star-panel .star-sides { grid-template-columns: 1fr; } .star-foot { flex-direction: column; align-items: stretch; } }
+
+/* The soft fade between places (none with reduced motion: the map skips it). */
+.map-veil { position: fixed; inset: 0; z-index: 200; pointer-events: none; background: #efe5d0; opacity: 0; transition: opacity 0.45s ease;
+  display: grid; align-content: center; justify-items: center; gap: 14px; color: #6b5644; }
+.map-veil.is-up { opacity: 1; }
+.map-veil-name { margin: 0; font-family: "Fredoka", "Sarabun", "Nunito", sans-serif; font-weight: 600; font-size: 28px; line-height: 1.3; min-height: 1.3em; }
+.map-veil-dots { margin: 0; display: flex; gap: 10px; opacity: 0; animation: veil-dots 0.4s ease 0.7s forwards; }   /* only if it takes a while */
+.map-veil-dots i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: veil-dot 1.2s ease-in-out infinite; }
+.map-veil-dots i:nth-child(2) { animation-delay: 0.15s; }
+.map-veil-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes veil-dots { to { opacity: 0.8; } }
+@keyframes veil-dot { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .map-veil, .map-veil-dots i { transition: none; animation: none; } }

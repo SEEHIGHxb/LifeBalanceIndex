@@ -1,0 +1,195 @@
+{
+  "source": [
+    "codex-out/colour-pieces-3/crossroads-sheet-a-1.png",
+    "codex-out/colour-pieces-3/crossroads-sheet-b-1.png"
+  ],
+  "sprites": {
+    "dove-sit": {
+      "file": "dove-sit.png",
+      "size": [
+        198,
+        150
+      ],
+      "anchor": [
+        99.0,
+        151.0
+      ]
+    },
+    "dove-crouch": {
+      "file": "dove-crouch.png",
+      "size": [
+        234,
+        191
+      ],
+      "anchor": [
+        117.0,
+        194.0
+      ]
+    },
+    "dove-up": {
+      "file": "dove-up.png",
+      "size": [
+        220,
+        268
+      ],
+      "anchor": [
+        110.0,
+        300.0
+      ]
+    },
+    "dove-down": {
+      "file": "dove-down.png",
+      "size": [
+        287,
+        186
+      ],
+      "anchor": [
+        143.5,
+        184.0
+      ]
+    },
+    "dove-land": {
+      "file": "dove-land.png",
+      "size": [
+        234,
+        249
+      ],
+      "anchor": [
+        117.0,
+        261.0
+      ]
+    },
+    "donkey-drink": {
+      "file": "donkey-drink.png",
+      "size": [
+        418,
+        270
+      ],
+      "anchor": [
+        2.0,
+        268.0
+      ]
+    },
+    "donkey-up": {
+      "file": "donkey-up.png",
+      "size": [
+        407,
+        384
+      ],
+      "anchor": [
+        2.0,
+        382.0
+      ]
+    },
+    "donkey-flick": {
+      "file": "donkey-flick.png",
+      "size": [
+        469,
+        343
+      ],
+      "anchor": [
+        57.5,
+        341.0
+      ]
+    },
+    "camel-lie": {
+      "file": "camel-lie.png",
+      "size": [
+        480,
+        340
+      ],
+      "anchor": [
+        3.0,
+        338.0
+      ]
+    },
+    "camel-chew": {
+      "file": "camel-chew.png",
+      "size": [
+        431,
+        344
+      ],
+      "anchor": [
+        2.0,
+        341.0
+      ]
+    },
+    "camel-chomp": {
+      "file": "camel-chomp.png",
+      "size": [
+        432,
+        342
+      ],
+      "anchor": [
+        3.0,
+        340.0
+      ]
+    },
+    "trough-front": {
+      "file": "trough-front-2x.webp",
+      "size": [
+        118,
+        102
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    }
+  },
+  "fit": {
+    "dove-1": {
+      "sprite": "dove-sit",
+      "at": [
+        631.0,
+        555.3
+      ],
+      "k": 0.2525,
+      "flip": false,
+      "score": 25.0,
+      "explained": 0.75
+    },
+    "dove-2": {
+      "sprite": "dove-sit",
+      "at": [
+        672.0,
+        550.2
+      ],
+      "k": 0.2323,
+      "flip": false,
+      "score": 30.1,
+      "explained": 0.51
+    },
+    "camel": {
+      "sprite": "camel-lie",
+      "at": [
+        138.5,
+        633.0
+      ],
+      "k": 0.4917,
+      "flip": false,
+      "score": 32.3,
+      "explained": 0.66
+    },
+    "donkey": {
+      "sprite": "donkey-drink",
+      "at": [
+        1214.1,
+        563.1
+      ],
+      "k": 0.445,
+      "flip": true,
+      "score": 35.8,
+      "explained": 0.48
+    },
+    "trough-front": {
+      "sprite": "trough-front",
+      "at": [
+        1000,
+        495
+      ],
+      "k": 1,
+      "flip": false
+    }
+  }
+}

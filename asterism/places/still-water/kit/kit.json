@@ -1,0 +1,1320 @@
+{
+ "source": "codex-out/still-water-kit",
+ "pieces": {
+  "falls-1": {
+   "file": "pieces/falls-1.webp",
+   "size": [
+    114,
+    103
+   ],
+   "foot": [
+    44.5,
+    97
+   ],
+   "base": [
+    5,
+    84
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    46,
+    183
+   ]
+  },
+  "falls-2": {
+   "file": "pieces/falls-2.webp",
+   "size": [
+    115,
+    104
+   ],
+   "foot": [
+    44.5,
+    96
+   ],
+   "base": [
+    5,
+    84
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    173,
+    183
+   ]
+  },
+  "falls-3": {
+   "file": "pieces/falls-3.webp",
+   "size": [
+    114,
+    103
+   ],
+   "foot": [
+    43.0,
+    97
+   ],
+   "base": [
+    4,
+    83
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    301,
+    183
+   ]
+  },
+  "foam-1": {
+   "file": "pieces/foam-1.webp",
+   "size": [
+    199,
+    56
+   ],
+   "foot": [
+    99.0,
+    45
+   ],
+   "base": [
+    26,
+    173
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    47,
+    537
+   ]
+  },
+  "foam-2": {
+   "file": "pieces/foam-2.webp",
+   "size": [
+    194,
+    60
+   ],
+   "foot": [
+    97.0,
+    50
+   ],
+   "base": [
+    30,
+    166
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    292,
+    532
+   ]
+  },
+  "foam-3": {
+   "file": "pieces/foam-3.webp",
+   "size": [
+    202,
+    58
+   ],
+   "foot": [
+    99.5,
+    48
+   ],
+   "base": [
+    29,
+    171
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    524,
+    534
+   ]
+  },
+  "ring-1": {
+   "file": "pieces/ring-1.webp",
+   "size": [
+    126,
+    38
+   ],
+   "foot": [
+    63.5,
+    31
+   ],
+   "base": [
+    32,
+    95
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    827,
+    544
+   ]
+  },
+  "ring-2": {
+   "file": "pieces/ring-2.webp",
+   "size": [
+    180,
+    53
+   ],
+   "foot": [
+    92.0,
+    40
+   ],
+   "base": [
+    47,
+    138
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    998,
+    539
+   ]
+  },
+  "ring-3": {
+   "file": "pieces/ring-3.webp",
+   "size": [
+    262,
+    69
+   ],
+   "foot": [
+    137.5,
+    59
+   ],
+   "base": [
+    70,
+    201
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    1216,
+    525
+   ]
+  },
+  "mist-1": {
+   "file": "pieces/mist-1.webp",
+   "size": [
+    380,
+    88
+   ],
+   "foot": [
+    160.5,
+    66
+   ],
+   "base": [
+    89,
+    221
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    32,
+    812
+   ]
+  },
+  "mist-2": {
+   "file": "pieces/mist-2.webp",
+   "size": [
+    442,
+    94
+   ],
+   "foot": [
+    212.5,
+    71
+   ],
+   "base": [
+    106,
+    307
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    521,
+    808
+   ]
+  },
+  "mist-3": {
+   "file": "pieces/mist-3.webp",
+   "size": [
+    503,
+    91
+   ],
+   "foot": [
+    263.5,
+    67
+   ],
+   "base": [
+    138,
+    400
+   ],
+   "from": "sheet-c-1",
+   "at": [
+    998,
+    811
+   ]
+  },
+  "plate-front-left": {
+   "file": "pieces/plate-front-left-2x.webp",
+   "size": [
+    848,
+    400
+   ],
+   "foot": [
+    422.0,
+    396.0
+   ],
+   "base": [
+    0.0,
+    844.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    -12.0,
+    743.0,
+    412.0,
+    943.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-front-left.webp",
+    "size": [
+     422,
+     196
+    ],
+    "foot": [
+     211.0,
+     196
+    ],
+    "base": [
+     0,
+     422
+    ]
+   }
+  },
+  "plate-front-right": {
+   "file": "pieces/plate-front-right-2x.webp",
+   "size": [
+    872,
+    670
+   ],
+   "foot": [
+    438.0,
+    666.0
+   ],
+   "base": [
+    42.0,
+    872.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1248.0,
+    608.0,
+    1684.0,
+    943.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-front-right.webp",
+    "size": [
+     434,
+     331
+    ],
+    "foot": [
+     217.0,
+     331
+    ],
+    "base": [
+     19,
+     434
+    ]
+   }
+  },
+  "plate-sign": {
+   "file": "pieces/plate-sign-2x.webp",
+   "size": [
+    648,
+    340
+   ],
+   "foot": [
+    324.0,
+    336.0
+   ],
+   "base": [
+    304.0,
+    644.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1185.0,
+    639.0,
+    1509.0,
+    809.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-sign.webp",
+    "size": [
+     320,
+     166
+    ],
+    "foot": [
+     160.0,
+     166
+    ],
+    "base": [
+     150,
+     320
+    ]
+   }
+  },
+  "plate-steps": {
+   "file": "pieces/plate-steps-2x.webp",
+   "size": [
+    444,
+    326
+   ],
+   "foot": [
+    222.0,
+    322.0
+   ],
+   "base": [
+    94.0,
+    290.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1382.0,
+    456.0,
+    1604.0,
+    619.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-steps.webp",
+    "size": [
+     218,
+     159
+    ],
+    "foot": [
+     109.0,
+     159
+    ],
+    "base": [
+     45,
+     143
+    ]
+   }
+  },
+  "plate-pine": {
+   "file": "pieces/plate-pine-2x.webp",
+   "size": [
+    1524,
+    1416
+   ],
+   "foot": [
+    764.0,
+    1412.0
+   ],
+   "base": [
+    1160.0,
+    1524.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    922.0,
+    -12.0,
+    1684.0,
+    696.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pine.webp",
+    "size": [
+     760,
+     706
+    ],
+    "foot": [
+     380.0,
+     706
+    ],
+    "base": [
+     578,
+     760
+    ]
+   }
+  },
+  "plate-pavilion": {
+   "file": "pieces/plate-pavilion-2x.webp",
+   "size": [
+    1022,
+    776
+   ],
+   "foot": [
+    511.0,
+    772.0
+   ],
+   "base": [
+    726.0,
+    744.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1119.0,
+    137.0,
+    1630.0,
+    525.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pavilion.webp",
+    "size": [
+     507,
+     384
+    ],
+    "foot": [
+     253.5,
+     384
+    ],
+    "base": [
+     361,
+     370
+    ]
+   }
+  },
+  "plate-fence": {
+   "file": "pieces/plate-fence-2x.webp",
+   "size": [
+    828,
+    522
+   ],
+   "foot": [
+    412.0,
+    518.0
+   ],
+   "base": [
+    20.0,
+    30.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    -12.0,
+    499.0,
+    402.0,
+    760.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-fence.webp",
+    "size": [
+     412,
+     257
+    ],
+    "foot": [
+     206.0,
+     257
+    ],
+    "base": [
+     10,
+     15
+    ]
+   }
+  },
+  "plate-falls": {
+   "file": "pieces/plate-falls-2x.webp",
+   "size": [
+    338,
+    248
+   ],
+   "foot": [
+    169.0,
+    244.0
+   ],
+   "base": [
+    4.0,
+    334.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    735.0,
+    352.0,
+    904.0,
+    476.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-falls.webp",
+    "size": [
+     165,
+     120
+    ],
+    "foot": [
+     82.5,
+     120
+    ],
+    "base": [
+     0,
+     165
+    ]
+   }
+  },
+  "plate-pond-1": {
+   "file": "pieces/plate-pond-1-2x.webp",
+   "size": [
+    1420,
+    640
+   ],
+   "foot": [
+    710.0,
+    636.0
+   ],
+   "base": [
+    4.0,
+    1416.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    489.0,
+    161.0,
+    1199.0,
+    481.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pond-1.webp",
+    "size": [
+     706,
+     316
+    ],
+    "foot": [
+     353.0,
+     316
+    ],
+    "base": [
+     0,
+     706
+    ]
+   }
+  },
+  "plate-pond-2": {
+   "file": "pieces/plate-pond-2-2x.webp",
+   "size": [
+    1524,
+    72
+   ],
+   "foot": [
+    761.0,
+    68.0
+   ],
+   "base": [
+    2.0,
+    1194.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    438.0,
+    471.0,
+    1200.0,
+    507.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pond-2.webp",
+    "size": [
+     759,
+     32
+    ],
+    "foot": [
+     379.5,
+     32
+    ],
+    "base": [
+     0,
+     596
+    ]
+   }
+  },
+  "plate-pond-3": {
+   "file": "pieces/plate-pond-3-2x.webp",
+   "size": [
+    1330,
+    80
+   ],
+   "foot": [
+    665.0,
+    76.0
+   ],
+   "base": [
+    2.0,
+    1328.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    425.0,
+    497.0,
+    1090.0,
+    537.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pond-3.webp",
+    "size": [
+     663,
+     36
+    ],
+    "foot": [
+     331.5,
+     36
+    ],
+    "base": [
+     0,
+     663
+    ]
+   }
+  },
+  "plate-pond-4": {
+   "file": "pieces/plate-pond-4-2x.webp",
+   "size": [
+    1388,
+    80
+   ],
+   "foot": [
+    694.0,
+    76.0
+   ],
+   "base": [
+    40.0,
+    1384.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    423.0,
+    527.0,
+    1117.0,
+    567.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pond-4.webp",
+    "size": [
+     690,
+     36
+    ],
+    "foot": [
+     345.0,
+     36
+    ],
+    "base": [
+     18,
+     690
+    ]
+   }
+  },
+  "plate-pond-5": {
+   "file": "pieces/plate-pond-5-2x.webp",
+   "size": [
+    1458,
+    80
+   ],
+   "foot": [
+    728.0,
+    76.0
+   ],
+   "base": [
+    2.0,
+    1416.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    388.0,
+    557.0,
+    1117.0,
+    597.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pond-5.webp",
+    "size": [
+     726,
+     36
+    ],
+    "foot": [
+     363.0,
+     36
+    ],
+    "base": [
+     0,
+     707
+    ]
+   }
+  },
+  "plate-pond-6": {
+   "file": "pieces/plate-pond-6-2x.webp",
+   "size": [
+    1444,
+    80
+   ],
+   "foot": [
+    723.0,
+    76.0
+   ],
+   "base": [
+    4.0,
+    1266.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    385.0,
+    587.0,
+    1107.0,
+    627.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pond-6.webp",
+    "size": [
+     719,
+     36
+    ],
+    "foot": [
+     359.5,
+     36
+    ],
+    "base": [
+     0,
+     631
+    ]
+   }
+  },
+  "plate-pond-7": {
+   "file": "pieces/plate-pond-7-2x.webp",
+   "size": [
+    1328,
+    80
+   ],
+   "foot": [
+    665.0,
+    76.0
+   ],
+   "base": [
+    4.0,
+    1276.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    385.0,
+    617.0,
+    1049.0,
+    657.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pond-7.webp",
+    "size": [
+     661,
+     36
+    ],
+    "foot": [
+     330.5,
+     36
+    ],
+    "base": [
+     0,
+     636
+    ]
+   }
+  },
+  "plate-pond-8": {
+   "file": "pieces/plate-pond-8-2x.webp",
+   "size": [
+    1304,
+    56
+   ],
+   "foot": [
+    652.0,
+    52.0
+   ],
+   "base": [
+    430.0,
+    524.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    385.0,
+    647.0,
+    1037.0,
+    675.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-pond-8.webp",
+    "size": [
+     648,
+     24
+    ],
+    "foot": [
+     324.0,
+     24
+    ],
+    "base": [
+     213,
+     260
+    ]
+   }
+  },
+  "plate-stone-1": {
+   "file": "pieces/plate-stone-1-2x.webp",
+   "size": [
+    150,
+    46
+   ],
+   "foot": [
+    75.0,
+    42.0
+   ],
+   "base": [
+    48.0,
+    78.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1315.0,
+    517.0,
+    1390.0,
+    540.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-1.webp",
+    "size": [
+     71,
+     19
+    ],
+    "foot": [
+     35.5,
+     19
+    ],
+    "base": [
+     22,
+     37
+    ]
+   }
+  },
+  "plate-stone-2": {
+   "file": "pieces/plate-stone-2-2x.webp",
+   "size": [
+    172,
+    54
+   ],
+   "foot": [
+    86.0,
+    50.0
+   ],
+   "base": [
+    84.0,
+    120.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1280.0,
+    531.0,
+    1366.0,
+    558.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-2.webp",
+    "size": [
+     82,
+     23
+    ],
+    "foot": [
+     41.0,
+     23
+    ],
+    "base": [
+     40,
+     58
+    ]
+   }
+  },
+  "plate-stone-3": {
+   "file": "pieces/plate-stone-3-2x.webp",
+   "size": [
+    164,
+    50
+   ],
+   "foot": [
+    82.0,
+    46.0
+   ],
+   "base": [
+    80.0,
+    106.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1231.0,
+    552.0,
+    1313.0,
+    577.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-3.webp",
+    "size": [
+     78,
+     21
+    ],
+    "foot": [
+     39.0,
+     21
+    ],
+    "base": [
+     38,
+     51
+    ]
+   }
+  },
+  "plate-stone-4": {
+   "file": "pieces/plate-stone-4-2x.webp",
+   "size": [
+    198,
+    62
+   ],
+   "foot": [
+    99.0,
+    58.0
+   ],
+   "base": [
+    98.0,
+    108.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1199.0,
+    574.0,
+    1298.0,
+    605.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-4.webp",
+    "size": [
+     95,
+     27
+    ],
+    "foot": [
+     47.5,
+     27
+    ],
+    "base": [
+     47,
+     52
+    ]
+   }
+  },
+  "plate-stone-5": {
+   "file": "pieces/plate-stone-5-2x.webp",
+   "size": [
+    226,
+    72
+   ],
+   "foot": [
+    113.0,
+    68.0
+   ],
+   "base": [
+    112.0,
+    122.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1158.0,
+    601.0,
+    1271.0,
+    637.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-5.webp",
+    "size": [
+     109,
+     32
+    ],
+    "foot": [
+     54.5,
+     32
+    ],
+    "base": [
+     54,
+     59
+    ]
+   }
+  },
+  "plate-stone-6": {
+   "file": "pieces/plate-stone-6-2x.webp",
+   "size": [
+    238,
+    78
+   ],
+   "foot": [
+    119.0,
+    74.0
+   ],
+   "base": [
+    116.0,
+    130.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    1073.0,
+    630.0,
+    1192.0,
+    669.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-6.webp",
+    "size": [
+     115,
+     35
+    ],
+    "foot": [
+     57.5,
+     35
+    ],
+    "base": [
+     56,
+     63
+    ]
+   }
+  },
+  "plate-stone-7": {
+   "file": "pieces/plate-stone-7-2x.webp",
+   "size": [
+    258,
+    86
+   ],
+   "foot": [
+    129.0,
+    82.0
+   ],
+   "base": [
+    104.0,
+    146.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    948.0,
+    650.0,
+    1077.0,
+    693.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-7.webp",
+    "size": [
+     125,
+     39
+    ],
+    "foot": [
+     62.5,
+     39
+    ],
+    "base": [
+     50,
+     71
+    ]
+   }
+  },
+  "plate-stone-8": {
+   "file": "pieces/plate-stone-8-2x.webp",
+   "size": [
+    310,
+    106
+   ],
+   "foot": [
+    155.0,
+    102.0
+   ],
+   "base": [
+    64.0,
+    74.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    831.0,
+    685.0,
+    986.0,
+    738.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-8.webp",
+    "size": [
+     151,
+     49
+    ],
+    "foot": [
+     75.5,
+     49
+    ],
+    "base": [
+     30,
+     35
+    ]
+   }
+  },
+  "plate-stone-9": {
+   "file": "pieces/plate-stone-9-2x.webp",
+   "size": [
+    306,
+    110
+   ],
+   "foot": [
+    153.0,
+    106.0
+   ],
+   "base": [
+    132.0,
+    172.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    755.0,
+    730.0,
+    908.0,
+    785.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-9.webp",
+    "size": [
+     149,
+     51
+    ],
+    "foot": [
+     74.5,
+     51
+    ],
+    "base": [
+     64,
+     84
+    ]
+   }
+  },
+  "plate-stone-10": {
+   "file": "pieces/plate-stone-10-2x.webp",
+   "size": [
+    386,
+    142
+   ],
+   "foot": [
+    193.0,
+    138.0
+   ],
+   "base": [
+    156.0,
+    190.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    698.0,
+    808.0,
+    891.0,
+    879.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-10.webp",
+    "size": [
+     189,
+     67
+    ],
+    "foot": [
+     94.5,
+     67
+    ],
+    "base": [
+     76,
+     93
+    ]
+   }
+  },
+  "plate-stone-11": {
+   "file": "pieces/plate-stone-11-2x.webp",
+   "size": [
+    338,
+    124
+   ],
+   "foot": [
+    169.0,
+    120.0
+   ],
+   "base": [
+    26.0,
+    298.0
+   ],
+   "from": "plate-clean",
+   "box": [
+    557.0,
+    881.0,
+    726.0,
+    943.0
+   ],
+   "standin": true,
+   "soft": {
+    "file": "pieces/plate-stone-11.webp",
+    "size": [
+     165,
+     58
+    ],
+    "foot": [
+     82.5,
+     58
+    ],
+    "base": [
+     11,
+     147
+    ]
+   }
+  }
+ },
+ "tiles": {
+  "raked": {
+   "file": "tile-raked.webp",
+   "from": "tile-gravel-raked-2",
+   "seam": {
+    "before": [
+     2.49,
+     1.69
+    ],
+    "after": [
+     1.19,
+     1.56
+    ]
+   }
+  },
+  "gravel": {
+   "file": "tile-gravel.webp",
+   "from": "tile-gravel-1",
+   "seam": {
+    "before": [
+     3.29,
+     2.79
+    ],
+    "after": [
+     1.18,
+     1.16
+    ]
+   }
+  },
+  "pond": {
+   "file": "tile-pond.webp",
+   "from": "tile-pond-2",
+   "seam": {
+    "before": [
+     2.43,
+     1.59
+    ],
+    "after": [
+     1.23,
+     1.12
+    ]
+   }
+  }
+ },
+ "far": {
+  "file": "far-2x.webp",
+  "from": "far-2",
+  "soft": "far.webp"
+ }
+}

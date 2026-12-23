@@ -1,0 +1,701 @@
+{
+  "source": [
+    "codex-out/star-dial-pieces/star-dial-sheet-a-1.png",
+    "codex-out/star-dial-pieces/star-dial-sheet-b-2.png",
+    "codex-out/star-dial-pieces/star-dial-sheet-c-1.png",
+    "codex-out/star-dial-pieces/star-dial-sheet-d-2.png"
+  ],
+  "sprites": {
+    "moth-spread": {
+      "file": "moth-spread.png",
+      "size": [
+        282,
+        151
+      ],
+      "anchor": [
+        141.0,
+        75.5
+      ]
+    },
+    "moth-up": {
+      "file": "moth-up.png",
+      "size": [
+        202,
+        182
+      ],
+      "anchor": [
+        101.0,
+        90.5
+      ]
+    },
+    "moth-down": {
+      "file": "moth-down.png",
+      "size": [
+        209,
+        149
+      ],
+      "anchor": [
+        104.0,
+        74.5
+      ]
+    },
+    "moth-rest": {
+      "file": "moth-rest.png",
+      "size": [
+        190,
+        120
+      ],
+      "anchor": [
+        95.0,
+        60.0
+      ]
+    },
+    "rabbit-sit": {
+      "file": "rabbit-sit.png",
+      "size": [
+        197,
+        279
+      ],
+      "anchor": [
+        2.0,
+        276.0
+      ]
+    },
+    "rabbit-sniff": {
+      "file": "rabbit-sniff.png",
+      "size": [
+        189,
+        230
+      ],
+      "anchor": [
+        3.0,
+        227.0
+      ]
+    },
+    "rabbit-crouch": {
+      "file": "rabbit-crouch.png",
+      "size": [
+        271,
+        202
+      ],
+      "anchor": [
+        2.0,
+        200.0
+      ]
+    },
+    "rabbit-hop": {
+      "file": "rabbit-hop.png",
+      "size": [
+        306,
+        210
+      ],
+      "anchor": [
+        2.0,
+        272.0
+      ]
+    },
+    "rabbit-land": {
+      "file": "rabbit-land.png",
+      "size": [
+        237,
+        228
+      ],
+      "anchor": [
+        2.0,
+        226.0
+      ]
+    },
+    "swallow-perch": {
+      "file": "swallow-perch.png",
+      "size": [
+        196,
+        206
+      ],
+      "anchor": [
+        98.0,
+        204.0
+      ]
+    },
+    "swallow-look": {
+      "file": "swallow-look.png",
+      "size": [
+        183,
+        207
+      ],
+      "anchor": [
+        92.0,
+        204.0
+      ]
+    },
+    "swallow-up": {
+      "file": "swallow-up.png",
+      "size": [
+        225,
+        282
+      ],
+      "anchor": [
+        113.0,
+        289.0
+      ]
+    },
+    "swallow-spread": {
+      "file": "swallow-spread.png",
+      "size": [
+        254,
+        204
+      ],
+      "anchor": [
+        127.0,
+        254.0
+      ]
+    },
+    "swallow-down": {
+      "file": "swallow-down.png",
+      "size": [
+        257,
+        190
+      ],
+      "anchor": [
+        129.0,
+        189.0
+      ]
+    },
+    "swallow-land": {
+      "file": "swallow-land.png",
+      "size": [
+        248,
+        261
+      ],
+      "anchor": [
+        124.0,
+        274.0
+      ]
+    },
+    "pointer-tall": {
+      "file": "pointer-tall.png",
+      "size": [
+        126,
+        330
+      ],
+      "anchor": [
+        63.5,
+        328.0
+      ]
+    },
+    "pointer-short": {
+      "file": "pointer-short.png",
+      "size": [
+        126,
+        187
+      ],
+      "anchor": [
+        63.0,
+        185.0
+      ]
+    },
+    "cranel-stand": {
+      "file": "cranel-stand.png",
+      "size": [
+        206,
+        348
+      ],
+      "anchor": [
+        103.0,
+        346.0
+      ]
+    },
+    "cranel-bow": {
+      "file": "cranel-bow.png",
+      "size": [
+        311,
+        229
+      ],
+      "anchor": [
+        155.0,
+        226.0
+      ]
+    },
+    "cranel-dance": {
+      "file": "cranel-dance.png",
+      "size": [
+        359,
+        352
+      ],
+      "anchor": [
+        180.0,
+        369.0
+      ]
+    },
+    "cranel-land": {
+      "file": "cranel-land.png",
+      "size": [
+        351,
+        346
+      ],
+      "anchor": [
+        176.0,
+        344.0
+      ]
+    },
+    "craner-stand": {
+      "file": "craner-stand.png",
+      "size": [
+        210,
+        316
+      ],
+      "anchor": [
+        104.0,
+        314.0
+      ]
+    },
+    "craner-bow": {
+      "file": "craner-bow.png",
+      "size": [
+        287,
+        228
+      ],
+      "anchor": [
+        144.0,
+        226.0
+      ]
+    },
+    "craner-dance": {
+      "file": "craner-dance.png",
+      "size": [
+        346,
+        317
+      ],
+      "anchor": [
+        173.0,
+        347.0
+      ]
+    },
+    "craner-land": {
+      "file": "craner-land.png",
+      "size": [
+        326,
+        322
+      ],
+      "anchor": [
+        163.0,
+        320.0
+      ]
+    },
+    "socket-finance": {
+      "file": "socket-finance.png",
+      "size": [
+        213,
+        102
+      ],
+      "anchor": [
+        106.5,
+        50.5
+      ]
+    },
+    "socket-physical": {
+      "file": "socket-physical.png",
+      "size": [
+        215,
+        102
+      ],
+      "anchor": [
+        107.5,
+        50.5
+      ]
+    },
+    "socket-mental": {
+      "file": "socket-mental.png",
+      "size": [
+        188,
+        90
+      ],
+      "anchor": [
+        94.5,
+        44.5
+      ]
+    },
+    "socket-relationships": {
+      "file": "socket-relationships.png",
+      "size": [
+        186,
+        89
+      ],
+      "anchor": [
+        93.0,
+        44.5
+      ]
+    },
+    "socket-personalGoals": {
+      "file": "socket-personalGoals.png",
+      "size": [
+        178,
+        64
+      ],
+      "anchor": [
+        89.0,
+        32.0
+      ]
+    },
+    "socket-socialContribution": {
+      "file": "socket-socialContribution.png",
+      "size": [
+        173,
+        79
+      ],
+      "anchor": [
+        86.0,
+        39.5
+      ]
+    },
+    "socket-environment": {
+      "file": "socket-environment.png",
+      "size": [
+        186,
+        90
+      ],
+      "anchor": [
+        93.5,
+        44.5
+      ]
+    },
+    "socket-humanityFuture": {
+      "file": "socket-humanityFuture.png",
+      "size": [
+        212,
+        102
+      ],
+      "anchor": [
+        106.5,
+        50.5
+      ]
+    },
+    "lit-finance": {
+      "file": "lit-finance.png",
+      "size": [
+        131,
+        59
+      ],
+      "anchor": [
+        65.5,
+        29.5
+      ]
+    },
+    "lit-physical": {
+      "file": "lit-physical.png",
+      "size": [
+        130,
+        58
+      ],
+      "anchor": [
+        65.0,
+        29.0
+      ]
+    },
+    "lit-mental": {
+      "file": "lit-mental.png",
+      "size": [
+        125,
+        54
+      ],
+      "anchor": [
+        62.5,
+        27.0
+      ]
+    },
+    "lit-relationships": {
+      "file": "lit-relationships.png",
+      "size": [
+        102,
+        43
+      ],
+      "anchor": [
+        51.0,
+        21.5
+      ]
+    },
+    "lit-personalGoals": {
+      "file": "lit-personalGoals.png",
+      "size": [
+        108,
+        41
+      ],
+      "anchor": [
+        54.0,
+        20.5
+      ]
+    },
+    "lit-socialContribution": {
+      "file": "lit-socialContribution.png",
+      "size": [
+        103,
+        43
+      ],
+      "anchor": [
+        51.5,
+        21.5
+      ]
+    },
+    "lit-environment": {
+      "file": "lit-environment.png",
+      "size": [
+        116,
+        52
+      ],
+      "anchor": [
+        58.0,
+        26.0
+      ]
+    },
+    "lit-humanityFuture": {
+      "file": "lit-humanityFuture.png",
+      "size": [
+        134,
+        57
+      ],
+      "anchor": [
+        67.0,
+        28.5
+      ]
+    }
+  },
+  "fit": {
+    "moth-1": {
+      "sprite": "moth-spread",
+      "at": [
+        440.0,
+        316.0
+      ],
+      "k": 0.0791,
+      "flip": false,
+      "score": null,
+      "explained": null
+    },
+    "moth-2": {
+      "sprite": "moth-spread",
+      "at": [
+        483.0,
+        323.0
+      ],
+      "k": 0.0719,
+      "flip": false,
+      "score": null,
+      "explained": null
+    },
+    "moth-3": {
+      "sprite": "moth-spread",
+      "at": [
+        501.5,
+        301.5
+      ],
+      "k": 0.0719,
+      "flip": false,
+      "score": null,
+      "explained": null
+    },
+    "moth-4": {
+      "sprite": "moth-spread",
+      "at": [
+        481.0,
+        251.0
+      ],
+      "k": 0.0719,
+      "flip": false,
+      "score": null,
+      "explained": null
+    },
+    "rabbit": {
+      "sprite": "rabbit-sit",
+      "at": [
+        414.7,
+        652.0
+      ],
+      "k": 0.3401,
+      "flip": false,
+      "score": 18.5,
+      "explained": 0.25
+    },
+    "swallow-1": {
+      "sprite": "swallow-perch",
+      "at": [
+        529.0,
+        840.1
+      ],
+      "k": 0.4286,
+      "flip": false,
+      "score": 21.1,
+      "explained": 0.7
+    },
+    "swallow-2": {
+      "sprite": "swallow-perch",
+      "at": [
+        587.0,
+        848.2
+      ],
+      "k": 0.4184,
+      "flip": false,
+      "score": 19.0,
+      "explained": 0.55
+    },
+    "cranel": {
+      "sprite": "cranel-stand",
+      "at": [
+        978.5,
+        355.4
+      ],
+      "k": 0.2961,
+      "flip": false,
+      "score": 34.7,
+      "explained": 0.12
+    },
+    "craner": {
+      "sprite": "craner-stand",
+      "at": [
+        1039.2,
+        359.5
+      ],
+      "k": 0.2714,
+      "flip": false,
+      "score": 41.0,
+      "explained": -0.03
+    },
+    "pointer": {
+      "sprite": "pointer-tall",
+      "at": [
+        941.2,
+        513.2
+      ],
+      "k": 0.4127,
+      "flip": false,
+      "score": 26.4,
+      "explained": 0.78
+    },
+    "socket-finance": {
+      "sprite": "lit-finance",
+      "at": [
+        942.75,
+        601.25
+      ],
+      "k": 0.5,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "first": [
+        942.5,
+        600.0
+      ],
+      "firstK": 0.3062
+    },
+    "socket-physical": {
+      "sprite": "lit-physical",
+      "at": [
+        1128.5,
+        571.5
+      ],
+      "k": 0.5,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "first": [
+        1127.5,
+        570.0
+      ],
+      "firstK": 0.2967
+    },
+    "socket-mental": {
+      "sprite": "lit-mental",
+      "at": [
+        1180.25,
+        499.5
+      ],
+      "k": 0.5,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "first": [
+        1180.0,
+        498.5
+      ],
+      "firstK": 0.3224
+    },
+    "socket-relationships": {
+      "sprite": "lit-relationships",
+      "at": [
+        1095.5,
+        448.75
+      ],
+      "k": 0.5,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "first": [
+        1095.0,
+        448.5
+      ],
+      "firstK": 0.2692
+    },
+    "socket-personalGoals": {
+      "sprite": "lit-personalGoals",
+      "at": [
+        941.5,
+        428.25
+      ],
+      "k": 0.5,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "first": [
+        941.5,
+        427.5
+      ],
+      "firstK": 0.2907
+    },
+    "socket-socialContribution": {
+      "sprite": "lit-socialContribution",
+      "at": [
+        782.75,
+        446.25
+      ],
+      "k": 0.5,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "first": [
+        781.0,
+        445.0
+      ],
+      "firstK": 0.2917
+    },
+    "socket-environment": {
+      "sprite": "lit-environment",
+      "at": [
+        695.5,
+        498.0
+      ],
+      "k": 0.5,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "first": [
+        694.5,
+        497.5
+      ],
+      "firstK": 0.3094
+    },
+    "socket-humanityFuture": {
+      "sprite": "lit-humanityFuture",
+      "at": [
+        753.5,
+        570.25
+      ],
+      "k": 0.5,
+      "flip": false,
+      "score": null,
+      "explained": null,
+      "first": [
+        754.0,
+        569.5
+      ],
+      "firstK": 0.2947
+    }
+  }
+}

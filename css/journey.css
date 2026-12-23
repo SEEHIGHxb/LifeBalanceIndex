@@ -111,9 +111,10 @@
   color: var(--frame-ink);
 }
 /* The answers read as a scale, lowest first (the owner, 2026-09-27): left to
-   right in one row here, bottom to top on a phone (below). Every instrument
-   lists its options lowest first, so only the layout changes; the markup, tab
-   order and screen reader stay low to high (tests/answer-scale.test.mjs). */
+   right in one row here. On a phone they stack with the answer that scores
+   best on top (the owner, 2026-12-23; below). Every instrument lists its
+   options lowest first, so only the layout changes; the markup, tab order and
+   screen reader stay low to high (tests/answer-scale.test.mjs). */
 .journey .radio-group {
   display: grid;
   grid-auto-flow: column;
@@ -623,6 +624,8 @@
     display: flex;
     flex-direction: column-reverse;
   }
+  /* "Not at all" is the good answer to "I am just getting by": already first. */
+  .journey .radio-group[data-best="first"] { flex-direction: column; }
   .journey .radio-option {
     flex-direction: row;
     justify-content: flex-start;

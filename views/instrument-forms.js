@@ -9,7 +9,7 @@
 // page and Weekly Review build their own PRE-FILLED inputs by calling
 // numberField without opts, so those edit screens are unaffected.)
 
-import { INSTRUMENTS, DEEP_INSTRUMENTS } from "../surveys.js";
+import { INSTRUMENTS, DEEP_INSTRUMENTS, isBestAnswerFirst } from "../surveys.js";
 import { validateProfile } from "../validation.js";
 import { t, tp } from "../i18n.js";
 
@@ -67,11 +67,12 @@ export function numberField(id, label, value, attrs = "", opts = {}) {
 // explicit aria-labelledby back to the legend.
 function radioQuestion(instrKey, itemIndex, item, displayIndex = itemIndex) {
   const base = `${instrKey}-q${itemIndex}`;
+  const best = isBestAnswerFirst(instrKey.replace(/^deep-/, ""), item.options) ? ' data-best="first"' : "";
   return `
     <fieldset class="survey-question" data-required="1"
       role="radiogroup" aria-required="true" aria-labelledby="${base}-legend">
       <legend id="${base}-legend">${displayIndex + 1}. ${t(item.text)}</legend>
-      <div class="radio-group">
+      <div class="radio-group"${best}>
         ${item.options.map(o => `
           <label class="radio-option">
             <input type="radio" name="${base}" value="${o.v}">

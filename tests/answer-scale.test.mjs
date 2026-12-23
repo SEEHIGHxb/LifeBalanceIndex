@@ -6,10 +6,18 @@
 // Every instrument lists its options from the lowest wording to the highest
 // (Never ... Always), so the order is laid out by the stylesheet alone: the
 // markup, the tab order and what a screen reader hears stay low to high.
+//
+// On a phone the owner then chose "the best answer on top" (2026-12-23), as the
+// keepers' chats list them: the markup says which end that is.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { CHAPTERS } from "../views/journey.js";
+import { INSTRUMENTS, DEEP_INSTRUMENTS, isBestAnswerFirst } from "../surveys.js";
+import { DEEP_NORM } from "../scoring.js";
+import { AREAS } from "../asterism/shared/questionnaire/areas.js";
+import { keeperChat } from "../asterism/shared/lumi-chat/keeper-chat.js";
+import { instrumentBlock, deepInstrumentBlock } from "../views/instrument-forms.js";
 
 const css = readFileSync(new URL("../css/journey.css", import.meta.url), "utf8");
 const frame = readFileSync(new URL("../css/frame.css", import.meta.url), "utf8");
@@ -35,10 +43,42 @@ test("on a computer the answers run left to right in one row, lowest first", () 
   assert.match(option, /flex-direction: column;/, "the radio above its words");
 });
 
-test("on a phone the answers climb from the bottom, lowest at the bottom", () => {
+test("on a phone the answer that scores best is on top", () => {
   const group = body(phone, ".journey .radio-group");
   assert.match(group, /display: flex;/);
   assert.match(group, /flex-direction: column-reverse;/);
+  assert.match(body(phone, '.journey .radio-group[data-best="first"]'), /flex-direction: column;/);
+});
+
+test("the phone's top answer is the keeper's number 1, question for question", () => {
+  // A couple, so the partner questions are asked too.
+  const from = (chat, id) => (id === "about-6" ? AREAS.opening.groups[0].items[5].options.at(-1).v : undefined);
+  for (const [chat, area] of Object.entries(AREAS)) {
+    for (const { key } of area.groups.filter((g) => INSTRUMENTS[g.key])) {
+      const steps = keeperChat(chat, { from }).steps.filter((step) => step.id?.startsWith(`${key}-`));
+      INSTRUMENTS[key].items.forEach(({ options }, i) => {
+        const top = isBestAnswerFirst(key, options) ? options[0] : options.at(-1);
+        assert.equal(top.v, steps[i].options[0].v, `${key} ${i + 1}: ${top.l}`);
+      });
+    }
+  }
+});
+
+test("the longer questionnaires agree with their scoring on which end is best", () => {
+  for (const [key, { items }] of Object.entries(DEEP_INSTRUMENTS)) {
+    const ends = (pick) => items.reduce((sum, { options }) => sum + pick(...options.map((o) => o.v)), 0);
+    const topped = items.reduce((sum, { options }) => sum + (isBestAnswerFirst(key, options) ? options[0] : options.at(-1)).v, 0);
+    const score = (raw) => DEEP_NORM[key](raw, 35);
+    assert.equal(score(topped), Math.max(score(ends(Math.min)), score(ends(Math.max))), key);
+  }
+});
+
+test("the form marks the questions whose best answer is listed first", () => {
+  const marks = (html) => [...html.matchAll(/<div class="radio-group"( data-best="first")?>/g)].map((m) => Boolean(m[1]));
+  assert.deepEqual(marks(instrumentBlock("cfpb")), [true, true, true, false, true]);
+  assert.deepEqual(marks(instrumentBlock("gse")), Array(6).fill(false));
+  assert.deepEqual(marks(instrumentBlock("st5")), Array(5).fill(true));
+  assert.deepEqual(marks(deepInstrumentBlock("pss10")), [true, true, true, false, false, true, false, false, true, true]);
 });
 
 const hex = (n) => n.toString(16).padStart(2, "0");

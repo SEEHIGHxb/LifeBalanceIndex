@@ -559,6 +559,18 @@ const SITTING_BANDS = [
   { v: 0, l: "More than 10 hours" }
 ];
 
+// The questionnaires whose sum counts against the score (stress, broken sleep, loneliness); in every
+// other one a higher value scores better (DEEP_NORM and the converters in scoring.js).
+const LOWER_IS_BETTER = new Set(["st5", "jss", "ucla", "pss10"]);
+
+// Is the answer that scores best the first one listed? The lists run from the lowest wording to the
+// highest, so it is for "I am just getting by" (Not at all) and is not for "I can always solve..."
+// (Exactly true). The phone layout asks, to put that answer on top (owner, 2026-12-23).
+export function isBestAnswerFirst(instrKey, options) {
+  const rises = options[0].v < options.at(-1).v;
+  return LOWER_IS_BETTER.has(instrKey) ? rises : !rises;
+}
+
 export const DEEP_INSTRUMENTS = {
   // FINANCE — full 10-item CFPB Financial Well-Being Scale (our onboarding
   // CFPB is a 5-item subset of these). Raw oriented sum 0-40.

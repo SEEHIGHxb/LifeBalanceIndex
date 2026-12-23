@@ -52,7 +52,7 @@ test("on a phone the answer that scores best is on top", () => {
 
 test("the phone's top answer is the keeper's number 1, question for question", () => {
   // A couple, so the partner questions are asked too.
-  const from = (chat, id) => (id === "about-6" ? AREAS.opening.groups[0].items[5].options.at(-1).v : undefined);
+  const from = (chat, id) => (id === "about-6" ? AREAS.opening.groups[0].items.at(-1).options.at(-1).v : undefined);
   for (const [chat, area] of Object.entries(AREAS)) {
     for (const { key } of area.groups.filter((g) => INSTRUMENTS[g.key])) {
       const steps = keeperChat(chat, { from }).steps.filter((step) => step.id?.startsWith(`${key}-`));

@@ -3,6 +3,7 @@
 // Sources: the app's th.js, KEEPERS-TH-DRAFT.md (approved), and the UI draft
 // in the build script (approved 2026-11-04; its A3 lines on 2026-11-20).
 export const TH = {
+  "% of income": "% ของรายได้",
   "0": "0 คน",
   "1": "1 คน",
   "1 litre is about 4 glasses. A small bottle of water is 0.6 L, a large one 1.5 L.": "1 ลิตรประมาณ 4 แก้ว น้ำขวดเล็ก 0.6 ลิตร ขวดใหญ่ 1.5 ลิตร",
@@ -266,7 +267,6 @@ export const TH = {
   "Moving": "การเคลื่อนไหว",
   "My daily life has been filled with things that interest me.": "ชีวิตประจำวันของฉันเต็มไปด้วยสิ่งที่น่าสนใจ",
   "My finances control my life.": "เรื่องเงินควบคุมชีวิตของฉัน",
-  "Name": "ชื่อ",
   "Neither Agree nor Disagree": "เฉย ๆ",
   "Never": "ไม่เคย",
   "Newcomer": "คนมาใหม่",
@@ -423,13 +423,10 @@ export const TH = {
   "You breathe hard and can't chat: running, football, fast cycling, a gym workout.": "หายใจแรงจนคุยไม่ถนัด เช่น วิ่ง เตะฟุตบอล ปั่นจักรยานเร็ว เล่นเวทในยิม",
   "You move for about {mins} minutes in a normal week.": "คุณขยับร่างกายราว {mins} นาทีในหนึ่งสัปดาห์ปกติ",
   "Your character": "ตัวละครของคุณ",
-  "e.g. 3,000": "เช่น 3,000",
   "{amount} baht a month is about {annual} baht a year passed on.": "เดือนละ {amount} บาท คิดเป็นราว {annual} บาทต่อปีที่ส่งต่อออกไป",
   "{hours} hours a month adds up to roughly {annual} hours a year given to other people.": "เดือนละ {hours} ชั่วโมง รวมเป็นราว {annual} ชั่วโมงต่อปีที่มอบให้ผู้อื่น",
   "{hours} hours a night — around {annual} hours of sleep a year.": "คืนละ {hours} ชั่วโมง คิดเป็นการนอนราว {annual} ชั่วโมงต่อปี",
   "{hours} hours a week of deliberate learning — about {annual} hours a year.": "เรียนรู้อย่างตั้งใจสัปดาห์ละ {hours} ชั่วโมง คิดเป็นราว {annual} ชั่วโมงต่อปี",
-  "{n} h": "{n} ชม.",
-  "{n} h or more": "{n} ชม. ขึ้นไป",
   "{n} min": "{n} นาที",
   "{n} of the three loneliness questions described you at least some of the time.": "มี {n} ข้อจากสามคำถามเรื่องความเหงาที่ตรงกับคุณอย่างน้อยบางครั้ง",
   "{n} portions of vegetables a day is roughly {annual} across a year.": "ผัก {n} ส่วนต่อวัน คิดเป็นราว {annual} ส่วนตลอดหนึ่งปี",
@@ -705,7 +702,7 @@ export const TH = {
   "Pause motion": "หยุดการเคลื่อนไหว",
   "Play motion": "เล่นการเคลื่อนไหว",
   "Lumi|Good morning! Welcome to the Star Dial. I'm Lumi. I keep the lantern here.": "อรุณสวัสดิ์ค่ะ! ยินดีต้อนรับสู่ลานดวงดาว ฉันชื่อลูมิ ฉันดูแลตะเกียงที่นี่ค่ะ",
-  "Lumi|Before you set out, may I ask a little about you? Six short ones, and nothing here is scored.": "ก่อนออกเดินทาง ขอถามเรื่องตัวคุณสักหน่อยได้ไหมคะ แค่หกข้อสั้น ๆ และไม่มีข้อไหนนับคะแนนค่ะ",
+  "Lumi|Before you set out, may I ask a little about you? Five short ones, and nothing here is scored.": "ก่อนออกเดินทาง ขอถามเรื่องตัวคุณสักหน่อยได้ไหมคะ แค่ห้าข้อสั้น ๆ และไม่มีข้อไหนนับคะแนนค่ะ",
   "Lumi|Thank you! Eight places wait out there, one for each part of a life. Finish one, and its star lights on the dial.": "ขอบคุณค่ะ! ข้างนอกนั่นมีแปดที่รอคุณอยู่ หนึ่งที่ต่อหนึ่งด้านของชีวิต คุยจนจบที่ไหน ดาวของที่นั่นก็จะสว่างขึ้นบนหน้าปัดค่ะ",
   "Lumi|Welcome to the Market! This little stall is mine.": "ยินดีต้อนรับสู่ตลาดค่ะ! แผงเล็ก ๆ นี้เป็นของฉันเองค่ะ",
   "Lumi|May I ask about money? Two numbers first, then five short ones.": "ขอถามเรื่องเงินสักหน่อยได้ไหมคะ ตัวเลขสองข้อก่อน แล้วตามด้วยคำถามสั้น ๆ อีกห้าข้อค่ะ",

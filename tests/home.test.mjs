@@ -148,11 +148,21 @@ test("Home is compact: no full-screen hero, photo band or repeated panels", () =
   }
 });
 
+test("Overview asks for a name until there is one, then shows it, escaped", () => {
+  // The owner, 2026-12-23: asked here once everything is done, not before it.
+  const named = (name) => render({ ...STATE, profile: { ...STATE.profile, name } });
+  assert.match(named("Guest"), /<label for="home-name">Your name<\/label>\s*<input type="text" id="home-name" maxlength="40"/);
+  assert.ok(!named("Guest").includes("Guest"), "nobody is called Guest on the page");
+  assert.match(named("Ploy"), /<p class="home-name">Ploy<\/p>/);
+  assert.ok(!named("Ploy").includes("home-name-form"));
+  assert.ok(!named("<b>x</b>").includes("<b>x</b>"));
+});
+
 test("Overview shows your effort, not chores: no To do, Recent or level (v157)", () => {
   // The owner, 2026-10-01: the page rewards what you have done; what is due
   // is a dot on the nav, the level and year are on Profile, Recent on Your year.
   const html = render({ ...STATE, reviews: [{ date: new Date().toISOString(), goals: [], xp: 0, shifts: {} }] });
-  for (const gone of ["home-todo", "(To do)", "(Recent)", "home-name", 'href="#/year"', "backup-nudge-export", "birthday-prompt-dismiss"]) {
+  for (const gone of ["home-todo", "(To do)", "(Recent)", 'href="#/year"', "backup-nudge-export", "birthday-prompt-dismiss"]) {
     assert.ok(!html.includes(gone), `Overview still renders ${gone}`);
   }
   assert.match(html, /class="panel home-effort"/);

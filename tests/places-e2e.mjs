@@ -94,7 +94,7 @@ async function answerAllBut(page, left) {
         group.items.forEach((raw, i) => {
           const item = typeof raw === "string" ? {} : raw;
           const options = item.options ?? group.options;
-          answers[`${group.key}-${i + 1}`] = options ? options[Math.min(i % 3, options.length - 1)].v : item.input.kind === "text" ? "Ploy" : (item.input.min ?? 1);
+          answers[`${group.key}-${i + (group.first ?? 1)}`] = options ? options[Math.min(i % 3, options.length - 1)].v : (item.input.min ?? 1);
         });
       }
       chats[chat] = { index: 0, answers, done: true };
@@ -114,9 +114,12 @@ try {
   await page.click("#begin");
   await arrive(page, "star-dial");
   const entry = await talkUntil(page, ".lumi-input");
-  await entry.fill("Nok");
-  await page.keyboard.press("Enter");
-  await page.waitForTimeout(300);
+  // The age by its line first, then by the box.
+  const line = page.locator(".lumi-chat:not([hidden]) .nl-range");
+  const at = await line.boundingBox();
+  await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2);
+  const dragged = Number(await entry.inputValue());
+  if (Math.abs(dragged - 57.5) > 2) problems.push(`A: the middle of the age line gave ${dragged}`);
   await entry.fill("41");
   await page.keyboard.press("Enter");
   await until(page, "the age to be kept", () => JSON.parse(localStorage.getItem("asterism-progress"))?.chats.opening.answers["about-2"] !== undefined);
@@ -124,8 +127,8 @@ try {
   await page.keyboard.press("Escape");
   await page.goto(`${BASE}/#/journey`);
   await page.waitForSelector("#onboarding-form");
-  const typed = await page.evaluate(() => [document.getElementById("onb-name").value, document.getElementById("onb-age").value]);
-  if (typed.join() !== "Nok,41") problems.push(`A: the journey opened with "${typed}", not what Lumi was told`);
+  const typed = await page.evaluate(() => [document.getElementById("onb-age").value, document.querySelector("#onb-page-0 .nl-range")?.getAttribute("aria-valuetext")]);
+  if (typed.join() !== "41,41") problems.push(`A: the journey opened with "${typed}", not what Lumi was told`);
   await page.fill("#onb-age", "42");
   await page.waitForTimeout(500);
   await page.goto(`${BASE}/asterism/place.html?place=star-dial`);
@@ -138,6 +141,46 @@ try {
   await context.close();
 } catch (err) {
   problems.push(`A (first visit): ${err.message}`);
+}
+
+// --- A2. numbers told to the keepers, shown in the form's own week, steps and counts ---
+try {
+  const context = await browser.newContext({ ...COMPUTER, reducedMotion: "reduce" });
+  watch(context, "A2");
+  const page = await context.newPage();
+  await page.goto(`${BASE}/privacy.html`);
+  await page.evaluate(() => localStorage.setItem("asterism-progress", JSON.stringify({ version: 1, seen: [], chats: {
+    physical: { index: 9, done: false, answers: { "activity-1": 2, "activity-2": 35, "activity-3": 0, "activity-5": 7, "activity-6": 30 } },
+    personalGoals: { index: 3, done: false, answers: { "learning-1": 3 } },
+    socialContribution: { index: 3, done: false, answers: { "giving-1": 500, "giving-2": 3 } },
+    environment: { index: 7, done: false, answers: { "plastics-1": 12 } }
+  } })));
+  const GIVEN = "2,35,0,0,7,30,3,500,3,12";
+  const shown = () => page.evaluate(() => ["vig-days", "vig-mins", "mod-days", "mod-mins", "walk-days", "walk-mins", "learning", "donations", "volunteer", "plastics"]
+    .map((id) => document.getElementById(`onb-${id}`).value).join());
+  const open = async () => {
+    await page.goto(`${BASE}/#/journey`);
+    await page.waitForSelector("#onboarding-form");
+    await page.waitForTimeout(300);
+  };
+  await open();
+  const first = await shown();
+  const painted = await page.evaluate(() => [document.querySelectorAll('[data-easy="week"] .wk-cell input:checked').length,
+    document.querySelector('input[name="onb-vig-mins-len"]:checked')?.value, document.querySelector('input[name="onb-plastics-last"]')?.checked].join());
+  if (first !== GIVEN || painted !== "9,35,true") problems.push(`A2: the form shows ${first} (${painted}), not what the keepers were told`);
+  // Typing anywhere saves the draft; the same answers come back after a reload.
+  await page.evaluate(() => document.getElementById("onb-water").dispatchEvent(new Event("input", { bubbles: true })));
+  await page.waitForTimeout(600);
+  await page.reload();
+  await page.waitForSelector("#onboarding-form");
+  await page.waitForTimeout(300);
+  if ((await shown()) !== GIVEN) problems.push(`A2: after a reload the form shows ${await shown()}`);
+  await page.click("#onb-resume-clear");
+  const cleared = await shown();
+  if (cleared.replace(/,/g, "") !== "") problems.push(`A2: Start over left ${cleared}`);
+  await context.close();
+} catch (err) {
+  problems.push(`A2 (the keepers' numbers in the form): ${err.message}`);
 }
 
 // --- B, C. finishing in the places, then Erase ----------------------------------
@@ -157,7 +200,7 @@ try {
   await page.keyboard.press("Escape");
   await until(page, "the answers to reach the app", () => JSON.parse(localStorage.getItem("lifequest_state"))?.onboarded === true);
   const first = await stored(page, "lifequest_state");
-  if (first.profile.name !== "Ploy") problems.push(`B: the app was handed the name "${first.profile.name}"`);
+  if (first.profile.name !== "Guest") problems.push(`B: nobody was asked a name, yet the app has "${first.profile.name}"`);
   await page.reload();
   await arrive(page, "wildwood");
   // Finished: the chat opens on its recap at once.

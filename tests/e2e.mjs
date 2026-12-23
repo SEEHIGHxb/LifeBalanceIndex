@@ -175,7 +175,6 @@ try {
   }
 
   // Answer the prologue only.
-  await p0.fill("#onb-name", "Resume Runner");
   await p0.evaluate(() => {
     const first = document.getElementById("onb-page-0");
     first.querySelectorAll('input[type="number"]').forEach(i => {
@@ -206,11 +205,12 @@ try {
   await p0.waitForSelector("#onboarding-form", { timeout: 10000 });
   const resumed = await p0.evaluate(() => ({
     page: document.querySelector(".survey-page:not(.d-none)")?.id,
-    name: document.getElementById("onb-name").value,
+    age: document.getElementById("onb-age").value,
+    line: document.querySelector("#onb-page-0 .nl-range").getAttribute("aria-valuetext"),
     visibleErrors: Array.from(document.querySelectorAll(".survey-page:not(.d-none) .field-error"))
       .filter(e => !e.classList.contains("d-none")).length
   }));
-  if (resumed.name !== "Resume Runner") {
+  if (resumed.age !== "15" || resumed.line !== "15") {
     problems.push("flow0: a draft from an earlier release was discarded instead of restored");
   }
   if (resumed.page !== "onb-page-1") {
@@ -243,13 +243,12 @@ try {
       page: pageEl?.id,
       legend: pageEl?.querySelector("fieldset.survey-question legend")?.textContent.trim() || "",
       checked: pageEl ? Array.from(pageEl.querySelectorAll('input[type="radio"]:checked'), r => r.name + "=" + r.value) : [],
-      name: document.getElementById("onb-name")?.value,
+      age: document.getElementById("onb-age")?.value,
       income: document.getElementById("onb-income")?.value,
       resumeShown: !document.getElementById("onb-resume").classList.contains("d-none")
     };
   });
   // Prologue and the money screen, so the CFPB questions are next.
-  await pJ.fill("#onb-name", "Lang Runner");
   await pJ.evaluate(() => {
     const scope = document.querySelector(".survey-page:not(.d-none)");
     scope.querySelectorAll('input[type="number"]').forEach(i => { i.value = "30"; i.dispatchEvent(new Event("input", { bubbles: true })); });
@@ -274,7 +273,7 @@ try {
   if (en.checked.join() !== th.checked.join() || en.checked.length !== 1) {
     problems.push(`flowJ: the answer did not survive the switch (${th.checked} -> ${en.checked})`);
   }
-  if (en.name !== "Lang Runner" || en.income !== "25000") problems.push("flowJ: earlier answers were lost on the switch");
+  if (en.age !== "30" || en.income !== "25000") problems.push("flowJ: earlier answers were lost on the switch");
   if (en.resumeShown) problems.push('flowJ: a language switch showed "Picked up where you left off"');
   await ctxJ.close();
 } catch (err) {
@@ -288,7 +287,6 @@ try {
 try {
   await page.goto(`${BASE}/#/journey`, { waitUntil: "networkidle" });
   await page.waitForSelector("#onboarding-form", { timeout: 10000 });
-  await page.fill("#onb-name", "E2E Runner");
 
   // Number inputs -> their min (a valid in-range value); dropdowns -> their
   // first real option; every survey question -> its first radio.
@@ -331,6 +329,10 @@ try {
 
   // The form is novalidate, so the app alone holds age to 15-100: an age of
   // 150 must stop the first Next with a message, not be saved as 100.
+  await page.fill("#onb-age", "");
+  await page.locator(".survey-page:not(.d-none) .btn-onb-next").first().click();
+  const blank = await page.evaluate(() => [document.getElementById("onb-age-err").textContent, document.getElementById("onb-age").getAttribute("aria-describedby")].join());
+  if (blank !== "Required.,onb-age-err") problems.push(`flow1: a blank age said "${blank}"`);
   await page.fill("#onb-age", "150");
   await page.locator(".survey-page:not(.d-none) .btn-onb-next").first().click();
   const ageStopped = await page.evaluate(() => ({
@@ -384,7 +386,7 @@ try {
   await page.waitForSelector(ONBOARDED, { state: "attached", timeout: 10000 });
   const state = await readState();
   if (!state?.onboarded) problems.push("flow1: state not onboarded after completing the assessment");
-  if (state?.profile?.name !== "E2E Runner") problems.push("flow1: profile name not saved");
+  if (state?.profile?.name !== "Guest") problems.push(`flow1: the journey asks no name, yet saved "${state?.profile?.name}"`);
   if (state?.profile?.weight !== 65.5) problems.push(`flow1: a 65.5 kg weight was saved as ${state?.profile?.weight}`);
   // The painted week and the learning steps store the numbers the old boxes
   // did: three painted walking days of 10 minutes, nothing else, and the
@@ -414,6 +416,14 @@ try {
   }));
   if (!home.star) problems.push(`flow1: Home is missing your star (at ${home.where})`);
   if (home.averages !== 8) problems.push(`flow1: ${home.averages} aspect rows tick the average, not 8`);
+  // The name is asked here, once: an empty box saves nothing, a name replaces it.
+  await page.click("#home-name-form button");
+  const waiting = await page.evaluate(() => document.activeElement?.id);
+  if (waiting !== "home-name" || (await readState()).profile.name !== "Guest") problems.push(`flow1: an empty name went in (focus on ${waiting})`);
+  await page.fill("#home-name", "  E2E Runner ");
+  await page.press("#home-name", "Enter");
+  const greeted = await page.evaluate(() => [document.querySelector(".home-name")?.textContent, !!document.getElementById("home-name-form"), document.activeElement?.className].join());
+  if (greeted !== "E2E Runner,false,home-name" || (await readState()).profile.name !== "E2E Runner") problems.push(`flow1: the name on Overview: ${greeted}`);
   // A footnote mark (v141) jumps to its note at the end and back, and never
   // changes the route: the router reads the hash.
   const route = await page.evaluate(() => location.hash);

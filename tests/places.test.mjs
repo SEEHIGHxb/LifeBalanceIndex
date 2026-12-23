@@ -45,7 +45,7 @@ function wholeForm({ pick = 1, couple = "Coupled", ids = {} } = {}) {
   return {
     named,
     ids: {
-      "onb-name": "Ploy", "onb-age": "34", "onb-gender": "female", "onb-region": "Bangkok",
+      "onb-age": "34", "onb-gender": "female", "onb-region": "Bangkok",
       "onb-employment": "Full-time Employee", "onb-relationship": couple,
       "onb-income": "30000", "onb-savings": "4500", "onb-height": "165", "onb-weight": "58",
       "onb-sleep": "7.5", "onb-veg": "3", "onb-water": "1.8",
@@ -106,7 +106,7 @@ test("every question a keeper asks has its control in the journey, and the other
   const journey = read("views/journey.js");
   const reached = new Set();
   for (const [chat, area] of Object.entries(AREAS)) {
-    const all = Object.fromEntries(area.groups.flatMap((g) => g.items.map((_, i) => [`${g.key}-${i + 1}`, 1])));
+    const all = Object.fromEntries(area.groups.flatMap((g) => g.items.map((_, i) => [`${g.key}-${i + (g.first ?? 1)}`, 1])));
     const form = answers.formFromChats({ [chat]: { answers: all } });
     assert.equal(Object.keys(form.named).length + Object.keys(form.ids).length, Object.keys(all).length, `${chat}: an item leads nowhere`);
     Object.keys(form.ids).forEach((id) => reached.add(id));
@@ -121,23 +121,32 @@ test("a form's numbers are asked within the same bounds", async () => {
     for (const group of area.groups) {
       group.items.map(item).forEach((asked, i) => {
         if (asked.input?.kind !== "number") return;
-        const id = Object.keys(answers.formFromChats({ [chat]: { answers: { [`${group.key}-${i + 1}`]: 1 } } }).ids)[0];
+        const id = Object.keys(answers.formFromChats({ [chat]: { answers: { [`${group.key}-${i + (group.first ?? 1)}`]: 1 } } }).ids)[0];
         const field = Object.keys(ONB_NUMERIC_IDS).find((f) => ONB_NUMERIC_IDS[f] === id);
         const bounds = field ? FIELD_CONSTRAINTS[field] : { min: 15, max: 100 }; // the age box
-        assert.equal(asked.input.min, bounds.min, id);
+        // A length is asked only once a day is given, so it is at least a minute.
+        assert.equal(asked.input.min, asked.input.line === "minutes" ? 1 : bounds.min, id);
         assert.ok(asked.input.max === undefined || asked.input.max === bounds.max, id);
       });
     }
   }
 });
 
+test("learning and giving are asked in the journey's own steps, so a keeper's answer has its place in the form", async () => {
+  const own = await import("../views/activity-fields.js");
+  const asked = (chat, key, i) => item(AREAS[chat].groups.find((g) => g.key === key).items[i]).options.map((o) => [o.v, o.l]);
+  assert.deepEqual(asked("personalGoals", "learning", 0), own.LEARNING_STEPS.map((s) => [s.hours, s.label]));
+  assert.deepEqual(asked("socialContribution", "giving", 0), own.DONATION_STEPS.map((s) => [s.value, s.label]));
+  assert.deepEqual(asked("socialContribution", "giving", 1), own.VOLUNTEER_STEPS.map((s) => [s.value, s.label]));
+});
+
 test("days are counted in days, not in people", async () => {
   // The app's Thai for a bare "1" is "1 คน", from the questions about friends.
   const { TH } = await import("../asterism/words/th.js");
   for (const id of ["activity-1", "activity-3", "activity-5"]) {
-    const { options } = keeperChat("physical").steps.find((s) => s.id === id);
-    assert.deepEqual(options.map((o) => o.l), ["7 days", "6 days", "5 days", "4 days", "3 days", "2 days", "1 day", "None"]);
-    for (const { tpl } of options.slice(0, -1)) assert.equal(TH[tpl], "{n} วัน");
+    const { unit } = keeperChat("physical").steps.find((s) => s.id === id).input;
+    assert.deepEqual(unit, ["{n} day", "{n} days"]);
+    for (const words of unit) assert.equal(TH[words], "{n} วัน");
   }
 });
 

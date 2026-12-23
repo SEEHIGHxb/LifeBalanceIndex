@@ -42,6 +42,7 @@ import { chapterOf, dotDate, shiftSummary, motifThumb, biggestShift } from "./ne
 import { goalTemplate } from "../goals.js";
 import { animate, easeStar, isReduced } from "../motion.js";
 import { carriedStep, isCarrying } from "./lang-carry.js";
+import { bindNumberLines, LINE_OF } from "./number-lines.js";
 import { applyDraft, saveDraft, clearDraft, readDraft } from "../draft.js";
 import {
   learningMarkup, weekMarkup, donationMarkup, volunteerMarkup, tallyMarkup,
@@ -234,7 +235,7 @@ function reviewField(field, profile, prefills = {}) {
     `${t(FIELD_LABELS[field])}${chip}`,
     pre ? pre.value : own,
     `min="${c.min}" max="${c.max}"${step}`,
-    note ? { note } : {}
+    { note, line: LINE_OF[field] }
   );
 }
 
@@ -572,6 +573,7 @@ export function renderReview(containerId, state, onComplete) {
       if (!isCarrying()) document.getElementById("rv-resume")?.classList.remove("d-none");
     }
   }
+  bindNumberLines(form, { income: state.profile.income });
   form.addEventListener("input", save);
   form.addEventListener("change", save);
 

@@ -382,13 +382,17 @@ function syncSteps(field) {
   put(field.querySelector(`#${field.dataset.out}`), pick ? pick.value : "");
 }
 
-function syncTally(field) {
-  const boxes = [...field.querySelectorAll(".tally-step input")];
-  const counts = boxes.map(b => clampCount(b.value));
-  boxes.forEach((b, i) => b.closest(".tally-item").classList.toggle("is-on", counts[i] > 0));
+function readTally(field) {
+  const counts = [...field.querySelectorAll(".tally-step input")].map(b => clampCount(b.value));
   const last = field.querySelector(`input[name="${field.dataset.out}-last"]`);
   const none = field.querySelector(".wk-none input").checked;
-  const count = summarizeTally({ counts, none, carried: last?.checked ? Number(last.value) : 0 });
+  return { counts, count: summarizeTally({ counts, none, carried: last?.checked ? Number(last.value) : 0 }) };
+}
+
+function syncTally(field) {
+  const { counts, count } = readTally(field);
+  field.querySelectorAll(".tally-step input")
+    .forEach((b, i) => b.closest(".tally-item").classList.toggle("is-on", counts[i] > 0));
   put(field.querySelector(`#${field.dataset.out}`), count);
   field.querySelector(".tally-count").textContent = count === "" ? ""
     : tp("{n} pieces a day", { n: count });
@@ -404,7 +408,7 @@ function syncTally(field) {
   }
 }
 
-function syncWeek(week) {
+function readWeek(week) {
   const cells = {};
   const lengths = {};
   for (const { key } of KINDS) {
@@ -412,7 +416,11 @@ function syncWeek(week) {
     const pick = week.querySelector(`.wk-len[data-kind="${key}"] input[type=radio]:checked`);
     lengths[key] = pick ? Number(pick.value) : null;
   }
-  const sum = summarizeWeek({ cells, none: week.querySelector(".wk-none input").checked, lengths });
+  return { cells, sum: summarizeWeek({ cells, none: week.querySelector(".wk-none input").checked, lengths }) };
+}
+
+function syncWeek(week) {
+  const { cells, sum } = readWeek(week);
   for (const { key } of KINDS) {
     const len = week.querySelector(`.wk-len[data-kind="${key}"]`);
     // Hidden, the validators skip it: a `.d-none` block is a conditional one.
@@ -439,6 +447,59 @@ export function syncActivityFields(root) {
   root.querySelectorAll('[data-easy="steps"]').forEach(syncSteps);
   root.querySelectorAll('[data-easy="tally"]').forEach(syncTally);
   root.querySelectorAll('[data-easy="week"]').forEach(syncWeek);
+}
+
+// A field drawn again with an answer in it. The answer is not the page's own
+// default, so "Start over" (form.reset) clears it like any other.
+function redraw(field, markup) {
+  const holder = document.createElement("div");
+  holder.innerHTML = markup;
+  const next = holder.firstElementChild;
+  next.querySelectorAll("input").forEach(box => {
+    const { checked, value } = box;
+    if (box.type === "radio" || box.type === "checkbox") {
+      box.defaultChecked = false;
+      box.checked = checked;
+    } else {
+      box.defaultValue = "";
+      box.value = value;
+    }
+  });
+  field.replaceWith(next);
+  next.querySelectorAll(".wk-grid").forEach(bindPainting);
+}
+
+// The places' keepers ask for these as plain numbers (places-answers.js), and
+// a draft holds them as such: the steps, counts and days that say the same are
+// put on screen here. Call after a restore and before syncActivityFields,
+// which would blank a number that nothing on screen adds up to. A week waits
+// until all three kinds have their days.
+export function showGivenAnswers(root) {
+  root.querySelectorAll('[data-easy="steps"]').forEach(field => {
+    const given = field.querySelector(`#${field.dataset.out}`).value;
+    if (isBlank(given) || field.querySelector("input[type=radio]:checked")) return;
+    const step = [...field.querySelectorAll("input[type=radio]")].find(r => Number(r.value) === Number(given));
+    if (step) step.checked = true;
+  });
+  root.querySelectorAll('[data-easy="tally"]').forEach(field => {
+    const given = field.querySelector(`#${field.dataset.out}`).value;
+    if (isBlank(given) || Number(given) === readTally(field).count) return;
+    redraw(field, tallyMarkup(field.dataset.out, given));
+  });
+  root.querySelectorAll('[data-easy="week"]').forEach(week => {
+    const boxes = Object.fromEntries(KINDS.map(({ key }) => [key, {
+      days: week.querySelector(`.wk-out input[data-kind="${key}"]`),
+      mins: week.querySelector(`.wk-len[data-kind="${key}"] input[type=number]`)
+    }]));
+    const { sum } = readWeek(week);
+    const same = (key, part) => boxes[key][part].value === String(sum[key][part]);
+    if (KINDS.some(({ key }) => isBlank(boxes[key].days.value))) return;
+    if (KINDS.every(({ key }) => same(key, "days") && same(key, "mins"))) return;
+    const each = (part) => Object.fromEntries(KINDS.map(({ key }) =>
+      [key, { days: boxes[key].days[part], mins: boxes[key].mins[part] }]));
+    const prefix = week.querySelector(".wk-none input").name.replace(/-week-none$/, "");
+    redraw(week, weekMarkup(prefix, each("id"), each("value")));
+  });
 }
 
 function setDay(box, on) {

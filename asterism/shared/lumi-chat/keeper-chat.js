@@ -18,7 +18,7 @@ export const KEEPER_LINES = {
   opening: {
     name: "Lumi",
     intro: ["Good morning! Welcome to the Star Dial. I'm Lumi. I keep the lantern here.",
-      "Before you set out, may I ask a little about you? Six short ones, and nothing here is scored."],
+      "Before you set out, may I ask a little about you? Five short ones, and nothing here is scored."],
     close: "Thank you! Eight places wait out there, one for each part of a life. Finish one, and its star lights on the dial.",
     // Reopened once all eight are done (quality round 3: she still said they were waiting).
     closeWhole: "All eight stars on the dial are lit. Come back any time, and see how they change with you."
@@ -97,7 +97,7 @@ export const KEEPER_LINES = {
   }
 };
 
-const itemId = (key, i) => `${key}-${i + 1}`;
+const itemId = ({ key, first = 1 }, i) => `${key}-${i + first}`;
 const areasOf = (chatId) => KEEPER_LINES[chatId]?.areas ?? [chatId];
 const asItem = (raw) => (typeof raw === "string" ? { statement: raw } : raw);
 const noAnswers = () => undefined;
@@ -109,7 +109,7 @@ function groupsFor(area, from) {
   const own = area.groups.filter((g) => !g.askIf || g.askIf(from));
   const borrowed = (area.borrow ?? []).flatMap(({ chat, group }) => {
     const source = AREAS[chat].groups.find((g) => g.key === group);
-    const known = source.items.every((_, i) => from(chat, itemId(group, i)) !== undefined);
+    const known = source.items.every((_, i) => from(chat, itemId(source, i)) !== undefined);
     return known ? [] : [source];
   });
   return [...own, ...borrowed];
@@ -121,7 +121,7 @@ function questionStep(group, raw, i, lines, count) {
   const item = asItem(raw);
   const own = lines.leads?.[group.key];
   return {
-    type: "question", id: itemId(group.key, i), face: "calm", count,
+    type: "question", id: itemId(group, i), face: "calm", count,
     lead: (Array.isArray(own) ? own[i] : own) ?? group.leads?.[i] ?? group.lead,
     statement: item.statement ?? item.field, field: Boolean(item.field),
     options: bestFirst(group.key, item.options ?? group.options), input: item.input, when: item.when
@@ -172,10 +172,13 @@ export function recapFor(chatId, answers, t) {
   const get = (id) => answers[id]?.v;
   // A question skipped because it did not apply holds its stored value (otherwise: a kind with no
   // days has 0 minutes, as in the app).
-  const valueOf = (key, item, i) => get(itemId(key, i)) ?? (item.when && !item.when(get) ? item.otherwise : null);
+  const valueOf = (group, item, i) => get(itemId(group, i)) ?? (item.when && !item.when(get) ? item.otherwise : null);
   for (const area of areasOf(chatId).map((id) => AREAS[id]).filter((a) => a.recap)) {
     const read = {
-      answers: (key) => area.groups.find((g) => g.key === key).items.map((raw, i) => valueOf(key, asItem(raw), i))
+      answers: (key) => {
+        const group = area.groups.find((g) => g.key === key);
+        return group.items.map((raw, i) => valueOf(group, asItem(raw), i));
+      }
     };
     lines.push(...area.recap(read, t));
     facts.push(t(area.fact));

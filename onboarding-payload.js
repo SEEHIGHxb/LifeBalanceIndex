@@ -24,11 +24,12 @@ export const ONB_NUMERIC_IDS = {
   volunteeringHours: "onb-volunteer"
 };
 
+// The name is not asked on the way in: the Overview asks it once there is
+// something to put it on (views/dashboard.js nameLine).
 // val(id): a control's value as text; answers(key): an instrument's values.
 export function surveyDataFrom(val, answers) {
   const { monthlySavings, ...fields } = ONB_NUMERIC_IDS;
   return {
-    name: val("onb-name"),
     age: val("onb-age"),
     // No birthday here on purpose. It is not asked during first-run: month
     // and day only matter once someone has used the app long enough for a

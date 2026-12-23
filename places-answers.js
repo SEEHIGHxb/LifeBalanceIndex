@@ -24,7 +24,7 @@ const STATE_KEY = "lifequest_state";
 // Each chat's items that are form fields: item id -> the journey's control id.
 const CHAT_FIELDS = {
   opening: {
-    "about-1": "onb-name", "about-2": "onb-age", "about-3": "onb-gender",
+    "about-2": "onb-age", "about-3": "onb-gender",
     "about-4": "onb-region", "about-5": "onb-employment", "about-6": "onb-relationship"
   },
   finance: { "money-1": "onb-income", "money-2": "onb-savings" },
@@ -64,7 +64,7 @@ export const CHATS = Object.keys(CHAT_FIELDS);
 const BORROWED = { humanityFuture: { "money-1": "onb-income", "money-2": "onb-savings", "learning-1": "onb-learning" } };
 
 // Fields whose value is a word, not a number.
-const WORDS = new Set(["about-1", "about-3", "about-4", "about-5", "about-6"]);
+const WORDS = new Set(["about-3", "about-4", "about-5", "about-6"]);
 
 // The kinds of moving: days, then minutes. A kind with no days is 0 minutes,
 // as the painted week stores it; a chat does not ask for its length.
@@ -192,7 +192,7 @@ export function chatFromState(chat, state, own = {}) {
   const b = state.baseline ?? {};
   const fields = {
     opening: {
-      "about-1": p.name === "Guest" ? "" : p.name, "about-2": number(p.age), "about-3": p.gender,
+      "about-2": number(p.age), "about-3": p.gender,
       "about-4": p.region, "about-5": p.employment, "about-6": p.relationshipStatus
     },
     finance: {

@@ -58,18 +58,12 @@ const buildPrologue = () => fieldsScreen(
   t("Before you set out"),
   t("Used to compare you with people like you. Nothing here is scored."),
   `
-    <div class="form-group">
-      <label for="onb-name">${t("Name")}</label>
-      <input type="text" id="onb-name" class="form-control" value="" maxlength="40">
-    </div>
-    <div class="grid-2">
-      ${numberField("onb-age", t("Age"), "", 'min="15" max="100"', { required: true, placeholder: "15–100" })}
-      ${selectField("onb-gender", t("Gender"), [
-        { v: "unspecified", l: "Prefer not to say" },
-        { v: "male", l: "Male" },
-        { v: "female", l: "Female" }
-      ])}
-    </div>
+    ${numberField("onb-age", t("Age"), "", 'min="15" max="100"', { required: true, line: "age" })}
+    ${selectField("onb-gender", t("Gender"), [
+      { v: "unspecified", l: "Prefer not to say" },
+      { v: "male", l: "Male" },
+      { v: "female", l: "Female" }
+    ])}
     ${selectField("onb-region", t("Where you live"), [
       { v: "Provinces", l: "Provinces / Upcountry Thailand" },
       { v: "Bangkok", l: "Bangkok & Vicinity" }
@@ -140,8 +134,8 @@ const buildChapters = () => [
         t("What comes in, what stays"),
         t("Round numbers are fine."),
         `
-          ${numberField("onb-income", t("Monthly income after tax (baht)"), "", 'min="0"', { required: true, field: "income" })}
-          ${numberField("onb-savings", t("Monthly savings (baht)"), "", 'min="0"', { required: true, field: "monthlySavings", placeholder: t("e.g. 3,000") })}`
+          ${numberField("onb-income", t("Monthly income after tax (baht)"), "", 'min="0" max="10000000"', { required: true, field: "income", line: "income" })}
+          ${numberField("onb-savings", t("Monthly savings (baht)"), "", 'min="0" max="10000000"', { required: true, field: "monthlySavings", line: "savings" })}`
       ),
       instrumentScreen("cfpb", t("How money feels"))
     ],
@@ -185,8 +179,8 @@ const buildChapters = () => [
         t("Used for a BMI band and nothing else. It is never shown to anyone."),
         `
           <div class="grid-2">
-            ${numberField("onb-height", t("Height (cm)"), "", 'min="100" max="250"', { required: true, field: "height", placeholder: "100–250" })}
-            ${numberField("onb-weight", t("Weight (kg)"), "", 'min="25" max="300"', { required: true, field: "weight", placeholder: "25–300" })}
+            ${numberField("onb-height", t("Height (cm)"), "", 'min="100" max="250"', { required: true, field: "height", line: "height" })}
+            ${numberField("onb-weight", t("Weight (kg)"), "", 'min="25" max="300"', { required: true, field: "weight", line: "weight" })}
           </div>`
       ),
       fieldsScreen(
@@ -195,10 +189,10 @@ const buildChapters = () => [
         t("A typical day."),
         `
           <div class="grid-2">
-            ${numberField("onb-sleep", t("Sleep a night (hours)"), "", 'min="0" max="16" step="0.5"', { required: true, field: "sleepHours", placeholder: "0–16" })}
-            ${numberField("onb-veg", t("Vegetable portions a day"), "", 'min="0" max="15"', { required: true, field: "vegetablePortions", placeholder: "0–15", note: t(FIELD_HINTS.vegetablePortions) })}
+            ${numberField("onb-sleep", t("Sleep a night (hours)"), "", 'min="0" max="16" step="0.5"', { required: true, field: "sleepHours", line: "sleep" })}
+            ${numberField("onb-veg", t("Vegetable portions a day"), "", 'min="0" max="15"', { required: true, field: "vegetablePortions", line: "vegetables", note: t(FIELD_HINTS.vegetablePortions) })}
           </div>
-          ${numberField("onb-water", t("Water a day (litres)"), "", 'min="0" max="10" step="0.1"', { required: true, field: "waterLiters", placeholder: "0–10", note: t(FIELD_HINTS.waterLiters) })}`
+          ${numberField("onb-water", t("Water a day (litres)"), "", 'min="0" max="10" step="0.1"', { required: true, field: "waterLiters", line: "water", note: t(FIELD_HINTS.waterLiters) })}`
       ),
       fieldsScreen(
         "activity",

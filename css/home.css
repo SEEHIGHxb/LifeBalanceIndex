@@ -35,6 +35,15 @@
   cursor: pointer;
 }
 .star-hit:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 6px; }
+/* The name (views/dashboard.js nameLine): asked on one quiet line, then shown there. */
+.home-name { margin: 0 0 calc(34 * var(--px)); font-weight: 700; font-size: max(18px, calc(34 * var(--px))); line-height: 1.4; overflow-wrap: anywhere; }
+.home-name:focus { outline: none; }
+.home-name.is-asking { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 16px; }
+.home-name input {
+  flex: 0 1 220px; min-width: 120px; min-height: 44px; padding: 8px 2px; border: 0; border-bottom: 1.5px solid var(--frame-ink); border-radius: 0;
+  background: none; color: var(--frame-ink); font: inherit; font-weight: 400;
+}
+.home-name input:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 4px; }
 .home-top .balance-index { display: flex; gap: calc(60 * var(--px)); align-items: flex-start; margin: 0 0 calc(30 * var(--px)); }
 .home-top .balance-index-value {
   font-family: var(--frame-word);
@@ -327,6 +336,7 @@ a.start-card:focus-visible { outline: 2px solid var(--frame-ink); outline-offset
   .home-top-grid {
     grid-template-columns: calc(300 * var(--px)) minmax(0, 1fr);
     grid-template-areas:
+      "name name"
       "star index"
       "tools tools"
       "type type";
@@ -335,6 +345,9 @@ a.start-card:focus-visible { outline: 2px solid var(--frame-ink); outline-offset
   }
   .home-star-col,
   .home-reading { display: contents; }
+  .home-name { grid-area: name; margin: 0; }
+  .home-name.is-asking label { flex: 1 0 100%; }
+  .home-name input { flex: 1 1 120px; }
   .home-top .home-star { grid-area: star; }
   .home-top .balance-index { grid-area: index; flex-direction: column; align-items: flex-start; gap: calc(10 * var(--px)); margin: 0; }
   .home-tools { grid-area: tools; justify-content: space-between; }

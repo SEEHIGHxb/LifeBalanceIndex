@@ -40,9 +40,9 @@ export const FIELD_HINTS = {
 //                  review to say where a pre-filled number came from. The caller
 //                  owns escaping, exactly as it already does for `label`.
 export function numberField(id, label, value, attrs = "", opts = {}) {
-  const { required = false, placeholder = "", field = "", note = "" } = opts;
+  const { required = false, placeholder = "", field = "", note = "", line = "" } = opts;
   const ph = placeholder ? ` placeholder="${placeholder}"` : "";
-  const dataField = field ? ` data-field="${field}"` : "";
+  const dataField = (field ? ` data-field="${field}"` : "") + (line ? ` data-line="${line}"` : "");
   const dataReq = required ? ` data-required="1" aria-required="true"` : "";
   const describedBy = note ? ` aria-describedby="${id}-note"` : "";
   const noteEl = note ? `\n      <p class="field-note" id="${id}-note">${note}</p>` : "";
@@ -190,6 +190,10 @@ export function markField(ctrl, errEl, message) {
   else ctrl.removeAttribute("aria-describedby");
 }
 
+// A box's message stands beside it, or, once the box has its line to drag
+// (views/number-lines.js), beside the line around it.
+const errorOf = (ctrl) => (ctrl.closest?.(".number-line") ?? ctrl).parentElement.querySelector(".field-error");
+
 export function clearScopeErrors(scopeEl) {
   scopeEl.querySelectorAll(".field-error").forEach(e => {
     e.textContent = "";
@@ -222,7 +226,7 @@ export function validateScope(scopeEl) {
     if (ctrl.tagName === "FIELDSET") return; // instruments handled in step 2
     if (isConditionallyHidden(ctrl)) return;
     if (String(ctrl.value).trim() === "") {
-      setError(ctrl.parentElement.querySelector(".field-error"), requiredMsg, ctrl);
+      setError(errorOf(ctrl), requiredMsg, ctrl);
       ctrl.classList.add("input-invalid");
       fail(ctrl);
     }
@@ -248,7 +252,7 @@ export function validateScope(scopeEl) {
   for (const [field, message] of Object.entries(errors)) {
     const inp = scopeEl.querySelector(`input[data-field="${field}"]`);
     if (!inp) continue;
-    setError(inp.parentElement.querySelector(".field-error"), message, inp);
+    setError(errorOf(inp), message, inp);
     inp.classList.add("input-invalid");
     fail(inp);
   }
@@ -268,7 +272,7 @@ export function validateScope(scopeEl) {
     const message = !Number.isFinite(num) ? tp("Enter a number.", {})
       : !inRange ? tp("Enter a value between {min} and {max}.", { min: inp.min, max: inp.max })
       : t("Enter a whole number.");
-    setError(inp.parentElement.querySelector(".field-error"), message, inp);
+    setError(errorOf(inp), message, inp);
     inp.classList.add("input-invalid");
     fail(inp);
   });

@@ -393,6 +393,10 @@
   outline: 2px solid var(--frame-ink);
   outline-offset: 2px;
 }
+/* The line to drag for a number (asterism/shared/number-line.css). */
+.journey .number-line, .review .number-line { --nl-ink: var(--frame-ink); --nl-paper: var(--frame-card); --nl-fill: var(--frame-ink); --nl-knob: var(--frame-card); --nl-track: rgba(0, 0, 0, 0.16); }
+.number-line .form-control { font-size: 22px; font-weight: 700; }
+.journey .grid-2:has(.number-line) { column-gap: 48px; }
 .journey .field-note { color: var(--journey-muted); }
 
 /* ------------------------------------------------------------ Next / Back */

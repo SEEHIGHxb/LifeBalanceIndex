@@ -221,7 +221,7 @@
 .review .rv-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 24px;
+  gap: 0 48px;
 }
 /* The painted week and the learning steps are one field each, as wide as the
    form (views/activity-fields.js). */

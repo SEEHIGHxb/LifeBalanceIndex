@@ -66,6 +66,7 @@
 .lumi-choice[aria-pressed="true"]::before { background: var(--grain), var(--paper-tag); }
 .lumi-key { background: var(--paper-sage); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-line); }
 .lumi-input { border: 1.5px solid var(--ink-line); background: var(--grain), rgba(255, 252, 244, 0.97); box-shadow: var(--soft-shadow); }
+.lumi-entry .number-line { --nl-ink: var(--ink-line); --nl-paper: #fffcf4; --nl-track: #dccfb0; border: 1.5px solid var(--ink-line); background: var(--grain), var(--paper); box-shadow: var(--soft-shadow); color: var(--ink); }
 .lumi-send { justify-content: center; }
 .lumi-error { padding: 4px 10px; border-radius: 8px; background: rgba(255, 250, 240, 0.94); }
 

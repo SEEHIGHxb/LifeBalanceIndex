@@ -423,6 +423,7 @@ export const TH = {
   // --- Onboarding ---
   "points": "คะแนน",
   "Name": "ชื่อ",
+  "Your name": "ชื่อของคุณ",
   "Guest": "ผู้มาเยือน",
   "Prefer not to say": "ไม่ระบุ",
   "Male": "ชาย",
@@ -435,7 +436,7 @@ export const TH = {
   "Unemployed / Looking for Work": "ว่างงาน / กำลังหางาน",
   "Student": "นักเรียน/นักศึกษา",
   "In a Relationship / Married": "มีแฟน / แต่งงานแล้ว",
-  "e.g. 3,000": "เช่น 3,000",
+  "Not answered": "ยังไม่ได้ตอบ",
   // --- RUNWAY (v70): asked in onboarding and on the Profile page, shown on the
   // Finance aspect page, scored nowhere. ---
   // v79: the two runway boxes stopped being required, so the note under them

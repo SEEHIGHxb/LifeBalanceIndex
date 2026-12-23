@@ -83,7 +83,7 @@ test("only checked radios are recorded, because that is how the form is read bac
 });
 
 test("empty fields are skipped so a blank form is not mistaken for a draft", () => {
-  const form = makeForm([field("onb-name", ""), field("onb-income", "30000")]);
+  const form = makeForm([field("onb-savings", ""), field("onb-income", "30000")]);
   assert.deepEqual(serializeForm(form).ids, { "onb-income": "30000" });
 });
 
@@ -264,7 +264,7 @@ test("drafts are namespaced, so the check-in cannot overwrite onboarding", () =>
 });
 
 test("instrumentsIn ignores names that are not instrument answers", () => {
-  assert.deepEqual([...instrumentsIn(new Set(["who5-q0", "onb-name", "st5-q10"]))].sort(), ["st5", "who5"]);
+  assert.deepEqual([...instrumentsIn(new Set(["who5-q0", "onb-income", "st5-q10"]))].sort(), ["st5", "who5"]);
 });
 
 // --- no storage at all ---------------------------------------------------

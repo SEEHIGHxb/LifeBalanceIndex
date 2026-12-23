@@ -45,6 +45,7 @@ import { label, renderStagePage } from "./stage-page.js";
 import { markZoom, takeZoom, zoomFrom } from "./star-zoom.js";
 import { writeMotionStyle, onRouteEnd } from "./motion-mount.js";
 import { tightenLoneWords } from "./lone-words.js";
+import { stateManager } from "../state.js";
 import { t, tp } from "../i18n.js";
 import {
   escapeHtml, aspectLabel, estimatedAspects, mentalHealthNotice, isCareNoticeClosed, closeCareNotice,
@@ -215,6 +216,36 @@ export function constellationStory(c, state) {
 // first-time reader gets the number and the plain reading, the method is one
 // tap away). The star is a link to its own page (views/star-page.js), which
 // it zooms into.
+const NO_NAME = "Guest";   // what state.js keeps until a name is given
+
+// The name, asked here once the journey is done instead of before it (the
+// owner, 2026-12-23), then shown in the same place. Left empty, nothing else
+// waits for it; Profile changes it later.
+function nameLine(name) {
+  if (name && name !== NO_NAME) return `<p class="home-name">${escapeHtml(name)}</p>`;
+  return `
+          <form class="home-name is-asking" id="home-name-form">
+            <label for="home-name">${t("Your name")}</label>
+            <input type="text" id="home-name" maxlength="40" autocomplete="nickname">
+            <button type="submit" class="pill">${t("Save")}</button>
+          </form>`;
+}
+
+function bindNameLine() {
+  const form = document.getElementById("home-name-form");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const box = form.querySelector("input");
+    const name = box.value.trim();
+    if (!name) return box.focus();
+    stateManager.updateProfile({ name });
+    const said = document.createElement("p");
+    Object.assign(said, { className: "home-name", textContent: stateManager.state.profile.name, tabIndex: -1 });
+    form.replaceWith(said);
+    said.focus({ preventScroll: true });
+  });
+}
+
 function topSection(h) {
   return `
     <section class="panel home-top">
@@ -231,6 +262,7 @@ function topSection(h) {
           </div>
         </div>
         <div class="home-reading">
+          ${nameLine(h.profile.name)}
           <div class="balance-index">
             <div class="balance-index-figure">
               <span class="balance-index-value">${escapeHtml(h.index)}</span>
@@ -529,6 +561,7 @@ export function renderDashboard(containerId, state) {
   // Folded at every width, as on the aspect pages (v164).
   bindFootnotes(container, { fold: "always" });
   bindHomeWords(container);
+  bindNameLine();
   if (scope) {
     try {
       mountStar(container, scope, zoom);

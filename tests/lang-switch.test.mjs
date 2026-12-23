@@ -105,7 +105,7 @@ test("a restore writes back only what the fresh render shows differently, as typ
 
 test("the carried step is readable during the re-render, and only then", () => {
   const form = { id: "onboarding-form", dataset: { step: "7" } };
-  const typed = control({ id: "onb-name", value: "Ploy" });
+  const typed = control({ id: "home-name", value: "Ploy" });
   const main = root([typed], [form]);
   const seen = [];
   const restored = withCarriedScreen(main, () => {

@@ -24,10 +24,18 @@ but not a minor version.
 - The welcome at the Star Dial keeps Restore from a backup and Privacy & Data.
 - `asterism/` holds the places (see its README). Its pictures have an offline copy of their own (`ART_CACHE` in `sw.js`), stored as places are visited and kept across releases that do not change them.
 
+- A line to drag for every number asked, in the keepers' chats and in the app's own forms (the journey and the Weekly Review). The number stands above it and can be typed instead; − and + go one step. Income climbs in steps that grow with the amount, and savings end at the income and say what share of it they are. Nothing is filled in until the reader touches it.
+- Overview asks for a name once the journey is done, and shows it from then on. Left empty, nothing waits for it.
+
 ### Changed
+- The journey and Lumi no longer ask for a name on the way in; Lumi's opening questions are five.
+- A keeper asks how many days and how many minutes you move with the line, in place of a list of set answers.
 - The welcome is one design everywhere: the Star Dial, one headline, one line and one way in. On a phone, a tablet or a small window it is a single screen with the painting on top, in place of the long Living Atlas page with its eight regions, sample picture and questions.
 - Start over, Erase and Restore also clear what the keepers were told.
 - The offline worker's registration and the check for a newer release moved from `app.js` to `release.js`, which the places use too.
+
+### Fixed
+- Exercise, learning, giving and plastics told to a keeper opened blank on the app's form, so they were asked twice. They are now painted, picked and counted there.
 
 ## [2.115.2] - 2026-10-04 · v192
 

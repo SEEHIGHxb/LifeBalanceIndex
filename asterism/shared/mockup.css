@@ -115,15 +115,18 @@ body { margin: 0; background: #e9dcc2; }
 .lumi-choice:hover, .lumi-choice:focus-visible { background: #fff6dc; transform: translateX(-6px); }
 .lumi-choice[aria-pressed="true"] { background: #f7e2ad; }
 .lumi-chat.is-reduced .lumi-choice { transition: none; }
-/* A typed answer (a number or a name): the box, Next beside it, and the app's message under them. */
-.lumi-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+/* A number: its line to drag (number-line.css), Next under it, and the app's message under them. */
+.lumi-entry { display: grid; gap: 14px; }
 .lumi-input {
   min-width: 0; font: inherit; font-size: 20px; font-weight: 700; color: var(--ink);
   padding: 11px 14px; border-radius: 12px; border: 2px solid var(--gold); background: #fffdf6;
 }
+.lumi-entry .number-line { --nl-ink: var(--ink); padding: 18px 22px 14px; border-radius: 16px; background: var(--cream); }
+.lumi-entry .nl-figure .lumi-input { padding-block: 6px; font-size: 32px; font-family: "Fredoka", "Nunito", "Sarabun", sans-serif; font-weight: 600; }
 .lumi-input::placeholder { color: var(--ink-soft); font-weight: 600; }
 .lumi-input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.lumi-error { grid-column: 1 / -1; margin: 0; font-size: 15px; font-weight: 700; color: #94452e; }
+.lumi-send { min-height: 48px; }
+.lumi-error { margin: 0; font-size: 15px; font-weight: 700; color: #94452e; }
 .lumi-key {
   display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
   background: var(--sage); color: #fff; font-size: 15px;
@@ -200,6 +203,11 @@ body { margin: 0; background: #e9dcc2; }
   .lumi-line { font-size: 19px; }
 }
 /* Very short windows: two columns of choices (1 2 / 3 4 / 5 6). */
+/* A low window: Next stands beside the line, so the app's message has room above the keeper's name. */
+@media (max-height: 620px) {
+  .lumi-entry { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(120px, auto); gap: 8px 12px; align-items: center; }
+  .lumi-entry .lumi-error { grid-column: 1 / -1; }
+}
 @media (max-height: 560px) {
   .lumi-chat.is-asking .lumi-choices { display: grid; grid-template-columns: 1fr 1fr; width: min(640px, 92vw); }
 }

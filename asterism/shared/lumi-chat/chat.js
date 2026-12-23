@@ -6,17 +6,17 @@
 import { STEPS, EXPRESSIONS, RESULT_NOTE } from "./script.js";
 import { openDirectRoute } from "../direct-route.js";
 import { prefersReducedMotion } from "../motion.js";
+import { attachNumberLine, grouped, numberIn } from "../number-line.js";
 
 const ASSETS = new URL("../../assets/", import.meta.url);
 const CHARS_PER_SECOND = 40;
 const LUMI_SCRIPT = { name: "Lumi", steps: STEPS, expressions: EXPRESSIONS, resultNote: RESULT_NOTE };
 let instances = 0;
 // t: the page's translator for the chat's own buttons and labels (A2 passes its EN/TH one).
+const inWords = ([one, many], n, t) => t(n === "1" ? one : many, { n });   // "1 day", "3 days"
 const plain = (text, vars = {}) => text.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
 // A statement in quotes; a form field ("Age") as it is.
 const quote = (text, field) => (field ? text : `“${text}”`);
-// Numbers as the app writes them in its recaps: 30,000.
-const grouped = (n) => Number(n).toLocaleString("en-US");
 // A run of text with its first `shown` letters seen and the rest laid out but unseen (a line being
 // typed). A Thai vowel or tone mark never parts from the letter it sits on.
 function typedRun(text, shown) {
@@ -48,8 +48,9 @@ function setPhrased(el, text, shown = text.length) {
 // A script may also give its questions a count ([n, of]) and its own recap(answers) → { lines,
 // fact } to end on (shared/lumi-chat/keeper-chat.js) in place of the list of answers.
 // A question may be a form field (field: true, shown as the app labels it, without quotes) and may
-// be typed (input: { kind: "number" or "text", min, max, maxlength, placeholder }) instead of chosen:
-// a box and a Next button, numbers checked against the app's range with the app's own messages.
+// be a number (input: { kind: "number", min, max, line, unit, income }) instead of a choice: a box and a Next
+// button, with its line to drag (shared/number-line.js), checked against the app's range
+// with the app's own messages.
 // kept: () => true once the answers are the app's own (shared/progress.js answersKept): the chat then opens on its
 // recap, with what the app holds, and Back changes nothing.
 // extraAction: { label, show(), act() }, an extra first button on the summary (the region pages' "See your
@@ -140,19 +141,18 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
   }
 
   // A typed answer checked as the app checks its fields: { v } or { error } (the app's messages).
-  // Numbers may be typed with commas ("30,000"). Text is the app's optional name: any or none.
+  // Numbers may be typed with commas ("30,000").
   function accept(input, raw) {
-    if (input.kind === "text") return { v: String(raw ?? "").trim().slice(0, input.maxlength ?? 200) };
-    const text = String(raw ?? "").replace(/[,\s]/g, "");
-    const n = text === "" ? NaN : Number(text);
-    if (!Number.isFinite(n)) return { error: t("Enter a number.") };
+    const n = numberIn(raw);
+    if (n === null) return { error: t("Enter a number.") };
     const min = input.min ?? -Infinity, max = input.max ?? Infinity;
     if (n < min || n > max) return { error: t("Enter a value between {min} and {max}.", { min: grouped(min), max: grouped(max) }) };
     return { v: n };
   }
 
   function typedAnswer(step, v) {
-    const label = step.input.kind === "number" ? grouped(v) : v || t("Not answered");
+    const { unit } = step.input;
+    const label = unit ? inWords(unit, grouped(v), t) : grouped(v);
     return { v, label, statement: step.statement };
   }
 
@@ -282,9 +282,8 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
     form.className = "lumi-entry";
     form.noValidate = true;
     const box = document.createElement("input");
-    Object.assign(box, { type: "text", className: "lumi-input", placeholder: step.input.placeholder ?? "",
-      inputMode: step.input.kind === "number" ? "decimal" : "text", autocomplete: "off", value: chosen ? String(chosen.v) : "" });
-    if (step.input.maxlength) box.maxLength = step.input.maxlength;
+    Object.assign(box, { type: "text", className: "lumi-input", inputMode: "decimal", autocomplete: "off",
+      value: chosen ? grouped(chosen.v) : "" });
     box.setAttribute("aria-label", step.statement);
     const error = document.createElement("p");
     Object.assign(error, { className: "lumi-error", id: `${nameId}-error`, hidden: true });
@@ -306,9 +305,21 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
       state.answers[step.id] = typedAnswer(step, typed.v);
       advance();
     });
+    addLine(step, box);
     ui.choices.append(form);
     ui.choices.hidden = false;
     box.focus();
+  }
+
+  function addLine({ input, statement }, box) {
+    attachNumberLine(box, { line: input.line, label: statement, max: input.max, blank: t("Not answered"),
+      income: () => valueOf(input.income) ?? null, share: (n) => `${n}${t("% of income")}`,
+      unit: input.unit ? (n) => inWords(input.unit, n, t) : null });
+    box.form.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.target.type !== "range") return;   // the other boxes send it by themselves
+      e.preventDefault();
+      box.form.requestSubmit();
+    });
   }
 
   function choose(option) {

@@ -93,7 +93,6 @@ async function openJourney(browser, { reduced = false } = {}) {
   await page.addInitScript(installManualClock);
   await page.goto(`${BASE}/#/journey`, { waitUntil: "networkidle" });
   await page.waitForSelector("#onboarding-form", { timeout: 10000 });
-  await page.fill("#onb-name", "Moments Runner");
   await page.evaluate(() => {
     document.querySelectorAll('#onboarding-form input[type="number"]').forEach(i => {
       i.value = i.min !== "" ? i.min : "1";

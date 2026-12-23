@@ -151,15 +151,10 @@ const VOLUNTEER_STEPS = [
 
 // The app paints a week (activity-fields.js weekMarkup): three kinds of moving, the days of each,
 // then one tap for how long a usual session lasts, asked only for a kind with days. A chat asks the
-// same as two answers a kind: its days (none to seven), then its length. A kind with no days stores
-// 0 minutes, as the app's hidden box does. Labels: the app's minutesLabel ("{n} min", "{n} h").
-// The bare "1" and "2" are people in the app's Thai (the network questions), so the days say so.
-const DAY_COUNT = [{ v: 0, l: "None" }, ...[1, 2, 3, 4, 5, 6, 7].map((n) =>
-  ({ v: n, l: n === 1 ? "1 day" : `${n} days`, tpl: n === 1 ? "{n} day" : "{n} days", vars: { n } }))];
-const minutes = (m) => (m === 120 ? { v: m, l: "2 h or more", tpl: "{n} h or more", vars: { n: 2 } }
-  : m >= 60 ? { v: m, l: `${m / 60} h`, tpl: "{n} h", vars: { n: m / 60 } }
-  : { v: m, l: `${m} min`, tpl: "{n} min", vars: { n: m } });
-const LENGTHS = [10, 20, 30, 45, 60, 90, 120].map(minutes);
+// same as two numbers a kind, each on a line to drag (number-line.js): its days, then its length. A kind with no
+// days stores 0 minutes, as the app's hidden box does. unit: the app's words for one and for many.
+const DAYS = { kind: "number", min: 0, max: 7, line: "days", unit: ["{n} day", "{n} days"] };
+const MINUTES = { kind: "number", min: 1, max: 600, line: "minutes", unit: ["{n} min", "{n} min"] };
 const KINDS = [
   { name: "Hard exercise", length: "How long is a usual hard session?",
     hint: "You breathe hard and can't chat: running, football, fast cycling, a gym workout." },
@@ -170,8 +165,8 @@ const KINDS = [
 ];
 // Days, then length (asked only when the days before it are one or more; otherwise 0).
 const WEEK_ITEMS = KINDS.flatMap((kind, k) => [
-  { field: kind.name, options: DAY_COUNT },
-  { statement: kind.length, options: LENGTHS, when: (get) => Number(get(`activity-${2 * k + 1}`)) > 0, otherwise: 0 }
+  { field: kind.name, input: DAYS },
+  { statement: kind.length, input: MINUTES, when: (get) => Number(get(`activity-${2 * k + 1}`)) > 0, otherwise: 0 }
 ]);
 const WEEK_LEADS = KINDS.flatMap((kind) => [kind.hint, kind.hint]);
 
@@ -181,6 +176,7 @@ const WATER_HINT = "1 litre is about 4 glasses. A small bottle of water is 0.6 L
 
 // The app's typed fields keep its limits (journey.js's min/max, validation.js's ranges).
 const BAHT = { kind: "number", min: 0, max: 10000000 };
+const number = (line, min, max) => ({ kind: "number", min, max, line });
 const money = (amount) => amount.toLocaleString("en-US");
 
 // journey.js: an instrument counts only when every item has an answer; highCount counts the
@@ -205,8 +201,10 @@ export function bestFirst(groupKey, options) {
 // groups: the app's screens in order, one instrument or set of fields each. lead: the app's own
 // line for that screen (a keeper may word its own, see keeper-chat.js). An item is a statement
 // (answered from the group's options), or { statement or field, options, input }: its own options,
-// or a typed answer (input: { kind: "number" or "text", min, max, maxlength, placeholder, optional }).
-// A field is the app's form label, asked as it is. recap(read, t): the app's recap lines, where
+// or a number (input: { kind: "number", min, max }; line: the line to drag for it,
+// number-line.js; unit: a number of them in words, one and many; income: the question whose answer the line ends at).
+// first: the number its first item goes by in the answers (1; about-1 was
+// the name, which the Overview asks since 2026-12-23, and the others keep theirs). A field is the app's form label, asked as it is. recap(read, t): the app's recap lines, where
 // read.answers(key) gives a group's values in item order (null when unanswered). An area with no
 // recap is not scored.
 export const AREAS = {
@@ -215,10 +213,9 @@ export const AREAS = {
   opening: {
     groups: [
       {
-        key: "about", lead: "Used to compare you with people like you. Nothing here is scored.",
+        key: "about", first: 2, lead: "Used to compare you with people like you. Nothing here is scored.",
         items: [
-          { field: "Name", input: { kind: "text", maxlength: 40, optional: true } },
-          { field: "Age", input: { kind: "number", min: 15, max: 100, placeholder: "15–100" } },
+          { field: "Age", input: number("age", 15, 100) },
           { field: "Gender", options: [
             { v: "unspecified", l: "Prefer not to say" },
             { v: "male", l: "Male" },
@@ -249,8 +246,8 @@ export const AREAS = {
       {
         key: "money", lead: "Round numbers are fine.",
         items: [
-          { field: "Monthly income after tax (baht)", input: BAHT },
-          { field: "Monthly savings (baht)", input: { ...BAHT, placeholder: "e.g. 3,000" } }
+          { field: "Monthly income after tax (baht)", input: { ...BAHT, line: "income" } },
+          { field: "Monthly savings (baht)", input: { ...BAHT, line: "savings", income: "money-1" } }
         ]
       },
       {
@@ -324,16 +321,16 @@ export const AREAS = {
       {
         key: "body", lead: "Used for a BMI band and nothing else. It is never shown to anyone.",
         items: [
-          { field: "Height (cm)", input: { kind: "number", min: 100, max: 250, placeholder: "100–250" } },
-          { field: "Weight (kg)", input: { kind: "number", min: 25, max: 300, placeholder: "25–300" } }
+          { field: "Height (cm)", input: number("height", 100, 250) },
+          { field: "Weight (kg)", input: number("weight", 25, 300) }
         ]
       },
       {
         key: "daily", lead: "A typical day.", leads: ["A typical day.", VEG_HINT, WATER_HINT],
         items: [
-          { field: "Sleep a night (hours)", input: { kind: "number", min: 0, max: 16, placeholder: "0–16" } },
-          { field: "Vegetable portions a day", input: { kind: "number", min: 0, max: 15, placeholder: "0–15" } },
-          { field: "Water a day (litres)", input: { kind: "number", min: 0, max: 10, placeholder: "0–10" } }
+          { field: "Sleep a night (hours)", input: number("sleep", 0, 16) },
+          { field: "Vegetable portions a day", input: number("vegetables", 0, 15) },
+          { field: "Water a day (litres)", input: number("water", 0, 10) }
         ]
       },
       { key: "activity", lead: "A typical day.", leads: WEEK_LEADS, items: WEEK_ITEMS },
@@ -515,7 +512,7 @@ export const AREAS = {
       },
       {
         key: "plastics", lead: "Bags, straws, cups, cutlery, bottles: anything used once and thrown away.",
-        items: [{ field: "Single-use items", input: { kind: "number", min: 0, max: 100, placeholder: "0–100" } }]
+        items: [{ field: "Single-use items", input: number("plastics", 0, 100) }]
       }
     ],
     recap(read, t) {

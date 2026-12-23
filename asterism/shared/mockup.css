@@ -121,8 +121,8 @@ body { margin: 0; background: #e9dcc2; }
   min-width: 0; font: inherit; font-size: 20px; font-weight: 700; color: var(--ink);
   padding: 11px 14px; border-radius: 12px; border: 2px solid var(--gold); background: #fffdf6;
 }
-.lumi-entry .number-line { --nl-ink: var(--ink); padding: 18px 22px 14px; border-radius: 16px; background: var(--cream); }
-.lumi-entry .nl-figure .lumi-input { padding-block: 6px; font-size: 32px; font-family: "Fredoka", "Nunito", "Sarabun", sans-serif; font-weight: 600; }
+.lumi-entry .number-line { --nl-ink: var(--ink); --nl-box: 148px; padding: 14px 20px 12px; border-radius: 16px; background: var(--cream); }
+.lumi-entry .nl-row .lumi-input { padding: 4px 8px; font-size: 26px; font-family: "Fredoka", "Nunito", "Sarabun", sans-serif; font-weight: 600; }
 .lumi-input::placeholder { color: var(--ink-soft); font-weight: 600; }
 .lumi-input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .lumi-send { min-height: 48px; }

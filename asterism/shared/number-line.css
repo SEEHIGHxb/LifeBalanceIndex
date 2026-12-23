@@ -1,36 +1,42 @@
 /* The line to drag for a number (number-line.js), in the keepers' chats and in the app's forms. Its colours come
    from where it stands: --nl-ink (words and edges), --nl-fill (the part passed), --nl-track, --nl-knob, --nl-paper. */
-.number-line {
-  --at: 0;
-  --knob: 30px;
-  display: grid; gap: 4px; color: var(--nl-ink, #4a3828);
+.number-line { --at: 0; --knob: 24px; container-type: inline-size; color: var(--nl-ink, #4a3828); }
+/* In a chat: the line, and its number at the right. */
+.nl-row { display: grid; grid-template: "track box" auto "track name" auto / minmax(0, 1fr) var(--nl-box, 132px); align-items: center; column-gap: 20px; }
+/* In a form: the question and its number on one row, the line under both. */
+.has-title .nl-row { grid-template-areas: "name box" "track track"; }
+.nl-name { grid-area: name; min-width: 0; }
+.nl-row > input {
+  grid-area: box; box-sizing: border-box; width: 100%; min-height: 44px; padding-block: 4px;
+  text-align: center; font-variant-numeric: tabular-nums;
 }
-/* − the number +, side by side; the words under the number have a row of their own, so nothing slips when they come. */
-.nl-top { display: grid; grid-template-columns: 48px minmax(0, 260px) 48px; justify-content: center; align-items: center; gap: 0 16px; }
-.nl-figure { display: contents; }
-.nl-figure input { grid-area: 1 / 2; box-sizing: border-box; width: 100%; text-align: center; font-variant-numeric: tabular-nums; }
-.nl-figure input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
-.nl-figure input::-webkit-outer-spin-button, .nl-figure input::-webkit-inner-spin-button { appearance: none; margin: 0; }
-.nl-under { grid-area: 2 / 1 / auto / -1; min-height: 1.4em; margin: 4px 0 0; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.4; }
-.nl-step {
-  width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--nl-ink, #4a3828); border-radius: 50%;
-  background: var(--nl-paper, #fffdf6); color: inherit; font: 600 24px/1 system-ui, sans-serif; cursor: pointer;
-  touch-action: manipulation;
+.nl-row > input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+.nl-row > input::-webkit-outer-spin-button, .nl-row > input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.nl-under { min-height: 1.4em; margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.number-line:not(.has-title) .nl-under { margin-top: 2px; text-align: center; }
+/* The ends stand under the line in a chat, beside it in a form. */
+.nl-track { grid-area: track; display: grid; grid-template: "range range" auto "low high" auto / 1fr 1fr; align-items: center; }
+.nl-low, .nl-high { font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.nl-low { grid-area: low; }
+.nl-high { grid-area: high; text-align: right; }
+.has-title .nl-track { grid-template: "low range high" auto / auto minmax(0, 1fr) auto; column-gap: 12px; }
+/* Room for all of it on one row: the question, the line, the number. The lines start together, whatever the name. */
+@container (min-width: 600px) {
+  .has-title .nl-row { grid-template: "name track box" auto / minmax(0, 5fr) minmax(0, 7fr) var(--nl-box, 132px); column-gap: 28px; }
+  .has-title .nl-track { grid-template-columns: 3.5ch minmax(0, 1fr) 9.5ch; }
+  .has-title .nl-low { text-align: right; }
+  .has-title .nl-high { text-align: left; }
 }
-.nl-step:first-child { grid-area: 1 / 1; }
-.nl-step:last-child { grid-area: 1 / 3; }
-.nl-step:hover:not(:disabled) { background: var(--nl-knob, #e9d7ae); }
-.nl-step:disabled { opacity: 0.35; cursor: default; }
 
-.nl-range { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.nl-range { grid-area: range; appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
 .nl-range::-webkit-slider-runnable-track {
-  height: 10px; border-radius: 5px;
+  height: 6px; border-radius: 3px;
   background: linear-gradient(to right, var(--nl-fill, #4d6e68) calc(var(--knob) / 2 + var(--at) * (100% - var(--knob))), var(--nl-track, #d9cfb8) 0);
 }
-.nl-range::-moz-range-track { height: 10px; border-radius: 5px; background: var(--nl-track, #d9cfb8); }
-.nl-range::-moz-range-progress { height: 10px; border-radius: 5px; background: var(--nl-fill, #4d6e68); }
+.nl-range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--nl-track, #d9cfb8); }
+.nl-range::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--nl-fill, #4d6e68); }
 .nl-range::-webkit-slider-thumb {
-  -webkit-appearance: none; box-sizing: border-box; width: var(--knob); height: var(--knob); margin-top: -10px;
+  -webkit-appearance: none; box-sizing: border-box; width: var(--knob); height: var(--knob); margin-top: -9px;
   border: 2px solid var(--nl-ink, #4a3828); border-radius: 50%; background: var(--nl-knob, #e9d7ae);
 }
 .nl-range::-moz-range-thumb {
@@ -42,4 +48,7 @@
 .is-empty .nl-range::-moz-range-progress { background: none; }
 .is-empty .nl-range::-webkit-slider-thumb { background: var(--nl-paper, #fffdf6); border-style: dashed; }
 .is-empty .nl-range::-moz-range-thumb { background: var(--nl-paper, #fffdf6); border-style: dashed; }
-.nl-ends { display: flex; justify-content: space-between; margin: -6px 0 0; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+/* The keyboard's ring goes round the handle, not round the whole line. */
+.nl-range:focus-visible { outline: none; }
+.nl-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--nl-ink, #4a3828); outline-offset: 3px; }
+.nl-range:focus-visible::-moz-range-thumb { outline: 3px solid var(--nl-ink, #4a3828); outline-offset: 3px; }

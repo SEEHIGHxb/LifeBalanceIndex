@@ -1,5 +1,8 @@
 // A line to drag for a number (owner, 2026-12-23: "the user doesn't need to input the numbers"), with the number
-// itself on top, big, to type instead, and − and + for the exact one. One control for the keepers' chats
+// itself in a box beside it, to type instead. Small on purpose, and no − and + (owner, same day: "too big of
+// section ... the plus and minus icons really unnecessary"): in a form the question's name and its box share a row,
+// the line under them; where there is room all three do; in a chat, whose card asks the question, the line and the
+// box do. One control for the keepers' chats
 // (lumi-chat/chat.js) and the app's own forms (views/number-lines.js): it is put around the number's own box, which
 // stays the only place the answer is kept.
 //
@@ -54,23 +57,22 @@ const make = (tag, className, props = {}) => Object.assign(document.createElemen
 // Puts a line around a number's box (an <input> already in the page). line: one of LINES. label: the question, for a
 // screen reader. max: the largest number the box takes. income(): the income now, for the savings line. unit(n): a
 // number with its unit in words ("3 days"), where the question does not name the unit. share(percent): "10% of
-// income". blank: said while there is no answer. Returns { el, sync }: sync() after the box was filled by a script.
-export function attachNumberLine(input, { line, label, max = Infinity, income = () => null, unit = null, share = null, blank = "–" }) {
+// income". blank: said while there is no answer. title: the question's own label, to stand in the line's first row.
+// Returns { el, sync }: sync() after the box was filled by a script.
+export function attachNumberLine(input, { line, label, title = null, max = Infinity, income = () => null, unit = null, share = null, blank = "–" }) {
   const spec = LINES[line];
-  const el = make("div", "number-line");
-  const top = make("div", "nl-top"), figure = make("div", "nl-figure");
+  const el = make("div", title ? "number-line has-title" : "number-line"), row = make("div", "nl-row");
+  const name = make("div", "nl-name"), track = make("div", "nl-track");
   const under = make("p", "nl-under");
   const range = make("input", "nl-range", { type: "range", min: "0", step: "1" });
-  const ends = make("p", "nl-ends"), low = make("span", ""), high = make("span", "");
-  // For a finger or a mouse only: the box and the line already take the arrow keys.
-  const [less, more] = ["−", "+"].map((sign) => make("button", "nl-step", { type: "button", textContent: sign, tabIndex: -1 }));
-  for (const quiet of [less, more, ends]) quiet.setAttribute("aria-hidden", "true");
+  const [low, high] = ["nl-low", "nl-high"].map((end) => make("span", end));
+  for (const end of [low, high]) end.setAttribute("aria-hidden", "true");
   range.setAttribute("aria-label", label);
   input.before(el);
-  figure.append(input, under);
-  top.append(less, figure, more);
-  ends.append(low, high);
-  el.append(top, range, ends);
+  name.append(...(title ? [title] : []), under);
+  track.append(low, range, high);
+  row.append(name, input, track);
+  el.append(row);
   input.placeholder = "–";
   let stops = [];
 
@@ -82,14 +84,12 @@ export function attachNumberLine(input, { line, label, max = Infinity, income = 
     el.style.setProperty("--at", String(Number(range.value) / Math.max(stops.length - 1, 1)));
     el.classList.toggle("is-empty", value === null);
     range.setAttribute("aria-valuetext", value === null ? blank : (unit?.(grouped(value)) ?? grouped(value)));
-    less.disabled = value !== null && stopBeside(stops, value, -1) === null;
-    more.disabled = value !== null && stopBeside(stops, value, 1) === null;
     low.textContent = grouped(stops[0]);
     high.textContent = `${grouped(stops.at(-1))}${stops.at(-1) < max && !(spec.ofIncome && known > 0) ? "+" : ""}`;
     const part = share && spec.ofIncome && known > 0 && value !== null ? share(Math.round((value / known) * 100)) : "";
     const n = value === null ? "" : grouped(value);
     under.textContent = part || (unit ? unit(n).replace(n, "").trim() : "");
-    under.hidden = !under.textContent && !spec.ofIncome;   // the share comes and goes: its row stays
+    under.hidden = !under.textContent && !spec.ofIncome;   // the share comes and goes: its place stays
   }
   // The answer goes into the box as if typed, so whoever listens to the box hears of it.
   function set(value) {
@@ -115,8 +115,6 @@ export function attachNumberLine(input, { line, label, max = Infinity, income = 
   const settle = () => { if (numberIn(input.value) === null) atHandle(); };
   range.addEventListener("pointerup", settle);
   range.addEventListener("keydown", (e) => { if (/^(Arrow|Home|End|Page)/.test(e.key)) setTimeout(settle); });
-  less.addEventListener("click", () => move(-1));
-  more.addEventListener("click", () => move(1));
   sync();
   return { el, sync };
 }

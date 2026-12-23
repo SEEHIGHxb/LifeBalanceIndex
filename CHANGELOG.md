@@ -24,7 +24,7 @@ but not a minor version.
 - The welcome at the Star Dial keeps Restore from a backup and Privacy & Data.
 - `asterism/` holds the places (see its README). Its pictures have an offline copy of their own (`ART_CACHE` in `sw.js`), stored as places are visited and kept across releases that do not change them.
 
-- A line to drag for every number asked, in the keepers' chats and in the app's own forms (the journey and the Weekly Review). The number stands above it and can be typed instead; − and + go one step. Income climbs in steps that grow with the amount, and savings end at the income and say what share of it they are. Nothing is filled in until the reader touches it.
+- A line to drag for every number asked, in the keepers' chats and in the app's own forms (the journey and the Weekly Review). Each is one small row: the question, its line, and a box with the number, which can be typed over. Income climbs in steps that grow with the amount, and savings end at the income and say what share of it they are. Nothing is filled in until the reader touches it.
 - Overview asks for a name once the journey is done, and shows it from then on. Left empty, nothing waits for it.
 
 ### Changed

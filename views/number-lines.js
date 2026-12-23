@@ -21,6 +21,7 @@ export function bindNumberLines(form, { income = null } = {}) {
   const lines = [...form.querySelectorAll("input[data-line]")].map(box => attachNumberLine(box, {
     line: box.dataset.line,
     label: box.labels?.[0]?.textContent.trim() ?? "",
+    title: box.labels?.[0] ?? null,
     max: Number(box.max) || Infinity,
     income: () => (asked ? numberIn(asked.value) : income),
     share: (n) => `${n}${t("% of income")}`,

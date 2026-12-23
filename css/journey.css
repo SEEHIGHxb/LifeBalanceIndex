@@ -395,8 +395,13 @@
 }
 /* The line to drag for a number (asterism/shared/number-line.css). */
 .journey .number-line, .review .number-line { --nl-ink: var(--frame-ink); --nl-paper: var(--frame-card); --nl-fill: var(--frame-ink); --nl-knob: var(--frame-card); --nl-track: rgba(0, 0, 0, 0.16); }
-.number-line .form-control { font-size: 22px; font-weight: 700; }
-.journey .grid-2:has(.number-line) { column-gap: 48px; }
+.nl-row > .form-control { min-height: 44px; padding: 4px 10px; font-size: 19px; font-weight: 700; }
+.journey .number-line label, .review .number-line label { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
+/* Each number is a row of its own, with a thin rule between one and the next. */
+.journey .grid-2:has(.number-line) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.review .rv-fields > .form-group:has(> .number-line) { grid-column: 1 / -1; }
+:is(.journey, .review) .form-group:has(> .number-line) { margin: 0; padding: 16px 0 14px; }
+:is(.journey, .review) :is(.form-group:has(> .number-line), .grid-2:has(.number-line)) + .form-group:has(> .number-line) { border-top: 1px solid rgba(0, 0, 0, 0.22); }
 .journey .field-note { color: var(--journey-muted); }
 
 /* ------------------------------------------------------------ Next / Back */

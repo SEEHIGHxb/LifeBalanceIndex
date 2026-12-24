@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
 
-## [2.116.0] - unreleased · v195
+## [2.116.0] - 2026-12-24 · v195
 
 ### Added
 - Asterism opens on a new first page: Lumi on a hill under eight unlit stars, one for each area. On a computer the eight places stand beside it as strips, and "Start here" leads into painted places you can look around in, one for each area, each with a keeper who asks the journey's own questions in a chat. A keeper lists the answer that scores best on top, and so do the app's own questionnaires on a phone (on a computer they still run low to high, left to right). An answer is worth the same either way. Finish a place and its star lights in the night sky; finish all of them and the Overview opens.

@@ -33,6 +33,9 @@ const page = await context.newPage();
 page.on("pageerror", err => problems.push(`uncaught: ${err.message}`));
 
 await page.goto(`${BASE}/#/journey`, { waitUntil: "load" });
+// The page first: drawing a screen ends whatever motion is running (app.js
+// disposeMotion), which on a slow machine was the load measured here.
+await page.waitForSelector("#onboarding-form");
 const cdp = await context.newCDPSession(page);
 await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU_THROTTLE });
 

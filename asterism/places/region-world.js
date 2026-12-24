@@ -16,6 +16,7 @@
 import * as THREE from "../vendor/three.module.js";
 import { createWater } from "./world-water.js";
 import { createWind } from "./world-wind.js";
+import { createRigs } from "./world-rigs.js";
 import { along, hillDepthAt, hillRowAt } from "./world-ground.js";
 import { MASK, buildFloor, floorMasks, groundOf, maskAt } from "./world-floor.js";
 import { createRipples, lipAt, shoreAlong } from "./world-shore.js";
@@ -444,6 +445,16 @@ export async function createWorld({ layer, canvas, url, frame, reduced, moving =
     }
   }
 
+  // What is hung together from separate pieces, each moved by its own weight (world.rigs, world-rigs.js; round 72).
+  let rigs = null;
+  if (!reduced && world.rigs) {
+    try {
+      rigs = await createRigs({ cutouts, specs: world.rigs, base });
+    } catch (error) {
+      console.warn("The world's rigs stay still:", error);
+    }
+  }
+
   // The wind in the leaves, flowers, cloth and sails (world.wind, world-wind.js; quality round 1).
   let wind = null;
   if (!reduced && world.wind) {
@@ -521,6 +532,7 @@ export async function createWorld({ layer, canvas, url, frame, reduced, moving =
         imageRendering: ratio === devicePixelRatio ? "pixelated" : "" });   // px for px: at 150% the browser still softened it
       water?.size(v);
       wind?.size(v);
+      rigs?.size(v);
       place(v);
       render();
     },
@@ -534,6 +546,7 @@ export async function createWorld({ layer, canvas, url, frame, reduced, moving =
         playing = on;
         water?.running(on);
         wind?.running(on);
+        rigs?.running(on);
       }
       if (!on) return;
       driftTime += dt;
@@ -549,6 +562,7 @@ export async function createWorld({ layer, canvas, url, frame, reduced, moving =
       render();
       water?.draw(driftTime);
       wind?.draw(driftTime);
+      rigs?.draw(driftTime);
     },
     living: () => Boolean(water?.isRunning()) || Boolean(wind?.isRunning()) || Boolean(motes && playing),
     report: () => ({ cutouts: cutouts.filter((c) => c.name && c.kind !== "shadow").length,
@@ -560,7 +574,7 @@ export async function createWorld({ layer, canvas, url, frame, reduced, moving =
       sea: floor.sea, pool: floor.pool, ground: floor.ground,
       cobbles: cutouts.filter((c) => c.name?.startsWith("cobble")).length,
       pavers: cutouts.filter((c) => c.name?.startsWith("paver")).length,
-      strokes: cutouts.filter((c) => c.name?.startsWith("stroke")).length, motes: motes?.count ?? 0, wind: wind?.count ?? 0,
+      strokes: cutouts.filter((c) => c.name?.startsWith("stroke")).length, motes: motes?.count ?? 0, wind: wind?.count ?? 0, rigs: rigs?.count ?? 0,
       drift: at.map((d) => Math.round(d * 10) / 10), time: Math.round(driftTime * 10) / 10, water: Boolean(water?.isRunning()) })
   };
 }

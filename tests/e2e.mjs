@@ -73,7 +73,7 @@ async function goTo(route) {
 }
 
 // Onboarded: the wordmark leads to the dashboard once there is one (before
-// that it leads to the Landing).
+// that it leads to the first page).
 // The Weekly Review is one region per screen (redesign R4): fill what is on
 // each screen as it comes up, press Next through the wipes, submit from the
 // last, and leave the ending by its Continue button. `fill` maps input ids to
@@ -111,46 +111,45 @@ const ONBOARDED = '#brand-home[href="#/welcome"]';
 const readState = () => page.evaluate(() =>
   JSON.parse(localStorage.getItem("lifequest_state") || "null"));
 
-// --- FLOW L: the Landing (redesign R2) ---
-// A first visit lands on the Landing, not in the assessment. It must fit a
-// phone and a laptop in both languages, and its call to begin must open the
-// journey with focus on the new page and the progress star in the header.
+// --- FLOW L: the first page (asterism/welcome.html, places-door.js) ---
+// A first visit opens on it, not in the assessment. It must fit a phone in
+// both languages, and its language button must survive two quick presses.
+// tests/places-e2e.mjs plays it through.
 try {
   const ctxL = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const pL = await ctxL.newPage();
   pL.on("pageerror", err => problems.push(`flowL uncaught: ${err.message}`));
   const pans = () => pL.evaluate(() =>
     document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
-  await pL.goto(BASE, { waitUntil: "networkidle" });
-  await pL.waitForSelector(".landing", { timeout: 10000 });
-  if (await pL.$("#onboarding-form")) problems.push("flowL: a first visit opened the assessment, not the Landing");
-  if (await pL.evaluate(() => document.documentElement.scrollHeight > innerHeight)) problems.push("flowL: the Landing is longer than one screen at 375px");
-  if (await pans()) problems.push("flowL: the Landing scrolls sideways at 375px");
-  // Two quick presses are there and back, even while the Thai dictionary is
-  // still downloading (it loads on first use): they once both landed on Thai.
-  await pL.click("#dial-lang");
-  await pL.click("#dial-lang");
+  await pL.goto(BASE);
+  await pL.waitForURL(/\/asterism\/welcome\.html/);
+  await pL.waitForSelector(".first .go", { timeout: 10000 });
+  if (await pL.evaluate(() => document.documentElement.scrollHeight > innerHeight)) problems.push("flowL: the first page is longer than one screen at 375px");
+  if (await pans()) problems.push("flowL: the first page scrolls sideways at 375px");
+  // Two quick presses are there and back, even while the Thai words are still
+  // downloading (they load on first use): they once both landed on Thai.
+  await pL.click(".lang");
+  await pL.click(".lang");
   await pL.waitForTimeout(1500);
   if (await pL.evaluate(() => document.documentElement.lang) !== "en") problems.push("flowL: two quick presses of the language button did not come back to English");
-  await pL.click("#dial-lang");
-  await pL.waitForSelector("html[lang='th'] .landing", { timeout: 10000 });
-  if (await pans()) problems.push("flowL: the Thai Landing scrolls sideways at 375px");
-  await pL.setViewportSize({ width: 1440, height: 900 });
-  if (await pans()) problems.push("flowL: the Landing scrolls sideways at 1440px");
-  await pL.click(".dial-begin");
-  await pL.waitForSelector("#onboarding-form", { timeout: 10000 });
+  await pL.click(".lang");
+  await pL.waitForSelector("html[lang='th'] .first .go", { timeout: 10000 });
+  if (await pans()) problems.push("flowL: the Thai first page scrolls sideways at 375px");
+  if (!/^[^A-Za-z]+$/.test(await pL.innerText(".first .panel"))) problems.push("flowL: the Thai first page still has English on it");
+  // The journey, at its own address, speaks the language chosen here.
+  await pL.goto(`${BASE}/#/journey`);
+  await pL.waitForSelector("html[lang='th'] #onboarding-form", { timeout: 10000 });
   const opened = await pL.evaluate(() => ({
-    hash: location.hash,
-    focus: document.activeElement?.id,
     pill: !document.getElementById("journey-progress").classList.contains("d-none"),
     count: document.getElementById("progress-count")?.textContent
   }));
-  if (opened.hash !== "#/journey") problems.push(`flowL: the call to begin went to ${opened.hash}`);
-  if (opened.focus !== "main-view") problems.push(`flowL: after beginning, focus is on #${opened.focus}, not the page`);
   if (!opened.pill || opened.count !== "0 / 8") problems.push(`flowL: the progress star is not showing 0 / 8 (${opened.count})`);
+  // The wordmark leads back.
+  await pL.click("#brand-home");
+  await pL.waitForURL(/\/asterism\/welcome\.html/, { timeout: 10000 });
   await ctxL.close();
 } catch (err) {
-  problems.push(`flowL (Landing): ${err.message}`);
+  problems.push(`flowL (the first page): ${err.message}`);
 }
 
 // --- FLOW 0: onboarding is usable without sight, and a resume is honest ---
@@ -612,7 +611,7 @@ try {
   const nameErr = await page.evaluate(() => document.getElementById("pf-name-err")?.textContent || "");
   if (!nameErr || (await readState()).profile.name !== nameBefore) problems.push(`flow2b: a blank name was saved (${nameErr})`);
 
-  // The Landing restores a backup, with no journey first. The backup is
+  // The first page restores a backup, with no journey first. The backup is
   // Profile's own export, restored in a fresh browser.
   await page.goto(`${BASE}/#/profile`);
   await page.waitForSelector("#btn-export-data");
@@ -621,12 +620,13 @@ try {
   const fresh = await browser.newContext();
   const landing = await fresh.newPage();
   landing.on("pageerror", e => problems.push(`flow2b restore: uncaught: ${e.message}`));
-  await landing.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await landing.goto(`${BASE}/`);
+  await landing.waitForSelector("#btn-restore-backup", { timeout: 10000 });
   const [chooser] = await Promise.all([landing.waitForEvent("filechooser"), landing.click("#btn-restore-backup")]);
   await chooser.setFiles(backupPath);
   await landing.waitForSelector(ONBOARDED, { state: "attached", timeout: 10000 });
   const restored = await landing.evaluate(() => JSON.parse(localStorage.getItem("lifequest_state")).profile.name);
-  if (restored !== nameBefore) problems.push(`flow2b: the Landing restored "${restored}", not "${nameBefore}"`);
+  if (restored !== nameBefore) problems.push(`flow2b: the first page restored "${restored}", not "${nameBefore}"`);
   await fresh.close();
 } catch (err) {
   problems.push(`flow2b (refused answers): ${err.message}`);
@@ -976,4 +976,4 @@ if (problems.length) {
   console.error("E2E FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log("e2e passed: the Landing, onboarding, the weekly review, TH persistence, the share card, the phone layout, the connected pre-fill, and the site menu all work");
+console.log("e2e passed: the first page, onboarding, the weekly review, TH persistence, the share card, the phone layout, the connected pre-fill, and the site menu all work");

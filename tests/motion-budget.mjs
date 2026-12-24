@@ -32,7 +32,7 @@ const context = await browser.newContext({ viewport: { width: 375, height: 812 }
 const page = await context.newPage();
 page.on("pageerror", err => problems.push(`uncaught: ${err.message}`));
 
-await page.goto(`${BASE}/`, { waitUntil: "load" });
+await page.goto(`${BASE}/#/journey`, { waitUntil: "load" });
 const cdp = await context.newCDPSession(page);
 await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU_THROTTLE });
 

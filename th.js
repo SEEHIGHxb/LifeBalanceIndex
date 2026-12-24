@@ -755,7 +755,6 @@ export const TH = {
   "That's your own code. Paste the code a friend sent you.": "นี่คือรหัสของคุณเอง กรุณาวางรหัสที่เพื่อนส่งมาให้",
   "{name} is already on your list with these scores.": "{name} อยู่ในรายชื่อของคุณแล้วด้วยคะแนนชุดนี้",
   // v111, approved by the owner.
-  "Restore from a backup": "กู้คืนจากไฟล์สำรอง",
   "Paste a friend's code first.": "กรุณาวางรหัสของเพื่อนก่อน",
   "Enter a name.": "กรุณาใส่ชื่อ",
   // v112, approved by the owner 2026-09-29.
@@ -1442,13 +1441,8 @@ export const TH = {
   // prototype's (docs/prototype/redesign/content.js), Thai included.
   "Play with the star": "เล่นกับดาว",
   "Why": "ทำไม",
-  "Begin the journey": "เริ่มการเดินทาง",
   // The places' welcome's own words (asterism/words/th.js), the same on a phone.
-  "Your life.": "ชีวิตของคุณ",
-  "A wider view.": "ในมุมที่กว้างขึ้น",
-  "Explore eight parts of your life. No account needed.": "สำรวจชีวิตแปดด้าน ไม่ต้องมีบัญชี",
   // Not in the prototype: the same call when a draft of the journey is saved.
-  "Continue the journey": "เดินทางต่อ",
   // The menu before the journey is finished (views/menu.js).
   "Start": "เริ่มต้น",
   // Home (views/dashboard.js, redesign R3). The prototype's Thai where it had

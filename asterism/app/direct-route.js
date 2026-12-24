@@ -16,8 +16,19 @@ function routeFrom(page) {
   return place?.area && !page ? `aspect/${place.chat}` : "dashboard";
 }
 
+// The page's own language goes along: a visitor who came by a ?lang= link has
+// stored none, and the app's pages read only the stored one.
+function keepLang() {
+  try {
+    localStorage.setItem("lifequest_lang", document.documentElement.lang);
+  } catch {
+    // Storage is blocked: the app's pages open in English.
+  }
+}
+
 // t is the mock-up's: its card had words. page: set for the ending's results.
 export async function openDirectRoute(_t, page = null) {
+  keepLang();
   await settleAnswers();
   location.href = new URL(`#/${routeFrom(page)}`, APP).href;
 }

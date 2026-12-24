@@ -1,5 +1,5 @@
 // The moments in a real browser, with motion and with reduced motion: the
-// redesign's Landing and journey (R2) and Home (R3). Run in CI by .github/workflows/ci.yml, not by `node --test`
+// first page, the redesign's journey (R2) and Home (R3). Run in CI by .github/workflows/ci.yml, not by `node --test`
 // (it needs a live server and a real browser, which is why it is .mjs).
 //
 // Time is driven by hand: an init script installs globalThis.__lbiClock, the
@@ -7,8 +7,8 @@
 // blocks inline scripts, so this is the only way in). Every pose below is
 // therefore read at an exact frame.
 //
-//   0. The illustrated welcome: region selection, Eight Threads, pause and
-//      reduced motion, followed by navigation to the original journey.
+//   0. The first page (asterism/welcome.html): it moves, the pause button
+//      stops it for good, and it stands still under reduced motion.
 //   1. The same for every answer: choosing the lowest or the highest point on
 //      the first item writes no style on any item, and the next item's
 //      answers rise the same way.
@@ -171,33 +171,38 @@ const endingState = (page) => page.evaluate(() => {
 
 const browser = await chromium.launch();
 
-// --- 0. the illustrated welcome and its motion controls -------------------------------
+// --- 0. the first page and its motion controls ----------------------------------------
 try {
+  // Where every blade, star and cloud of the hill stands, and which of Lumi's poses shows.
+  const pose = (page) => page.evaluate(() => [...document.querySelectorAll(".hill .blade, .hill .low-star, .hill .bank, .hill .lumi, .hill .seed")]
+    .map((el) => el.style.transform).join() + document.querySelector(".lumi .now")?.src);
+  const moves = async (page) => {
+    const before = await pose(page);
+    await page.waitForTimeout(400);
+    return (await pose(page)) !== before;
+  };
   for (const reduced of [false, true]) {
-    const context = await browser.newContext({
-      // Narrower than a computer's window, which gets the places' welcome (places-door.js).
-      viewport: { width: 960, height: 900 },
-      reducedMotion: reduced ? "reduce" : "no-preference"
-    });
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: reduced ? "reduce" : "no-preference" });
     const page = await context.newPage();
-    page.on("pageerror", err => problems.push(`welcome uncaught: ${err.message}`));
-    await page.goto(BASE, { waitUntil: "networkidle" });
-    await page.waitForSelector(".dial-welcome", { timeout: 10000 });
-    const waving = () => page.evaluate(() => document.querySelector(".dial-lumi").getAnimations().length);
-    if (reduced ? await waving() : !(await waving())) {
-      problems.push(`welcome: Lumi ${reduced ? "waved under reduced motion" : "did not wave"}`);
-    }
-    await page.waitForTimeout(reduced ? 100 : 2800);
-    if (await waving()) problems.push("welcome: Lumi's wave did not end");
-    await page.click(".dial-begin");
-    await page.waitForSelector("#onboarding-form");
-    if (!(await page.locator("#site-header").isVisible()) || await page.locator(".dial-welcome").count()) {
-      problems.push("welcome: the original journey chrome did not return");
+    page.on("pageerror", err => problems.push(`first page uncaught: ${err.message}`));
+    await page.goto(BASE);
+    await page.waitForSelector(".first .lumi .now", { timeout: 10000 });
+    await page.waitForTimeout(600);
+    if ((await moves(page)) === reduced) problems.push(`first page: the hill ${reduced ? "moved under reduced motion" : "did not move"}`);
+    if (reduced) {
+      if (await page.locator("#motion").count()) problems.push("first page: a pause button with nothing to pause");
+      if (!(await page.getAttribute(".lumi .now", "src")).endsWith("lumi-4.webp")) problems.push("first page: under reduced motion Lumi is not holding out a hand");
+    } else {
+      await page.tap("#motion");
+      if (await moves(page)) problems.push("first page: the pause button did not stop the hill");
+      await page.reload();
+      await page.waitForSelector(".first .lumi .now");
+      if (await moves(page)) problems.push("first page: the pause was forgotten on the next visit");
     }
     await context.close();
   }
 } catch (err) {
-  problems.push(`welcome: ${err.message}`);
+  problems.push(`first page: ${err.message}`);
 }
 
 // --- 1. the same for every answer -------------------------------------------------------
@@ -617,4 +622,4 @@ if (problems.length) {
   console.error("MOMENTS E2E FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log("moments e2e passed: Lumi waves once on the welcome and not under reduced motion, the journey opens, every answer moves the same way, The Market wipes and bursts and lands, The Highlands types its name, The Still Water wipes and bursts too, Home's star warps into its own page and flies back (the care notice too), a region page bursts nothing and opens the next at its top, Goals' stickers stick on, the review wipes between regions and bursts at its end, Side by Side slides the picked star, Lumi stays off, and reduced motion moves nothing");
+console.log("moments e2e passed: the first page moves until it is paused and stands still under reduced motion, the journey opens, every answer moves the same way, The Market wipes and bursts and lands, The Highlands types its name, The Still Water wipes and bursts too, Home's star warps into its own page and flies back (the care notice too), a region page bursts nothing and opens the next at its top, Goals' stickers stick on, the review wipes between regions and bursts at its end, Side by Side slides the picked star, Lumi stays off, and reduced motion moves nothing");

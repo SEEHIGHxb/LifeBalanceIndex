@@ -1,17 +1,18 @@
 // The painted places joined to the app, walked in a browser. Run in CI by
 // .github/workflows/ci.yml, not by `node --test` (it needs a server).
 //
-//   A. a computer's first visit   -> the places' welcome, the Star Dial; what
+//   A. a computer's first visit   -> the first page, the Star Dial; what
 //                                    Lumi is told is in the journey's form, and
 //                                    what the form is told is in Lumi's chat
 //   B. the ninth chat finished    -> the app has its Overview, the place leads
 //                                    to its own area, the chat opens on its recap
-//   C. Erase                      -> the welcome again, no answer left behind
+//   C. Erase                      -> the first page again, no answer left behind
 //   D. offline                    -> a place seen before opens, one that was
 //                                    not says so, and the app itself opens
-//   E. a phone                    -> keeps the app's own Landing
+//   E. a phone                    -> plays upright on the first page, from
+//                                    Lumi's first question to the Overview
 //
-// A runs in English with motion, B in Thai with reduced motion.
+// A runs in English with motion, B in Thai with reduced motion, E in Thai.
 // Usage: node tests/places-e2e.mjs <base-url>
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -53,10 +54,15 @@ async function arrive(page, id) {
   await page.evaluate(() => window.region.ready);
 }
 
-// The keeper is the first stop for Tab. Enter hurries a line along.
+// The keeper is the first stop for Tab.
 async function talkUntil(page, selector) {
   await page.focus('[data-place="keeper"]');
   await page.keyboard.press("Enter");
+  return hurryTo(page, selector);
+}
+
+// Enter hurries a line along.
+async function hurryTo(page, selector) {
   const shown = page.locator(`.lumi-chat:not([hidden]) ${selector}`);
   for (let i = 0; i < 40 && !(await shown.isVisible()); i++) {
     await page.keyboard.press("Enter");
@@ -110,10 +116,12 @@ try {
   const page = await context.newPage();
   await page.goto(`${BASE}/`);
   await page.waitForURL(/\/asterism\/welcome\.html/);
-  await until(page, "the welcome", () => Boolean(window.welcome));
-  await page.click("#begin");
+  await until(page, "the first page", () => Boolean(window.welcome));
+  await page.click(".strip.open .go");
   await arrive(page, "star-dial");
-  const entry = await talkUntil(page, ".lumi-input");
+  // Lumi is already asking: nothing to find first.
+  await page.waitForSelector(".lumi-chat:not([hidden])");
+  const entry = await hurryTo(page, ".lumi-input");
   // The age by its line first, then by the box.
   const line = page.locator(".lumi-chat:not([hidden]) .nl-range");
   const at = await line.boundingBox();
@@ -274,13 +282,58 @@ try {
 }
 
 // --- E. a phone -------------------------------------------------------------------
+// The whole way upright: Lumi's five questions, the last place, the ending, the
+// Overview. (Seven places are answered beforehand; the mock-ups' phone-run.mjs
+// plays all eight.)
 try {
-  const context = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const context = await browser.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
+  await context.addInitScript(() => localStorage.setItem("lifequest_lang", localStorage.getItem("lifequest_lang") ?? "th"));
   watch(context, "E");
   const page = await context.newPage();
   await page.goto(`${BASE}/`);
-  await page.waitForSelector(".landing");
-  if (page.url().includes("/asterism/")) problems.push("E: a phone was sent to the places");
+  await page.waitForURL(/\/asterism\/welcome\.html/);
+  await page.waitForSelector(".first .go");
+  await answerAllBut(page, "finance");
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem("asterism-progress"));
+    delete data.chats.opening;
+    localStorage.setItem("asterism-progress", JSON.stringify(data));
+  });
+  await page.reload();
+  await page.tap(".first .go");
+  // The screen's own question answered: the first choice, or a number that fits.
+  const answerOne = async () => {
+    const asked = await page.innerText(".q");
+    if (await page.locator(".answer").count()) await page.tap(".answer");
+    else {
+      await page.fill('.count input:not([type="range"])', "30");
+      await page.tap(".ask .go");
+    }
+    await until(page, "the next question", (q) => document.querySelector(".q")?.innerText !== q, asked, 3000);
+  };
+  for (let i = 0; i < 5; i++) await answerOne();
+  await page.waitForSelector(".all");
+  // The two small ways out, under the list.
+  if (!(await page.locator("#btn-restore-backup").count()) || !(await page.getAttribute(".small-links a", "href")).endsWith("/privacy.html")) problems.push("E: the list lost its backup or privacy link");
+  if (await stored(page, "lifequest_state")) problems.push("E: the app was handed the answers with a place still open");
+  await page.tap('.all [data-start="finance"], .all [data-start="market"]');
+  while (await page.locator(".q").count()) await answerOne();
+  await page.waitForSelector(".lights");
+  if ((await page.locator(".low-star.lit").count()) !== 8) problems.push("E: not all eight stars are lit");
+  await until(page, "the answers to reach the app", () => JSON.parse(localStorage.getItem("lifequest_state"))?.onboarded === true);
+  // Handed over: a place's page no longer offers to change them here.
+  await page.tap('.lights [data-mine="market"]');
+  await page.waitForSelector(".mine .hook");
+  if (await page.locator("[data-again]").count()) problems.push("E: answers the app holds can still be changed in the place");
+  await page.goBack();
+  await page.locator(".lights [data-results]").tap();
+  await page.waitForURL(/#\/dashboard$/);
+  await page.waitForSelector('#brand-home[href="#/welcome"]', { state: "attached" });
+  // The wordmark leads back to the hill, all lit, with one way on.
+  await page.goto(`${BASE}/#/welcome`);
+  await page.waitForURL(/\/asterism\/welcome\.html/);
+  await page.waitForSelector(".first [data-results]");
+  if (await page.locator("#btn-restore-backup").count()) problems.push("E: a reader with answers is offered a backup over them");
   await context.close();
 } catch (err) {
   problems.push(`E (phone): ${err.message}`);
@@ -292,4 +345,4 @@ if (problems.length) {
   for (const p of problems) console.error(`  ${p}`);
   process.exit(1);
 }
-console.log("places e2e passed: the welcome, one set of answers, the hand-over, Erase, offline, and the phone's Landing");
+console.log("places e2e passed: the first page, one set of answers, the hand-over, Erase, offline, and a phone played through");

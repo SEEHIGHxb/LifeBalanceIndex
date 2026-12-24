@@ -296,9 +296,9 @@ test("erasing, a restored backup and Start over leave nothing of the chats", () 
 
 // --- the door ----------------------------------------------------------------
 
-test("a computer's Landing is the places' welcome, a phone keeps its own", () => {
-  let wide = true, went = null;
-  const page = { location: { hash: "", replace: (to) => { went = to; } }, matchMedia: () => ({ matches: wide }), window: { isSecureContext: false }, localStorage: globalThis.localStorage };
+test("the first page is one page for everyone, and nobody meets it by surprise", () => {
+  let went = null;
+  const page = { location: { hash: "", replace: (to) => { went = to; } }, window: { isSecureContext: false }, localStorage: globalThis.localStorage };
   new Function(...Object.keys(page), read("places-door.js"))(...Object.values(page));
   const door = page.window.placesDoor;
   const ask = (hash, onboarded) => {
@@ -310,8 +310,38 @@ test("a computer's Landing is the places' welcome, a phone keeps its own", () =>
   assert.equal(ask("#/journey", false), false);
   assert.equal(ask("#/welcome", true), "./asterism/welcome.html");
   for (const hash of ["", "#/dashboard", "#/aspect/finance"]) assert.equal(ask(hash, true), false, `finished: ${hash}`);
-  wide = false;
-  assert.equal(ask("", false), false);
+});
+
+// --- the first page ----------------------------------------------------------
+
+const { HILL, TALL } = await import("../asterism/upright/places.js");
+
+test("the first page has the app's eight areas, in the places' own order", () => {
+  assert.deepEqual([HILL, ...TALL].map((p) => p.chat), PLACES.map((p) => p.chat));
+  for (const p of TALL) {
+    const place = PLACES.find((x) => x.id === p.id);
+    assert.deepEqual([p.name, p.area, p.keeper], [place.name, place.area, place.keeper]);
+  }
+});
+
+test("the first page is light: a phone asks for no more than 2 MB before it stands", () => {
+  const size = (dir, wanted = () => true) => readdirSync(new URL(`${dir}/`, ROOT)).filter(wanted).reduce((n, f) => n + statSync(new URL(`${dir}/${f}`, ROOT)).size, 0);
+  const kit = "asterism/upright/kit";
+  // The hill, and the next place, which shows at its foot. The computer's strips and the list's tiles are not asked for there.
+  const upright = (f) => !/^(wide|small)\./.test(f);
+  assert.ok(size(`${kit}/hill`) + size(`${kit}/market`, upright) < 2e6);
+  for (const { kit: name } of TALL) assert.ok(size(`${kit}/${name}`, upright) < 1.1e6, `${name} is heavy for a phone`);
+  // Side by side on a computer: the eight strips.
+  assert.ok(TALL.reduce((n, p) => n + statSync(new URL(`${kit}/${p.kit}/wide.webp`, ROOT)).size, 0) < 2e6);
+  assert.match(read("asterism/upright/pieces.js"), /await inSight\(el\)/, "a place's pieces wait until it is in sight");
+});
+
+test("the first page keeps the backup and the privacy page within reach, in both languages", async () => {
+  const { TH } = await import("../asterism/words/th.js");
+  const own = read("asterism/app/upright.js");
+  assert.match(own, /id="btn-restore-backup"/);
+  assert.match(own, /privacy\.html/);
+  for (const [, key] of own.matchAll(/(?:\bt|\bsay)\("([^"]+)"/g)) assert.ok(TH[key], `no Thai for "${key}"`);
 });
 
 // --- the files ---------------------------------------------------------------

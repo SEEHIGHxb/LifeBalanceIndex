@@ -23,13 +23,13 @@ const IS_DEV = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostna
 
 const CACHE_NAME = "lifequest-v195";
 
-// The painted places (asterism/) are 84 MB of pictures, so they are not in the
+// The painted places (asterism/) are 94 MB of pictures, so they are not in the
 // shell: each one is kept as it is first visited. Their pictures and fonts go
 // in a cache of their own, named after their contents (tests/places.test.mjs
 // checks the name, and says the new one when a picture changes), so a release
 // that leaves them alone does not make a reader fetch them again. Their code
 // is kept with the release, as it imports the app's own modules.
-const ART_CACHE = "asterism-art-244b9a8b852e";
+const ART_CACHE = "asterism-art-8e9b7da34aeb";
 const ART_PATH = /\/asterism\/.+\.(webp|png|woff2)$/;
 
 const APP_SHELL = [
@@ -46,11 +46,7 @@ const APP_SHELL = [
   "./css/shape.css",
   "./css/star-page.css",
   "./css/phone.css",
-  "./css/welcome.css",
   "./asterism/shared/number-line.css",
-  "./assets/welcome/star-dial-tall.webp",
-  "./assets/welcome/star-dial-wide.webp",
-  "./assets/welcome/lumi-wave.webp",
   "./app.js",
   "./version.js",
   "./state.js",
@@ -82,7 +78,6 @@ const APP_SHELL = [
   "./views/onboarding.js",
   "./views/journey.js",
   "./views/journey-progress.js",
-  "./views/landing.js",
   "./views/number-lines.js",
   "./asterism/shared/number-line.js",
   "./views/stage-page.js",

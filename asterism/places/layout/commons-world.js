@@ -74,11 +74,11 @@ export const WORLD = {
     { piece: "plate-bougain-m", z: 996 },
     { piece: "plate-bougain-r", z: 997 }
   ],
-  // The wind (world-wind.js; quality round 1): the great tree's blossom, the bougainvillea and hibiscus, the
-  // flowers on the table and its cloth's hem.
+  // The great tree and the bougainvillea in front are hung together from their own handfuls of blossom
+  // (tools/crown-rig.py), each moved by its own weight.
+  rigs: [{ piece: "plate-tree", rig: "rig-commons" }, ...["l", "m", "r"].map((side) => ({ piece: `plate-bougain-${side}`, rig: `rig-bougain-${side}` }))],
+  // The wind (world-wind.js; quality round 1): the hibiscus, the flowers on the table and its cloth's hem.
   wind: [
-    { piece: "plate-tree", where: [-12, -12, 1142, 255], test: "bloom", minV: 0.62, shape: "sway", anchor: 270, px: 2, pace: 0.45 },
-    ...["l", "m", "r"].map((side) => ({ piece: `plate-bougain-${side}`, test: "bloom", shape: "sway", px: 2.2, pace: 0.55 })),
     { piece: "plate-back-hedge", test: "bloom", shape: "sway", anchor: 346, px: 1.6, pace: 0.55 },   // from the cap up
     ...["plate-bush-l", "plate-bush-r", "plate-hibiscus", "plate-bush-small"].map((piece) => ({ piece, test: "bloom", shape: "sway", px: 1.6, pace: 0.55 })),
     { piece: "plate-table", where: [598, 338, 696, 404], anchor: 400, test: "bloom", shape: "sway", px: 1.2, pace: 0.6 },

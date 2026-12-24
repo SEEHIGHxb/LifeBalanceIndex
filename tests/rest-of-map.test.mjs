@@ -132,28 +132,13 @@ test("the years filed are listed newest first", () => {
 
 // --- the text pages -------------------------------------------------------------
 
-// The owner, 2026-09-26: the call to begin belongs on the first screen; since
-// 2026-12-23 the welcome is that one screen.
-test("the welcome's one door begins the journey, or goes on with it", async () => {
-  const { landingMarkup } = await import("../views/landing.js");
-  assert.match(landingMarkup(), /<a class="dial-begin" href="#\/journey">Begin the journey<\/a>/);
-  assert.match(landingMarkup({ resume: true }), /<a class="dial-begin" href="#\/journey">Continue the journey<\/a>/);
-});
-
-test("before the journey the menu's Start opens the assessment and About the Landing", async () => {
+test("before the journey the menu's Start opens the assessment and About the first page", async () => {
   const { renderMenu } = await import("../views/menu.js");
   renderMenu({ onboarded: false });
   const menu = dom.html["site-menu"] || "";
   const tops = [...menu.matchAll(/<a class="menu-top" href="([^"]*)"><span class="sr-only">([^<]*)</g)].map(m => [m[1], m[2]]);
   assert.deepEqual(tops, [["#/journey", "Start"], ["#/", "About"]]);
   assert.match(menu, /href="\.\/privacy\.html"/);
-});
-
-test("the Landing offers to restore a backup before the journey", async () => {
-  const { landingMarkup } = await import("../views/landing.js");
-  const out = landingMarkup();
-  assert.match(out, /<button type="button" id="btn-restore-backup"[^>]*>Restore from a backup<\/button>/);
-  assert.match(out, /<input type="file" id="restore-file-input" accept="application\/json,\.json" class="d-none"/);
 });
 
 test("Profile is a text page that keeps every field and control", () => {

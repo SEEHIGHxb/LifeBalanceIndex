@@ -1,4 +1,4 @@
-/* css/stage-page.css - the redesign's long pages: the Landing (R2), Home
+/* css/stage-page.css - the redesign's long pages: Home
    (R3), the aspect pages and Goals (R4), built from views/stage-page.js. Ported from
    the approved prototype (docs/prototype/redesign/proto.css).
 
@@ -153,7 +153,7 @@ html[data-reduce-motion] .sky-fx { display: none; }
   aspect-ratio: 1;
 }
 .hero .mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-/* The Landing's asterism (v187, views/asterism-mark.js): the stars pop in one
+/* The asterism (v187, views/asterism-mark.js): the stars pop in one
    by one, then the gold thread draws itself star to star. It plays once per
    drawing; reduced motion shows the finished picture. */
 .asterism-thread {
@@ -209,10 +209,7 @@ html[data-reduce-motion] .asterism-star,
 }
 .hero .word { top: calc(740 * var(--px)); font-size: calc(170 * var(--px)); }
 .hero .inc { top: calc(910 * var(--px)); font-size: calc(124 * var(--px)); }
-/* On the Landing the second line is only a descriptor: small, spaced and
-   quiet under ASTERISM, so the name is what the eye lands on (v134). */
-.landing .hero .inc { top: calc(925 * var(--px)); font-size: calc(58 * var(--px)); letter-spacing: 0.14em; color: #736e66; }
-/* The Landing's call to begin, under the lockup on the first screen. Above
+/* A page's call to act, under the lockup on the first screen. Above
    the star's tap target, which covers only the star. */
 .hero-cta {
   position: absolute;
@@ -810,14 +807,12 @@ a.newsrow:hover .newsrow-title { text-decoration: underline; text-underline-offs
   .statement .label { margin-top: 0; }
   .statement p { font-size: max(15px, calc(34 * var(--px))); }
   .hero { height: calc(1000 * var(--px)); }
-  .landing .hero { height: calc(1080 * var(--px)); }
   .hero-cta { top: calc(860 * var(--px)); }
   .hero .mark,
   .hero .mark-hit { left: calc(270 * var(--px)); top: calc(230 * var(--px)); width: calc(280 * var(--px)); }
   .hero .part-mark { transform-origin: calc(410 * var(--px)) calc(370 * var(--px)); }
   .hero .word { top: calc(580 * var(--px)); font-size: calc(118 * var(--px)); }
   .hero .inc { top: calc(716 * var(--px)); font-size: calc(84 * var(--px)); }
-  .landing .hero .inc { top: calc(716 * var(--px)); font-size: calc(46 * var(--px)); }
   .page-top { padding: calc(80 * var(--px)) 0; }
   .page-top-grid { grid-template-columns: calc(170 * var(--px)) minmax(0, 1fr); gap: calc(30 * var(--px)) calc(40 * var(--px)); }
   .page-top-word { font-size: max(30px, calc(84 * var(--px))); margin: 0; }

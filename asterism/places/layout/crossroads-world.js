@@ -111,17 +111,17 @@ export const WORLD = {
   ],
   // The wind (world-wind.js; quality round 1): the jacarandas, the stall's awning and hanging rug, the shrub
   // in front and the pots along the wall.
+  // The big jacaranda (over the west wing, and on into the back) and the near shrub are hung together from their own
+  // handfuls of blossom (tools/crown-rig.py), so the wind does not bend them.
+  rigs: [{ piece: "plate-wing", rig: "rig-jacaranda-l" }, { piece: "plate-back", rig: "rig-jacaranda-r" }, { piece: "plate-shrub", rig: "rig-shrub" }],
   wind: [
-    { piece: "plate-wing", where: [-12, -12, 562, 245], test: "bloom", minV: 0.4, shape: "sway", anchor: 260, px: 2.2, pace: 0.4 },
-    { piece: "plate-back", where: [559, -12, 1230, 255], test: "bloom", minV: 0.4, shape: "sway", anchor: 265, px: 2, pace: 0.4 },
     { piece: "plate-back", where: [880, 255, 1012, 385], test: "bloom", minV: 0.4, shape: "sway", px: 1.4, pace: 0.45 },
     { piece: "plate-wing", where: [0, 292, 330, 385], test: "light", shape: "hang", px: 1.6, pace: 0.7 },
     { piece: "plate-wing", where: [130, 404, 174, 516], test: "any", shape: "hang", px: 1.1, pace: 0.6 },
     { piece: "plate-wing", where: [418, 376, 476, 450], test: "bloom", shape: "sway", px: 1.2, pace: 0.6 },
     { piece: "plate-back", where: [795, 375, 1115, 445], test: "bloom", shape: "sway", px: 1.2, pace: 0.6 },
     { piece: "plate-back", where: [1258, 360, 1364, 460], test: "bloom", shape: "sway", px: 1.2, pace: 0.6 },
-    { piece: "far-tree", test: "bloom", minV: 0.35, shape: "sway", px: 1.4, pace: 0.35 },
-    { piece: "plate-shrub", test: "bloom", shape: "sway", px: 2.4, pace: 0.55 }
+    { piece: "far-tree", test: "bloom", minV: 0.35, shape: "sway", px: 1.4, pace: 0.35 }
   ],
   // The small moving details (world-motes.js, brief 48's Sheet D): the lanterns' glow, blossoms falling from
   // the big jacaranda, and rings spreading on the well's and the trough's water.

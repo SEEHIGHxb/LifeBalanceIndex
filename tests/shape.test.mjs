@@ -13,7 +13,6 @@ globalThis.localStorage = {
   removeItem: k => store.delete(k)
 };
 const { shapeFigure, shapeSwitchMarkup, readShapeView, saveShapeView, shapeDial, viewAtTurn, turnFor, settleTurn } = await import("../views/shape.js");
-const { landingMarkup } = await import("../views/landing.js");
 
 const SCORES = [55, 62, 71, 48, 70, 44, 58, 51];
 const close = (a, b) => Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9;
@@ -156,14 +155,4 @@ test("the share card draws every view inside the card, under the ASTERISM wordma
 test("an unknown shape on the card falls back to the star", () => {
   assert.equal(storyCardData({ shape: "pie" }).shape, "star");
   assert.equal(storyCardData({ shape: "asterism" }).shape, "asterism");
-});
-
-test("the Landing for a returning reader leads to their Home and offers no restore", () => {
-  const first = landingMarkup();
-  assert.match(first, /href="#\/journey"/);
-  assert.match(first, /btn-restore-backup/);
-  const back = landingMarkup({ returning: true });
-  assert.doesNotMatch(back, /href="#\/journey"/);
-  assert.equal((back.match(/href="#\/dashboard"/g) || []).length, 1);
-  assert.doesNotMatch(back, /btn-restore-backup/);
 });

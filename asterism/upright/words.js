@@ -1,0 +1,25 @@
+// The upright version's own words, English to Thai; the rest are the places' and the app's (words/th.js).
+// | in a pair or a Thai line: where Thai may break.
+// The Thai of the places and the app, asked for only by a page in Thai.
+let TH = {};
+export const loadWords = async (lang) => { if (lang === "th") ({ TH } = await import("../words/th.js")); };
+
+const WORDS = {
+  "Start here": "เริ่มที่นี่", "Carry on": "ทำต่อ", "Swipe up for more": "ปัดขึ้น ดูที่อื่น", "No account needed": "ไม่ต้องมีบัญชี",
+  "See all eight": "ดูทั้งแปดที่", "Next": "ถัดไป", "Back": "ย้อนกลับ", "Next: {name}": "ไปต่อที่ {name}",
+  "Where first?": "ไปที่ไหนก่อนดี", "Eight places": "แปดสถานที่", "Your eight stars": "ดาวทั้งแปดดวงของคุณ", "See your eight stars": "ดูดาวทั้งแปดดวง",
+  "Pause motion": "หยุดภาพเคลื่อนไหว", "Play motion": "เล่นภาพเคลื่อนไหว", "Last: five about you": "อีกห้าข้อ เกี่ยวกับตัวคุณ",
+  "Eight parts of your life": "แปดด้านของชีวิตคุณ", "{n} of 8 stars": "ดาว {n} จาก 8 ดวง", "{name} is lit": "ดาวแห่ง{name}|สว่างแล้ว",
+  "Change my answers": "แก้คำตอบ"
+};
+export const ENDING = { hook: ["Look up. That's you, all of it.", "ลองมองขึ้นไปสิ|นั่นคือตัวคุณ|ทั้งหมดเลย"],
+  line: ["Come back whenever you change.", "กลับมาได้เสมอ|เมื่อคุณเปลี่ยนไป"] };
+
+// lang(): the page's language now. who: the keeper who says it (some lines are kept under their name).
+export const translator = (lang) => (s, vars = {}, who = "") => (lang() === "th" ? WORDS[s] ?? TH[`${who}|${s}`] ?? TH[s] ?? s : s).replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+export const phrases = (s) => s.split("|").map((part) => `<span class="phrase">${part}</span>`).join(" ");
+// A sentence. Thai: a short phrase stays in one piece (a browser may split a word) and a number stays with its words; a
+// long phrase breaks as the browser does, but never inside ตัวคุณ.
+const SHORT = 24;
+export const sentence = (s, lang) => (lang !== "th" ? s : s.replace(/ (?=[\dๆ])|(?<=\d) /g, "\u00a0").replaceAll("ตัวคุณ", "ตัว\u2060คุณ").split(" ")
+  .map((part) => (part.length <= SHORT ? `<span class="phrase">${part}</span>` : part)).join(" "));

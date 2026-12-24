@@ -72,10 +72,11 @@ export const WORLD = {
     { ground: "tiles", piece: "shavings-1", foot: [1255, 598], width: 80, z: FLAT_DETAIL },
     { ground: "tiles", piece: "coal", foot: [395, 598], width: 70, z: FLAT_DETAIL }
   ],
-  // The wind (world-wind.js; quality round 1): the maple's leaves and the marigolds in their pots.
+  // The maple's leaves are hung over its boughs in their own handfuls (tools/crown-rig.py).
+  rigs: [{ piece: "plate-back", rig: "rig-maple" }],
+  // The wind (world-wind.js; quality round 1): the crane's bundle and the marigolds in their pots.
   wind: [
     { piece: "plate-back", where: [478, 100, 592, 246], top: 108, reach: 124, test: "any", shape: "hang", load: true, px: 4, pace: 0.35 },   // the crane's bundle
-    { piece: "plate-back", where: [1100, -12, 1684, 330], test: "autumn", shape: "sway", anchor: 340, px: 2.4, pace: 0.45 },
     { piece: "plate-left", where: [-12, 555, 60, 605], test: "bloom", shape: "sway", px: 1.3, pace: 0.6 },
     { piece: "plate-left", where: [40, 665, 155, 745], test: "bloom", shape: "sway", px: 1.4, pace: 0.6 },
     { piece: "plate-left", where: [245, 790, 350, 865], test: "bloom", shape: "sway", px: 1.4, pace: 0.6 },

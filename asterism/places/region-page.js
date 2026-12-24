@@ -14,6 +14,7 @@ import { createSignCard } from "./sign-card.js";
 import { createMap, arriveFromMap, progressOf } from "../shared/map.js";
 import { PLACES } from "../shared/places.js";
 import { createNightSky, starStrings } from "../shared/stars/sky-star.js";
+import { createOnward, ONWARD_WORDS } from "../shared/onward.js";
 import { createStarGlass, GLASS_WORDS } from "../shared/stars/star-glass.js";
 import { createDial } from "./star-dial.js";
 import { characterForChat } from "../shared/stars/characters.js";
@@ -397,10 +398,16 @@ const chat = createLumiChat({ focusLayout: true, t,
     walker?.talked();
     glassChanged();
     focusQuietly("keeper");
+    setTimeout(offerOnward);   // not when "See your star" or the map has opened instead
   } });
 // Where Lumi keeps the place, her ending wears that place's outfit (her kind face).
 const sky = createNightSky({ t, reduced, here: placeId, backLabel: t("Back to {place}", { place: placeIn }),
-  endingFace: REGION.keeper === "Lumi" ? portraitsOf(REGION).kind : undefined, onChange: () => glassChanged() });
+  endingFace: REGION.keeper === "Lumi" ? portraitsOf(REGION).kind : undefined, onChange: () => glassChanged(), onClose: () => offerOnward() });
+// The way onward, once this place's questions are done (shared/onward.js).
+const onward = createOnward({ t, lang, here: placeId, face: new URL(`../assets/${portraitsOf(REGION).kind}`, import.meta.url).href, reduced, openMap: () => map.open(), onStay: () => focusQuietly("keeper") });
+function offerOnward() {
+  if (!chat.isOpen() && !sky.isOpen() && !map.isOpen()) onward.offer();
+}
 // The Star Dial has no star glass: its dial opens the sky, and its sockets light as regions finish.
 const glass = REGION.dial
   ? createDial({ frame: REGION.frame, ...REGION.dial, pieces: REGION.dial.pieces && new URL(REGION.dial.pieces, import.meta.url) })
@@ -660,10 +667,19 @@ const ready = Promise.all([loadStandin(), loadPlate(), loadLife(), loadCovers()]
   walker = startWalking();
   layout();
   requestAnimationFrame(frame);
-  window.regionStarted = true;   // errors from here on are not load errors (region.html's card)
+  window.regionStarted = true;   // errors from here on are not load errors (place.html's card)
   return loadLiving(plate);
 });
 ready.then(arrived, arrived);
+// Come straight for the questions (?talk=1: the first page's "Start here", and "Next: ..."): the keeper asks as soon as
+// the place stands. Once only: the address forgets it, so a reload shows the place.
+ready.then(() => {
+  const url = new URL(location.href);
+  if (!url.searchParams.has("talk")) return;
+  url.searchParams.delete("talk");
+  history.replaceState(null, "", url);
+  window.region.go("keeper");
+}, () => {});
 ready.catch((error) => window.showLoadError?.(error));
 
 // Test hooks for the smoke test (tools/smoke.cjs regions).
@@ -687,6 +703,7 @@ window.region = {
     spot.act(spot);
     return true;
   },
+  onward: { offer: () => onward.offer(), close: () => onward.close(), isOpen: () => onward.isOpen() },
   dialog: () => chat.isOpen() || sky.isOpen() || Boolean(document.querySelector(".route-card:not([hidden])")),
   keeperWaves: () => waves,
   // The keeper's activity: start it now (false if it may not: talking, waving, paused, reduced motion);
@@ -725,6 +742,6 @@ window.region = {
     ["Enter a number.", "Enter a value between {min} and {max}.", "Next", "Not answered"].forEach((s) => t(s));
     [REGION.label, REGION.place, REGION.story, REGION.keeper].forEach((s) => t(s));
     (REGION.reactions ?? []).forEach((r) => [r.label, r.said].forEach((s) => t(s)));
-    [...STANDIN_WORDS, ...MOTION_WORDS, ...starStrings(), ...GLASS_WORDS].forEach((s) => t(s));
+    [...STANDIN_WORDS, ...MOTION_WORDS, ...ONWARD_WORDS, ...starStrings(), ...GLASS_WORDS].forEach((s) => t(s));
   }
 };

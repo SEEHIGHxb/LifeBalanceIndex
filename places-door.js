@@ -1,24 +1,22 @@
-// places-door.js - which visitors get the painted places (asterism/), and when.
+// places-door.js - the app's first page is asterism/welcome.html, and when.
 //
-// A computer opens on the places' welcome; a phone, a tablet or a small window
-// gets the same scene as a still page (views/landing.js), as the places are
-// drawn for a wide screen and a mouse. A classic script at the top of the page, so a computer
-// leaves for the welcome before the app's own code is asked for; app.js asks
-// the same question again when a link inside the app leads to the Landing.
+// It is one page for everyone: played upright on a phone or a tablet, and on a
+// computer the way into the painted places (the owner, 2026-12-24). A classic
+// script at the top of index.html, so a first visit leaves for it before the
+// app's own code is asked for; app.js asks the same question again when a link
+// inside the app leads there.
 window.placesDoor = {
-  WIDE: "(min-width: 1000px) and (min-height: 560px) and (hover: hover) and (pointer: fine)",
-
-  // Whether this address, for this reader, is the Landing: before the journey
-  // is finished that is every address but the journey itself (app.js
+  // Whether this address, for this reader, is the first page: before the
+  // journey is finished that is every address but the journey itself (app.js
   // renderFirstRun), and after it only the wordmark's.
   isLanding(hash, onboarded) {
     const path = hash.replace(/^#\/?/, "");
     return onboarded ? path === "welcome" : path !== "journey";
   },
 
-  // Goes to the welcome when a computer asks for the Landing, and says so.
+  // Goes there when the address asks for it, and says so.
   open(onboarded) {
-    if (!this.isLanding(location.hash, onboarded) || !matchMedia(this.WIDE).matches) return false;
+    if (!this.isLanding(location.hash, onboarded)) return false;
     location.replace("./asterism/welcome.html");
     return true;
   }

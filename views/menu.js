@@ -60,7 +60,7 @@ const group = (top, subs = []) => `
     ${subs.length ? `<ul class="menu-sub">${subs.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
   </div>`;
 
-// Before onboarding the only screens are the Landing and the journey
+// Before onboarding there are only the first page and the journey
 // (app.js renderFirstRun), so those two and the static Privacy page are all the
 // menu offers (the same reason app.js hides the footer's Methodology link).
 //
@@ -68,8 +68,8 @@ const group = (top, subs = []) => `
 // between letter cells can split a Thai word), and at heading size the Thai
 // name is wider than a menu column.
 //
-// Start opens the assessment and About the Landing (the owner, 2026-09-26):
-// "Start" used to lead to the Landing, beside a separate "The journey".
+// Start opens the assessment and About the first page (the owner, 2026-09-26):
+// "Start" used to lead there, beside a separate "The journey".
 function menuHtml(onboarded) {
   const privacy = link("./privacy.html", t("Privacy & Data"));
   if (!onboarded) {

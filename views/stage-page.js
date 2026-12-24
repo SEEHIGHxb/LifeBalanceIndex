@@ -1,6 +1,6 @@
 // views/stage-page.js - the sections the redesign's long pages share (redesign
 // R3; docs/prototype/redesign/proto.js heroHTML, missionHTML, bandHTML and
-// their mounts). The Landing (views/landing.js), Home (views/dashboard.js),
+// their mounts). Home (views/dashboard.js),
 // the aspect pages (views/aspect.js) and Goals (views/quests.js) are built
 // from them.
 //

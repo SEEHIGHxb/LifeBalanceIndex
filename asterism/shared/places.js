@@ -15,4 +15,4 @@ export const PLACES = [
   { id: "lookout", name: "The Lookout", area: "Humanity's Future", keeper: "Tawan", chat: "humanityFuture", page: "../place.html?place=lookout" }
 ];
 // The six regions' pages (2026-11-28) stand on a stand-in until their paintings come (brief 21):
-// places/region.html with region-page.js, reading each region's data from places/regions.js.
+// place.html with region-page.js, reading each region's data from places/regions.js.

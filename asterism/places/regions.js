@@ -1,4 +1,4 @@
-// The six regions' pages (places/place.html?place=<id>, region-page.js), 2026-11-28. Each is a
+// The six regions' pages (place.html?place=<id>, region-page.js), 2026-11-28. Each is a
 // point-and-click plate like the Market's: its keeper, its sign and its star glass are click spots.
 // Until brief 21's painting is chosen, a region stands on a stand-in: a soft sky and ground in its
 // colour, the keeper's approved chibi front cut out (tools/cut-keeper-standins.py), and a plain sign.

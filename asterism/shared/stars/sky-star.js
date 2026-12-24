@@ -99,11 +99,11 @@ function dustSvg() {
 }
 
 // t: the page's translator; here: this page's place id; backLabel: the back button's words, already
-// translated; onChange: a star was watched lighting (the glass stops glowing).
+// translated; onChange: a star was watched lighting (the glass stops glowing); onClose: the sky is gone again.
 // Gives { open, close, isOpen, state }.
 // endingFace: Lumi's portrait for her ending line, when she wears another outfit where the sky opens (the
 // Star Dial, brief 34); her Market "kind" face otherwise.
-export function createNightSky({ t, reduced, here, backLabel, endingFace = ENDING.portrait, onChange = () => {} }) {
+export function createNightSky({ t, reduced, here, backLabel, endingFace = ENDING.portrait, onChange = () => {}, onClose = () => {} }) {
   const card = createStarCard(t);
   let root = null, opener = null, timer = null, lightTimer = null, endingTimer = null;
   // The painting starts loading with the page, so it is ready by the first look up.
@@ -369,6 +369,7 @@ export function createNightSky({ t, reduced, here, backLabel, endingFace = ENDIN
       root.classList.remove("is-closing", "is-opening");
       document.body.classList.remove("is-sky");
       opener?.focus?.({ preventScroll: true });
+      onClose();
     };
     if (reduced) return done();
     root.classList.add("is-closing");

@@ -28,5 +28,5 @@ export function createMotionButton({ t, onChange = () => {} }) {
     show();
   });
   show();
-  return { el, paused: () => paused };
+  return { el, paused: () => paused, show };
 }

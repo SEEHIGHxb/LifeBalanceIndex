@@ -3,7 +3,7 @@
 //
 // The dictionary loads only for a Thai reader (i18n.js), and i18n.js asks for
 // it only once the whole core has loaded and run: measured on a phone over 4G,
-// that held a Thai reader's Landing back by 0.4 s. A classic script, run as
+// that held a Thai reader's first screen back by 0.4 s. A classic script, run as
 // soon as it arrives, reads the saved language and asks for the dictionary
 // alongside the core. Anyone else pays for this file and nothing more.
 try {

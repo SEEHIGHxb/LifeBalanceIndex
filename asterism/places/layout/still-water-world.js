@@ -76,10 +76,11 @@ export const WORLD = {
     // The stepping stones on the gravel, far to near, only on the kit's tile (the painting's gravel has them).
     ...Array.from({ length: 11 }, (_, i) => ({ piece: `plate-stone-${i + 1}`, z: FLAT_DETAIL, ground: "tiles" }))
   ],
-  // The wind (world-wind.js; quality round 1): the pines' needles, the hydrangeas and reeds, the pavilion's
+  // The near pine is hung together from its own pads of needles (tools/crown-rig.py), stiff and slow.
+  rigs: [{ piece: "plate-pine", rig: "rig-pine" }],
+  // The wind (world-wind.js; quality round 1): the far pine's needles, the hydrangeas and reeds, the pavilion's
   // noren.
   wind: [
-    { piece: "plate-pine", where: [930, -12, 1540, 255], test: "needles", shape: "sway", anchor: 270, px: 1.4, pace: 0.35 },
     { piece: "plate-pond-1", where: [728, 162, 1000, 338], test: "needles", shape: "sway", anchor: 340, px: 1.1, pace: 0.35 },
     { piece: "plate-pond-1", where: [935, 268, 1150, 358], test: "lush", minV: 0.35, shape: "sway", anchor: 360, px: 1.2, pace: 0.55 },
     { piece: "plate-pond-1", where: [555, 360, 720, 465], test: "lush", minV: 0.35, shape: "sway", anchor: 466, px: 1.4, pace: 0.6 },

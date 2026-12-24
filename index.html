@@ -9,7 +9,7 @@
        'none': the fonts are vendored, so the app loads nothing off-origin and
        privacy.html's "no third parties" claim is literally true. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://lbi.plainpoint.net; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
-  <!-- A computer's Landing is asterism/welcome.html; this leaves for it before
+  <!-- The first page is asterism/welcome.html; a first visit leaves for it before
        anything below is asked for (places-door.js). -->
   <script src="./places-door.js?v=195"></script>
   <!-- viewport-fit=cover is required for env(safe-area-inset-*) to resolve, which the
@@ -51,13 +51,11 @@
   <link rel="stylesheet" href="./css/shape.css?v=195">
   <link rel="stylesheet" href="./css/star-page.css?v=195">
   <link rel="stylesheet" href="./css/phone.css?v=195">
-  <!-- The phone's welcome (views/landing.js); no rules affect other routes. -->
-  <link rel="stylesheet" href="./css/welcome.css?v=195">
   <!-- The line to drag for a number, shared with the places (views/number-lines.js). -->
   <link rel="stylesheet" href="./asterism/shared/number-line.css?v=195">
   <!-- Starts a Thai reader's dictionary with the core (lang-preload.js). -->
   <script async fetchpriority="high" src="./lang-preload.js"></script>
-  <!-- The core every screen needs, then the Landing: listed here, they are
+  <!-- The core every screen needs: listed here, it is
      fetched together instead of one import level at a time. The other
      screens load when first shown (view-loader.js), and the Thai dictionary
      only for a Thai reader (i18n.js). tests/load-speed.test.mjs keeps the
@@ -95,8 +93,6 @@
   <link rel="modulepreload" href="./views/journey.js">
   <link rel="modulepreload" href="./views/news.js">
   <link rel="modulepreload" href="./views/lumi.js">
-  <!-- The Landing, the first screen of every first visit (view-loader.js). -->
-  <link rel="modulepreload" href="./views/landing.js">
   <link rel="modulepreload" href="./views/activity-fields.js">
   <!-- The wordmark and body faces of the first screen, found only once
      fonts.css has loaded otherwise. -->

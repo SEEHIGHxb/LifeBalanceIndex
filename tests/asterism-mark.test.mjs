@@ -1,4 +1,4 @@
-// tests/asterism-mark.test.mjs - the Landing's mark (v187): eight region
+// tests/asterism-mark.test.mjs - the asterism (v187): eight region
 // stars joined into an asterism, the bigger section labels and the quiet
 // source list that came with it.
 import { test } from "node:test";
@@ -42,37 +42,6 @@ test("the markup draws each star in its region's hue, threads with a unit length
   assert.match(svg, /^<svg class="asterism" viewBox="-120 -120 240 240">/);
   assert.equal(svg.match(/class="asterism-thread" pathLength="1"/g).length, 7);
   for (const c of CHAPTERS) assert.ok(svg.includes(`--hue: ${c.hue};`), `${c.region} star missing`);
-});
-
-// The owner, 2026-12-23: one design for the phone's welcome and the computer's,
-// and no text that is not needed.
-test("the phone's welcome is the Star Dial with one headline, one line and one door", async () => {
-  const { landingMarkup } = await import("../views/landing.js");
-  const page = landingMarkup();
-  assert.match(page, /assets\/welcome\/star-dial-tall\.webp"[^>]*fetchpriority="high"/);
-  assert.match(page, /assets\/welcome\/star-dial-wide\.webp/);
-  assert.equal(page.match(/<h1/g).length, 1);
-  assert.equal(page.match(/class="dial-begin"/g).length, 1);
-  const words = page.replace(/<[^>]+>/g, " ").trim().split(/\s+/);
-  assert.ok(words.length <= 30, `${words.length} words on the welcome`);
-});
-
-test("the phone's welcome and the computer's say the same words", async () => {
-  const { landingMarkup } = await import("../views/landing.js");
-  const computer = read("asterism/places/welcome.js");
-  const said = landingMarkup().replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-  for (const line of ["Your life.", "A wider view.", "Explore eight parts of your life. No account needed.", "Begin the journey"]) {
-    assert.ok(computer.includes(`"${line}"`), `the computer's welcome lost: ${line}`);
-    assert.ok(said.includes(line), `the phone's welcome lost: ${line}`);
-  }
-});
-
-test("Lumi's wave plays once, and not under reduced motion", () => {
-  const css = read("css/welcome.css");
-  assert.match(css, /animation: dial-wave [^;]* 1;/);
-  assert.doesNotMatch(css, /infinite/);
-  assert.match(css, /prefers-reduced-motion: reduce\) \{ \.dial-lumi \{ animation: none; \}/);
-  assert.match(css, /html\[data-reduce-motion\] \.dial-lumi \{ animation: none; \}/);
 });
 
 test("the asterism animates once and stands still under reduced motion", () => {

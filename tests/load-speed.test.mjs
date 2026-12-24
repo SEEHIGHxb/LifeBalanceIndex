@@ -40,17 +40,14 @@ const core = moduleGraph(entry);
 // for a Thai reader, so none of them is in what app.js imports.
 test("the first download leaves out every other screen and the Thai dictionary", () => {
   const screens = ["dashboard", "review", "aspect", "assessments", "methodology", "yearreview",
-    "quests", "leaderboard", "profile", "onboarding", "landing"];
+    "quests", "leaderboard", "profile", "onboarding"];
   const leaked = [...core].filter(u => screens.some(s => u === `views/${s}.js`) || u === "th.js");
   assert.deepEqual(leaked, []);
   assert.doesNotMatch(read("app.js"), /from "\.\/ui\.js/, "the barrel of every screen is gone");
 });
 
-test("the core and the Landing are preloaded, so a first visit fetches them together", () => {
-  // The Landing is the first screen of every first visit, so its code is
-  // asked for with the core instead of after it.
-  const landing = [...moduleGraph("views/landing.js")].filter(u => !core.has(u));
-  const expected = [...[...core].filter(u => u !== entry), ...landing].sort();
+test("the core is preloaded, so a visit fetches it together", () => {
+  const expected = [...core].filter(u => u !== entry).sort();
   const preloaded = [...html.matchAll(/<link rel="modulepreload" href="\.\/([^"]+)">/g)].map(m => m[1]).sort();
   assert.deepEqual(preloaded, expected);
 });
@@ -72,18 +69,6 @@ test("the first screen's two fonts are preloaded", () => {
   for (const font of ["anton-latin", "inter-latin"]) {
     assert.match(html, new RegExp(`<link rel="preload" href="\\./assets/fonts/${font}\\.woff2" as="font" type="font/woff2" crossorigin>`));
   }
-});
-
-test("the welcome loads one small painting, first", async () => {
-  const { landingMarkup } = await import("../views/landing.js");
-  const out = landingMarkup();
-  const photos = [...out.matchAll(/<img [^>]*src="\.\/assets\/welcome\/[^"]+"[^>]*>/g)].map(m => m[0]);
-  assert.equal(photos.length, 1);
-  assert.match(photos[0], /fetchpriority="high"/);
-  for (const file of ["star-dial-tall.webp", "star-dial-wide.webp"]) assert.ok(statSync(new URL(`assets/welcome/${file}`, ROOT)).size < 220 * 1024, `${file} is heavy for a phone`);
-  const sw = read("sw.js");
-  for (const file of ["star-dial-tall.webp", "star-dial-wide.webp", "lumi-wave.webp"]) assert.ok(sw.includes(`"./assets/welcome/${file}"`));
-  assert.ok(sw.includes('"./css/welcome.css"'));
 });
 
 // A Thai reader's app.js runs only once i18n.js has fetched the dictionary (a

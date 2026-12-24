@@ -2,7 +2,7 @@
 // (the owner, 2026-09-27: "load only the code each screen needs").
 //
 // Measured on a phone over 4G, a first visit fetched every screen's code
-// before drawing the Landing. Now app.js imports the core only, and a screen
+// before drawing the first screen. Now app.js imports the core only, and a screen
 // arrives when it is first asked for.
 //
 // A screen already loaded draws before show() returns. That keeps the flows

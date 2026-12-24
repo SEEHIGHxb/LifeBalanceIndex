@@ -229,6 +229,15 @@ body { margin: 0; background: #e9dcc2; }
 .route-status { min-height: 1.5em; font-size: 15px; color: var(--teal); }
 .route-status:empty { min-height: 0; margin-bottom: 4px; }   /* no blank band until a page button is pressed */
 
+/* The way onward (shared/onward.js): a card at the foot of a finished place, its keeper beside it. */
+.onward { position: fixed; z-index: 45; left: 50%; bottom: 18px; translate: -50% 0; width: min(820px, calc(100vw - 32px)); display: flex; align-items: flex-end; }
+.onward-face { flex: none; height: 190px; margin-right: -26px; position: relative; z-index: 1; pointer-events: none; }
+.onward .route-panel { flex: 1; width: auto; padding: 20px 26px 22px 42px; }
+.onward h2:focus { outline: none; box-shadow: none; }
+.onward p { margin-bottom: 14px; }
+.onward-ways { display: flex; flex-wrap: wrap; gap: 10px; }
+body:is(.is-talking, .is-sky) .onward, body:has(.route-card:not([hidden])) .onward { visibility: hidden; }
+
 /* Shared hint chip used by the scenes ---------------------------------- */
 .mock-chip {
   position: fixed; top: 16px; left: 16px; z-index: 40;

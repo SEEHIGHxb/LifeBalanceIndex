@@ -94,9 +94,11 @@ export const WORLD = {
   ],
   // The wind (world-wind.js; quality round 1): the great tree's leaves and vines, the bamboo, the flowering
   // bush, the rice and the ferns in front.
+  // The banyan's leaves are hung over its boughs in their own handfuls (tools/crown-rig.py); the wind has the bamboo
+  // behind it, which it bends.
+  rigs: [{ piece: "plate-back-1", rig: "rig-banyan" }],
   wind: [
-    { piece: "plate-back-1", where: [-12, -12, 1320, 150], test: "leaves", shape: "sway", anchor: 350, px: 2.2, pace: 0.4 },
-    { piece: "plate-back-1", where: [280, 140, 1320, 335], test: "leaves", shape: "sway", anchor: 350, px: 2.2, pace: 0.4 },
+    { piece: "plate-back-1", where: [540, 170, 700, 335], test: "leaves", minV: 0.35, shape: "sway", anchor: 350, px: 1.6, pace: 0.4 },
     { piece: "plate-back-1", where: [456, 330, 720, 500], test: "leaves", shape: "sway", anchor: 520, px: 1.6, pace: 0.5 },
     { piece: "plate-back-1", where: [410, 343, 455, 406], test: "light", shape: "hang", px: 1.7, pace: 0.5 },   // the curtain in the hut's door
     { piece: "plate-back-1", where: [690, 470, 910, 595], test: "plant", shape: "sway", anchor: 600, px: 1.4, pace: 0.6 },

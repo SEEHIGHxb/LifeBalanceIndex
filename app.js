@@ -25,10 +25,9 @@ const DEFAULT_TAB = "dashboard";
 const LUMI_ON = false;
 
 // Each screen's code is fetched the first time it is shown (view-loader.js;
-// the owner, 2026-09-27: "load only the code each screen needs"). The Landing
-// is preloaded with the core in index.html, as every first visit starts there.
+// the owner, 2026-09-27: "load only the code each screen needs"). The first
+// page is not one of them: it is asterism/welcome.html (places-door.js).
 const views = createViewLoader({
-  landing: () => import("./views/landing.js"),
   onboarding: () => import("./views/onboarding.js"),
   dashboard: () => import("./views/dashboard.js"),
   aspect: () => import("./views/aspect.js"),
@@ -66,8 +65,8 @@ function routeFromHash() {
   if (path === "methodology") {
     return { type: "methodology" };
   }
-  // The Landing again, for someone who has taken the journey: where the
-  // ASTERISM wordmark leads (the owner, 2026-09-28).
+  // The first page again, for someone who has taken the journey: where the
+  // ASTERISM wordmark leads (the owner, 2026-09-28; places-door.js).
   if (path === "welcome") {
     return { type: "welcome" };
   }
@@ -197,14 +196,14 @@ function initializeApp() {
 
   if (!state.onboarded) {
     document.getElementById("navpill").classList.add("d-none");
-    // Before the journey is finished the only screens are the Landing and the
+    // Before the journey is finished there are only the first page and the
     // journey itself (renderFirstRun), and the menu offers just those and the
-    // static Privacy page (views/menu.js). The wordmark leads to the Landing.
+    // static Privacy page (views/menu.js). The wordmark leads to the first page.
     // The language toggle stays: a Thai reader needs it on the very first
     // screen.
     document.getElementById("brand-home").setAttribute("href", "#/");
     // The footer's Methodology link points at #/methodology, which is not a
-    // first-run screen, so clicking it would land on the Landing -- a link that
+    // first-run screen, so clicking it would land on the first page -- a link that
     // quietly goes somewhere else, and the one a hesitant reader reaches for
     // before handing over eighty-five answers about their income and their
     // mood. Hidden rather than wired, because renderMethodology needs a
@@ -223,28 +222,19 @@ function initializeApp() {
   }
 }
 
-// The two first-run screens: the journey at #/journey, and the Landing at any
-// other route (a bookmark to #/dashboard from before a reset included).
+// Before the journey is finished: the journey at #/journey, and at any other
+// route (a bookmark to #/dashboard from before a reset included) the first
+// page, which is a page of its own (places-door.js).
 // Resolves once the screen is drawn (false when a later route replaced it).
 function renderFirstRun() {
+  if (window.placesDoor.open(false)) return Promise.resolve(false);
   disposeMotion();
   // So does what a page left running past its motion (v163: the aspect page).
   endRoute();
-  const onJourney = routeHashPath() === "journey";
-  document.body.classList.toggle("on-journey", onJourney);
-  // renderOnboarding fills and shows the progress pill; the Landing has none.
+  document.body.classList.add("on-journey");
+  // renderOnboarding fills and shows the progress pill.
   document.getElementById("journey-progress").classList.add("d-none");
-  syncMenuRoute(onJourney ? "journey" : "");
-  if (!onJourney) {
-    // A computer's Landing is the places' welcome (places-door.js).
-    if (window.placesDoor?.open(false)) return Promise.resolve(false);
-    return views.show("landing", ({ renderLanding }) => {
-      renderLanding("main-view", { resume: readDraft("onboarding") !== null });
-      setupLandingRestore();
-      // The Landing's one call is to begin: have the journey ready for it.
-      views.prefetch("onboarding");
-    });
-  }
+  syncMenuRoute("journey");
   return views.show("onboarding", ({ renderOnboarding }) => drawJourney(renderOnboarding));
 }
 
@@ -315,7 +305,7 @@ function renderActiveTab() {
   endRoute();
   const state = stateManager.state;
   const route = routeFromHash();
-  if (window.placesDoor?.open(true)) return Promise.resolve(false);
+  if (window.placesDoor.open(true)) return Promise.resolve(false);
   const activeTab = route.type === "tab" ? route.tab : null;
   // Mark the current route in the menu and the quick links (aria-current).
   syncMenuRoute(routePath(route));
@@ -360,7 +350,6 @@ function screenFor(route, activeTab, state) {
     case "checkin": return ["assessments", m => m.renderCheckin(main, state, handleCheckinComplete)];
     case "deep": return ["assessments", m => m.renderDeepAssessment(main, state, handleDeepComplete)];
     case "methodology": return ["methodology", m => m.renderMethodology(main, state)];
-    case "welcome": return ["landing", m => m.renderLanding(main, { returning: true })];
     case "year": return ["year", m => m.renderYearReview(main, state, renderActiveTab)];
     case "star": return ["star", m => m.renderStarPage(main, state)];
     case "profile": return ["profile", m => {
@@ -491,9 +480,7 @@ function setupBackupControls() {
 }
 
 // Reads the backup picked in `fileInput` and, when it is good, starts the app
-// over on it. Shared by Profile's Import and the Landing's Restore, which has
-// no data to confirm replacing: before this, a backup could only be restored
-// from Profile, after answering the whole journey first.
+// over on it. (The first page restores one too: asterism/app/upright.js.)
 function bindFileImport(fileInput) {
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files[0];
@@ -510,17 +497,6 @@ function bindFileImport(fileInput) {
       showToast(tp("Import failed: {msg}", { msg: err.message }), "warning");
     }
   });
-}
-
-function setupLandingRestore() {
-  const button = document.getElementById("btn-restore-backup");
-  const fileInput = document.getElementById("restore-file-input");
-  if (!button || !fileInput) return;
-  button.addEventListener("click", () => {
-    fileInput.value = "";
-    fileInput.click();
-  });
-  bindFileImport(fileInput);
 }
 
 // --- UNREADABLE-SAVE RECOVERY OFFER ---
@@ -667,10 +643,9 @@ window.addEventListener("lifequest_storage_error", () => {
 // change with the menu still open (the back button) closes it and puts focus
 // on the new view, where a followed link would have put it.
 //
-// Before the journey is finished a route change swaps the Landing and the
-// journey, which are whole pages: the new one starts at its top, and focus
-// goes to it, since the link that was pressed (the Landing's call to begin) is
-// gone.
+// Before the journey is finished a route change opens the journey, a whole
+// page: it starts at its top, and focus goes to it, since the link that was
+// pressed is gone.
 window.addEventListener("hashchange", () => {
   closeLumi();
   if (document.body.classList.contains("menu-open")) {

@@ -98,12 +98,12 @@ export const WORLD = {
   ],
   // The wind (world-wind.js): the trees, potted flowers and near bushes sway from their feet, the vines hang
   // and stir, the awnings' scalloped hems flutter, and the boats' sails belly between yard and boom.
+  // The lemon tree, the quince tree and the near bough are hung together from their own leaves and fruit
+  // (tools/tree-rig.py, tools/crown-rig.py), so the wind does not bend them.
+  rigs: [{ piece: "plate-lemon", rig: "rig-lemon" }, { piece: "plate-quince", rig: "rig-quince" }, { piece: "plate-branch", rig: "rig-branch" }],
   wind: [
-    { piece: "plate-quince", where: [1425, 136, 1690, 526], anchor: 540, test: "plant", shape: "sway", px: 2.6 },
-    { piece: "plate-lemon", where: [700, 100, 1030, 362], anchor: 374, test: "plant", shape: "sway", px: 4 },
     { piece: "plate-bush", where: [100, 718, 285, 834], anchor: 850, test: "plant", shape: "sway", px: 2.4, pace: 0.6 },
     { piece: "plate-bush", where: [252, 795, 378, 876], anchor: 896, test: "plant", shape: "sway", px: 2.4, pace: 0.6 },
-    { piece: "plate-branch", test: "plant", shape: "sway", px: 3, pace: 0.6 },
     { piece: "plate-pot-near", where: [545, 690, 682, 774], anchor: 782, test: "plant", shape: "sway", px: 2.8, pace: 0.6 },
     { piece: "plate-pot-left", where: [136, 588, 254, 670], anchor: 678, test: "plant", shape: "sway", px: 2.8, pace: 0.6 },
     { piece: "plate-pot-right", where: [660, 562, 810, 662], anchor: 670, test: "plant", shape: "sway", px: 2.8, pace: 0.6 },

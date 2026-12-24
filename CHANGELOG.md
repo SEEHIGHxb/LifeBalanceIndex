@@ -19,9 +19,10 @@ but not a minor version.
 ## [2.116.0] - unreleased · v195
 
 ### Added
-- On a computer, Asterism opens as painted places you can look around in: a new welcome at the Star Dial, then one place for each of the eight areas, each with a keeper who asks the journey's own questions in a chat. A keeper lists the answer that scores best on top, and so do the app's own questionnaires on a phone (on a computer they still run low to high, left to right). An answer is worth the same either way. Finish a place and its star lights in the night sky; finish all of them and the Overview opens. Phones and small windows keep the app's own form.
+- Asterism opens on a new first page: Lumi on a hill under eight unlit stars, one for each area. On a computer the eight places stand beside it as strips, and "Start here" leads into painted places you can look around in, one for each area, each with a keeper who asks the journey's own questions in a chat. A keeper lists the answer that scores best on top, and so do the app's own questionnaires on a phone (on a computer they still run low to high, left to right). An answer is worth the same either way. Finish a place and its star lights in the night sky; finish all of them and the Overview opens.
+- On a phone, a tablet or a small window the same story is played upright on the first page itself: eight tall scenes to swipe through, one question to a screen with its answers under the thumb, a star lit over the hill for each place, and the pattern they make at the end. Each place keeps a page of what was said there, and answers can be changed until all eight are done.
 - The places and the journey share one set of answers. What a keeper is told is already filled in on the form, what the form is told shows in the chat, and either way can finish the journey. "The direct way" on every place leads to the app's own pages.
-- The welcome at the Star Dial keeps Restore from a backup and Privacy & Data.
+- The first page keeps Restore from a backup and Privacy & Data, under the list of the eight places (on a computer, under Lumi's hill).
 - `asterism/` holds the places (see its README). Its pictures have an offline copy of their own (`ART_CACHE` in `sw.js`), stored as places are visited and kept across releases that do not change them.
 
 - A line to drag for every number asked, in the keepers' chats and in the app's own forms (the journey and the Weekly Review). Each is one small row: the question, its line, and a box with the number, which can be typed over. Income climbs in steps that grow with the amount, and savings end at the income and say what share of it they are. Nothing is filled in until the reader touches it.
@@ -30,9 +31,12 @@ but not a minor version.
 ### Changed
 - The journey and Lumi no longer ask for a name on the way in; Lumi's opening questions are five.
 - A keeper asks how many days and how many minutes you move with the line, in place of a list of set answers.
-- The welcome is one design everywhere: the Star Dial, one headline, one line and one way in. On a phone, a tablet or a small window it is a single screen with the painting on top, in place of the long Living Atlas page with its eight regions, sample picture and questions.
+- The big trees in the painted places move leaf by leaf: each handful hangs from its own twig and has its own weight, where a whole tree used to sway as one.
 - Start over, Erase and Restore also clear what the keepers were told.
 - The offline worker's registration and the check for a newer release moved from `app.js` to `release.js`, which the places use too.
+
+### Removed
+- The long Living Atlas welcome (`views/landing.js`, `css/welcome.css`), with its eight regions, sample picture and questions. The journey's form stays at `#/journey`.
 
 ### Fixed
 - Exercise, learning, giving and plastics told to a keeper opened blank on the app's form, so they were asked twice. They are now painted, picked and counted there.

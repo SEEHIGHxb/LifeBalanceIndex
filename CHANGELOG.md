@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `196`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `197`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -18,6 +18,8 @@ but not a minor version.
 
 ## [Unreleased]
 
+## [2.118.0] - 2026-12-26 · v197
+
 ### Added
 - "This week": one page in place of Goals and the Weekly Review. Three mini apps live in their places: six slow breaths with Nim, a walk with Kao, a savings jar with Lumi. What you do there is counted for you, and each lights its star when its goal is reached.
 - The night sky: the 28 figures a constellation can be, with yours lit in your own eight colours, each star as large as its score. Drag to look around, touch a figure to bring it near, or use the arrows. It opens from your constellation on Overview and from the menu. Nobody else's data is in it.
@@ -27,8 +29,14 @@ but not a minor version.
 - A new opening: Lumi waits on a jetty at the Mirror Lake, in clothes made for it, under eight cut-glass stars that show in the water. Overview and the night sky stand at the same lake.
 - The Crossroads on a phone is a real crossroads now: four roads that meet at a signpost. The Highlands have steps up to the hut, and the flowers at the front of the Commons stand in pots.
 - The three mini apps are painted: Nim's lantern and lotuses, Kao's walk with an arrival, Lumi's jar and rolls of notes.
+- Calmer keepers: one small nod after an answer, one wave a visit. The reply at a goodbye is a button that shows the star it lights.
+- Livelier places: petals, leaves, seeds, water rings and lantern glow, and the wide paintings move on a computer too.
+- Overview keeps to your star and the eight aspects. Where to start, your goals and your effort are on This week.
 - Pledges are called goals, and are moved on a line on the page. The old addresses still work.
 - New readers start with a goal of 150 minutes of movement a week in place of three days of exercise. Goals you already have stay as they are.
+
+### Removed
+- Side by Side, the comparison with someone else. People you saved there stay in your data.
 
 ## [2.117.0] - 2026-12-25 · v196
 

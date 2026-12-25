@@ -68,7 +68,11 @@ html[lang="th"] .pledge-card b { font-weight: 700; }
 .home-type-why { display: grid; gap: 6px; padding-left: 1.2em; }
 
 @container (max-width: 900px) {
-  .aspect-row, .aspect-row:visited { grid-template-columns: 50px minmax(0, 1fr) auto; grid-template-areas: "emblem name score" "emblem meter score"; gap: 5px 12px; padding: 11px 16px 13px 12px; border-radius: 18px; }
+  .aspect-row, .aspect-row:visited { grid-template-columns: 50px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "emblem name score"
+      "emblem meter score";
+    gap: 5px 12px; padding: 11px 16px 13px 12px; border-radius: 18px; }
   .ar-emblem { width: 50px; }
 }
 @container (min-width: 901px) {
@@ -79,7 +83,12 @@ html[lang="th"] .pledge-card b { font-weight: 700; }
   .share-btn { right: 28px; bottom: 28px; }
   .effort-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .aspect-rows { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .aspect-row, .aspect-row:visited { grid-template: 190px 1fr auto / minmax(0, 1fr) auto; grid-template-areas: "scene scene" "name score" "meter meter"; gap: 8px 10px; padding-bottom: 18px; }
+  .aspect-row, .aspect-row:visited { grid-template: 190px 1fr auto / minmax(0, 1fr) auto;
+    grid-template-areas:
+      "scene scene"
+      "name score"
+      "meter meter";
+    gap: 8px 10px; padding-bottom: 18px; }
   .ar-scene { display: block; grid-area: scene; height: 190px; } .ar-scene .scene { height: 100%; }
   .ar-emblem { position: absolute; top: 158px; right: 12px; width: 50px; }
   .ar-name { align-self: start; padding-left: 16px; } .ar-score { align-self: end; padding-right: 16px; } .ar-meter { margin: 0 16px; }

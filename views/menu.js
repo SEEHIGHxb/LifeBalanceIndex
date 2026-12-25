@@ -79,8 +79,7 @@ function menuHtml(onboarded) {
     return `<div class="menu-cols"><div>${start}${about}</div></div>`;
   }
   const home = group(link("#/dashboard", t("Overview"), "menu-top"), [
-    link("#/review", t("Weekly Review")),
-    link("#/quests", t("Goals"))
+    link("#/week", t("This week"))
   ]);
   const regions = group(`<h2 class="menu-top">${lineHtml(t("Aspects"))}</h2>`,
     REGIONS.map(([key, region]) => link(`#/aspect/${key}`, t(region), "", starImg(key))));

@@ -264,7 +264,7 @@ function readingNotes(a, book) {
   }
   const noData = b ? "" : `<p class="aspect-note">${t("No baseline data for this comparison yet — re-run the onboarding sync to unlock it.")}</p>`;
   const estimated = detail.confidence && detail.confidence.tier === "estimated" ? `
-    <p class="aspect-note"><strong>${t("Estimated score.")}</strong> ${tp("This score comes from default answers. Answer the {aspect} questions or submit a Weekly Review to confirm it.", { aspect: detail.label })}${reassess}</p>` : "";
+    <p class="aspect-note"><strong>${t("Estimated score.")}</strong> ${tp("This score comes from default answers. Answer the {aspect} questions or close a week to confirm it.", { aspect: detail.label })}${reassess}</p>` : "";
   const uniform = detail.flaggedInstruments && detail.flaggedInstruments.length > 0 ? `
     <p class="aspect-note"><strong>${t("Uniform answers detected.")}</strong> ${t("Some questionnaire answers all sat on the same option, so they are not counted as a confirmed measurement. Re-answer them honestly to confirm this score.")}</p>` : "";
   const body = `${noData}${missing}${estimated}${uniform}`;

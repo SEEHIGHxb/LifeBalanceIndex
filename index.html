@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="./css/aspect.css?v=196">
   <link rel="stylesheet" href="./css/journey.css?v=196">
   <link rel="stylesheet" href="./css/weekly.css?v=196">
+  <link rel="stylesheet" href="./css/week.css?v=196">
   <link rel="stylesheet" href="./css/more.css?v=196">
   <link rel="stylesheet" href="./css/share.css?v=196">
   <link rel="stylesheet" href="./css/shape.css?v=196">
@@ -70,6 +71,7 @@
   <link rel="modulepreload" href="./scales.js">
   <link rel="modulepreload" href="./scoring.js">
   <link rel="modulepreload" href="./goals.js">
+  <link rel="modulepreload" href="./week.js">
   <link rel="modulepreload" href="./sanitize.js">
   <link rel="modulepreload" href="./season.js">
   <link rel="modulepreload" href="./surveys.js">
@@ -134,8 +136,7 @@
       <!-- On a phone these are the bottom bar (css/phone.css, v155), each
            with its icon; the label is the span, which app.js translates. -->
       <a href="#/dashboard"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="navpill-dashboard">Overview</span></a>
-      <a href="#/review"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></g></svg><span id="navpill-review" class="nav-long">Weekly Review</span><span id="navpill-review-short" class="nav-short">Review</span></a>
-      <a href="#/quests"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V4h11l-2.5 4.5L17 13H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="navpill-quests">Goals</span></a>
+      <a href="#/week"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></g></svg><span id="navpill-week">This week</span></a>
     </nav>
     <!-- The journey's progress star (views/journey-progress.js). aria-hidden:
          the journey's own live status line says the same thing in words. -->

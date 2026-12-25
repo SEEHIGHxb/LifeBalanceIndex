@@ -1,17 +1,18 @@
-// views/review.js - the Weekly Review (#/review): ONE measured self-report per
-// ISO week. The form asks for rough weekly quantities ("about 2 L of water a
-// day"), prefilled with the current profile values so an unchanged week takes
-// seconds; the submission re-measures the behavior-driven aspects through the
-// shared scoring formulas and grades every pledge at once.
+// views/review.js - closing the week (#/week/close): ONE measured self-report per
+// ISO week, the last step of This week (views/week.js). The form asks for rough
+// weekly quantities, already filled in from what the mini apps counted
+// (week.js), a connected app, or last week's answers, so saying yes to each
+// takes about a minute; the submission re-measures the behavior-driven aspects
+// through the shared scoring formulas and grades every goal at once. Then you
+// choose next week's goals (views/week-next.js).
 //
-// THE REDESIGN (R4, v99). One region per screen, in the journey's mission
-// panel: The Market, The Highlands (moving, then day to day: the owner split
-// it on 2026-09-25 because nine boxes are long on a phone), The Workshop, The
-// Crossroads and The Wildwood. Moving forward into a new region, its
-// photograph wipes up over the screen and away. Submitting ends on one screen
-// where every reviewed region bursts, the same whatever the numbers were:
-// motion never rewards or scolds an answer. The screens are all in one form,
-// so the submit path reads every box exactly as it always has.
+// One region per screen, in the journey's mission panel: The Market, The
+// Highlands (moving, then day to day: the owner split it on 2026-09-25 because
+// nine boxes are long on a phone), The Workshop, The Crossroads, The Wildwood,
+// and The Still Water when you breathed there this week. Moving forward into a
+// new region, its photograph wipes up over the screen and away. Submitting ends
+// on one screen where every region bursts, the same whatever the numbers were:
+// motion never rewards or scolds an answer. The screens are all in one form.
 //
 // A connected sibling app (see connections.js) can PRE-FILL some of those boxes:
 // Midori fills monthly savings, Runaway fills the two vigorous-exercise boxes.
@@ -28,6 +29,7 @@ import { t, tp, dateLocale } from "../i18n.js";
 import { numberField, markField, FIELD_HINTS } from "./instrument-forms.js";
 import { escapeHtml } from "./helpers.js";
 import { savingsAmountFrom, savingsRateFrom } from "../scoring.js";
+import { activityFrom, closingMonday, daysFrom, jarMonth, MOVE_KINDS, weekTotals } from "../week.js";
 import {
   CONNECTION_SOURCES, SOURCE_NAMES, readConnection, readConnectionPrefs,
   connectionStatus, connectionPrefills, incomeDrifted
@@ -37,9 +39,9 @@ import { mountMotion, writeMotionStyle } from "./motion-mount.js";
 import { typedMarkup, typeIn, onAbort, isQuietChapter } from "./stage.js";
 import { stepperMarkup } from "./stepper.js";
 import { endingMarkup, playEnding } from "./ending.js";
-import { label, renderStagePage, topMarkup } from "./stage-page.js";
 import { askSide, bindNods, colours, keeperAsks, placeOf, placePicture, starImg } from "./place-scene.js";
-import { chapterOf, dotDate, shiftSummary, motifThumb, biggestShift } from "./news.js";
+import { chapterOf, shiftSummary } from "./news.js";
+import { chosenTargets, nextMarkup } from "./week-next.js";
 import { goalTemplate } from "../goals.js";
 import { animate, easeStar, isReduced } from "../motion.js";
 import { carriedStep, isCarrying } from "./lang-carry.js";
@@ -92,7 +94,13 @@ export const REVIEW_STEPS = Object.freeze([
   { aspect: "socialContribution", fields: ["monthlyDonations", "volunteeringHours"] },
   { aspect: "environment", fields: ["singleUsePlastics"] }
 ]);
-const STEPS = REVIEW_STEPS;
+// Asked only of someone who breathed with Nim, or set out to: a screen with no
+// box of the profile's, and no score reads it.
+const BREATHED = "@breathed";
+const BREATH_STEP = Object.freeze({ aspect: "mental", fields: [BREATHED] });
+const boxesOf = (step) => step.fields.filter(f => f !== BREATHED);
+export const stepsFor = (state, totals) =>
+  totals.breathing || (state.goals || []).some(g => g.templateId === "breathing") ? [...REVIEW_STEPS, BREATH_STEP] : REVIEW_STEPS;
 export const REVIEW_FIELDS = Object.freeze(Object.keys(FIELD_IDS));
 
 // The onboarding label strings are reused verbatim so the review form needs no
@@ -131,9 +139,7 @@ const TYPE_MS_PER_CHAR = 32;
 const WIPE_IN_MS = 560;
 const WIPE_HOLD_MS = 260;
 const WIPE_OUT_MS = 520;
-const PAST_ROWS = 8;
 
-const stepChapter = (i) => chapterOf(STEPS[i].aspect);
 
 // --- CONNECTED APPS ---
 
@@ -200,8 +206,8 @@ function connectionBanner(conn, profile) {
 
 // The painted week stands where the six exercise boxes stood: drawn once, at
 // the first of them, from last week's answers or a connected app's.
-function reviewWeek(profile, prefills) {
-  const value = (field) => Object.hasOwn(prefills, field) ? prefills[field].value : profile[field] ?? 0;
+function reviewWeek(profile, prefills, known, totals) {
+  const value = (field) => Object.hasOwn(prefills, field) ? prefills[field].value : known[field] ?? profile[field] ?? 0;
   const ids = {};
   const current = {};
   for (const [kind, [days, mins]] of Object.entries(WEEK_KINDS)) {
@@ -210,11 +216,13 @@ function reviewWeek(profile, prefills) {
   }
   const pre = prefills.weeklyVigorousDays || prefills.weeklyVigorousMins;
   const note = pre ? `<span class="prefill-chip">${SOURCE_NAMES[pre.source]}</span> ${prefillNote(pre)}` : "";
-  return weekMarkup("rev", ids, current, note);
+  // The days themselves, where the week's log knows them. What a connected app filled in stays open, its source beside it.
+  const pattern = known.weeklyWalkingDays === undefined ? null : Object.fromEntries(MOVE_KINDS.map(how => [how, totals.kinds[how].on]));
+  return weekMarkup("rev", ids, current, note, { fold: !note, pattern });
 }
 
-function reviewField(field, profile, prefills = {}) {
-  if (field === "weeklyVigorousDays") return reviewWeek(profile, prefills);
+function reviewField(field, profile, prefills, known, totals) {
+  if (field === "weeklyVigorousDays") return reviewWeek(profile, prefills, known, totals);
   if (Object.values(WEEK_KINDS).flat().includes(field)) return "";
   if (EASY_FIELDS[field]) return EASY_FIELDS[field](FIELD_IDS[field], profile[field] ?? 0, { fold: true });
   const c = FIELD_CONSTRAINTS[field];
@@ -224,13 +232,14 @@ function reviewField(field, profile, prefills = {}) {
   // box holds baht, the state holds a rate. Deriving the pre-fill (rather than
   // reading a stored amount) is what guarantees the box always agrees with the
   // score, including for saves written before v46.
-  const own = field === "monthlySavings"
+  const own = known[field] ?? (field === "monthlySavings"
     ? savingsAmountFrom(profile.savingsRate, profile.income)
-    : profile[field] ?? 0;
+    : profile[field] ?? 0);
   // The chip names the app in the label, so the source is visible before the
   // number is read. SOURCE_NAMES are our own literals, never payload text.
   const chip = pre ? ` <span class="prefill-chip">${SOURCE_NAMES[pre.source]}</span>` : "";
-  const note = pre ? prefillNote(pre) : (FIELD_HINTS[field] ? t(FIELD_HINTS[field]) : "");
+  const jars = field === "monthlySavings" && known[field] !== undefined ? t("From your last four jars.") : "";
+  const note = pre ? prefillNote(pre) : jars || (FIELD_HINTS[field] ? t(FIELD_HINTS[field]) : "");
   return numberField(
     FIELD_IDS[field],
     `${t(FIELD_LABELS[field])}${chip}`,
@@ -244,28 +253,22 @@ function reviewField(field, profile, prefills = {}) {
 // field's box is hidden, so its first visible choice takes the focus.
 function focusField(id) {
   const box = document.getElementById(id);
+  box?.closest("[data-folded]")?.querySelector(".easy-change")?.click();
   const target = box?.hidden
     ? box.closest(".survey-question, .easy-field")?.querySelector("input:not([hidden])")
     : box;
   target?.focus();
 }
 
-// The next review opens on the coming Sunday (v174): only asked while this
-// week's is done, so on a Sunday it is the Sunday after.
-export function nextReviewDate(now = new Date()) {
-  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (7 - now.getDay()));
-  return next.toLocaleDateString(dateLocale(), { day: "numeric", month: "short" });
-}
-
 // --- the screens --------------------------------------------------------------
 
-// The box a pledge is graded from, where that is not the pledge's own field:
-// the savings rate is worked out from the baht box, and the exercise pledges
-// from the painted week, which stands at the first exercise box.
-const PLEDGE_BOX = { savingsRate: "monthlySavings", "@exerciseDays": "weeklyVigorousDays", "@metMinutes": "weeklyVigorousDays" };
+// The box a goal is graded from, where that is not the goal's own field: the
+// savings rate is worked out from the baht box, and the activity goals from the
+// painted week, which stands at the first exercise box.
+const PLEDGE_BOX = { savingsRate: "monthlySavings", "@exerciseDays": "weeklyVigorousDays", "@metMinutes": "weeklyVigorousDays", "@moving": "weeklyVigorousDays", "@jar": "monthlySavings", "@breathing": BREATHED };
 
-// v166: the pledges this screen's answers will grade, as on Overview, each
-// starred if it was kept last week. No pledge here, nothing shown.
+// v166: the goals this screen's answers will grade, each starred if it was met
+// last week. No goal here, nothing shown.
 function pledgesMarkup(step, goals) {
   const cards = (goals || []).flatMap(goal => {
     const tmpl = goalTemplate(goal.templateId);
@@ -280,24 +283,49 @@ function pledgesMarkup(step, goals) {
       </li>`];
   });
   if (!cards.length) return "";
-  return `<div class="rv-pledges"><p class="label">${t("Your pledges")}</p><ul>${cards.join("")}</ul></div>`;
+  return `<div class="rv-pledges"><p class="label">${t("Your goals")}</p><ul>${cards.join("")}</ul></div>`;
 }
 
-function stepMarkup(step, i, { box, intro, goals }) {
-  const chapter = stepChapter(i);
-  const last = i === STEPS.length - 1;
-  const title = step.title ? t(step.title) : tp("How was {region} this week?", { region: chapter.region });
+// --- what the week already knows ----------------------------------------------
+
+// The six activity answers and a month's savings, from the mini apps' own
+// count. A field with nothing counted is left out, so last week's answer stays.
+function weekValues(totals, reviews) {
+  const month = jarMonth(reviews, totals.jar);
+  return { ...activityFrom(totals), ...(month === null ? {} : { monthlySavings: month }) };
+}
+
+// What the keeper says: your number, if the week has one.
+function titleOf(step, totals, region) {
+  const n = (value) => Number(value).toLocaleString(dateLocale());
+  if (step.fields[0] === BREATHED) return t("Which days did we breathe together?");
+  if (step.fields[0] === "weeklyVigorousDays" && totals.moving) return tp("You moved {n} minutes this week. Is that right?", { n: n(totals.moving) });
+  if (step.fields[0] === "monthlySavings" && totals.jar) return tp("฿{n} went in the jar this week. How much do you save in a usual month?", { n: n(totals.jar) });
+  return step.title ? t(step.title) : tp("How was {region} this week?", { region });
+}
+
+// The days breathed with Nim, to put right with a touch.
+function breathedMarkup(totals, monday) {
+  const name = (style, on) => new Intl.DateTimeFormat(dateLocale(), { weekday: style }).format(new Date(`${on}T12:00:00`));
+  return `
+    <div class="wk-breathed" role="group" aria-label="${escapeHtml(t("Days we breathed together"))}">${daysFrom(monday).map((on, i) => `
+      <label><input type="checkbox" name="breathed-${on}" data-breathed="${on}" value="1" aria-label="${escapeHtml(name("long", on))}"${totals.days[i] ? " checked" : ""}>
+        <span aria-hidden="true">${escapeHtml(name("narrow", on))}</span></label>`).join("")}
+    </div>`;
+}
+
+function stepMarkup(step, i, { steps, box, intro, goals, totals }) {
+  const chapter = chapterOf(step.aspect);
+  const last = i === steps.length - 1;
+  const title = titleOf(step, totals, chapter.region);
   const quiet = isQuietChapter(chapter) ? " data-quiet" : "";
-  const progress = Math.round(((i + 1) / STEPS.length) * 100);
-  // The phone shows the short word (css/weekly.css); a screen reader always
-  // hears the long one.
-  const submit = `<span class="pill-long">${t("Complete Weekly Review")}</span><span class="pill-short" aria-hidden="true">${t("Finish")}</span>`;
+  const progress = Math.round(((i + 1) / steps.length) * 100);
   return `
     <section class="survey-page rv-step${i ? " d-none" : ""}" id="rv-step-${i}" data-step="${i}"${quiet}
       style="${colours(placeOf(step.aspect))}">
       <div class="q-split">
-        ${askSide(step.aspect, chapter.region, `<p class="q-count sr-only">${escapeHtml(tp("Weekly Review · {i} / {n}", { i: i + 1, n: STEPS.length }))}</p>
-          ${stepperMarkup(STEPS.map(st => ({ aspect: st.aspect, part: st.part ? t(st.part) : "" })), i)}
+        ${askSide(step.aspect, chapter.region, `<p class="q-count sr-only">${escapeHtml(tp("Closing the week · {i} / {n}", { i: i + 1, n: steps.length }))}</p>
+          ${stepperMarkup(steps.map(st => ({ aspect: st.aspect, part: st.part ? t(st.part) : "" })), i)}
           <span class="rv-progress" aria-hidden="true"><i style="width: ${progress}%;"></i></span>`)}
         <div class="q-main">
           <h3 class="q-title" tabindex="-1">${typedMarkup(title)}</h3>
@@ -308,8 +336,8 @@ function stepMarkup(step, i, { box, intro, goals }) {
             ${i > 0 ? `<button type="button" class="btn btn-onb-prev rv-back">${t("Back")}</button>` : "<span></span>"}
             <div class="onb-nav-right">
               ${last
-                ? `<button type="submit" class="btn btn-primary">${submit}</button>`
-                : `<button type="button" class="btn btn-primary rv-next">${t("Next")}</button>`}
+                ? `<button type="submit" class="btn btn-primary">${t("Close the week")}</button>`
+                : `<button type="button" class="btn btn-primary rv-next">${t("That's right")}</button>`}
             </div>
           </div>
         </div>
@@ -317,13 +345,14 @@ function stepMarkup(step, i, { box, intro, goals }) {
     </section>`;
 }
 
-function formMarkup(state) {
+function formMarkup(state, steps, totals, monday) {
   // One read of the sibling apps for the whole render: values for the boxes a
   // connection fills, plus the status needed to explain an empty-handed one.
   const conn = readConnections(new Date());
-  const box = field => reviewField(field, state.profile, conn.prefills);
+  const known = weekValues(totals, state.reviews);
+  const box = field => field === BREATHED ? breathedMarkup(totals, monday) : reviewField(field, state.profile, conn.prefills, known, totals);
   const intro = `
-    <p class="onb-why">${t("Last week's answers are filled in. Change only what's different.")}</p>
+    <p class="onb-why">${t("Your numbers are filled in. Change only what's different.")}</p>
     ${connectionBanner(conn, state.profile)}`;
   return `
     <div class="journey review">
@@ -331,90 +360,12 @@ function formMarkup(state) {
         <span>${t("Picked up where you left off.")}</span>
       </div>
       <form id="weekly-review-form" novalidate>
-        ${STEPS.map((step, i) => stepMarkup(step, i, { box, intro, goals: state.goals })).join("")}
+        ${steps.map((step, i) => stepMarkup(step, i, { steps, box, intro, goals: state.goals, totals })).join("")}
       </form>
       <p id="review-error" class="onboarding-error d-none" role="alert"></p>
       <section class="rv-ending d-none" id="rv-ending" aria-labelledby="rv-ending-title"></section>
+      <section class="d-none" id="wk-next-week" aria-labelledby="wk-next-title"></section>
       <div class="rv-wipe" id="rv-wipe" aria-hidden="true"></div>
-    </div>`;
-}
-
-// A past review's pledges met and points, the pledges only when there were
-// some: "0/0 pledges met" says nothing (the owner's cut list, v144).
-export function pledgesAndPoints(r) {
-  const points = tp("+{xp} points", { xp: r.xp });
-  if (!r.goals.length) return points;
-  return `${tp("{met}/{total} pledges met", { met: r.goals.filter(g => g.met).length, total: r.goals.length })} · ${points}`;
-}
-
-// This week, Monday to Sunday (v174, the owner: seven days, the review on
-// Sunday, which is marked). The days gone are faint, today is ringed, the day
-// of the latest review this week is starred. The line under it says the date in
-// words, so the strip is not read out.
-function weekStrip(reviews, now = new Date()) {
-  const day = (k) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7) + k);
-  const today = day((now.getDay() + 6) % 7).getTime();
-  const last = reviews.length ? new Date(reviews.at(-1).date) : null;
-  const doneDay = last && !Number.isNaN(last.getTime())
-    ? new Date(last.getFullYear(), last.getMonth(), last.getDate()).getTime()
-    : null;
-  const letter = new Intl.DateTimeFormat(dateLocale(), { weekday: "narrow" });
-  const cells = Array.from({ length: 7 }, (_, k) => {
-    const d = day(k);
-    const at = d.getTime();
-    const cls = [
-      at < today && "is-past",
-      at === today && "is-today",
-      at === doneDay && "is-done",
-      k === 6 && "is-next"
-    ].filter(Boolean).join(" ");
-    const star = at === doneDay
-      ? starImg(null, "")
-      : "";
-    return `<li${cls ? ` class="${cls}"` : ""}><span>${escapeHtml(letter.format(d))}</span><b>${d.getDate()}</b>${star}</li>`;
-  }).join("");
-  return `<ol class="rv-days" aria-hidden="true">${cells}</ol>`;
-}
-
-// One past review as a card in a sideways row (v166, where tall rows filled
-// more than a screen): its date, the region that moved most, the shifts, and
-// the pledges met and points.
-function weekCard(r) {
-  return `
-    <li class="rv-week">
-      <span class="rv-week-date">${escapeHtml(dotDate(r.date))}</span>
-      ${motifThumb(biggestShift(r.shifts))}
-      <b class="rv-week-title">${escapeHtml(shiftSummary(r.shifts))}</b>
-      <span class="rv-week-sub">${escapeHtml(pledgesAndPoints(r))}</span>
-    </li>`;
-}
-
-// The review is done for the week: the week so far, and the past reviews
-// newest first, each with the region that moved most (v158).
-function doneMarkup(state) {
-  const reviews = state.reviews || [];
-  const rows = reviews.slice(-PAST_ROWS).reverse().map(weekCard).join("");
-  const checkin = stateManager.isCheckinDue() ? `
-    <p class="rv-done-note">${t("Your monthly re-assessment is due.")}</p>
-    <p class="rv-done-cta"><a class="pill pill-gold" href="#/checkin">${t("Start Re-assessment")}</a></p>` : "";
-  // No reviews yet: the journey was this week's measurement, and the first
-  // review opens next Monday. "Reviewed this week." over an empty list said
-  // otherwise.
-  const first = !rows;
-  const head = first
-    ? tp("Your first review opens on {date}.", { date: nextReviewDate() })
-    : t("Reviewed this week.");
-  const note = first
-    ? ""
-    : `<p class="rv-done-note">${tp("Next review opens {date}.", { date: nextReviewDate() })}</p>`;
-  return `
-    <div class="stage-page review-done">
-      ${topMarkup({ word: t("Weekly Review"), body: `
-        <p class="rv-done-head" id="rv-done-head" tabindex="-1">${head}</p>
-        ${weekStrip(reviews)}
-        ${note}${checkin}
-        <p class="rv-done-links"><a class="pill pill-light" href="#/dashboard">${t("Overview")}</a></p>` })}
-      ${rows ? `<section class="part-of rv-past">${label(t("Past Reviews"))}<ul class="rv-weeks">${rows}</ul></section>` : ""}
     </div>`;
 }
 
@@ -457,11 +408,11 @@ export function renderReview(containerId, state, onComplete) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  if (!stateManager.isWeeklyReviewDue()) {
-    renderStagePage(container, () => doneMarkup(state));
-    return;
-  }
-  container.innerHTML = formMarkup(state);
+  const monday = closingMonday(new Date());
+  const totals = weekTotals(state.weekLog, monday);
+  const steps = stepsFor(state, totals);
+  const stepChapter = (i) => chapterOf(steps[i].aspect);
+  container.innerHTML = formMarkup(state, steps, totals, monday);
 
   const form = document.getElementById("weekly-review-form");
   const errorEl = document.getElementById("review-error");
@@ -484,7 +435,7 @@ export function renderReview(containerId, state, onComplete) {
   // Same inline-error pattern as onboarding: per-field messages and a banner.
   // Returns the first field in error on this screen, or null.
   const checkStep = (i) => {
-    const { fields } = STEPS[i];
+    const fields = boxesOf(steps[i]);
     const { errors } = validateProfile(readFields(fields), { required: fields });
     for (const field of fields) {
       const input = document.getElementById(FIELD_IDS[field]);
@@ -512,7 +463,7 @@ export function renderReview(containerId, state, onComplete) {
     // The screen is part of the draft, so a reload comes back to it. saveDraft
     // writes nothing until a box holds something, and every box is prefilled.
     save();
-    STEPS.forEach((_, k) => page(k).classList.toggle("d-none", k !== i));
+    steps.forEach((_, k) => page(k).classList.toggle("d-none", k !== i));
     toTop();
     page(i).querySelector(".q-title")?.focus({ preventScroll: true });
     const live = signal || mountMotion().signal;
@@ -563,26 +514,50 @@ export function renderReview(containerId, state, onComplete) {
     }
   }
   bindNumberLines(form, { income: state.profile.income });
+  // Straight into the week's log, which This week shows too.
+  form.addEventListener("change", (e) => {
+    if (e.target.dataset.breathed) stateManager.setBreathed(e.target.dataset.breathed, e.target.checked);
+  });
   form.addEventListener("input", save);
   form.addEventListener("change", save);
 
   // Back on the screen the reader was on when they switched language, or when
   // the draft was saved. Not announced as an arrival: focus stays put.
   const carried = carriedStep("weekly-review-form") ?? draftStep;
-  if (carried !== null && carried > 0 && carried < STEPS.length) {
+  if (carried !== null && carried > 0 && carried < steps.length) {
     current = carried;
     form.dataset.step = String(carried);
-    STEPS.forEach((_, k) => page(k).classList.toggle("d-none", k !== carried));
+    steps.forEach((_, k) => page(k).classList.toggle("d-none", k !== carried));
   }
 
+  // The last step: next week's goals. What was chosen is kept as the reader
+  // goes on; with no goals there is nothing to choose.
+  const showNext = (record, onContinue) => {
+    if (!record.goals.length) {
+      onContinue();
+      return;
+    }
+    const next = document.getElementById("wk-next-week");
+    next.innerHTML = nextMarkup(stateManager.state.goals, record.goals);
+    document.getElementById("rv-ending").classList.add("d-none");
+    next.classList.remove("d-none");
+    toTop();
+    next.querySelector("#wk-next-title").focus({ preventScroll: true });
+    next.querySelector(".wk-next-go").addEventListener("click", () => {
+      for (const [id, target] of Object.entries(chosenTargets(next, stateManager.state.goals))) stateManager.updatePledgeTarget(id, target);
+      onContinue();
+    }, { once: true });
+  };
+
   const showEnding = (record, onContinue) => {
+    document.querySelector("#navpill .nav-dot")?.remove();   // nothing is due any more
     const ending = document.getElementById("rv-ending");
     const met = record.goals.filter(g => g.met).length;
     ending.innerHTML = endingMarkup({
-      title: t("Reviewed this week."),
+      title: t("The week is closed"),
       lines: [
         shiftSummary(record.shifts),
-        record.goals.length && tp("{met}/{total} pledges met", { met, total: record.goals.length })
+        record.goals.length && tp("{met}/{total} goals met", { met, total: record.goals.length })
       ],
       xp: record.xp
     });
@@ -594,7 +569,7 @@ export function renderReview(containerId, state, onComplete) {
     ending.querySelector(".rv-continue")?.addEventListener("click", onContinue, { once: true });
     const scope = mountMotion();
     if (isReduced()) return;
-    playEnding(ending, STEPS.map(st => st.aspect), scope.signal).catch(reportMotion);
+    playEnding(ending, steps.map(st => st.aspect), scope.signal).catch(reportMotion);
   };
 
   const next = () => {
@@ -626,7 +601,7 @@ export function renderReview(containerId, state, onComplete) {
     if (e.key !== "Enter" || !e.target.matches("input")) return;
     e.preventDefault();
     if (busy) return;
-    if (current < STEPS.length - 1) next();
+    if (current < steps.length - 1) next();
     else form.requestSubmit();
   });
 
@@ -635,7 +610,7 @@ export function renderReview(containerId, state, onComplete) {
     if (busy) return;
     // Every screen, not only this one: an earlier screen could have been left
     // invalid. The first screen in error is shown, with its messages.
-    for (let i = 0; i < STEPS.length; i++) {
+    for (let i = 0; i < steps.length; i++) {
       const bad = checkStep(i);
       if (!bad) continue;
       if (i !== current) land(i, { forward: false });
@@ -654,7 +629,13 @@ export function renderReview(containerId, state, onComplete) {
       showError(t("Please fix the highlighted fields before continuing."));
       return;
     }
-    const record = stateManager.submitWeeklyReview(inputs);
+    // The mini apps' own counts. The minutes are the log's to the minute, unless
+    // the reader put the painted week right: then they are what it now says.
+    const now = weekTotals(stateManager.state.weekLog, monday);
+    const logged = activityFrom(now);
+    const asLogged = logged && Object.entries(logged).every(([f, v]) => Number(inputs[f]) === v);
+    const counts = { breathing: now.breathing, jar: now.jar, ...(asLogged ? { moving: now.moving } : {}) };
+    const record = stateManager.submitWeeklyReview(inputs, counts);
     // Recorded, or refused because this week already was: either way the
     // draft is spent. A save the storage rejected keeps it for another try.
     if (!record || record.persisted !== false) clearDraft(DRAFT_KEY);
@@ -664,6 +645,6 @@ export function renderReview(containerId, state, onComplete) {
       onComplete(record);
       return;
     }
-    showEnding(record, () => onComplete(record));
+    showEnding(record, () => showNext(record, () => onComplete(record)));
   });
 }

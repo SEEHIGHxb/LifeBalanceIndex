@@ -48,8 +48,8 @@ export function effortSection(state) {
       <ul class="effort-list">
         ${figure(e.regions, CHAPTERS.length, t("regions explored"))}
         ${figure(e.questions, 0, t("questions answered"))}
-        ${figure(e.reviews, 0, t("weekly reviews"))}
-        ${figure(e.kept, 0, t("pledges kept"))}
+        ${figure(e.reviews, 0, t("weeks closed"))}
+        ${figure(e.kept, 0, t("goals met"))}
       </ul>
     </section>`;
 }

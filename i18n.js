@@ -1,6 +1,6 @@
 // i18n.js - Tiny EN/TH localization layer.
 //
-// English strings ARE the canonical keys: t("Weekly Review") looks the
+// English strings ARE the canonical keys: t("This week") looks the
 // exact English text up in the Thai dictionary (th.js) and falls back to
 // English when no entry exists (e.g. the user's own name). The
 // language choice lives in its own localStorage key so it survives a

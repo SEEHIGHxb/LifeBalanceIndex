@@ -46,10 +46,9 @@ test("a field error is read with its field, and cleared without losing the capti
   assert.ok(!("aria-describedby" in bare.attrs), "no empty describedby left behind");
 });
 
-test("Weekly Review, Profile and Quests wire their errors to the field", () => {
+test("Closing the week and Profile wire their errors to the field", () => {
   assert.match(read("views/review.js"), /markField\(input, span, message\)/);
   assert.match(read("views/profile.js"), /markField\(document\.getElementById\(id\), errEl, message\)/);
-  assert.match(read("views/quests.js"), /setAttribute\("aria-describedby", err\.id\)/);
 });
 
 test("the language button's spoken name contains the word it shows", () => {

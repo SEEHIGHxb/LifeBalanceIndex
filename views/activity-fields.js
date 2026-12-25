@@ -300,14 +300,24 @@ export function tallyMarkup(id, current = null, { fold = false } = {}) {
 
 // --- the painted week -------------------------------------------------------
 
+// The answer in words: each kind done, its days and how long.
+function weekInWords(current, count) {
+  const done = KINDS.filter(k => count(k.key));
+  return `
+      <ul class="wk-said">${done.map(({ key, name }) =>
+    `<li><b>${t(name)}</b> ${count(key) === 1 ? t("1 day") : tp("{n} days", { n: count(key) })} · ${minutesLabel(Number(current[key]?.mins) || 0)}</li>`).join("") || `<li>${t("None of these in my week")}</li>`}</ul>`;
+}
+
 // `ids` maps each kind to its old boxes: { vig: { days, mins }, ... }.
 // `current` (the review) is { vig: { days, mins }, ... } from an earlier
 // answer; without it every day starts unpainted. `note` is a line of the
 // caller's (a connected app's provenance), already escaped.
-export function weekMarkup(prefix, ids, current = null, note = "") {
+// `pattern` is the days themselves, where the caller knows them; `fold` shows
+// the answer in one line, and "Change" opens the week (as for the habits below).
+export function weekMarkup(prefix, ids, current = null, note = "", { fold = false, pattern: known = null } = {}) {
   const short = weekdayNames("narrow");
   const long = weekdayNames("long");
-  const pattern = current ? readPattern() : null;
+  const pattern = known || (current ? readPattern() : null);
   const count = (key) => current ? Math.max(0, Math.min(DAYS, Math.round(Number(current[key]?.days) || 0))) : 0;
   const allZero = current && KINDS.every(k => !count(k.key));
 
@@ -349,8 +359,10 @@ export function weekMarkup(prefix, ids, current = null, note = "") {
     hidden(ids[key].days, ` data-kind="${key}" min="0" max="7" data-required="1"${current ? valueAttr(count(key)) : ""}`)
   ).join("");
   return `
-    <div class="easy-field wk" data-easy="week">
+    <div class="easy-field wk" data-easy="week" id="${prefix}-week-choices"${folded(fold, current && 1)}>
       ${note ? `<p class="field-note">${note}</p>` : ""}
+      ${fold && current ? weekInWords(current, count) : ""}
+      ${changeButton(fold, current && 1, `${prefix}-week`)}
       <p class="wk-how">${t("Tap or drag across days. A day can hold more than one kind.")}</p>
       <div class="wk-grid">${rows}
       </div>
@@ -428,6 +440,11 @@ function syncWeek(week) {
     put(week.querySelector(`.wk-out input[data-kind="${key}"]`), sum[key].days);
     put(len.querySelector("input[type=number]"), sum[key].mins);
   }
+  // Folded, the week is said in words. Once a draft or a language switch puts
+  // another answer back, those words are not it: the week opens.
+  const answer = JSON.stringify(sum);
+  week.dataset.said ??= answer;
+  if (week.dataset.said !== answer) unfold(week);
   // A week answered at last takes away the "Required." an earlier Next left.
   if (sum.vig.days !== "") {
     const err = week.querySelector(".wk-out .field-error");
@@ -590,6 +607,14 @@ function stepTally(button) {
 }
 
 // Wires every activity field inside `root` and computes their values once.
+function unfold(field) {
+  const button = field.querySelector(".easy-change");
+  if (!button) return;
+  field.removeAttribute("data-folded");
+  button.setAttribute("aria-expanded", "true");
+  button.hidden = true;
+}
+
 export function bindActivityFields(root) {
   root.querySelectorAll('[data-easy="week"] .wk-grid').forEach(bindPainting);
   // "Change" unfolds the whole list; focus goes to the answer already chosen,
@@ -603,9 +628,7 @@ export function bindActivityFields(root) {
     const button = e.target.closest(".easy-change");
     const field = button?.closest("[data-easy]");
     if (!field) return;
-    field.removeAttribute("data-folded");
-    button.setAttribute("aria-expanded", "true");
-    button.hidden = true;
+    unfold(field);
     field.querySelector("input:checked")?.focus();
   });
   root.addEventListener("change", (e) => {

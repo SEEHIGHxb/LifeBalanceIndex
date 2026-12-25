@@ -43,7 +43,7 @@ export const TH = {
   "Corona Borealis": "กลุ่มดาวมงกุฎเหนือ",
   "The crown given in kindness: a heart that mends among people.": "มงกุฎที่มอบให้ด้วยความเมตตา หัวใจที่เยียวยาท่ามกลางผู้คน",
   "Lyra": "กลุ่มดาวพิณ",
-  "Orpheus' lyre: a quiet mind that makes things.": "พิณของออร์ฟิอัส จิตใจสงบที่สร้างสรรค์สิ่งต่าง ๆ",
+  "Orpheus' lyre: a quiet mind that makes things.": "พิณของออร์ฟิอัส จิตใจสงบที่สร้างสรรค์สิ่งต่าง ๆ",
   "Centaurus": "กลุ่มดาวคนครึ่งม้า",
   "Chiron, the healer who taught: calm that helps others.": "ไครอน ผู้รักษาที่เป็นครู ความสงบที่ช่วยเหลือผู้อื่น",
   "Delphinus": "กลุ่มดาวโลมา",
@@ -95,7 +95,7 @@ export const TH = {
   "Path": "ทางเดิน",
   "the whole mountain still ahead": "ทั้งภูเขายังรออยู่ข้างหน้า",
   "Mirror": "กระจกเงา",
-  "calm water that shows the good things": "ผืนน้ำสงบที่สะท้อนสิ่งดี ๆ",
+  "calm water that shows the good things": "ผืนน้ำสงบที่สะท้อนสิ่งดี ๆ",
   "Oar": "ไม้พาย",
   "pulling hard and feeling good": "พายสุดแรง และรู้สึกดี",
   "Tide": "กระแสน้ำ",
@@ -150,7 +150,7 @@ export const TH = {
   "Answer for the last few weeks.": "ตอบตามช่วงไม่กี่สัปดาห์ที่ผ่านมา",
   "Re-assessment · {i} / {n}": "การประเมินซ้ำ · {i} / {n}",
   "This re-assessment re-scores Mental, Relationships and Personal Goals with short questionnaires.": "การประเมินซ้ำนี้ให้คะแนนด้านจิตใจ ความสัมพันธ์ และเป้าหมายส่วนตัวใหม่ด้วยแบบประเมินชุดสั้น",
-  "Each aspect moves by at most 15 points per re-assessment, and consistent weekly reviews since the last one add a small bonus.": "แต่ละด้านขยับได้ไม่เกิน 15 คะแนนต่อการประเมินซ้ำ และการทบทวนรายสัปดาห์อย่างสม่ำเสมอตั้งแต่ครั้งก่อนจะได้โบนัสเล็กน้อย",
+  "Each aspect moves by at most 15 points per re-assessment, and closing your weeks steadily since the last one adds a small bonus.": "แต่ละด้านขยับได้ไม่เกิน 15 คะแนนต่อการประเมินซ้ำ และการปิดสัปดาห์อย่างสม่ำเสมอตั้งแต่ครั้งก่อนจะได้โบนัสเล็กน้อย",
   "Finishing it earns 40 points.": "ทำเสร็จได้ 40 คะแนน",
 
   // v158, approved by the owner: the Weekly Review's folded answers.
@@ -160,8 +160,6 @@ export const TH = {
   "Your effort so far": "สิ่งที่คุณทำมาแล้ว",
   "regions explored": "ดินแดนที่สำรวจแล้ว",
   "questions answered": "คำถามที่ตอบแล้ว",
-  "weekly reviews": "การทบทวนรายสัปดาห์",
-  "pledges kept": "คำมั่นที่ทำได้",
 
   // v154, approved by the owner: the in-depth assessment trimmed.
   "Optional. Save each section on its own.": "ไม่บังคับ บันทึกแต่ละหมวดแยกกันได้",
@@ -186,7 +184,7 @@ export const TH = {
 
   // v150, approved Thai carried to a new key (a dash made a colon, or a prefix dropped).
   "Gender and employment guide your benchmarks and recommendations: they don't change your scores.": "เพศและสถานะการงานใช้เลือกเกณฑ์เทียบและคำแนะนำ: ไม่ได้เปลี่ยนคะแนนของคุณ",
-  "If you use these apps on this device, they can hand their numbers to your Weekly Review so you type less. Everything stays in this browser: nothing is uploaded, and no account is involved.": "ถ้าคุณใช้แอปเหล่านี้บนอุปกรณ์นี้ แอปเหล่านั้นสามารถส่งตัวเลขให้แบบทบทวนประจำสัปดาห์ของคุณได้ คุณจะได้พิมพ์น้อยลง ทุกอย่างอยู่ในเบราว์เซอร์นี้: ไม่มีการอัปโหลด และไม่ต้องใช้บัญชีใด ๆ",
+  "If you use these apps on this device, they can fill in their numbers when you close the week, so you type less. Everything stays in this browser: nothing is uploaded, and no account is involved.": "ถ้าคุณใช้แอปเหล่านี้บนอุปกรณ์นี้ แอปเหล่านั้นกรอกตัวเลขให้คุณตอนปิดสัปดาห์ได้ คุณจะได้พิมพ์น้อยลง ทุกอย่างอยู่ในเบราว์เซอร์นี้: ไม่มีการอัปโหลด และไม่ต้องใช้บัญชีใด ๆ",
   "Relationship": "สถานะความสัมพันธ์",
   "Reset": "ล้างข้อมูล",
   "Month and day only, so the app knows when your year turns.": "ระบุเพียงเดือนและวันที่ เพื่อให้แอปรู้ว่าปีของคุณเปลี่ยนวันไหน",
@@ -245,8 +243,6 @@ export const TH = {
   "The National Sleep Foundation recommends 7 to 9 hours a night for adults.": "มูลนิธิการนอนหลับแห่งชาติ (National Sleep Foundation) แนะนำให้ผู้ใหญ่นอนคืนละ 7 ถึง 9 ชั่วโมง",
 
   // v145, approved by the owner 2026-09-29: the Goals page trimmed.
-  "Your weekly review checks each pledge for you.": "การทบทวนรายสัปดาห์จะตรวจทุกคำมั่นให้คุณ",
-  "No pledges yet.": "ยังไม่มีคำมั่น",
   "Water": "ดื่มน้ำ",
   "Vegetables": "กินผัก",
   "Exercise days": "วันออกกำลังกาย",
@@ -273,11 +269,9 @@ export const TH = {
   "Reach at least {target} MET-minutes of activity this week.": "สะสมกิจกรรมอย่างน้อย {target} MET-นาทีในสัปดาห์นี้",
 
   // v144, approved by the owner 2026-09-29: the weekly review trimmed.
-  "Last week's answers are filled in. Change only what's different.": "คำตอบของสัปดาห์ที่แล้วกรอกไว้ให้แล้ว เปลี่ยนเฉพาะข้อที่ต่างไป",
   "Some answers come from your connected apps. Check them before you finish.": "คำตอบบางข้อมาจากแอปที่เชื่อมต่อไว้ ตรวจดูก่อนส่ง",
   "Picked up where you left off.": "กลับมาต่อจากที่ค้างไว้",
   "Tap or drag across days. A day can hold more than one kind.": "แตะหรือลากผ่านวัน วันเดียวเลือกได้มากกว่าหนึ่งแบบ",
-  "Next review opens {date}.": "การทบทวนครั้งถัดไปเปิดวันที่ {date}",
   "Your monthly re-assessment is due.": "ถึงกำหนดประเมินซ้ำประจำเดือนแล้ว",
 
   // v144, punctuation only (a middle dot, a capital) on approved Thai.
@@ -346,7 +340,7 @@ export const TH = {
   "Age": "อายุ",
   // --- The population average (the tick on Overview's bars) ---
   "The tick on each bar in Overview is a derived population average: a reference person assembled from the same cited statistics (median income, typical activity levels, published questionnaire means) is scored through the exact formulas that score you.": "ขีดบนแถบแต่ละด้านในหน้าภาพรวมคือค่าเฉลี่ยของประชากรที่ประมาณขึ้น: บุคคลอ้างอิงที่ประกอบขึ้นจากสถิติที่มีการอ้างอิงชุดเดียวกัน (รายได้มัธยฐาน ระดับกิจกรรมทางกายทั่วไป ค่าเฉลี่ยของแบบสอบถามที่ตีพิมพ์) จะถูกคำนวณผ่านสูตรเดียวกับที่ใช้คำนวณคะแนนของคุณ",
-  "Behavior-driven aspects are re-measured by the weekly review: the quantities you report replace last week's values inside the same formulas, so a score moves exactly as much as the measured change implies — never by flat per-log bonuses.": "ด้านที่ขับเคลื่อนด้วยพฤติกรรมจะถูกวัดใหม่ผ่านการทบทวนรายสัปดาห์: ปริมาณที่คุณรายงานจะแทนที่ค่าของสัปดาห์ก่อนในสูตรเดียวกัน คะแนนจึงขยับเท่าที่การเปลี่ยนแปลงที่วัดได้บ่งชี้เท่านั้น — ไม่ใช่โบนัสคงที่ต่อการบันทึก",
+  "Behavior-driven aspects are re-measured when you close the week: the quantities you report replace last week's values inside the same formulas, so a score moves exactly as much as the measured change implies — never by flat per-log bonuses.": "ด้านที่ขับเคลื่อนด้วยพฤติกรรมจะถูกวัดใหม่ตอนปิดสัปดาห์: ปริมาณที่คุณรายงานจะแทนที่ค่าของสัปดาห์ก่อนในสูตรเดียวกัน คะแนนจึงขยับเท่าที่การเปลี่ยนแปลงที่วัดได้บ่งชี้เท่านั้น — ไม่ใช่โบนัสคงที่ต่อการบันทึก",
   // --- Footer (privacy/source/version reachable from the app) ---
   "Privacy & Data": "ความเป็นส่วนตัวและข้อมูล",
   "Source code & license": "ซอร์สโค้ดและสัญญาอนุญาต",
@@ -369,7 +363,6 @@ export const TH = {
   "Export": "ส่งออก",
   "Import": "นำเข้า",
   "Overview": "ภาพรวม",
-  "Goals": "เป้าหมาย",
   "Importing a backup replaces ALL current data. Continue?": "การนำเข้าข้อมูลสำรองจะแทนที่ข้อมูลปัจจุบันทั้งหมด ดำเนินการต่อหรือไม่?",
   "Data exported.": "ส่งออกข้อมูลแล้ว",
   "Data imported successfully.": "นำเข้าข้อมูลสำเร็จ",
@@ -489,19 +482,19 @@ export const TH = {
     "มีสิ่งหนึ่งที่แอปนี้ไม่ได้วัด นั่นคือคุณค่าความเป็นมนุษย์ของคุณ ทุกตัวเลขที่นี่สร้างขึ้นจากพฤติกรรมที่คุณรายงานและสภาพแวดล้อมที่คุณได้รับมา — รายได้ การนอน ผู้คนรอบตัว เวลาที่คุณมี — และทั้งหมดนั้นเปลี่ยนแปลงได้ โปรดอ่านคะแนนที่ต่ำในฐานะคำอธิบายของสถานการณ์ ไม่ใช่คำตัดสินคุณค่าของคนที่กำลังอยู่ในสถานการณ์นั้น",
   "The eight aspects": "แปดด้านของชีวิต",
   "15% income standing + 85% CFPB Financial Well-Being score (official age-banded table). Those two weights are the whole score. Income standing is a magnitude, not a rank: the published average wage (15,972 THB/mo) scores 50 and the Revenue Department's top tax band (333,333 THB/mo) scores full marks, on a log scale so each doubling of income is worth the same. It is deliberately NOT the income percentile shown on the Finance card — a percentile has to flatten out at the top, because almost everyone really is below a top earner, which used to make every income above about 70,000 score identically. Savings is entered as an amount in baht and converted to a rate for you, and is shown on the Finance page without being scored: until v76 it added up to 10 points on top, which double-counted the CFPB question about having money left over at the end of the month and used a 20% target that came from a budgeting book rather than any published research.":
-    "15% ระดับรายได้ + 85% คะแนนสุขภาวะทางการเงิน CFPB (ตารางทางการแยกช่วงอายุ) สองน้ำหนักนี้คือคะแนนทั้งหมด — ระดับรายได้เป็นค่าเชิงขนาด ไม่ใช่อันดับ: ค่าจ้างเฉลี่ยที่เผยแพร่ (15,972 บาท/เดือน) ได้ 50 คะแนน และขั้นภาษีสูงสุดของกรมสรรพากร (333,333 บาท/เดือน) ได้เต็ม โดยใช้มาตราส่วนลอการิทึม รายได้ที่เพิ่มเป็นเท่าตัวจึงมีค่าเท่ากันทุกช่วง ค่านี้จงใจไม่ใช่เปอร์เซ็นไทล์รายได้ที่แสดงบนการ์ดการเงิน เพราะเปอร์เซ็นไทล์ย่อมตันที่ปลายบน — แทบทุกคนอยู่ต่ำกว่าผู้มีรายได้สูงสุดจริง ๆ ซึ่งเคยทำให้ทุกรายได้เกินราว 70,000 ได้คะแนนเท่ากันหมด ส่วนการออมกรอกเป็นจำนวนเงินบาท แล้วแอปแปลงเป็นอัตราให้เอง โดยแสดงบนหน้าการเงินแต่ไม่คิดคะแนน: ก่อน v76 การออมเคยบวกให้สูงสุด 10 คะแนน ซึ่งเป็นการนับซ้ำกับคำถาม CFPB ที่ถามว่ามีเงินเหลือสิ้นเดือนหรือไม่ และใช้เป้า 20% ที่มาจากหนังสือการจัดงบมากกว่างานวิจัยที่ตีพิมพ์ใด",
+    "15% ระดับรายได้ + 85% คะแนนสุขภาวะทางการเงิน CFPB (ตารางทางการแยกช่วงอายุ) สองน้ำหนักนี้คือคะแนนทั้งหมด — ระดับรายได้เป็นค่าเชิงขนาด ไม่ใช่อันดับ: ค่าจ้างเฉลี่ยที่เผยแพร่ (15,972 บาท/เดือน) ได้ 50 คะแนน และขั้นภาษีสูงสุดของกรมสรรพากร (333,333 บาท/เดือน) ได้เต็ม โดยใช้มาตราส่วนลอการิทึม รายได้ที่เพิ่มเป็นเท่าตัวจึงมีค่าเท่ากันทุกช่วง ค่านี้จงใจไม่ใช่เปอร์เซ็นไทล์รายได้ที่แสดงบนการ์ดการเงิน เพราะเปอร์เซ็นไทล์ย่อมตันที่ปลายบน — แทบทุกคนอยู่ต่ำกว่าผู้มีรายได้สูงสุดจริง ๆ ซึ่งเคยทำให้ทุกรายได้เกินราว 70,000 ได้คะแนนเท่ากันหมด ส่วนการออมกรอกเป็นจำนวนเงินบาท แล้วแอปแปลงเป็นอัตราให้เอง โดยแสดงบนหน้าการเงินแต่ไม่คิดคะแนน: ก่อน v76 การออมเคยบวกให้สูงสุด 10 คะแนน ซึ่งเป็นการนับซ้ำกับคำถาม CFPB ที่ถามว่ามีเงินเหลือสิ้นเดือนหรือไม่ และใช้เป้า 20% ที่มาจากหนังสือการจัดงบมากกว่างานวิจัยที่ตีพิมพ์ใด",
   "No score in this app reaches 100 — not an aspect, not the Balance Index. The arithmetic is allowed to, and then the displayed figure stops at 99. That is a stance rather than a rounding rule: a perfect score would read as “nothing left to do” on an instrument whose whole purpose is to point at the next step.":
     "ไม่มีคะแนนใดในแอปนี้ที่ถึง 100 ไม่ว่าจะเป็นด้านใดหรือดัชนีสมดุล การคำนวณไปถึง 100 ได้ แต่ตัวเลขที่แสดงจะหยุดที่ 99 นี่เป็นจุดยืน ไม่ใช่กฎการปัดเศษ เพราะคะแนนเต็มย่อมสื่อว่า “ไม่เหลืออะไรให้ทำอีกแล้ว” บนเครื่องมือที่มีขึ้นเพื่อชี้ก้าวต่อไป",
   "Income was weighted 60% until v69, and that was wrong: no validated financial well-being instrument scores raw income at all, and the CFPB's own published figures move only about 14 points from the lowest income band to the highest. So how you are coping now carries the score, and your salary informs it rather than deciding it. The 15% is this app's own reading of that 14-point spread, not a published weight.":
     "จนถึงเวอร์ชัน 69 รายได้เคยมีน้ำหนัก 60% ซึ่งไม่ถูกต้อง เพราะไม่มีเครื่องมือวัดสุขภาวะทางการเงินที่ผ่านการตรวจสอบชิ้นใดให้คะแนนรายได้ดิบเลย และตัวเลขที่ CFPB เผยแพร่เองก็ต่างกันเพียงราว 14 คะแนนระหว่างกลุ่มรายได้ต่ำสุดกับสูงสุด คะแนนจึงยึดที่ว่าตอนนี้คุณรับมือกับการเงินได้ดีแค่ไหน ส่วนเงินเดือนเป็นข้อมูลประกอบ ไม่ใช่ตัวตัดสิน ทั้งนี้ค่า 15% เป็นการตีความช่วง 14 คะแนนนั้นของแอปเอง ไม่ใช่น้ำหนักที่มีการเผยแพร่",
   "40% activity (IPAQ MET-minutes vs the WHO 600 guideline) + 20% Asian-BMI band + 20% sleep (Jenkins Sleep Scale + reported duration) + 20% nutrition (vegetables + water). Missing measurements are omitted and the weights renormalized — never faked.":
     "40% การเคลื่อนไหว (MET-นาทีตาม IPAQ เทียบเกณฑ์ WHO 600) + 20% ช่วง BMI เอเชีย + 20% การนอน (Jenkins Sleep Scale + ชั่วโมงนอนที่รายงาน) + 20% โภชนาการ (ผัก + น้ำ) ค่าที่ไม่ได้กรอกจะถูกตัดออกและกระจายน้ำหนักใหม่ ไม่มีการแต่งตัวเลขแทน",
-  "Activity carries the most weight because it has the strongest evidence base and is the component your weekly review re-measures most directly.":
-    "การเคลื่อนไหวได้น้ำหนักมากที่สุดเพราะมีหลักฐานวิชาการแข็งแรงที่สุด และเป็นส่วนที่การทบทวนรายสัปดาห์วัดใหม่ได้ตรงที่สุด",
+  "Activity carries the most weight because it has the strongest evidence base and is the component that closing the week re-measures most directly.":
+    "การเคลื่อนไหวได้น้ำหนักมากที่สุดเพราะมีหลักฐานวิชาการแข็งแรงที่สุด และเป็นส่วนที่การปิดสัปดาห์วัดใหม่ได้ตรงที่สุด",
   "50% WHO-5 well-being + 50% ST-5 stress resilience (Thai DMH cutoffs, inverted so calmer scores higher). The in-depth PSS-10 refines the stress half when completed.":
     "50% สุขภาวะ WHO-5 + 50% ความทนทานต่อความเครียด ST-5 (เกณฑ์กรมสุขภาพจิต กลับด้านให้ยิ่งสงบยิ่งคะแนนสูง) แบบประเมินเชิงลึก PSS-10 จะละเอียดขึ้นเมื่อทำครบ",
   "An equal split of positive well-being and stress keeps one bad week from dominating the score.":
-    "การแบ่งครึ่งระหว่างสุขภาวะเชิงบวกกับความเครียด ทำให้สัปดาห์แย่ ๆ สัปดาห์เดียวไม่ครอบงำคะแนน",
+    "การแบ่งครึ่งระหว่างสุขภาวะเชิงบวกกับความเครียด ทำให้สัปดาห์แย่ ๆ สัปดาห์เดียวไม่ครอบงำคะแนน",
   "40% social network (LSNS-6) + 30% low loneliness (UCLA-3) + 30% relationship satisfaction (RAS, couples only). Singles reweight to 50/50 — being single is never penalized.":
     "40% เครือข่ายสังคม (LSNS-6) + 30% ความเหงาต่ำ (UCLA-3) + 30% ความพึงพอใจในความสัมพันธ์ (RAS เฉพาะคู่รัก) คนโสดกระจายน้ำหนักเป็น 50/50 — ความโสดไม่ถูกหักคะแนน",
   "Network size and felt loneliness measure different things; both matter, so neither dominates.":
@@ -509,7 +502,7 @@ export const TH = {
   "An equal third each: goal progress (CIT Accomplishment), self-efficacy (GSE), and active learning — half your weekly study hours, half the CIT Learning subscale. The in-depth section adds the full GSE-10 and Rosenberg self-esteem; both CIT subscales are re-asked at every monthly check-in instead. Grit is still asked and still shown, but is no longer scored.":
     "แบ่งเท่ากันสามส่วน: ความคืบหน้าตามเป้าหมาย (CIT Accomplishment), การรับรู้ความสามารถของตนเอง (GSE) และการเรียนรู้เชิงรุก — ครึ่งหนึ่งมาจากชั่วโมงเรียนต่อสัปดาห์ อีกครึ่งมาจากแบบวัด CIT Learning ส่วนเชิงลึกเพิ่ม GSE-10 ฉบับเต็มและแบบวัดการเห็นคุณค่าในตนเองของ Rosenberg ส่วนแบบวัด CIT ทั้งสองชุดจะถูกถามใหม่ทุกครั้งที่เช็คอินรายเดือนแทน ส่วนความมุ่งมั่น (Grit) ยังถามและยังแสดงผล แต่ไม่นำมาคิดคะแนนแล้ว",
   "Until recently this aspect measured how capable you feel and how much you study — not whether you are getting anywhere. Goal progress is the missing third, and it is the only part named after what the aspect is called. Three things to know about it. The equal weighting is our choice, not the instrument's: its authors publish no rule for combining their subscales, so we follow what they did when they built their own short form and weight the parts equally. It is a self-appraisal, not a record of what you did — your weekly pledges still earn XP and still change no score, because nothing published licenses scoring wellbeing from attainment you set yourself. And it is deliberately not ranked against a norm: the only published norms are American, and the instrument's own cross-national study found this subscale's wording shifts between countries. It also overlaps with life satisfaction more than most, so a low reading here and a low Mental score are not two independent findings. The learning half was a 0-100 slider where you rated your own digital skills — no instrument, no norm, nothing to check it against. It is now the same inventory's Learning subscale, which is also not ranked, for the same reason. Its authors describe learning as possibly peripheral to wellbeing rather than central, and we have kept your study hours as the other half rather than let a three-question appraisal carry the whole term. One limitation across the whole aspect: its three parts correlate moderately with each other in the source research, so they are related readings rather than three independent ones. Grit left the score in 2017 for a different reason: a meta-analysis of 66,807 people found it nearly identical to ordinary conscientiousness, making it a personality trait rather than a life domain.":
-    "ที่ผ่านมาด้านนี้วัดว่าคุณรู้สึกว่าตนเองมีความสามารถแค่ไหนและเรียนรู้มากแค่ไหน — แต่ไม่ได้วัดว่าคุณกำลังไปถึงไหน ความคืบหน้าตามเป้าหมายคือส่วนที่สามที่ขาดหายไป และเป็นส่วนเดียวที่ตรงกับชื่อของด้านนี้ มีสามเรื่องที่ควรรู้ หนึ่ง การถ่วงน้ำหนักเท่ากันเป็นการตัดสินใจของเราเอง ไม่ใช่ของเครื่องมือ ผู้พัฒนาไม่ได้ตีพิมพ์กฎการรวมคะแนนย่อยไว้ เราจึงทำตามสิ่งที่พวกเขาทำจริงตอนสร้างแบบวัดฉบับสั้นของตนเอง คือให้น้ำหนักทุกส่วนเท่ากัน สอง นี่คือการประเมินตนเอง ไม่ใช่บันทึกสิ่งที่คุณทำ คำมั่นรายสัปดาห์ของคุณยังได้ XP และยังไม่เปลี่ยนคะแนนใด ๆ เพราะไม่มีงานตีพิมพ์ใดรองรับการให้คะแนนสุขภาวะจากเป้าหมายที่ตั้งเอง สาม เราตั้งใจไม่จัดอันดับเทียบเกณฑ์ เพราะเกณฑ์ที่ตีพิมพ์มีเฉพาะของสหรัฐฯ และงานวิจัยข้ามประเทศของเครื่องมือนี้เองพบว่าถ้อยคำของคะแนนย่อยนี้เปลี่ยนความหมายไปตามวัฒนธรรม อีกทั้งยังทับซ้อนกับความพึงพอใจในชีวิตมากกว่าส่วนอื่น ดังนั้นคะแนนต่ำตรงนี้กับคะแนนสุขภาพจิตที่ต่ำ ไม่ถือเป็นสองหลักฐานที่เป็นอิสระจากกัน ส่วนครึ่งหลังของการเรียนรู้เคยเป็นแถบเลื่อน 0-100 ให้คุณประเมินทักษะดิจิทัลของตนเอง ซึ่งไม่มีเครื่องมือ ไม่มีเกณฑ์ และไม่มีอะไรให้ตรวจสอบได้ ตอนนี้เปลี่ยนเป็นแบบวัด Learning ของชุดเดียวกัน ซึ่งก็ไม่จัดอันดับเช่นกันด้วยเหตุผลเดียวกัน ผู้พัฒนาระบุเองว่าการเรียนรู้อาจอยู่รอบนอกของสุขภาวะมากกว่าจะเป็นแกนกลาง เราจึงคงชั่วโมงเรียนของคุณไว้เป็นอีกครึ่งหนึ่ง แทนที่จะให้คำถามประเมินตนเองสามข้อรับน้ำหนักทั้งส่วน ข้อจำกัดหนึ่งของทั้งด้านนี้: ทั้งสามส่วนมีความสัมพันธ์กันในระดับปานกลางตามงานวิจัยต้นทาง จึงเป็นการวัดที่เกี่ยวเนื่องกัน ไม่ใช่สามหลักฐานที่เป็นอิสระจากกัน ส่วนความมุ่งมั่น (Grit) ออกจากคะแนนในปี 2017 ด้วยเหตุผลอื่น: การวิเคราะห์อภิมานจาก 66,807 คนพบว่ามันแทบไม่ต่างจากความรับผิดชอบตามปกติ จึงเป็นลักษณะนิสัยมากกว่าจะเป็นด้านหนึ่งของชีวิต",
+    "ที่ผ่านมาด้านนี้วัดว่าคุณรู้สึกว่าตนเองมีความสามารถแค่ไหนและเรียนรู้มากแค่ไหน — แต่ไม่ได้วัดว่าคุณกำลังไปถึงไหน ความคืบหน้าตามเป้าหมายคือส่วนที่สามที่ขาดหายไป และเป็นส่วนเดียวที่ตรงกับชื่อของด้านนี้ มีสามเรื่องที่ควรรู้ หนึ่ง การถ่วงน้ำหนักเท่ากันเป็นการตัดสินใจของเราเอง ไม่ใช่ของเครื่องมือ ผู้พัฒนาไม่ได้ตีพิมพ์กฎการรวมคะแนนย่อยไว้ เราจึงทำตามสิ่งที่พวกเขาทำจริงตอนสร้างแบบวัดฉบับสั้นของตนเอง คือให้น้ำหนักทุกส่วนเท่ากัน สอง นี่คือการประเมินตนเอง ไม่ใช่บันทึกสิ่งที่คุณทำ คำมั่นรายสัปดาห์ของคุณยังได้ XP และยังไม่เปลี่ยนคะแนนใด ๆ เพราะไม่มีงานตีพิมพ์ใดรองรับการให้คะแนนสุขภาวะจากเป้าหมายที่ตั้งเอง สาม เราตั้งใจไม่จัดอันดับเทียบเกณฑ์ เพราะเกณฑ์ที่ตีพิมพ์มีเฉพาะของสหรัฐฯ และงานวิจัยข้ามประเทศของเครื่องมือนี้เองพบว่าถ้อยคำของคะแนนย่อยนี้เปลี่ยนความหมายไปตามวัฒนธรรม อีกทั้งยังทับซ้อนกับความพึงพอใจในชีวิตมากกว่าส่วนอื่น ดังนั้นคะแนนต่ำตรงนี้กับคะแนนสุขภาพจิตที่ต่ำ ไม่ถือเป็นสองหลักฐานที่เป็นอิสระจากกัน ส่วนครึ่งหลังของการเรียนรู้เคยเป็นแถบเลื่อน 0-100 ให้คุณประเมินทักษะดิจิทัลของตนเอง ซึ่งไม่มีเครื่องมือ ไม่มีเกณฑ์ และไม่มีอะไรให้ตรวจสอบได้ ตอนนี้เปลี่ยนเป็นแบบวัด Learning ของชุดเดียวกัน ซึ่งก็ไม่จัดอันดับเช่นกันด้วยเหตุผลเดียวกัน ผู้พัฒนาระบุเองว่าการเรียนรู้อาจอยู่รอบนอกของสุขภาวะมากกว่าจะเป็นแกนกลาง เราจึงคงชั่วโมงเรียนของคุณไว้เป็นอีกครึ่งหนึ่ง แทนที่จะให้คำถามประเมินตนเองสามข้อรับน้ำหนักทั้งส่วน ข้อจำกัดหนึ่งของทั้งด้านนี้: ทั้งสามส่วนมีความสัมพันธ์กันในระดับปานกลางตามงานวิจัยต้นทาง จึงเป็นการวัดที่เกี่ยวเนื่องกัน ไม่ใช่สามหลักฐานที่เป็นอิสระจากกัน ส่วนความมุ่งมั่น (Grit) ออกจากคะแนนในปี 2017 ด้วยเหตุผลอื่น: การวิเคราะห์อภิมานจาก 66,807 คนพบว่ามันแทบไม่ต่างจากความรับผิดชอบตามปกติ จึงเป็นลักษณะนิสัยมากกว่าจะเป็นด้านหนึ่งของชีวิต",
   // v177, the rebalanced Social Contribution (await the owner's review).
   "40% everyday helping (friends and family, colleagues and neighbours, strangers) + 30% giving money (how often + amount vs income) + 30% volunteering and community (hours, community activities, civic participation).":
     "40% การช่วยเหลือในชีวิตประจำวัน (ครอบครัวและเพื่อน เพื่อนร่วมงานและเพื่อนบ้าน คนแปลกหน้า) + 30% การให้เงิน (ความถี่ + จำนวนเทียบรายได้) + 30% จิตอาสาและชุมชน (ชั่วโมงจิตอาสา กิจกรรมชุมชน การมีส่วนร่วมทางสังคม)",
@@ -685,7 +678,6 @@ export const TH = {
   // --- Dashboard ---
   "Erase all data": "ลบข้อมูลทั้งหมด",
   "Erase all data?": "ลบข้อมูลทั้งหมดหรือไม่",
-  "This deletes every weekly review, your pledges, and your baseline assessment.": "การดำเนินการนี้จะลบการทบทวนรายสัปดาห์ทั้งหมด คำมั่น และผลประเมินพื้นฐานของคุณ",
   "It cannot be undone, and this browser holds the only copy.": "ไม่สามารถกู้คืนได้ และเบราว์เซอร์นี้เก็บข้อมูลสำเนาเดียวเท่านั้น",
   "Download a backup, then erase": "ดาวน์โหลดไฟล์สำรอง แล้วจึงลบ",
   "Erase without a backup": "ลบโดยไม่สำรองข้อมูล",
@@ -708,8 +700,8 @@ export const TH = {
   "This year closes today.": "ปีนี้ปิดวันนี้",
   "Closes on {date} — {days} days from now.": "ปิดวันที่ {date} — อีก {days} วัน",
   "This year has only just opened — there is nothing to measure yet.": "ปีนี้เพิ่งเปิด — ยังไม่มีอะไรให้วัด",
-  "{xp} points earned of the {possible} your pledges have offered so far.":
-    "ได้รับ {xp} คะแนน จาก {possible} คะแนนที่คำมั่นของคุณเปิดโอกาสไว้จนถึงตอนนี้",
+  "{xp} points earned of the {possible} your goals have offered so far.":
+    "ได้รับ {xp} คะแนน จาก {possible} คะแนนที่เป้าของคุณเปิดโอกาสไว้จนถึงตอนนี้",
   "{weeks} weeks still to run.": "ยังเหลืออีก {weeks} สัปดาห์",
   "Change the day your year turns": "เปลี่ยนวันที่ปีของคุณเปลี่ยน",
   "Movement this year": "ความเปลี่ยนแปลงในปีนี้",
@@ -734,11 +726,11 @@ export const TH = {
   // --- Confidence & completeness (Phase 2) ---
   "Partial": "บางส่วน",
   "Estimated": "ประมาณการ",
-  "These are scored from default answers: {aspects}. Re-run your assessment or submit a Weekly Review to confirm them.":
-    "คะแนนเหล่านี้คิดจากคำตอบเริ่มต้น: {aspects} ทำแบบประเมินใหม่หรือส่งการทบทวนรายสัปดาห์เพื่อยืนยัน",
+  "These are scored from default answers: {aspects}. Re-run your assessment or close a week to confirm them.":
+    "คะแนนเหล่านี้คิดจากคำตอบเริ่มต้น: {aspects} ทำแบบประเมินใหม่หรือปิดสัปดาห์เพื่อยืนยัน",
   "Estimated score.": "คะแนนประมาณการ",
-  "This score comes from default answers. Answer the {aspect} questions or submit a Weekly Review to confirm it.":
-    "คะแนนนี้มาจากคำตอบเริ่มต้น ตอบคำถามด้าน{aspect}หรือส่งการทบทวนรายสัปดาห์เพื่อยืนยัน",
+  "This score comes from default answers. Answer the {aspect} questions or close a week to confirm it.":
+    "คะแนนนี้มาจากคำตอบเริ่มต้น ตอบคำถามด้าน{aspect}หรือปิดสัปดาห์เพื่อยืนยัน",
 
   // --- Monthly re-sync page ---
   "Complete Re-assessment": "เสร็จสิ้นการประเมินซ้ำ",
@@ -750,7 +742,6 @@ export const TH = {
   "Paste a friend's code first.": "กรุณาวางรหัสของเพื่อนก่อน",
   "Enter a name.": "กรุณาใส่ชื่อ",
   // v112, approved by the owner 2026-09-29.
-  "Your first review opens on {date}.": "การทบทวนรายสัปดาห์ครั้งแรกเปิดให้ทำในวันที่ {date}",
   // v113, approved by the owner 2026-09-29: the first-run menu's link to the Landing.
   "About": "เกี่ยวกับ",
   // v116, approved by the owner 2026-09-29: a screen or the Thai text failed to download.
@@ -764,12 +755,10 @@ export const TH = {
   "Aspect": "ด้าน",
   "Participant list is full (max {max}).": "รายชื่อผู้เข้าร่วมเต็มแล้ว (สูงสุด {max} คน)",
   // --- Weekly pledges (state.js) ---
-  "Pledge list is full (max {max}).": "รายการคำมั่นเต็มแล้ว (สูงสุด {max} รายการ)",
-  "You already have a pledge on that metric.": "คุณมีคำมั่นในตัวชี้วัดนี้อยู่แล้ว",
-  "Unknown pledge type.": "ไม่รู้จักประเภทคำมั่นนี้",
+  "Your goal list is full (max {max}).": "รายการเป้าเต็มแล้ว (สูงสุด {max} เป้า)",
+  "You already have this goal.": "คุณมีเป้านี้อยู่แล้ว",
+  "Unknown kind of goal.": "ไม่รู้จักเป้าแบบนี้",
   // --- Weekly review (#/review) ---
-  "Weekly Review": "ทบทวนรายสัปดาห์",
-  "Reviewed this week.": "ทบทวนสัปดาห์นี้แล้ว",
   // Weekly Review pre-fill from a connected app. {app} is always a proper noun
   // ("Midori", "Runaway") supplied untranslated by connections.js.
   "{app} has nothing current to share, so its boxes keep your last answer.":
@@ -777,19 +766,9 @@ export const TH = {
   "{app} measures your income at about {bridge} THB a month; your profile says {profile} THB, so the savings rate derived here will be off.":
     "{app} วัดรายได้ของคุณได้ประมาณ {bridge} บาทต่อเดือน แต่โปรไฟล์ระบุ {profile} บาท อัตราการออมที่คำนวณตรงนี้จึงคลาดเคลื่อน",
   "Update it on the Profile page": "แก้ไขได้ที่หน้าโปรไฟล์",
-  "Complete Weekly Review": "ส่งการทบทวนรายสัปดาห์",
-  "Past Reviews": "การทบทวนที่ผ่านมา",
-  "{met}/{total} pledges met": "ทำได้ {met}/{total} คำมั่น",
   "+{xp} points": "+{xp} คะแนน",
-  "Weekly review open.": "การทบทวนรายสัปดาห์เปิดแล้ว",
-  "Start Weekly Review": "เริ่มทบทวนรายสัปดาห์",
-  "No weekly reviews yet — your first one opens the week after onboarding.": "ยังไม่มีการทบทวนรายสัปดาห์ — ครั้งแรกจะเปิดในสัปดาห์ถัดจากการประเมินเริ่มต้น",
-  "This week's review is already recorded — come back next week.": "บันทึกการทบทวนของสัปดาห์นี้ไปแล้ว — กลับมาใหม่สัปดาห์หน้า",
-  "Complete your weekly review to keep your assessment current and track your progress.": "ทำการทบทวนรายสัปดาห์เพื่อให้การประเมินเป็นปัจจุบันและติดตามความคืบหน้าของคุณ",
+  "No weeks closed yet. Your first one closes on the Sunday after you start.": "ยังไม่มีสัปดาห์ที่ปิดแล้ว สัปดาห์แรกจะปิดได้ในวันอาทิตย์หลังจากที่คุณเริ่ม",
   // --- Goals tab (weekly pledges) ---
-  "Add a Pledge": "เพิ่มคำมั่นใหม่",
-  "Remove": "ลบ",
-  "Remove this pledge? Its streak will be lost.": "ลบคำมั่นนี้หรือไม่? สถิติต่อเนื่องจะหายไป",
   "{n}-week streak": "ต่อเนื่อง {n} สัปดาห์",
   // --- Pledge templates (goals.js, rendered via t(variable)) ---
   "Average at least {target} L of water per day.": "ดื่มน้ำเฉลี่ยอย่างน้อยวันละ {target} ลิตร",
@@ -824,19 +803,19 @@ export const TH = {
 
   // --- Guidance assistant dialogue ---
   "Your finance score has room to grow. A simple monthly budget and a set savings rate are good starting points.":
-    "คะแนนการเงินของคุณยังพัฒนาได้อีก การทำงบรายเดือนง่าย ๆ และตั้งอัตราการออมเป็นจุดเริ่มต้นที่ดี",
+    "คะแนนการเงินของคุณยังพัฒนาได้อีก การทำงบรายเดือนง่าย ๆ และตั้งอัตราการออมเป็นจุดเริ่มต้นที่ดี",
   "Your physical activity could use a lift. A short walk today is an easy way to build momentum.":
-    "กิจกรรมทางกายของคุณน่าจะเพิ่มได้อีก เดินสั้น ๆ วันนี้เป็นวิธีง่าย ๆ ในการสร้างแรงส่ง",
+    "กิจกรรมทางกายของคุณน่าจะเพิ่มได้อีก เดินสั้น ๆ วันนี้เป็นวิธีง่าย ๆ ในการสร้างแรงส่ง",
   "Feeling stretched? Try a slow breathing break — two short inhales through the nose, then one long exhale.":
-    "รู้สึกตึงเครียดไหม? ลองพักหายใจช้า ๆ — สูดเข้าทางจมูกสั้น ๆ สองครั้ง แล้วผ่อนออกยาว ๆ หนึ่งครั้ง",
+    "รู้สึกตึงเครียดไหม? ลองพักหายใจช้า ๆ — สูดเข้าทางจมูกสั้น ๆ สองครั้ง แล้วผ่อนออกยาว ๆ หนึ่งครั้ง",
   "Connection matters. Consider reaching out to a close friend or relative this week.":
     "ความสัมพันธ์สำคัญ ลองติดต่อเพื่อนสนิทหรือญาติสักคนในสัปดาห์นี้",
   "Steady practice moves your goals forward. Even 20 minutes of focused learning today helps.":
     "การฝึกฝนสม่ำเสมอช่วยให้เป้าหมายก้าวหน้า แค่ตั้งใจเรียนรู้ 20 นาทีวันนี้ก็ช่วยได้",
   "Small acts of giving add up. A minor kindness or a modest donation strengthens this area.":
-    "การให้เล็ก ๆ น้อย ๆ สะสมได้ น้ำใจเล็กน้อยหรือการบริจาคพอประมาณช่วยเสริมด้านนี้",
+    "การให้เล็ก ๆ น้อย ๆ สะสมได้ น้ำใจเล็กน้อยหรือการบริจาคพอประมาณช่วยเสริมด้านนี้",
   "Everyday choices shape your footprint. Separating recyclables today is a simple step.":
-    "ทางเลือกในแต่ละวันกำหนดรอยเท้าทางสิ่งแวดล้อมของคุณ การแยกขยะรีไซเคิลวันนี้เป็นก้าวง่าย ๆ",
+    "ทางเลือกในแต่ละวันกำหนดรอยเท้าทางสิ่งแวดล้อมของคุณ การแยกขยะรีไซเคิลวันนี้เป็นก้าวง่าย ๆ",
   "Long-term security grows from consistent habits — saving and upskilling both anchor your future.":
     "ความมั่นคงระยะยาวเติบโตจากนิสัยที่สม่ำเสมอ — การออมและการอัปสกิลต่างช่วยยึดอนาคตของคุณ",
 
@@ -935,7 +914,7 @@ export const TH = {
   "donates — inside the 67% of Thais who gave money": "บริจาค — อยู่ในกลุ่ม 67% ของคนไทยที่บริจาคเงิน",
   "no regular giving yet — 67% of Thais donated last month": "ยังไม่มีการให้เป็นประจำ — เดือนที่แล้ว 67% ของคนไทยบริจาค",
   "Mental well-being is ranked differently from the rest, and better. Its study publishes a full percentile table broken down by age band, so your standing is looked up in that table directly rather than estimated from an average and a spread — and it is read from the row for people your own age, because the same well-being score is common at 70 and uncommon at 30. Nothing is interpolated: every score this app can produce is a printed row. The sample is still German, and being compared with Germans your age is more precise but no more relevant to life in Thailand — that limitation has not gone away.":
-    "ด้านสุขภาพจิตจัดอันดับด้วยวิธีที่ต่างจากด้านอื่น และดีกว่า งานวิจัยที่ใช้อ้างอิงเผยแพร่ตารางเปอร์เซ็นไทล์ฉบับเต็มที่แยกตามช่วงอายุ อันดับของคุณจึงมาจากการเปิดดูในตารางนั้นโดยตรง แทนที่จะประมาณจากค่าเฉลี่ยและค่าการกระจาย และอ่านจากแถวของคนที่อายุเท่ากับคุณ เพราะคะแนนความอยู่ดีมีสุขระดับเดียวกันเป็นเรื่องปกติเมื่ออายุ 70 แต่พบไม่บ่อยเมื่ออายุ 30 ไม่มีการประมาณค่าระหว่างช่วงใด ๆ ทั้งสิ้น เพราะทุกคะแนนที่แอปนี้คำนวณได้ตรงกับแถวที่พิมพ์ไว้พอดี อย่างไรก็ตามกลุ่มตัวอย่างยังเป็นชาวเยอรมัน การถูกเทียบกับชาวเยอรมันวัยเดียวกันแม่นยำขึ้นก็จริง แต่ไม่ได้เกี่ยวข้องกับชีวิตในประเทศไทยมากขึ้นแต่อย่างใด — ข้อจำกัดนั้นยังคงอยู่",
+    "ด้านสุขภาพจิตจัดอันดับด้วยวิธีที่ต่างจากด้านอื่น และดีกว่า งานวิจัยที่ใช้อ้างอิงเผยแพร่ตารางเปอร์เซ็นไทล์ฉบับเต็มที่แยกตามช่วงอายุ อันดับของคุณจึงมาจากการเปิดดูในตารางนั้นโดยตรง แทนที่จะประมาณจากค่าเฉลี่ยและค่าการกระจาย และอ่านจากแถวของคนที่อายุเท่ากับคุณ เพราะคะแนนความอยู่ดีมีสุขระดับเดียวกันเป็นเรื่องปกติเมื่ออายุ 70 แต่พบไม่บ่อยเมื่ออายุ 30 ไม่มีการประมาณค่าระหว่างช่วงใด ๆ ทั้งสิ้น เพราะทุกคะแนนที่แอปนี้คำนวณได้ตรงกับแถวที่พิมพ์ไว้พอดี อย่างไรก็ตามกลุ่มตัวอย่างยังเป็นชาวเยอรมัน การถูกเทียบกับชาวเยอรมันวัยเดียวกันแม่นยำขึ้นก็จริง แต่ไม่ได้เกี่ยวข้องกับชีวิตในประเทศไทยมากขึ้นแต่อย่างใด — ข้อจำกัดนั้นยังคงอยู่",
   "The band comes from published participation data; where you sit inside it is this app's own composite of your answers, and can never move you into a different band.":
     "ช่วงอันดับมาจากข้อมูลอัตราการมีส่วนร่วมที่มีการเผยแพร่ ส่วนตำแหน่งภายในช่วงนั้นเป็นค่าประกอบที่แอปนี้คำนวณเองจากคำตอบของคุณ และไม่มีทางทำให้คุณข้ามไปอยู่ช่วงอื่นได้",
   "Participation-rate placement, not an exact rank — CAF publishes yes/no rates, not amounts.":
@@ -994,8 +973,8 @@ export const TH = {
   "{moderate} min moderate (walking included) and {vigorous} min vigorous per week. The guideline is {modTarget} min moderate, or {vigTarget} min vigorous, or an equivalent mix.":
     "ระดับปานกลาง {moderate} นาที (รวมการเดิน) และระดับหนัก {vigorous} นาทีต่อสัปดาห์ เกณฑ์แนะนำคือปานกลาง {modTarget} นาที หรือหนัก {vigTarget} นาที หรือผสมกันในสัดส่วนเทียบเท่า",
   "Muscle strengthening": "การฝึกความแข็งแรงของกล้ามเนื้อ",
-  "The weekly review does not ask about strength training yet, so this cannot be checked.":
-    "แบบทบทวนรายสัปดาห์ยังไม่ได้ถามเรื่องการฝึกความแข็งแรง จึงยังตรวจข้อนี้ไม่ได้",
+  "Closing the week does not ask about strength training yet, so this cannot be checked.":
+    "ตอนปิดสัปดาห์ยังไม่ได้ถามเรื่องการฝึกความแข็งแรง จึงยังตรวจข้อนี้ไม่ได้",
   "{days} days per week of strength work. The guideline is {target} or more.":
     "ฝึกความแข็งแรง {days} วันต่อสัปดาห์ เกณฑ์แนะนำคือ {target} วันขึ้นไป",
   "Body mass index": "ดัชนีมวลกาย",
@@ -1034,14 +1013,14 @@ export const TH = {
     "เพราะยังไม่มีเกณฑ์ประชากรไทยที่เป็นตัวแทนสำหรับแบบสอบถามเหล่านี้ บางด้านจึงมีการเทียบอีกแบบหนึ่งที่ไม่ต้องใช้กลุ่มตัวอย่างเลย นั่นคือเกณฑ์แนะนำที่มีการเผยแพร่ เกณฑ์ประชากรบอกว่าคนทั่วไปทำอย่างไร ส่วนเกณฑ์แนะนำบอกว่าร่างกายต้องการอะไร ความต่างข้อนี้คือเหตุผลที่ข้อแนะนำของ WHO ใช้กับผู้ใช้ชาวไทยได้โดยไม่ติดปัญหาการเทียบข้ามประเทศที่กล่าวไว้ข้างต้น — และเป็นเหตุผลที่การตรวจเหล่านี้อ่านเทียบกันได้ ต่างจากเปอร์เซ็นไทล์แปดค่าที่เทียบกับประชากรหกกลุ่มซึ่งไม่เคยเทียบกันได้",
   "They are kept strictly separate from your scores. A guideline check never changes an aspect score, a letter grade, or the Balance Index. A grade is a rank; a guideline check is a yes or no against a published recommendation, and mixing the two would make a grade mean different things on different aspects.":
     "ส่วนนี้แยกออกจากคะแนนของคุณอย่างเด็ดขาด การตรวจตามเกณฑ์แนะนำไม่เคยเปลี่ยนคะแนนด้านใด เกรด หรือดัชนีสมดุล เกรดคืออันดับ ส่วนการตรวจตามเกณฑ์แนะนำคือผ่านหรือไม่ผ่านเทียบกับข้อแนะนำที่เผยแพร่ไว้ หากผสมสองอย่างนี้เข้าด้วยกัน เกรดจะมีความหมายไม่เหมือนกันในแต่ละด้าน",
-  "A check reads “Not measured” when the app has never asked for the input it needs — strength-training days, for instance, are not yet part of the weekly review. That is shown as missing rather than as a failure, because not being asked is not the same as falling short.":
-    "การตรวจจะแสดงว่า “ยังไม่ได้วัด” เมื่อแอปยังไม่เคยถามข้อมูลที่จำเป็น เช่น จำนวนวันฝึกความแข็งแรงที่ยังไม่อยู่ในแบบทบทวนรายสัปดาห์ กรณีนี้จะแสดงว่าข้อมูลขาด ไม่ใช่ว่าไม่ผ่าน เพราะการไม่ถูกถามไม่เหมือนกับการทำไม่ถึงเกณฑ์",
-  "Two things deliberately have no guideline check. Drinking water: the often-quoted 2 litres a day comes from EFSA's adequate intake, which counts total water including the moisture in food, while this app asks only what you drink — so citing it here would compare two different quantities. The 2 litre pledge is a useful convention, not a guideline. Sitting time: WHO says only to limit it, without naming a number, so there is nothing to pass or fail.":
-    "มีสองเรื่องที่ตั้งใจไม่ทำการตรวจตามเกณฑ์แนะนำ เรื่องน้ำดื่ม: ตัวเลข 2 ลิตรต่อวันที่มักถูกอ้างถึงมาจากค่าปริมาณที่เพียงพอของ EFSA ซึ่งนับน้ำทั้งหมดรวมความชื้นในอาหาร ขณะที่แอปนี้ถามเฉพาะน้ำที่คุณดื่ม การอ้างอิงตัวเลขนั้นที่นี่จึงเป็นการเทียบสองปริมาณที่ไม่ใช่สิ่งเดียวกัน คำมั่น 2 ลิตรจึงเป็นข้อตกลงที่ใช้ได้จริง ไม่ใช่เกณฑ์แนะนำ เรื่องเวลานั่ง: WHO บอกเพียงให้ลดลง โดยไม่ระบุตัวเลข จึงไม่มีอะไรให้ตัดสินว่าผ่านหรือไม่ผ่าน",
+  "A check reads “Not measured” when the app has never asked for the input it needs — strength-training days, for instance, are not yet asked when you close the week. That is shown as missing rather than as a failure, because not being asked is not the same as falling short.":
+    "การตรวจจะแสดงว่า “ยังไม่ได้วัด” เมื่อแอปยังไม่เคยถามข้อมูลที่จำเป็น เช่น จำนวนวันฝึกความแข็งแรงที่ตอนปิดสัปดาห์ยังไม่ได้ถาม กรณีนี้จะแสดงว่าข้อมูลขาด ไม่ใช่ว่าไม่ผ่าน เพราะการไม่ถูกถามไม่เหมือนกับการทำไม่ถึงเกณฑ์",
+  "Two things deliberately have no guideline check. Drinking water: the often-quoted 2 litres a day comes from EFSA's adequate intake, which counts total water including the moisture in food, while this app asks only what you drink — so citing it here would compare two different quantities. The 2 litre goal is a useful convention, not a guideline. Sitting time: WHO says only to limit it, without naming a number, so there is nothing to pass or fail.":
+    "มีสองเรื่องที่ตั้งใจไม่ทำการตรวจตามเกณฑ์แนะนำ เรื่องน้ำดื่ม: ตัวเลข 2 ลิตรต่อวันที่มักถูกอ้างถึงมาจากค่าปริมาณที่เพียงพอของ EFSA ซึ่งนับน้ำทั้งหมดรวมความชื้นในอาหาร ขณะที่แอปนี้ถามเฉพาะน้ำที่คุณดื่ม การอ้างอิงตัวเลขนั้นที่นี่จึงเป็นการเทียบสองปริมาณที่ไม่ใช่สิ่งเดียวกัน เป้า 2 ลิตรจึงเป็นข้อตกลงที่ใช้ได้จริง ไม่ใช่เกณฑ์แนะนำ เรื่องเวลานั่ง: WHO บอกเพียงให้ลดลง โดยไม่ระบุตัวเลข จึงไม่มีอะไรให้ตัดสินว่าผ่านหรือไม่ผ่าน",
   "Finance, social contribution, environment and humanity's future have no guideline checks either, for a simpler reason: no institution publishes a per-person threshold for them. What counts as enough income or enough giving depends on where you live and what things cost, so those aspects stay compared with Thai figures rather than a global rule.":
     "ด้านการเงิน การมีส่วนร่วมทางสังคม สิ่งแวดล้อม และอนาคตของมนุษยชาติ ก็ไม่มีการตรวจตามเกณฑ์แนะนำ ด้วยเหตุผลที่ง่ายกว่า คือไม่มีองค์กรใดเผยแพร่เกณฑ์ระดับรายบุคคลสำหรับด้านเหล่านี้ รายได้เท่าไรจึงพอ หรือให้เท่าไรจึงพอ ขึ้นอยู่กับว่าคุณอยู่ที่ไหนและค่าครองชีพเท่าไร ด้านเหล่านี้จึงยังเทียบกับข้อมูลของไทย ไม่ใช่กฎเกณฑ์ระดับโลก",
-  "One limitation worth naming: the fruit-and-vegetable guideline covers both, while the weekly review asks only about vegetables. The check is therefore stricter than WHO intends — if you also eat fruit, you are closer to the guideline than it shows.":
-    "มีข้อจำกัดหนึ่งที่ควรบอกไว้: เกณฑ์แนะนำครอบคลุมทั้งผักและผลไม้ ขณะที่แบบทบทวนรายสัปดาห์ถามเฉพาะผัก การตรวจข้อนี้จึงเข้มกว่าที่ WHO ตั้งใจไว้ — หากคุณกินผลไม้ด้วย คุณใกล้เกณฑ์มากกว่าที่แสดง",
+  "One limitation worth naming: the fruit-and-vegetable guideline covers both, while closing the week asks only about vegetables. The check is therefore stricter than WHO intends — if you also eat fruit, you are closer to the guideline than it shows.":
+    "มีข้อจำกัดหนึ่งที่ควรบอกไว้: เกณฑ์แนะนำครอบคลุมทั้งผักและผลไม้ ขณะที่ตอนปิดสัปดาห์ถามเฉพาะผัก การตรวจข้อนี้จึงเข้มกว่าที่ WHO ตั้งใจไว้ — หากคุณกินผลไม้ด้วย คุณใกล้เกณฑ์มากกว่าที่แสดง",
 
   // --- Suggestions (suggestions.js) ---
   "Raise your earning power": "เพิ่มพลังการหารายได้",
@@ -1057,7 +1036,7 @@ export const TH = {
     "ใบรับรองและแฟ้มผลงานที่บันทึกไว้คือแต้มต่อที่ดีที่สุดในการต่อรองเงินเดือนครั้งหน้า",
   "Reduce money stress": "ลดความเครียดเรื่องเงิน",
   "Write a simple monthly budget — knowing exactly where you stand improves financial well-being even before income changes.":
-    "เขียนงบประมาณรายเดือนง่าย ๆ — แค่รู้สถานะการเงินชัดเจนก็ช่วยเพิ่มสุขภาวะทางการเงินได้ก่อนที่รายได้จะเปลี่ยน",
+    "เขียนงบประมาณรายเดือนง่าย ๆ — แค่รู้สถานะการเงินชัดเจนก็ช่วยเพิ่มสุขภาวะทางการเงินได้ก่อนที่รายได้จะเปลี่ยน",
   "Move more each week": "ขยับให้มากขึ้นทุกสัปดาห์",
   "Get off the BTS/MRT one station early or walk a park loop (Benjakitti, Lumphini) — the WHO guideline is 600 MET-min/week and brisk walking counts.":
     "ลง BTS/MRT ก่อนถึงหนึ่งสถานี หรือเดินรอบสวน (เบญจกิติ ลุมพินี) — เกณฑ์ WHO คือ 600 MET-นาที/สัปดาห์ และการเดินเร็วก็นับ",
@@ -1074,10 +1053,10 @@ export const TH = {
     "เพิ่มผักหนึ่งส่วนในมื้อกลางวันและวางขวดน้ำไว้ที่โต๊ะ — ผัก 5 ส่วนกับน้ำ 2.5 ลิตร/วันได้คะแนนเต็มส่วนนี้",
   "Schedule something to look forward to": "วางแผนสิ่งที่จะได้ตั้งตารอ",
   "Low WHO-5 improves with planned positive activities — book one small enjoyable thing this week and journal how it went.":
-    "คะแนน WHO-5 ต่ำดีขึ้นได้ด้วยกิจกรรมเชิงบวกที่วางแผนไว้ — นัดสิ่งเล็ก ๆ ที่ชอบสักอย่างในสัปดาห์นี้ แล้วจดบันทึกว่าเป็นอย่างไร",
+    "คะแนน WHO-5 ต่ำดีขึ้นได้ด้วยกิจกรรมเชิงบวกที่วางแผนไว้ — นัดสิ่งเล็ก ๆ ที่ชอบสักอย่างในสัปดาห์นี้ แล้วจดบันทึกว่าเป็นอย่างไร",
   "Downshift stress daily": "ผ่อนความเครียดทุกวัน",
   "Two quick nasal inhales and one long exhale (the physiological sigh) is the fastest evidence-backed stress reset — do 3 before stressful blocks.":
-    "สูดจมูกสั้น ๆ สองครั้งแล้วผ่อนลมหายใจออกยาว ๆ (physiological sigh) คือวิธีรีเซ็ตความเครียดที่เร็วที่สุดตามหลักฐาน — ทำ 3 ครั้งก่อนช่วงเวลาตึงเครียด",
+    "สูดจมูกสั้น ๆ สองครั้งแล้วผ่อนลมหายใจออกยาว ๆ (physiological sigh) คือวิธีรีเซ็ตความเครียดที่เร็วที่สุดตามหลักฐาน — ทำ 3 ครั้งก่อนช่วงเวลาตึงเครียด",
   "Widen your circle": "ขยายวงสัมพันธ์",
   "Message one relative and one friend you haven't spoken to this month — social networks grow with regular contact, not grand gestures.":
     "ทักญาติหนึ่งคนและเพื่อนหนึ่งคนที่เดือนนี้ยังไม่ได้คุยกัน — เครือข่ายสังคมโตจากการติดต่อสม่ำเสมอ ไม่ใช่ท่าทีอลังการ",
@@ -1087,7 +1066,7 @@ export const TH = {
   "Invest in your relationship": "ลงทุนกับความสัมพันธ์",
   "Plan one distraction-free date this week — satisfaction tracks shared, novel experiences.":
     "วางแผนเดตแบบไม่มีสิ่งรบกวนหนึ่งครั้งในสัปดาห์นี้ — ความพึงพอใจมาจากประสบการณ์ใหม่ที่ทำร่วมกัน",
-  "Stack small wins": "สะสมชัยชนะเล็ก ๆ",
+  "Stack small wins": "สะสมชัยชนะเล็ก ๆ",
   "Self-efficacy grows from completed challenges — pick one finishable task each morning and see it through.":
     "ความเชื่อมั่นในความสามารถโตจากความท้าทายที่ทำสำเร็จ — เลือกงานที่จบได้หนึ่งชิ้นทุกเช้าแล้วทำให้เสร็จ",
   "Build a streak": "สร้างสตรีค",
@@ -1095,10 +1074,10 @@ export const TH = {
     "เลือกหนึ่งทักษะแล้วฝึกทุกวันวันละ 10 นาที — ความสม่ำเสมอ ไม่ใช่ความหนักหน่วง ที่ขยับความมุ่งมั่น",
   "Block learning hours": "บล็อกเวลาเรียนรู้",
   "Put 2-3 recurring study blocks on your calendar — 5h/week maxes this component.":
-    "วางช่วงเรียนซ้ำ ๆ 2-3 บล็อกในปฏิทิน — 5 ชั่วโมง/สัปดาห์ได้คะแนนเต็มส่วนนี้",
+    "วางช่วงเรียนซ้ำ ๆ 2-3 บล็อกในปฏิทิน — 5 ชั่วโมง/สัปดาห์ได้คะแนนเต็มส่วนนี้",
   "Give a little, regularly": "ให้ทีละน้อยแต่สม่ำเสมอ",
   "Small recurring giving beats occasional large gifts — even 100 THB/month of merit-making or charity moves this.":
-    "การให้เล็ก ๆ เป็นประจำชนะการให้ก้อนใหญ่นาน ๆ ครั้ง — แค่ทำบุญหรือบริจาคเดือนละ 100 บาทก็ขยับส่วนนี้ได้",
+    "การให้เล็ก ๆ เป็นประจำชนะการให้ก้อนใหญ่นาน ๆ ครั้ง — แค่ทำบุญหรือบริจาคเดือนละ 100 บาทก็ขยับส่วนนี้ได้",
   "Volunteer a few hours": "อาสาสักสองสามชั่วโมง",
   "4 hours a month maxes this — one weekend morning at a local temple, shelter, or community event is enough.":
     "4 ชั่วโมงต่อเดือนได้คะแนนเต็ม — เช้าวันหยุดหนึ่งครั้งที่วัด ศูนย์พักพิง หรืองานชุมชนก็พอ",
@@ -1114,7 +1093,7 @@ export const TH = {
   "Swap two car trips for the BTS/MRT this week and set the aircon to 25°C or higher.":
     "เปลี่ยนการใช้รถสองเที่ยวเป็น BTS/MRT ในสัปดาห์นี้ และตั้งแอร์ 25°C ขึ้นไป",
   "Walk or cycle short errands and set the aircon to 25°C or higher — everyday habits are the whole green-behavior score.":
-    "เดินหรือปั่นจักรยานทำธุระใกล้ ๆ และตั้งแอร์ 25°C ขึ้นไป — คะแนนพฤติกรรมรักษ์โลกมาจากนิสัยประจำวันล้วน ๆ",
+    "เดินหรือปั่นจักรยานทำธุระใกล้ ๆ และตั้งแอร์ 25°C ขึ้นไป — คะแนนพฤติกรรมรักษ์โลกมาจากนิสัยประจำวันล้วน ๆ",
   "Upskill for the future": "อัปสกิลเพื่ออนาคต",
   "One hour of AI/data study per week already scores — 4h/week maxes this component.":
     "เรียน AI/ข้อมูลสัปดาห์ละหนึ่งชั่วโมงก็ได้คะแนนแล้ว — 4 ชั่วโมง/สัปดาห์ได้เต็มส่วนนี้",
@@ -1185,13 +1164,13 @@ export const TH = {
   "A harmonic mean of how your eight aspects compare with the population — 50 is the average person, and it rises fastest when your weakest aspect rises. This is this app's own summary figure, not a published measure.":
     "ค่าเฉลี่ยฮาร์มอนิกของการเปรียบเทียบทั้งแปดด้านของคุณกับประชากร — 50 คือคนทั่วไปโดยเฉลี่ย และจะขยับขึ้นเร็วที่สุดเมื่อด้านที่อ่อนที่สุดของคุณดีขึ้น นี่เป็นตัวเลขสรุปที่แอปนี้สร้างขึ้นเอง ไม่ใช่มาตรวัดที่มีการเผยแพร่",
   "A letter grade (A-F) comes from an aspect's population percentile rather than its 0-100 score: A is the top 10%, B the top 30%, C the typical middle (30th-69th), D below typical, and F the bottom 10%. The percentile is the part of an aspect that compares you with published data, so it is normally the only part worth grading. Finance is the one exception: its percentile is your income standing and nothing else, so grading on it would grade your income alone — a person on a small income with no debt and no money worry was being shown an F. Finance is therefore graded on its whole score, which weights the financial well-being questions far more heavily than income. Your income percentile is still shown on the card. An aspect whose questionnaires you have not answered is shown as “not graded” — never as an F, because missing data is not a failing result.":
-    "เกรด (A-F) มาจากเปอร์เซ็นไทล์เทียบประชากรของแต่ละด้าน มากกว่าจะมาจากคะแนน 0-100 โดยตรง: A คือ 10% แรก, B คือ 30% แรก, C คือช่วงกลางทั่วไป (30-69), D คือต่ำกว่าทั่วไป และ F คือ 10% ท้าย เปอร์เซ็นไทล์คือส่วนที่เทียบคุณกับข้อมูลที่มีการเผยแพร่ จึงเป็นส่วนที่ควรให้เกรดตามปกติ ด้านการเงินเป็นข้อยกเว้นเดียว เพราะเปอร์เซ็นไทล์ของด้านนี้คือระดับรายได้ของคุณเพียงอย่างเดียว การให้เกรดจากมันจึงเท่ากับให้เกรดจากรายได้ล้วน ๆ คนที่มีรายได้น้อยแต่ไม่มีหนี้และไม่มีความกังวลเรื่องเงินเคยได้รับเกรด F ด้านการเงินจึงให้เกรดจากคะแนนรวมทั้งหมด ซึ่งให้น้ำหนักกับคำถามความอยู่ดีมีสุขทางการเงินมากกว่ารายได้มาก เปอร์เซ็นไทล์รายได้ของคุณยังคงแสดงอยู่บนการ์ด ส่วนด้านที่คุณยังไม่ได้ทำแบบสอบถามจะแสดงว่า “ยังไม่ให้เกรด” ไม่ใช่ F เพราะการไม่มีข้อมูลไม่ใช่ผลลัพธ์ที่ล้มเหลว",
+    "เกรด (A-F) มาจากเปอร์เซ็นไทล์เทียบประชากรของแต่ละด้าน มากกว่าจะมาจากคะแนน 0-100 โดยตรง: A คือ 10% แรก, B คือ 30% แรก, C คือช่วงกลางทั่วไป (30-69), D คือต่ำกว่าทั่วไป และ F คือ 10% ท้าย เปอร์เซ็นไทล์คือส่วนที่เทียบคุณกับข้อมูลที่มีการเผยแพร่ จึงเป็นส่วนที่ควรให้เกรดตามปกติ ด้านการเงินเป็นข้อยกเว้นเดียว เพราะเปอร์เซ็นไทล์ของด้านนี้คือระดับรายได้ของคุณเพียงอย่างเดียว การให้เกรดจากมันจึงเท่ากับให้เกรดจากรายได้ล้วน ๆ คนที่มีรายได้น้อยแต่ไม่มีหนี้และไม่มีความกังวลเรื่องเงินเคยได้รับเกรด F ด้านการเงินจึงให้เกรดจากคะแนนรวมทั้งหมด ซึ่งให้น้ำหนักกับคำถามความอยู่ดีมีสุขทางการเงินมากกว่ารายได้มาก เปอร์เซ็นไทล์รายได้ของคุณยังคงแสดงอยู่บนการ์ด ส่วนด้านที่คุณยังไม่ได้ทำแบบสอบถามจะแสดงว่า “ยังไม่ให้เกรด” ไม่ใช่ F เพราะการไม่มีข้อมูลไม่ใช่ผลลัพธ์ที่ล้มเหลว",
   "The Balance Index is this app's own summary figure, not a published or validated measure — unlike the eight aspect scores and their percentiles, no research proposes it and nothing outside this app uses it. Before they are combined, each aspect is rescaled against its population average so that being typical scores 50, whether that aspect's average sits at 32 or 70 — the same population comparison the grades use. That way an aspect the whole population scores low on (like social contribution) no longer anchors your balance down for being merely average. The index is then the harmonic mean of those eight relative standings, so your weakest one pulls it down hardest: eight standings of 50 give an index of 50, while seven near 57 with one collapsed give a far lower number, even though both average 50. That is deliberate — a single number that rewarded a high average would reward neglecting an aspect entirely, and this app is about balance.":
     "ดัชนีสมดุลเป็นตัวเลขสรุปที่แอปนี้สร้างขึ้นเอง ไม่ใช่มาตรวัดที่มีการเผยแพร่หรือผ่านการตรวจสอบความตรง ต่างจากคะแนนทั้งแปดด้านและเปอร์เซ็นไทล์ของมัน ไม่มีงานวิจัยใดเสนอค่านี้ และไม่มีที่ใดนอกแอปนี้ใช้มัน ก่อนนำมารวมกัน แต่ละด้านจะถูกปรับมาตราส่วนเทียบกับค่าเฉลี่ยประชากรของด้านนั้น เพื่อให้การอยู่ในระดับทั่วไปได้ 50 คะแนน ไม่ว่าค่าเฉลี่ยของด้านนั้นจะอยู่ที่ 32 หรือ 70 — เป็นการเทียบกับประชากรแบบเดียวกับที่เกรดใช้ ด้วยวิธีนี้ ด้านที่ประชากรทั้งหมดได้คะแนนต่ำ (เช่น การมีส่วนร่วมต่อสังคม) จะไม่ดึงสมดุลของคุณลงเพียงเพราะคุณอยู่ในระดับทั่วไป จากนั้นดัชนีคือค่าเฉลี่ยฮาร์มอนิกของทั้งแปดสถานะเชิงเปรียบเทียบนี้ ด้านที่อ่อนที่สุดจึงดึงค่านี้ลงแรงที่สุด: แปดสถานะที่ 50 ได้ดัชนี 50 ขณะที่เจ็ดด้านราว 57 กับอีกหนึ่งด้านที่พังลงได้ตัวเลขที่ต่ำกว่ามาก ทั้งที่ค่าเฉลี่ยเท่ากับ 50 เหมือนกัน นี่เป็นความตั้งใจ เพราะตัวเลขเดียวที่ให้รางวัลกับค่าเฉลี่ยสูง ย่อมให้รางวัลกับการละเลยบางด้านไปเลย และแอปนี้ว่าด้วยเรื่องสมดุล",
   "Because the index is dominated by your weakest aspect, raising a below-average score moves it far more than raising an already-strong one. The tick on each bar in Overview is the 50 mark: sit on it on every aspect and your index is 50. Treat it as a prompt about where attention is missing, not as a verdict on your life.":
     "เพราะดัชนีนี้ถูกกำหนดโดยด้านที่อ่อนที่สุดของคุณเป็นหลัก การยกคะแนนที่ต่ำกว่าค่าเฉลี่ยจึงทำให้ดัชนีขยับมากกว่าการยกคะแนนที่แข็งแรงอยู่แล้วมาก ขีดบนแถบแต่ละด้านในหน้าภาพรวมคือเส้น 50: หากคุณอยู่ตรงขีดนั้นทุกด้าน ดัชนีของคุณจะเท่ากับ 50 ให้มองว่านี่เป็นสัญญาณว่าคุณกำลังละเลยด้านไหน ไม่ใช่คำตัดสินชีวิตของคุณ",
-  "Grades also steer suggestions: when you add a weekly pledge, the ones tied to your lowest-graded aspects are listed first, so the easiest win to act on is already at the top.":
-    "เกรดยังชี้นำคำแนะนำด้วย: เมื่อคุณเพิ่มคำมั่นรายสัปดาห์ คำมั่นที่ผูกกับด้านที่คุณได้เกรดต่ำที่สุดจะแสดงก่อน เพื่อให้เป้าหมายที่ลงมือทำได้ง่ายที่สุดอยู่บนสุดแล้ว",
+  "Grades also steer suggestions: when you add a weekly goal, the ones tied to your lowest-graded aspects are listed first, so the easiest win to act on is already at the top.":
+    "เกรดยังชี้นำคำแนะนำด้วย: เมื่อคุณเพิ่มเป้ารายสัปดาห์ เป้าที่ผูกกับด้านที่คุณได้เกรดต่ำที่สุดจะแสดงก่อน เพื่อให้เป้าหมายที่ลงมือทำได้ง่ายที่สุดอยู่บนสุดแล้ว",
 
   // Deep section titles & blurbs
   "The full 10-item CFPB Financial Well-Being Scale (onboarding used 5).":
@@ -1283,7 +1262,7 @@ export const TH = {
   "I am securing my financial future.": "ฉันกำลังสร้างความมั่นคงให้อนาคตทางการเงินของฉัน",
   "I can enjoy life because of the way I'm managing my money.": "ฉันมีความสุขกับชีวิตได้ เพราะวิธีจัดการเงินของฉัน",
   "Giving a gift for a wedding, birthday, or other occasion would put a strain on my finances for the month.":
-    "การให้ของขวัญในงานแต่งงาน วันเกิด หรือโอกาสอื่น ๆ ทำให้การเงินของฉันตึงมือไปทั้งเดือน",
+    "การให้ของขวัญในงานแต่งงาน วันเกิด หรือโอกาสอื่น ๆ ทำให้การเงินของฉันตึงมือไปทั้งเดือน",
   "I am behind with my finances.": "ฉันมีภาระการเงินค้างจ่ายอยู่",
 
   // Sedentary time & sleep hygiene
@@ -1301,7 +1280,7 @@ export const TH = {
   "In the last month, how often have you felt confident about your ability to handle your personal problems?":
     "ในเดือนที่ผ่านมา คุณรู้สึกมั่นใจว่าจัดการปัญหาส่วนตัวของตัวเองได้บ่อยแค่ไหน?",
   "In the last month, how often have you felt that things were going your way?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกว่าสิ่งต่าง ๆ เป็นไปอย่างที่ใจต้องการบ่อยแค่ไหน?",
+    "ในเดือนที่ผ่านมา คุณรู้สึกว่าสิ่งต่าง ๆ เป็นไปอย่างที่ใจต้องการบ่อยแค่ไหน?",
   "In the last month, how often have you found that you could not cope with all the things you had to do?":
     "ในเดือนที่ผ่านมา คุณพบว่ารับมือกับทุกเรื่องที่ต้องทำไม่ไหวบ่อยแค่ไหน?",
   "In the last month, how often have you been able to control irritations in your life?":
@@ -1346,28 +1325,28 @@ export const TH = {
   // Grit-12 (the items not in the onboarding Grit-S)
   "I have overcome setbacks to conquer an important challenge.": "ฉันเคยฝ่าอุปสรรคจนพิชิตความท้าทายสำคัญมาแล้ว",
   "New ideas and projects sometimes distract me from previous ones.":
-    "ไอเดียหรือโปรเจกต์ใหม่ ๆ บางครั้งก็ดึงความสนใจฉันไปจากของเดิม",
+    "ไอเดียหรือโปรเจกต์ใหม่ ๆ บางครั้งก็ดึงความสนใจฉันไปจากของเดิม",
   "My interests change from year to year.": "ความสนใจของฉันเปลี่ยนไปปีต่อปี",
   "Setbacks don't discourage me.": "อุปสรรคไม่ทำให้ฉันท้อ",
   "I have been obsessed with a certain idea or project for a short time but later lost interest.":
-    "ฉันเคยหมกมุ่นกับไอเดียหรือโปรเจกต์หนึ่งอยู่ช่วงสั้น ๆ แล้วก็หมดความสนใจไป",
+    "ฉันเคยหมกมุ่นกับไอเดียหรือโปรเจกต์หนึ่งอยู่ช่วงสั้น ๆ แล้วก็หมดความสนใจไป",
   "I often set a goal but later choose to pursue a different one.":
     "ฉันมักตั้งเป้าหมายไว้ แล้วภายหลังก็เปลี่ยนไปตามเป้าหมายอื่น",
   "I have difficulty maintaining my focus on projects that take more than a few months to complete.":
     "ฉันจดจ่อกับโปรเจกต์ที่ใช้เวลาหลายเดือนกว่าจะเสร็จได้ยาก",
   "I have achieved a goal that took years of work.": "ฉันเคยทำเป้าหมายที่ใช้เวลาหลายปีจนสำเร็จ",
-  "I become interested in new pursuits every few months.": "ฉันหันไปสนใจเรื่องใหม่ ๆ ทุกสองสามเดือน",
+  "I become interested in new pursuits every few months.": "ฉันหันไปสนใจเรื่องใหม่ ๆ ทุกสองสามเดือน",
   "I am diligent.": "ฉันมุ่งมั่นพากเพียร",
 
   // Rosenberg Self-Esteem Scale
   "On the whole, I am satisfied with myself.": "โดยรวมแล้ว ฉันพอใจในตัวเอง",
   "At times I think I am no good at all.": "บางครั้งฉันก็คิดว่าตัวเองไม่ได้เรื่องเลย",
   "I feel that I have a number of good qualities.": "ฉันรู้สึกว่าตัวเองมีข้อดีหลายอย่าง",
-  "I am able to do things as well as most other people.": "ฉันทำสิ่งต่าง ๆ ได้ดีพอ ๆ กับคนส่วนใหญ่",
+  "I am able to do things as well as most other people.": "ฉันทำสิ่งต่าง ๆ ได้ดีพอ ๆ กับคนส่วนใหญ่",
   "I feel I do not have much to be proud of.": "ฉันรู้สึกว่าตัวเองไม่ค่อยมีอะไรให้ภูมิใจ",
   "I certainly feel useless at times.": "บางครั้งฉันก็รู้สึกว่าตัวเองไร้ประโยชน์",
   "I feel that I'm a person of worth, at least on an equal plane with others.":
-    "ฉันรู้สึกว่าตัวเองเป็นคนมีคุณค่า อย่างน้อยก็เท่าเทียมกับคนอื่น ๆ",
+    "ฉันรู้สึกว่าตัวเองเป็นคนมีคุณค่า อย่างน้อยก็เท่าเทียมกับคนอื่น ๆ",
   "I wish I could have more respect for myself.": "ฉันอยากนับถือตัวเองได้มากกว่านี้",
   "All in all, I am inclined to feel that I am a failure.": "เมื่อมองทุกอย่างรวมกัน ฉันค่อนไปทางรู้สึกว่าตัวเองล้มเหลว",
   "I take a positive attitude toward myself.": "ฉันมองตัวเองในแง่ดี",
@@ -1389,7 +1368,7 @@ export const TH = {
   "I consider how things might be in the future, and try to influence those things with my day-to-day behavior.":
     "ฉันคำนึงว่าอนาคตจะเป็นอย่างไร และพยายามให้พฤติกรรมประจำวันของตัวเองส่งผลต่อสิ่งเหล่านั้น",
   "Often I engage in a particular behavior in order to achieve outcomes that may not result for many years.":
-    "บ่อยครั้งฉันทำสิ่งต่าง ๆ เพื่อผลลัพธ์ที่อาจต้องรออีกหลายปีกว่าจะเกิด",
+    "บ่อยครั้งฉันทำสิ่งต่าง ๆ เพื่อผลลัพธ์ที่อาจต้องรออีกหลายปีกว่าจะเกิด",
   "I only act to satisfy immediate concerns, figuring the future will take care of itself.":
     "ฉันทำเพียงเพื่อตอบโจทย์เรื่องเฉพาะหน้า โดยคิดว่าอนาคตจะดูแลตัวมันเอง",
   "My behavior is only influenced by the immediate (a matter of days or weeks) outcomes of my actions.":
@@ -1412,8 +1391,8 @@ export const TH = {
     "เพราะงานประจำวันของฉันให้ผลลัพธ์ที่ชัดเจน มันจึงสำคัญกับฉันมากกว่าสิ่งที่ให้ผลในระยะไกล",
   // --- Profile & Data page (#/profile) ---
   "Profile": "โปรไฟล์",
-  "Update the slower-moving facts about you. Day-to-day quantities like sleep, water, and activity live in the Weekly Review.":
-    "อัปเดตข้อมูลที่เปลี่ยนแปลงช้าเกี่ยวกับตัวคุณ ปริมาณรายวัน เช่น การนอน น้ำ และการออกกำลังกาย อยู่ในแบบทบทวนประจำสัปดาห์",
+  "Update the slower-moving facts about you. Day-to-day quantities like sleep, water, and activity are asked when you close the week.":
+    "อัปเดตข้อมูลที่เปลี่ยนแปลงช้าเกี่ยวกับตัวคุณ ปริมาณรายวัน เช่น การนอน น้ำ และการออกกำลังกาย จะถามตอนปิดสัปดาห์",
   "Life Context": "บริบทชีวิต",
   "Finance & Body": "การเงินและร่างกาย",
   // The Landing (views/landing.js, redesign R2). The copy is the approved
@@ -1434,9 +1413,6 @@ export const TH = {
   "All eight regions": "ครบทั้งแปดแห่ง",
   "Recent": "ล่าสุด",
   "Where to start": "เริ่มจากตรงนี้",
-  "Your pledges": "คำมั่นของคุณ",
-  "{n} active this week": "ใช้อยู่ {n} คำมั่นในสัปดาห์นี้",
-  "{kept} kept at your last review": "ทำได้ {kept} คำมั่นในการทบทวนครั้งล่าสุด", // v127 draft, approved by the owner 2026-09-29
   // The weekly loop (views/aspect.js, review.js, quests.js; redesign R4). The
   // prototype's Thai where it had the line (aStanding, aHead, aCovers, aTrend,
   // aTrendRow, aTrendSame, aTrendDelta, aKind, aQuiet, rHead, rStep, rSeeHome,
@@ -1446,8 +1422,7 @@ export const TH = {
   "Same as the week before": "เท่ากับสัปดาห์ก่อน",
   "{d} on the week before": "{d} จากสัปดาห์ก่อน",
   "How was {region} this week?": "สัปดาห์นี้{region}เป็นอย่างไรบ้าง",
-  "Weekly Review · {i} / {n}": "ทบทวนรายสัปดาห์ · {i} / {n}",
-  "And day to day: sleep, water, vegetables.": "และในแต่ละวัน: การนอน น้ำดื่ม และผัก",
+  "And day to day: sleep, water, vegetables.": "แต่ละวัน: นอน ดื่มน้ำ กินผัก",
   "Added": "เพิ่มแล้ว",
   "Removed": "ลบแล้ว",
   // The rest of the map (yearreview.js, methodology.js,
@@ -1464,7 +1439,7 @@ export const TH = {
   "Your device already asks for less motion, so it stays reduced everywhere in this app.":
     "อุปกรณ์ของคุณตั้งค่าให้ลดการเคลื่อนไหวไว้แล้ว แอปนี้จึงลดการเคลื่อนไหวทุกหน้า",
   "Keeps animations to quick fades and finished states. It can only reduce motion; your device's own setting always applies.":
-    "แสดงแอนิเมชันเป็นเพียงการค่อย ๆ ปรากฏ หรือแสดงผลลัพธ์สุดท้ายทันที ตัวเลือกนี้ลดการเคลื่อนไหวได้อย่างเดียว การตั้งค่าในอุปกรณ์ของคุณยังมีผลเสมอ",
+    "แสดงแอนิเมชันเป็นเพียงการค่อย ๆ ปรากฏ หรือแสดงผลลัพธ์สุดท้ายทันที ตัวเลือกนี้ลดการเคลื่อนไหวได้อย่างเดียว การตั้งค่าในอุปกรณ์ของคุณยังมีผลเสมอ",
   // Connected apps — the sibling apps on this origin that can pre-fill the
   // Weekly Review. App names ("Midori", "Runaway") are proper nouns and are
   // deliberately not translated.
@@ -1473,9 +1448,9 @@ export const TH = {
     "แต่ละแอปมีสวิตช์แบ่งปันข้อมูลของตัวเองด้วย การเปิดที่นี่หมายความเพียงว่าแอปนี้อ่านสิ่งที่แอปนั้นเลือกแบ่งปันได้เท่านั้น",
   "Your ledger": "สมุดบัญชีของคุณ",
   "Your run log": "บันทึกการวิ่งของคุณ",
-  "Monthly savings, in the Weekly Review": "เงินออมต่อเดือน ในการทบทวนรายสัปดาห์",
-  "Vigorous exercise days and minutes, in the Weekly Review":
-    "จำนวนวันและนาทีของการออกกำลังกายหนัก ในการทบทวนรายสัปดาห์",
+  "Monthly savings, when you close the week": "เงินออมต่อเดือน ตอนปิดสัปดาห์",
+  "Vigorous exercise days and minutes, when you close the week":
+    "จำนวนวันและนาทีของการออกกำลังกายหนัก ตอนปิดสัปดาห์",
   "Use it": "ใช้งาน",
   "Pre-fills: {fields}": "กรอกให้ล่วงหน้า: {fields}",
   "Off — this app isn't reading anything from it.": "ปิดอยู่ — แอปนี้ไม่ได้อ่านข้อมูลใดจากแอปนั้น",
@@ -1520,7 +1495,7 @@ export const TH = {
   "Loneliness (UCLA-3) {ucla}/9 — lower is better. Social network (LSNS-6) {lsns}/30 — higher is better.":
     "ความเหงา (UCLA-3) {ucla}/9 — ยิ่งต่ำยิ่งดี เครือข่ายทางสังคม (LSNS-6) {lsns}/30 — ยิ่งสูงยิ่งดี",
   "Both scales are normed on older adults — UCLA-3 on US adults aged 57-85, LSNS-6 on European over-65s. No Thai working-age norm is published for either, so this app will not pretend to rank you on it. The closest all-ages reference, a national survey in England, publishes only three broad bands — enough to place your loneliness score, not to rank it. Your scores, that band and the isolation cutoff below are all real measurements.":
-    "แบบวัดทั้งสองชุดสร้างเกณฑ์อ้างอิงจากผู้สูงอายุ — UCLA-3 จากผู้ใหญ่ชาวอเมริกันอายุ 57-85 ปี และ LSNS-6 จากชาวยุโรปอายุเกิน 65 ปี ยังไม่มีเกณฑ์อ้างอิงของคนไทยวัยทำงานที่ตีพิมพ์สำหรับทั้งสองชุด แอปนี้จึงจะไม่แสร้งจัดอันดับให้คุณ แหล่งอ้างอิงที่ครอบคลุมทุกช่วงอายุและใกล้เคียงที่สุดคือการสำรวจระดับชาติในประเทศอังกฤษ ซึ่งตีพิมพ์เพียงสามช่วงกว้าง ๆ — พอจะบอกได้ว่าคะแนนความเหงาของคุณอยู่ช่วงใด แต่ไม่พอจะจัดอันดับ ทั้งคะแนนของคุณ ช่วงดังกล่าว และเกณฑ์ความโดดเดี่ยวด้านล่างล้วนเป็นการวัดผลจริง",
+    "แบบวัดทั้งสองชุดสร้างเกณฑ์อ้างอิงจากผู้สูงอายุ — UCLA-3 จากผู้ใหญ่ชาวอเมริกันอายุ 57-85 ปี และ LSNS-6 จากชาวยุโรปอายุเกิน 65 ปี ยังไม่มีเกณฑ์อ้างอิงของคนไทยวัยทำงานที่ตีพิมพ์สำหรับทั้งสองชุด แอปนี้จึงจะไม่แสร้งจัดอันดับให้คุณ แหล่งอ้างอิงที่ครอบคลุมทุกช่วงอายุและใกล้เคียงที่สุดคือการสำรวจระดับชาติในประเทศอังกฤษ ซึ่งตีพิมพ์เพียงสามช่วงกว้าง ๆ — พอจะบอกได้ว่าคะแนนความเหงาของคุณอยู่ช่วงใด แต่ไม่พอจะจัดอันดับ ทั้งคะแนนของคุณ ช่วงดังกล่าว และเกณฑ์ความโดดเดี่ยวด้านล่างล้วนเป็นการวัดผลจริง",
   "A national survey of 160,755 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the least-lonely band, where 58% of them sit; 42% score higher.":
     "การสำรวจระดับชาติของผู้ใหญ่ 160,755 คนในประเทศอังกฤษ ตีพิมพ์คะแนน 3-9 ชุดเดียวกันนี้เป็นสามช่วง คะแนนของคุณคือ {n} อยู่ในช่วงที่เหงาน้อยที่สุด ซึ่งมีคนอยู่ 58% และอีก 42% ได้คะแนนสูงกว่าช่วงนี้",
   "A national survey of 160,755 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the middle band, where 33% of them sit; 58% score lower and 9% score higher.":
@@ -1550,15 +1525,15 @@ export const TH = {
   "None published — measured, not ranked": "ยังไม่มีที่เผยแพร่ — วัดผล แต่ไม่จัดอันดับ",
   "Norms: wrong age band. Band placement: England · adults 16+": "เกณฑ์อ้างอิง: ช่วงอายุไม่ตรง · การจัดช่วง: อังกฤษ · ผู้ใหญ่ 16 ปีขึ้นไป",
   "A percentile is a claim about where you sit among a group of people — so the group matters as much as the number. A literature search in July 2026 found no representative Thai general-adult norm published for any of the questionnaires here. Every reference sample is therefore either foreign or non-representative, and this table says which is which instead of leaving you to assume the comparison is with Thai people your age.":
-    "เปอร์เซ็นไทล์คือการบอกว่าคุณอยู่ตรงไหนในกลุ่มคนกลุ่มหนึ่ง — กลุ่มที่ใช้เทียบจึงสำคัญพอ ๆ กับตัวเลข การค้นคว้าเอกสารวิชาการเมื่อกรกฎาคม 2569 ไม่พบเกณฑ์อ้างอิงของผู้ใหญ่ไทยทั่วไปที่เป็นตัวแทนประชากรสำหรับแบบสอบถามชุดใดเลยที่ใช้ในแอปนี้ กลุ่มอ้างอิงทุกกลุ่มจึงเป็นชาวต่างชาติหรือไม่ได้เป็นตัวแทนประชากร ตารางนี้จึงระบุให้ชัดว่าอันไหนเป็นอย่างไร แทนที่จะปล่อยให้คุณเข้าใจเองว่ากำลังถูกเทียบกับคนไทยวัยเดียวกัน",
+    "เปอร์เซ็นไทล์คือการบอกว่าคุณอยู่ตรงไหนในกลุ่มคนกลุ่มหนึ่ง — กลุ่มที่ใช้เทียบจึงสำคัญพอ ๆ กับตัวเลข การค้นคว้าเอกสารวิชาการเมื่อกรกฎาคม 2569 ไม่พบเกณฑ์อ้างอิงของผู้ใหญ่ไทยทั่วไปที่เป็นตัวแทนประชากรสำหรับแบบสอบถามชุดใดเลยที่ใช้ในแอปนี้ กลุ่มอ้างอิงทุกกลุ่มจึงเป็นชาวต่างชาติหรือไม่ได้เป็นตัวแทนประชากร ตารางนี้จึงระบุให้ชัดว่าอันไหนเป็นอย่างไร แทนที่จะปล่อยให้คุณเข้าใจเองว่ากำลังถูกเทียบกับคนไทยวัยเดียวกัน",
   "Relationships is the one aspect with no rank at all. Its two questionnaires are normed on people a generation older — UCLA-3 on US adults aged 57-85, LSNS-6 on European over-65s — and the size of that error is unknown and differs between the two scales. Your scores and the social-isolation cutoff are still shown, because those are real measurements; the rank is withheld, because it would be a guess wearing a number's clothes.":
     "ความสัมพันธ์เป็นด้านเดียวที่ไม่มีการจัดอันดับเลย แบบสอบถามทั้งสองชุดสร้างเกณฑ์อ้างอิงจากคนที่อายุมากกว่าหนึ่งรุ่น — UCLA-3 จากผู้ใหญ่ชาวอเมริกันอายุ 57-85 ปี และ LSNS-6 จากชาวยุโรปอายุเกิน 65 ปี — และขนาดของความคลาดเคลื่อนนั้นไม่อาจทราบได้ ทั้งยังต่างกันระหว่างแบบวัดทั้งสองชุด คะแนนของคุณและเกณฑ์ความโดดเดี่ยวยังแสดงอยู่ เพราะนั่นคือการวัดผลจริง ส่วนอันดับถูกงดไว้ เพราะมันจะเป็นเพียงการเดาที่สวมเสื้อคลุมเป็นตัวเลข",
   "It does now carry one real population reference. A national survey in England asks the same three loneliness questions on the same three-point scale and publishes the combined 3-9 score in three bands — 58% of adults score 3 or 4, 33% score 5 to 7, and 9% score 8 or 9, out of 160,755 people of every adult age. Your score is shown against those bands. It stops there deliberately: three bands are two dividing lines, and turning two lines into a percentile would mean guessing where inside a band you sit. That guess is the thing this aspect refuses to make.":
     "อย่างไรก็ตาม ตอนนี้ด้านนี้มีแหล่งอ้างอิงประชากรจริงอยู่หนึ่งแหล่ง การสำรวจระดับชาติในประเทศอังกฤษถามคำถามความเหงาสามข้อเดียวกันบนมาตรวัดสามระดับเดียวกัน และตีพิมพ์คะแนนรวม 3-9 เป็นสามช่วง — ผู้ใหญ่ 58% ได้ 3 หรือ 4, 33% ได้ 5 ถึง 7 และ 9% ได้ 8 หรือ 9 จากผู้ตอบ 160,755 คนทุกช่วงวัยผู้ใหญ่ คะแนนของคุณจะถูกแสดงเทียบกับช่วงเหล่านี้ และหยุดอยู่เพียงเท่านั้นโดยตั้งใจ สามช่วงคือเส้นแบ่งสองเส้น การเปลี่ยนเส้นแบ่งสองเส้นให้เป็นเปอร์เซ็นไทล์ต้องเดาว่าคุณอยู่ตรงไหนภายในช่วง และการเดานั้นคือสิ่งที่ด้านนี้ปฏิเสธที่จะทำ",
   "That survey is also the clearest evidence that withholding the rank is right rather than merely cautious. It reports the loneliest band by age: 12% of 16-24s score 8 or 9, falling to 5% of 65-74s before ticking back up to 7% at 75 and over. Younger adults are the lonelier group across almost the whole range. So a norm built on 57-to-85-year-olds is not just the wrong sample for a working-age user — it leans the wrong way, and ranking against it would quietly flatter you.":
-    "การสำรวจนั้นยังเป็นหลักฐานที่ชัดที่สุดว่าการงดแสดงอันดับเป็นสิ่งที่ถูกต้อง ไม่ใช่แค่ระมัดระวังเกินไป รายงานระบุช่วงที่เหงาที่สุดแยกตามอายุไว้ว่า ผู้มีอายุ 16-24 ปี 12% ได้ 8 หรือ 9 ลดลงเหลือ 5% ในกลุ่มอายุ 65-74 ปี ก่อนจะขยับขึ้นเป็น 7% ในกลุ่มอายุ 75 ปีขึ้นไป คนอายุน้อยกว่าเป็นกลุ่มที่เหงากว่าเกือบตลอดทั้งช่วง ดังนั้นเกณฑ์ที่สร้างจากคนอายุ 57-85 ปี ไม่เพียงเป็นกลุ่มตัวอย่างที่ผิดสำหรับผู้ใช้วัยทำงาน แต่ยังเอียงไปผิดทาง และการจัดอันดับเทียบกับเกณฑ์นั้นจะทำให้ผลของคุณดูดีเกินจริงอย่างเงียบ ๆ",
+    "การสำรวจนั้นยังเป็นหลักฐานที่ชัดที่สุดว่าการงดแสดงอันดับเป็นสิ่งที่ถูกต้อง ไม่ใช่แค่ระมัดระวังเกินไป รายงานระบุช่วงที่เหงาที่สุดแยกตามอายุไว้ว่า ผู้มีอายุ 16-24 ปี 12% ได้ 8 หรือ 9 ลดลงเหลือ 5% ในกลุ่มอายุ 65-74 ปี ก่อนจะขยับขึ้นเป็น 7% ในกลุ่มอายุ 75 ปีขึ้นไป คนอายุน้อยกว่าเป็นกลุ่มที่เหงากว่าเกือบตลอดทั้งช่วง ดังนั้นเกณฑ์ที่สร้างจากคนอายุ 57-85 ปี ไม่เพียงเป็นกลุ่มตัวอย่างที่ผิดสำหรับผู้ใช้วัยทำงาน แต่ยังเอียงไปผิดทาง และการจัดอันดับเทียบกับเกณฑ์นั้นจะทำให้ผลของคุณดูดีเกินจริงอย่างเงียบ ๆ",
   "Where a comparison is foreign but the age range fits — the German WHO-5 sample, the 25-country self-efficacy norms — the rank is shown and the sample is named next to it, on the aspect page as well as here. Read those as indicative rather than as your standing among Thai adults.":
-    "กรณีที่กลุ่มเทียบเป็นชาวต่างชาติแต่ช่วงอายุตรงกัน — กลุ่มตัวอย่าง WHO-5 ชาวเยอรมัน และเกณฑ์การรับรู้ความสามารถของตนเองจาก 25 ประเทศ — จะแสดงอันดับพร้อมระบุกลุ่มตัวอย่างกำกับไว้ ทั้งในหน้าด้านนั้นและที่นี่ ให้อ่านผลเหล่านั้นเป็นเพียงตัวชี้บอกคร่าว ๆ ไม่ใช่สถานะของคุณเมื่อเทียบกับผู้ใหญ่ชาวไทย",
+    "กรณีที่กลุ่มเทียบเป็นชาวต่างชาติแต่ช่วงอายุตรงกัน — กลุ่มตัวอย่าง WHO-5 ชาวเยอรมัน และเกณฑ์การรับรู้ความสามารถของตนเองจาก 25 ประเทศ — จะแสดงอันดับพร้อมระบุกลุ่มตัวอย่างกำกับไว้ ทั้งในหน้าด้านนั้นและที่นี่ ให้อ่านผลเหล่านั้นเป็นเพียงตัวชี้บอกคร่าว ๆ ไม่ใช่สถานะของคุณเมื่อเทียบกับผู้ใหญ่ชาวไทย",
 
   // --- Share sheet (the Instagram-story card) ---
   // The card itself reuses "Balance Index" and the at-or-above sentence
@@ -1933,7 +1908,6 @@ export const TH = {
   "Employers expect 44% of workers' core skills to change within five years (World Economic Forum, Future of Jobs Report, 2023).": "นายจ้างคาดว่าทักษะหลักของแรงงาน 44% จะเปลี่ยนไปภายในห้าปี (World Economic Forum, Future of Jobs Report, 2023)",
   "Pause motion": "หยุดการเคลื่อนไหว",
   "Play motion": "เล่นการเคลื่อนไหว",
-  "Review": "ทบทวน",
   "Lumi": "ลูมิ",
   "Kao": "ก้าว",
   "Nim": "นิ่ม",
@@ -1941,5 +1915,97 @@ export const TH = {
   "Fah": "ฟ้า",
   "Pun": "ปั้น",
   "Ton": "ต้น",
-  "Tawan": "ตะวัน"
+  "Tawan": "ตะวัน",
+
+  // This week: goals, the mini apps and closing the week
+  "This week": "สัปดาห์นี้",
+  "weeks closed": "สัปดาห์ที่ปิดแล้ว",
+  "goals met": "เป้าที่ทำได้",
+  "Week closed": "ปิดสัปดาห์",
+  "Close each week to keep your star current and see how you move.": "ปิดสัปดาห์ทุกสัปดาห์ เพื่อให้ดาวของคุณเป็นปัจจุบันและเห็นว่าคุณขยับไปแค่ไหน",
+  "This deletes every week you closed, your goals, and your baseline assessment.": "การดำเนินการนี้จะลบทุกสัปดาห์ที่ปิดแล้ว เป้า และผลประเมินพื้นฐานของคุณ",
+  "A week to close.": "มีสัปดาห์รอปิด",
+  "This week is already closed.": "สัปดาห์นี้ปิดไปแล้ว",
+  "Six slow breaths": "หายใจช้า ๆ หกครั้ง",
+  "Walk with Kao": "เดินไปกับก้าว",
+  "The savings jar": "โหลเก็บเงิน",
+  "{n} of {goal} days": "{n} จาก {goal} วัน",
+  "{n} of {goal} minutes": "{n} จาก {goal} นาที",
+  "฿{n} of ฿{goal}": "฿{n} จาก ฿{goal}",
+  "Goal reached": "ถึงเป้าแล้ว",
+  "It is Sunday. Closing the week takes about a minute.": "วันอาทิตย์แล้ว ปิดสัปดาห์กัน ใช้เวลาราวหนึ่งนาที",
+  "Last week is still open. Closing it takes about a minute.": "สัปดาห์ที่แล้วยังไม่ได้ปิด ใช้เวลาราวหนึ่งนาที",
+  "Close the week": "ปิดสัปดาห์",
+  "Close last week": "ปิดสัปดาห์ที่แล้ว",
+  "This week closes on {date}.": "สัปดาห์นี้ปิดวันที่ {date}",
+  "Your first week closes on {date}.": "สัปดาห์แรกของคุณปิดวันที่ {date}",
+  "Do a little in each place": "ทำทีละนิดในแต่ละที่",
+  "Weeks before": "สัปดาห์ก่อน ๆ",
+  "{met}/{total} goals met": "ทำได้ {met}/{total} เป้า",
+  "Your other goals": "เป้าอื่นของคุณ",
+  "Your keepers ask about these when you close the week.": "ผู้ดูแลจะถามถึงเป้าเหล่านี้ตอนปิดสัปดาห์",
+  "No other goals yet.": "ยังไม่มีเป้าอื่น",
+  "Add a goal": "เพิ่มเป้า",
+  "Six goals is the most you can have here.": "ตั้งได้มากที่สุดหกเป้า",
+  "Move the goal": "ปรับเป้า",
+  "Take it away": "เอาออก",
+  "Keep it": "เก็บไว้",
+  "Take this goal away?": "เอาเป้านี้ออกไหม",
+  "Take this goal away? Its streak will be lost.": "เอาเป้านี้ออกไหม สถิติต่อเนื่องจะหายไป",
+  "Breathe in, as the lantern fills.": "หายใจเข้า ให้แสงค่อย ๆ เต็มโคม",
+  "And slowly out. Let one light go.": "ค่อย ๆ หายใจออก ปล่อยไฟลอยไปหนึ่งดวง",
+  "The water is still.": "น้ำนิ่งแล้ว",
+  "Six lights, out on the water. That is enough for today.": "ไฟหกดวงลอยออกไปแล้ว วันนี้เท่านี้ก็พอ",
+  "Breathe with me. Each breath out lets one light go.": "หายใจไปด้วยกันนะ หายใจออกหนึ่งครั้ง ปล่อยไฟลอยไปหนึ่งดวง",
+  "Back to my week": "กลับไปสัปดาห์ของฉัน",
+  "Follow the lantern": "หายใจตามโคม",
+  "Let go to breathe out": "ปล่อยเพื่อหายใจออก",
+  "Hold to breathe in": "แตะค้างเพื่อหายใจเข้า",
+  "I'll hold it": "ขอกดเอง",
+  "Lead me": "ให้โคมนำ",
+  "How hard was it?": "หนักแค่ไหน",
+  "Can still talk": "ยังคุยได้",
+  "Out of breath": "หอบ",
+  "Minutes you moved today": "วันนี้ขยับร่างกายกี่นาที",
+  "Take the last one back": "เอาครั้งล่าสุดออก",
+  "Add {n} minutes": "เพิ่ม {n} นาที",
+  "Move Kao up the path": "เลื่อนก้าวขึ้นไปตามทาง",
+  "We made it to the arch! Legs feel good?": "ถึงซุ้มหินแล้ว ขาเป็นไงบ้าง",
+  "{n} minutes? Let's go.": "{n} นาทีเหรอ ไปกันเลย",
+  "{n} minutes to the arch. I'll wait here.": "อีก {n} นาทีถึงซุ้มหิน เดี๋ยวรอตรงนี้นะ",
+  "How long did you move today? Drag me along the path.": "วันนี้ขยับร่างกายกี่นาที ลากฉันไปตามทางได้เลย",
+  "No real money moves": "แค่จดไว้ ไม่ได้โอนเงินจริง",
+  "Take one out": "หยิบออก",
+  "The jar is full! What was it for?": "เต็มโหลแล้ว เก็บไว้ทำอะไรเอ่ย",
+  "In it goes. ฿{n} left to fill.": "ใส่ให้แล้ว อีก ฿{n} จะเต็มโหล",
+  "Kept something today? I'll put it in the jar.": "วันนี้เก็บเงินได้บ้างมั้ย เดี๋ยวใส่โหลให้",
+  "Your goals": "เป้าของคุณ",
+  "Which days did we breathe together?": "วันไหนบ้างที่เราหายใจด้วยกัน",
+  "Days we breathed together": "วันที่หายใจด้วยกัน",
+  "You moved {n} minutes this week. Is that right?": "สัปดาห์นี้คุณขยับร่างกาย {n} นาที ใช่ไหม",
+  "฿{n} went in the jar this week. How much do you save in a usual month?": "สัปดาห์นี้ใส่โหลไป ฿{n} ปกติเก็บเงินได้เดือนละเท่าไหร่",
+  "From your last four jars.": "จากโหลสี่สัปดาห์ล่าสุดของคุณ",
+  "Closing the week · {i} / {n}": "ปิดสัปดาห์ · {i} / {n}",
+  "That's right": "ตามนี้เลย",
+  "Your numbers are filled in. Change only what's different.": "ใส่ตัวเลขของคุณไว้ให้แล้ว แก้เฉพาะที่ไม่ตรง",
+  "The week is closed": "ปิดสัปดาห์แล้ว",
+  "Easier": "เบาลง",
+  "Same": "เท่าเดิม",
+  "A bit more": "เพิ่มอีกนิด",
+  "{n} · goal {goal} {unit}": "{n} · เป้า {goal} {unit}",
+  "Every star is lit.": "ดาวสว่างครบทุกดวง",
+  "{met} of {total} stars lit. The rest still counts.": "ดาวสว่าง {met} จาก {total} ดวง ที่เหลือก็ยังนับอยู่",
+  "No star this time. What you did still counts.": "รอบนี้ดาวยังไม่สว่าง แต่ที่ทำไปก็นับทั้งหมด",
+  "And next week?": "สัปดาห์หน้าเอาแบบไหนดี",
+  "Start the new week": "เริ่มสัปดาห์ใหม่",
+  "{n} days": "{n} วัน",
+  "1 day": "1 วัน",
+  "Breathe slowly with Nim on at least {target} days this week.": "หายใจช้า ๆ กับนิ่มอย่างน้อย {target} วันในสัปดาห์นี้",
+  "Move for at least {target} minutes this week.": "ขยับร่างกายอย่างน้อย {target} นาทีในสัปดาห์นี้",
+  "minutes/week": "นาที/สัปดาห์",
+  "Put at least {target} THB in the jar this week.": "ใส่โหลอย่างน้อย {target} บาทในสัปดาห์นี้",
+  "THB/week": "บาท/สัปดาห์",
+  "This week I aim for {n} days": "สัปดาห์นี้ตั้งเป้า {n} วัน",
+  "This week I aim for {n} minutes": "สัปดาห์นี้ตั้งเป้า {n} นาที",
+  "This week I aim for ฿{n}": "สัปดาห์นี้ตั้งเป้า ฿{n}"
 };

@@ -20,7 +20,11 @@ import { forgetChats } from "./places-progress.js";
 import { createMotionButton } from "./asterism/shared/motion-button.js";
 
 const TOAST_DURATION_MS = 1600;
-const TABS = ["dashboard", "review", "quests"];
+const TABS = ["dashboard", "week"];
+// This week's own pages: closing it, and the three mini apps. The addresses of
+// the two pages it replaced (v196: Weekly Review, Goals) still lead to it.
+const WEEK_PAGES = ["close", "breathe", "walk", "save"];
+const MOVED = { review: "week/close", quests: "week", goals: "week" };
 const DEFAULT_TAB = "dashboard";
 // Lumi's tips are off for now (the owner, 2026-10-01); true brings them back.
 const LUMI_ON = false;
@@ -37,8 +41,9 @@ const views = createViewLoader({
   year: () => import("./views/yearreview.js"),
   star: () => import("./views/star-page.js"),
   profile: () => import("./views/profile.js"),
-  review: () => import("./views/review.js"),
-  quests: () => import("./views/quests.js")
+  week: () => import("./views/week.js"),
+  play: () => import("./views/week-play.js"),
+  review: () => import("./views/review.js")
 }, {
   onError: (name, err) => {
     console.error(`The ${name} screen failed to load:`, err);
@@ -86,7 +91,12 @@ function routeFromHash() {
   if (path === "profile") {
     return { type: "profile" };
   }
-  return { type: "tab", tab: TABS.includes(path) ? path : DEFAULT_TAB };
+  const [tab, page] = (Object.hasOwn(MOVED, path) ? MOVED[path] : path).split("/");
+  if (tab === "week" && WEEK_PAGES.includes(page)) {
+    // A week already closed has nothing to close: its address shows the week.
+    return page === "close" && !stateManager.isWeeklyReviewDue() ? { type: "tab", tab } : { type: "tab", tab, page };
+  }
+  return { type: "tab", tab: TABS.includes(tab) ? tab : DEFAULT_TAB };
 }
 
 // Translate the static header/nav chrome that lives in index.html.
@@ -102,10 +112,8 @@ function applyChromeTranslations() {
   setText("brand-name", t("Asterism: Life Balance Index"));
   setText("skip-link", t("Skip to main content"));
   setText("navpill-dashboard", t("Overview"));
-  setText("navpill-review", t("Weekly Review"));
-  setText("navpill-review-short", t("Review"));
+  setText("navpill-week", t("This week"));
   motionButton?.show();
-  setText("navpill-quests", t("Goals"));
   setText("footer-privacy", t("Privacy & Data"));
   setText("footer-methodology", t("Methodology"));
   setText("footer-source", t("Source code & license"));
@@ -280,7 +288,7 @@ function confirmReset() {
     html: `
     <div class="popup-card">
       <h2 class="popup-title" style="font-family: var(--font-serif); font-weight: bold;">${t("Erase all data?")}</h2>
-      <p style="font-size: var(--text-md); margin-bottom: 8px;">${t("This deletes every weekly review, your pledges, and your baseline assessment.")}</p>
+      <p style="font-size: var(--text-md); margin-bottom: 8px;">${t("This deletes every week you closed, your goals, and your baseline assessment.")}</p>
       <p style="font-size: var(--text-md); margin-bottom: 20px;"><strong>${t("It cannot be undone, and this browser holds the only copy.")}</strong></p>
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <button class="btn btn-primary btn-reset-export">${t("Download a backup, then erase")}</button>
@@ -331,14 +339,14 @@ function renderActiveTab() {
   });
 }
 
-// What is due shows as a dot on the Weekly Review link (the owner, v157, in
+// What is due shows as a dot on the This week link (the owner, v157, in
 // place of Overview's To do): a weekly review open, or a monthly
-// re-assessment due, which the review page offers once its review is done.
+// re-assessment due, which This week offers once the week is closed.
 // The dot's words are for screen readers.
 function syncDueDot() {
-  const link = document.querySelector('#navpill a[href="#/review"]');
+  const link = document.querySelector('#navpill a[href="#/week"]');
   if (!link) return;
-  const due = stateManager.isWeeklyReviewDue() ? t("Weekly review open.")
+  const due = stateManager.isWeeklyReviewDue() ? t("A week to close.")
     : stateManager.isCheckinDue() ? t("Monthly re-assessment due.") : "";
   let dot = link.querySelector(".nav-dot");
   if (!due) {
@@ -373,8 +381,9 @@ function screenFor(route, activeTab, state) {
     }];
     default: break;
   }
-  if (activeTab === "review") return ["review", m => m.renderReview(main, state, handleReviewComplete)];
-  if (activeTab === "quests") return ["quests", m => m.renderQuests(main, state)];
+  if (route.page === "close") return ["review", m => m.renderReview(main, state, handleReviewComplete)];
+  if (route.page) return ["play", m => m.renderPlay(main, state, route.page)];
+  if (activeTab === "week") return ["week", m => m.renderWeek(main, state)];
   return ["dashboard", m => m.renderDashboard(main, state)];
 }
 
@@ -389,7 +398,8 @@ function routePath(route) {
 function announceRoute(route) {
   const el = document.getElementById("route-announcer");
   if (!el) return;
-  const tabNames = { dashboard: "Overview", review: "Weekly Review", quests: "Goals" };
+  const tabNames = { dashboard: "Overview", week: "This week" };
+  const pageNames = { close: "Close the week", breathe: "Six slow breaths", walk: "Walk with Kao", save: "The savings jar" };
   let label;
   if (route.type === "aspect") label = t(ASPECT_META[route.key]?.label || route.key);
   else if (route.type === "checkin") label = t("Re-assessment");
@@ -399,7 +409,7 @@ function announceRoute(route) {
   else if (route.type === "star") label = t("Your star");
   else if (route.type === "profile") label = t("Profile");
   else if (route.type === "welcome") label = "Asterism";
-  else label = t(tabNames[route.tab] || "Overview");
+  else label = t(pageNames[route.page] || tabNames[route.tab] || "Overview");
   el.textContent = tp("{view} view", { view: label });
 }
 
@@ -426,7 +436,7 @@ function handleDeepComplete(aspect, result) {
 
 function handleReviewComplete(record) {
   if (!record) {
-    showToast(t("This week's review is already recorded — come back next week."), "warning");
+    showToast(t("This week is already closed."), "warning");
     renderActiveTab();
     return;
   }
@@ -434,7 +444,10 @@ function handleReviewComplete(record) {
   // (views/review.js), which said what moved; the reader pressed Continue to
   // get here, so focus lands on the page they return to. When storage rejected
   // the write, the lifequest_storage_error listener below warns them instead.
-  renderActiveTab().then(() => document.getElementById("rv-done-head")?.focus());
+  // The week is closed, so its address now shows This week.
+  history.replaceState(null, "", "#/week");
+  window.scrollTo({ top: 0, behavior: "instant" });
+  renderActiveTab().then(() => document.getElementById("rv-done-head")?.focus({ preventScroll: true }));
 }
 
 // A profile edit re-renders the page (so the new values + scores show) and

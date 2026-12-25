@@ -3,8 +3,8 @@
 A formal, static self-assessment dashboard. Complete a scientifically-grounded baseline
 assessment, then check in ONCE A WEEK with rough measured quantities to track eight life
 aspects, see A–F grades and a single Balance Index, level up each birthday, and keep
-weekly pledges — no daily
-logging ritual. Pure static HTML/JS/CSS — no build step, no backend; all data lives in
+a few weekly goals. Three small mini apps count for you if you like; nothing has to be
+logged day to day. Pure static HTML/JS/CSS — no build step, no backend; all data lives in
 your browser's localStorage.
 
 > **Live at [asterism.plainpoint.net](https://asterism.plainpoint.net/)** (formerly lbi.plainpoint.net, which now forwards here)
@@ -30,7 +30,11 @@ set in Sarabun.
   - Relationships: LSNS-6, UCLA Loneliness (3-item), RAS (couples only)
   - Personal Goals: GSE-6 self-efficacy, Grit-S, learning habits
   - Social Contribution, Environment (GEB), and Humanity's Future (long-term index)
-- **Weekly Review**: one prefilled form per ISO week reports rough averages
+- **This week** (`#/week`): goals, mini apps and the weekly review as one loop.
+  Breathe with Nim, walk with Kao or fill Lumi's jar, and the week's log keeps
+  the count (`week.js`)
+- **Closing the week**: one form per ISO week, already filled in from that log, a
+  connected app or last week's answers, reports rough averages
   (activity days/minutes, sleep, water, vegetables, learning hours, plastics,
   savings rate; donations/volunteering monthly). The reported quantities
   replace last week's values inside the same cited scoring formulas, so
@@ -50,14 +54,14 @@ set in Sarabun.
   components and adapts the advice to your profile — region (Bangkok transit vs
   upcountry), employment status, and relationship status — on the Overview
   (top 3) and on every aspect page
-- **Weekly pledges**: up to 6 quantity targets chosen from 10 measurable
-  templates ("average ≥2 L water/day", "≤2 plastics/day", "≥600 MET-min");
-  every pledge is auto-graded by the weekly review — streaks tracked, fixed
-  per-template points, nothing to log day to day
+- **Weekly goals**: the three mini apps' own, and up to 6 more chosen from 10
+  measurable templates ("average ≥2 L water/day", "≤2 plastics/day", "≥600 MET-min");
+  every goal is graded as the week closes, streaks tracked, fixed per-template
+  points; then each is kept, made easier or a bit harder for the next week
 - **Monthly re-assessment**: every 28 days the short instruments (WHO-5, ST-5,
   UCLA-3, GSE-6, RAS for couples) re-run and recalibrate the survey-based
   aspects — shifts are capped at ±15 per re-assessment, with a small bonus for
-  consistent weekly reviews (the hybrid scoring model)
+  closing your weeks steadily (the hybrid scoring model)
 - **Weekly snapshots** of all aspect scores, drawn as trend lines on aspect pages
 - **Profile & Data page**: a header **Profile** button opens an editor for the
   slow-moving facts about you — name, age, gender, region, employment,
@@ -67,7 +71,7 @@ set in Sarabun.
   and applied as deltas, so accumulated check-in/deep/weekly adjustments survive.
   Gender and employment move only benchmarks and recommendations; a
   relationship-status change refines the relationships score at the next monthly
-  check-in. Day-to-day quantities stay in the Weekly Review, not here
+  check-in. Day-to-day quantities are asked when the week closes, not here
 - **Connected sources**: two sibling apps of ours — **Midori** (a ledger) and
   **Runaway** (a run tracker) — are served from the same origin, so they can hand
   aggregate facts over through `localStorage` with **no network request, no
@@ -111,7 +115,7 @@ set in Sarabun.
   population-relative standings, where 50 is the average person — summarises
   overall balance. Rescaling against the population average means an aspect the
   whole population scores low on (like social contribution) no longer anchors
-  your balance down. The *Add a Pledge* catalog leads with pledges for your
+  your balance down. The *Add a goal* list leads with goals for your
   lowest-graded aspects
 - **Built for a phone, not shrunk onto one**: every page reflows to a single
   column down to 320px with no sideways scroll, the burger menu stays in the

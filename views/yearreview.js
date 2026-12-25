@@ -23,7 +23,7 @@ import { t, tp, dateLocale } from "../i18n.js";
 import { escapeHtml, birthdayFields } from "./helpers.js";
 import { topMarkup, label, renderStagePage } from "./stage-page.js";
 import { aspectName, chapterOf, motifThumb, starThumb, newsRow, dotDate, shiftSummary, biggestShift } from "./news.js";
-import { pledgesAndPoints } from "./review.js";
+import { goalsAndPoints } from "./week.js";
 
 const FILED_ROWS = 12;
 const RECENT_ROWS = 5;
@@ -81,7 +81,7 @@ function pointsSection(pace) {
           aria-valuenow="${pace.percent}" aria-valuemin="0" aria-valuemax="100"><i style="width: ${pace.percent}%;"></i></div>
         <p>${pace.ratio === null
           ? t("This year has only just opened — there is nothing to measure yet.")
-          : tp("{xp} points earned of the {possible} your pledges have offered so far.", {
+          : tp("{xp} points earned of the {possible} your goals have offered so far.", {
               xp: escapeHtml(pace.earned), possible: escapeHtml(pace.possible)
             })}</p>
       </div>
@@ -122,8 +122,8 @@ function movementSection(state) {
 export function recentRecords(state) {
   const rows = [
     ...(state.reviews || []).map(r => ({
-      date: r.date, kind: t("Weekly Review"), aspect: biggestShift(r.shifts),
-      title: shiftSummary(r.shifts), sub: pledgesAndPoints(r)
+      date: r.date, kind: t("Week closed"), aspect: biggestShift(r.shifts),
+      title: shiftSummary(r.shifts), sub: goalsAndPoints(r)
     })),
     ...(state.checkins || []).map(c => ({
       date: c.date, kind: t("Re-assessment"), aspect: biggestShift(c.shifts), title: shiftSummary(c.shifts)
@@ -145,7 +145,7 @@ function recentSection(state) {
       date: dotDate(r.date), kind: r.kind,
       thumb: r.aspect ? motifThumb(r.aspect) : starThumb(), title: r.title, sub: r.sub
     })).join("")
-    : `<li class="newsrow newsrow-empty">${escapeHtml(t("No weekly reviews yet — your first one opens the week after onboarding."))}</li>`;
+    : `<li class="newsrow newsrow-empty">${escapeHtml(t("No weeks closed yet. Your first one closes on the Sunday after you start."))}</li>`;
   return newsSection("year-recent", t("Recent"), "", list);
 }
 

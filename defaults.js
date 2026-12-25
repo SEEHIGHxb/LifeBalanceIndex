@@ -86,6 +86,7 @@ export const DEFAULT_STATE = {
   levelYears: [], // archived seasons {level, xp, possible, ratio} — the level-up trend
   history: [], // legacy pre-v4 action-log archive; nothing writes it anymore
   goals: [], // weekly quantity pledges {id, templateId, target, streak, lastResult}
+  weekLog: [], // what was done in the week's mini apps {on, type, n, how} (week.js)
   reviews: [], // weekly review records {date, week, inputs, shifts, goals, xp}
   snapshots: [], // weekly {date, aspects} records for trend charts
   baseline: null, // raw instrument sums from onboarding, for benchmark percentiles

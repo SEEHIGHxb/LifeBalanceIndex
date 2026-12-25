@@ -1,5 +1,5 @@
-// Goals (views/quests.js): where to start, your pledges under the night sky, more to add, and your effort so far, which
-// were on Overview until v197 (the owner, 2026-12-25). The pledges' own rules are in weekly-loop.test.mjs.
+// This week (views/week.js): the mini apps, your other goals, where to start, the weeks before and your effort so far.
+// The goals' own rules on the page are in weekly-loop.test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -7,7 +7,8 @@ import { DEFAULT_STATE } from "../defaults.js";
 import { installDom } from "./dom-stub.mjs";
 
 installDom();
-const { goalsMarkup } = await import("../views/quests.js");
+const { weekPage } = await import("../views/week.js");
+const { mondayOf, dayKey } = await import("../week.js");
 const { effortCounts } = await import("../views/effort.js");
 
 const STATE = {
@@ -33,39 +34,46 @@ const STATE = {
   goals: []
 };
 
-test("the page goes from where to start to your pledges, more to add, and your effort", () => {
-  const html = goalsMarkup(STATE);
-  const order = ["goals-start", "goals-mine", "goals-catalog", "goals-effort", "goals-notes"].map(c => html.indexOf(`class="part-of ${c}"`));
+test("the page goes from the mini apps to your other goals, where to start, the weeks before, and your effort", () => {
+  const html = weekPage({ ...STATE, reviews: [{ date: "2026-09-08T00:00:00.000Z", goals: [], xp: 50, shifts: {} }] });
+  const order = ["wk-apps", "goals-mine", "goals-start", "rv-past", "goals-effort", "goals-notes"].map(c => html.indexOf(`class="part-of ${c}"`));
   assert.ok(order.every((at, i) => at > (i ? order[i - 1] : 0)), order.join(" "));
   assert.equal((html.match(/<ul class="start-rail">/g) || []).length, 1);
   // The whole tip is in the card, not a one-line excerpt.
   assert.match(html, /<span class="start-text">[^<]{40,}<\/span>/);
 });
 
-test("no pledges: the sky says so, and counts nothing", () => {
-  const html = goalsMarkup(STATE);
-  assert.match(html, /<p class="goals-none">No pledges yet\.<\/p>/);
-  assert.doesNotMatch(html, /pledge-count/);
+test("the three mini apps are always there, each with its goal, its count this week and its star once met", () => {
+  const on = dayKey(mondayOf(new Date()));
+  const tiles = (state) => [...weekPage(state).matchAll(/<a class="wk-tile" href="#\/week\/(\w+)"[\s\S]*?<\/a>/g)];
+  const fresh = tiles(STATE);
+  assert.deepEqual(fresh.map(m => m[1]), ["breathe", "walk", "save"]);
+  assert.match(fresh[1][0], /0 of 150 minutes/);
+  assert.ok(fresh.every(m => /star\.webp/.test(m[0]) && !/Goal reached/.test(m[0])), "no star before the goal");
+  const done = tiles({ ...STATE, weekLog: [{ on, type: "move", n: 160, how: "walk" }, { on, type: "jar", n: 100 }, { on, type: "breathe", n: 1 }] });
+  assert.match(done[1][0], /160 of 150 minutes[\s\S]*star-2\.webp[\s\S]*Goal reached/);
+  assert.match(done[2][0], /฿100 of ฿[\d,]+/);
+  assert.match(done[0][0], /1 of 4 days/);
+  assert.equal((done[0][0].match(/<i class="on">/g) || []).length, 1, "a dot for the day breathed");
 });
 
-test("a pledge never reviewed: its star is not lit, and nothing claims it was kept", () => {
-  const html = goalsMarkup({ ...STATE, goals: [{ id: "g", templateId: "sleep", target: 7 }] });
-  assert.match(html, /1 active this week/);
-  assert.match(html, /class="pledge-sticker" aria-hidden="true"><i><img src="[^"]*\/star\.webp"/);
-  assert.doesNotMatch(html, /kept at your last review/);
+test("the mini apps' goals are not repeated among your other goals, nor offered", () => {
+  const html = weekPage({ ...STATE, goals: [{ id: "a", templateId: "moving", target: 150 }, { id: "b", templateId: "water", target: 2 }] });
+  assert.deepEqual([...html.matchAll(/data-pledge="(\w+)"/g)].map(m => m[1]), ["b"]);
+  assert.doesNotMatch(html, /data-template="(breathing|moving|jar)"/);
 });
 
-test("each pledge kept has its area's star lit, and the count says so in words", () => {
+test("each goal kept has its area's star lit; one never graded claims nothing", () => {
   const last = (value, met) => ({ week: "2026-W39", value, met });
   const goals = [
     { id: "a", templateId: "sleep", target: 7, lastResult: last(8, true) },
     { id: "b", templateId: "water", target: 2, lastResult: last(1, false) },
-    { id: "c", templateId: "exerciseDays", target: 3, lastResult: last(4, true) }
+    { id: "c", templateId: "exerciseDays", target: 3 }
   ];
-  const html = goalsMarkup({ ...STATE, goals });
-  const mine = html.slice(html.indexOf("goals-mine"), html.indexOf("goals-catalog"));
-  assert.deepEqual([...mine.matchAll(/<img src="[^"]*\/(star[^"]*)\.webp"/g)].map(m => m[1]), ["star-2", "star", "star-2"], "sleep and exercise are The Highlands', the second star");
-  assert.match(html, /2 kept at your last review/);
+  const html = weekPage({ ...STATE, goals });
+  const mine = html.slice(html.indexOf("goals-mine"), html.indexOf("goals-offers"));
+  assert.deepEqual([...mine.matchAll(/<img src="[^"]*\/(star[^"]*)\.webp"/g)].map(m => m[1]), ["star-2", "star", "star"]);
+  assert.equal((mine.match(/pledge-result/g) || []).length, 2);
 });
 
 test("the effort row counts regions, questions, reviews and pledges kept", () => {
@@ -83,7 +91,7 @@ test("the effort row counts regions, questions, reviews and pledges kept", () =>
   assert.deepEqual(e, { regions: 8, questions: 20, reviews: 2, kept: 3 });
   assert.equal(effortCounts(state, ["finance", "mental"]).regions, 6, "an estimated region is not explored");
   assert.deepEqual(effortCounts({ ...STATE, baseline: null, reviews: [], checkins: [] }, []), { regions: 0, questions: 0, reviews: 0, kept: 0 });
-  const html = goalsMarkup(state);
+  const html = weekPage(state);
   assert.match(html, /data-count="20">20<\/b>/, "the figure is printed whole, for a still page");
 });
 

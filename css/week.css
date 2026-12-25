@@ -1,0 +1,133 @@
+/* This week (views/week.js), its three mini apps (week-play.js), and next week's goals (week-next.js). Closing the week
+   is a form, in weekly.css; the goals' own cards are there too. */
+
+.wk-apps { padding-top: 26px; }
+.wk-tiles { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.wk-tile { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr) 46px; align-items: center; min-height: 128px; padding-right: 12px; border-radius: 22px; background: var(--deep); color: #fff; text-decoration: none; overflow: hidden; }
+.wk-tile:hover { color: #fff; }
+.wk-tile-place { position: absolute; width: 112px; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.wk-tile-in { grid-column: 2; display: grid; gap: 2px; padding: 14px 8px 14px 16px; font-weight: 600; }
+.wk-tile-in b { font: 600 1.25rem/1.35 var(--display); text-wrap: balance; }
+html[lang="th"] .wk-tile-in b { font-weight: 700; }
+.wk-tile-in .meter, .wk-tile-in .wk-dots { margin-top: 8px; }
+.wk-tile .meter { height: 12px; border: 0; border-radius: 6px; background: #ffffff33; overflow: hidden; }
+.wk-tile .meter i { min-width: 0; border: 0; border-radius: 6px; }
+.wk-tile-star i { display: block; }
+.wk-tile-star img { display: block; width: 46px; height: 46px; }
+.wk-dots { display: flex; gap: 6px; }
+.wk-dots i { width: 14px; height: 14px; border: 2px solid #ffffff8c; border-radius: 50%; }
+.wk-dots i.on { border-color: var(--key); background: var(--key); }
+
+/* --- your other goals --- */
+
+.week :is(.pledge-desc, .pledge-result, .card-desc, .start-text, .rv-done-head) { text-wrap: balance; }
+
+.pledge-aim { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.pledge-aim input { flex-basis: 100%; height: 44px; margin: 0; accent-color: var(--ink); }
+.pledge-move { min-height: 44px; padding: 6px 18px; font-size: 1rem; }
+.goals-offers { margin-top: 16px; }
+.goals-offers > summary { list-style: none; cursor: pointer; }
+.goals-offers > summary::-webkit-details-marker { display: none; }
+.goals-offers[open] > summary { margin-bottom: 14px; }
+.goals-offers .cat { color: var(--ink); }
+
+/* --- a mini app: the place, and a panel in its colour --- */
+
+.wk-play { position: relative; display: grid; grid-template-rows: minmax(220px, 1fr) auto; min-height: calc(100vh - var(--frame-header-h)); min-height: calc(100svh - var(--frame-header-h)); background: var(--deep); color: #fff; }
+.wk-play [hidden] { display: none; }
+.wk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.wk-back { position: absolute; z-index: 3; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 18px 4px 14px; border-radius: 22px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+.wk-back:hover { color: var(--ink); }
+.wk-back span { font-size: 1.5rem; line-height: 1; translate: 0 -2px; }
+.wk-panel { position: relative; padding: 18px 20px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.wk-where { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
+.wk-where small { font-size: var(--text-sm); font-weight: 600; }
+.wk-title { margin: 2px 0 6px; font: 600 1.6875rem/1.3 var(--display); }
+html[lang="th"] .wk-title { font-weight: 700; line-height: 1.4; }
+.wk-tally { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 8px; font-weight: 700; }
+.wk-tally b { font: 700 2.125rem/1.15 var(--display); color: var(--key); }
+.wk-say { min-height: 3em; margin: 0 0 12px; font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
+.wk-play .linkbtn { color: #fff; }
+.wk-play :is(a, button, input):focus-visible { outline-color: #fff; box-shadow: none; }
+.wk-play .wk-back:focus-visible { outline-color: var(--ink); }
+.wk-play input[type="range"]:focus-visible { outline-offset: -7px; border-radius: 12px; }
+.wk-go { width: 100%; min-height: 58px; border-color: #fff; border-radius: 18px; background: #fff; color: var(--ink); font-size: 1.1875rem; }
+.wk-go:hover { background: #fff; color: var(--ink); }
+.wk-go:disabled { border-color: #0000; background: #ffffff2e; color: #fff; opacity: 1; }
+.wk-hold { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.wk-hold i { position: absolute; inset: 0; background: var(--key); transform: scaleX(0); transform-origin: left; }
+.wk-hold span { position: relative; }
+.wk-doing input[type="range"], .wk-aim input { display: block; width: 100%; height: 44px; margin: 0 0 8px; accent-color: var(--key); }
+.wk-aim span { display: block; font-weight: 700; }
+.wk-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wk-how label { position: relative; }
+.wk-how input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wk-how span { display: grid; place-content: center; height: 100%; min-height: 46px; padding: 4px 6px; border-radius: 14px; background: #ffffff24; font-weight: 700; line-height: 1.3; text-align: center; }
+.wk-how input:checked + span { background: #fff; color: var(--ink); }
+.wk-how input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.wk-notes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.wk-notes button { min-height: 62px; padding: 12px 0 0; border: 0; border-radius: 16px; background: linear-gradient(var(--n) 0 14px, #fff 14px); color: var(--ink); font: 700 1.0625rem/1.1 var(--display); transition: transform 0.12s; }
+.wk-notes button:active { transform: translateY(3px) scale(0.97); }
+.wk-foot { display: flex; align-items: center; gap: 18px; min-height: 52px; margin-top: 4px; }
+.wk-foot .wk-move { margin-left: auto; }
+
+@media (max-width: 900px) {
+  /* The whole screen is the app: its own way back, and no bar below. */
+  body:has(.wk-play) #navpill:not(.d-none) { display: none; }
+  body:has(.wk-play) #page { padding-bottom: 0; }
+  /* The mini apps are what the page is for: the sky above them is lower than on the other pages. */
+  .week .page-top { grid-template-rows: clamp(190px, 29svh, 320px) auto; }
+}
+body:has(.wk-play) .site-footer { display: none; }
+@media (max-width: 900px) and (max-height: 700px) {
+  .wk-panel { padding: 12px 18px calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .wk-tally { margin-bottom: 2px; } .wk-tally b { font-size: 1.75rem; }
+  .wk-title { font-size: 1.5rem; }
+  .wk-say { min-height: 1.5em; margin-bottom: 8px; font-size: 1.0625rem; }
+  .wk-go, .wk-notes button { min-height: 52px; }
+  .wk-foot { min-height: 44px; margin-top: 0; }
+}
+html:has(.wk-play) { scrollbar-gutter: auto; }
+
+@media (min-width: 901px) {
+  .wk-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .wk-tile { grid-template-columns: minmax(0, 1fr) 54px; grid-template-rows: 190px 1fr; padding-right: 16px; }
+  .wk-tile-place { position: static; grid-column: 1 / -1; width: calc(100% + 16px); height: 190px; }
+  .wk-tile-in { grid-column: 1; padding: 16px 8px 20px 20px; }
+  .wk-tile-star img { width: 54px; height: 54px; }
+  .wk-play { grid-template: minmax(560px, 1fr) / min((100svh - var(--frame-header-h)) * 0.7, 54vw) minmax(0, 1fr); }
+  .wk-panel { display: grid; align-content: center; padding: 40px clamp(32px, 6vw, 96px); }
+  .wk-panel > * { width: 100%; max-width: 480px; }
+  .wk-tally b { font-size: 3rem; }
+  .wk-say { font-size: 1.25rem; }
+}
+
+/* --- closing the week --- */
+
+.wk-breathed { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 460px; margin-top: 6px; }
+.wk-breathed label { position: relative; }
+.wk-breathed input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wk-breathed span { display: grid; place-content: center; min-height: 52px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; font-weight: 700; }
+.wk-breathed input:checked + span { background: var(--key); }
+.wk-breathed input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.wk-said { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 1.125rem; }
+.wk[data-folded] > :not(.wk-said, .easy-change, .field-note, input[type="hidden"]) { display: none; }
+.wk:not([data-folded]) > .wk-said { display: none; }
+
+.wk-nexts { width: min(560px, 100% - 36px); margin-inline: auto; padding: 34px 0 40px; }
+.journey .wk-nexts .label { padding: 0; }
+.wk-nexts h2:focus { outline: none; box-shadow: none; }
+.wk-next-list { display: grid; gap: 12px; margin: 16px 0; }
+.wk-next { min-width: 0; margin: 0; padding: 14px 14px 12px; border: 0; border-radius: 22px; background: var(--deep); color: #fff; }
+.wk-next legend { float: left; display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 0; font-weight: 600; }
+.wk-next legend img { flex: none; width: 48px; height: 48px; }
+.wk-next legend b { display: block; font: 600 1.1875rem/1.35 var(--display); }
+.wk-next > div { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wk-next label { position: relative; }
+.wk-next input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wk-next label span { display: grid; place-content: center; min-height: 58px; padding: 4px; border-radius: 16px; background: #ffffff24; font: 600 1rem/1.35 var(--display); text-align: center; }
+.wk-next small { font: 600 0.9375rem/1.3 var(--body, inherit); }
+.wk-next input:checked + span { background: #fff; color: var(--ink); }
+.wk-next input:disabled { cursor: default; } .wk-next input:disabled + span { opacity: 0.45; }
+.wk-next input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.wk-next-go { width: 100%; min-height: 58px; border-radius: 18px; font-size: 1.1875rem; }

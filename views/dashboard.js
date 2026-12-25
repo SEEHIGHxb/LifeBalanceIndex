@@ -3,7 +3,7 @@
 // then, because a page you open every week should read at a glance.
 //
 // Since v197 (the owner, 2026-12-25) the page keeps to the whole and its eight
-// parts. Where to start, your pledges and your effort are on Goals (quests.js).
+// parts. Where to start, your goals and your effort are on This week (week.js).
 // What is due is a dot on the Weekly Review link (app.js), your level and year
 // are on Profile, and your recent records are on Your year.
 //
@@ -288,7 +288,7 @@ function notesSection(h) {
     notes.push({
       id: "estimate",
       mark: "†",
-      body: `<p>${tp("These are scored from default answers: {aspects}. Re-run your assessment or submit a Weekly Review to confirm them.", { aspects: h.estimated.map(aspectLabel).join(", ") })}${canDeepen ? ` <a href="#/checkin">${t("Deepen my survey scores")}</a>` : ""}</p>`
+      body: `<p>${tp("These are scored from default answers: {aspects}. Re-run your assessment or close a week to confirm them.", { aspects: h.estimated.map(aspectLabel).join(", ") })}${canDeepen ? ` <a href="#/checkin">${t("Deepen my survey scores")}</a>` : ""}</p>`
     });
   }
   return `

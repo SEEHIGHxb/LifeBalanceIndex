@@ -61,44 +61,44 @@ function assertEscaped(html, payload, label) {
   assert.ok(html.includes("&lt;"), `${label}: expected the payload to appear escaped`);
 }
 
-test("renderQuests escapes a hostile pledge id in the remove-button attribute", async () => {
-  const { renderQuests } = await import("../views/quests.js");
+test("renderWeek escapes a hostile goal id in its attributes", async () => {
+  const { renderWeek } = await import("../views/week.js");
   const captured = installGlobals();
-  renderQuests("main-view", {
+  renderWeek("main-view", {
     goals: [{ id: BREAKOUT, templateId: "water", target: 2, streak: 0, lastResult: null }]
   });
   assertEscaped(captured.html, BREAKOUT, "pledge id");
 });
 
-test("renderQuests drops a pledge whose templateId names no template", async () => {
+test("renderWeek drops a pledge whose templateId names no template", async () => {
   // Every user-facing pledge string derives from its template, so an unknown
   // templateId has nothing safe to render as — the card is dropped whole.
-  const { renderQuests } = await import("../views/quests.js");
+  const { renderWeek } = await import("../views/week.js");
   const captured = installGlobals();
-  renderQuests("main-view", {
+  renderWeek("main-view", {
     goals: [{ id: "g1", templateId: PAYLOAD, target: 1, streak: 0, lastResult: null }]
   });
   assert.ok(!captured.html.includes(PAYLOAD), "hostile templateId reached innerHTML");
   assert.ok(!HOSTILE_TAG.test(captured.html), "no unescaped tag opener");
 });
 
-test("renderQuests escapes a hostile target — tp() interpolation does not protect", async () => {
+test("renderWeek escapes a hostile target — tp() interpolation does not protect", async () => {
   // tp() substitutes params into the template verbatim, so an unescaped
   // {target} would be a live injection point on the description line.
-  const { renderQuests } = await import("../views/quests.js");
+  const { renderWeek } = await import("../views/week.js");
   const captured = installGlobals();
-  renderQuests("main-view", {
+  renderWeek("main-view", {
     goals: [{ id: "g1", templateId: "water", target: PAYLOAD, streak: 0, lastResult: null }]
   });
   assertEscaped(captured.html, PAYLOAD, "pledge target");
 });
 
-test("renderQuests escapes a hostile last-result value in both graded branches", async () => {
+test("renderWeek escapes a hostile last-result value in both graded branches", async () => {
   // Met and missed render separate markup — each needs its own coverage.
-  const { renderQuests } = await import("../views/quests.js");
+  const { renderWeek } = await import("../views/week.js");
   for (const met of [true, false]) {
     const captured = installGlobals();
-    renderQuests("main-view", {
+    renderWeek("main-view", {
       goals: [{
         id: "g1", templateId: "water", target: 2, streak: 0,
         lastResult: { week: "2026-W28", value: PAYLOAD, met }

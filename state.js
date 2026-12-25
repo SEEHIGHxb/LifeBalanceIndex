@@ -9,7 +9,7 @@ import { DEFAULT_STATE } from "./defaults.js";
 import { shortId } from "./secure-context.js";
 import {
   createDefaultPledges, createPledge, clampPledgeTarget, goalTemplate,
-  gradeGoal, PLEDGE_LIMIT, WEEKLY_REVIEW_FIELDS
+  gradeGoal, isAppGoal, PLEDGE_LIMIT, WEEKLY_REVIEW_FIELDS
 } from "./goals.js";
 import {
   clampNumber, safeString, sanitizeAspectScores, sanitizeImportedFriend,
@@ -27,8 +27,9 @@ import {
   calculateRelationshipsScore, calculatePersonalGoalsScore,
   calculateSocialContributionScore, calculateEnvironmentScore,
   calculateHumanityFutureScore, deepAspectScore, weeklyAspectShifts,
-  ageBandShifts, profileEditShifts, clampScore
+  ageBandShifts, profileEditShifts, clampScore, savingsAmountFrom
 } from "./scoring.js";
+import { breathed, logged, mondayOf, sanitizeWeekLog, withoutLast } from "./week.js";
 import { INSTRUMENTS, DEEP_INSTRUMENTS, DEEP_CARRY, deepAskIndices } from "./surveys.js";
 import { isStraightLined } from "./validation.js";
 
@@ -43,6 +44,9 @@ const SNAPSHOT_LIMIT = 260; // ~5 years of weekly snapshots
 // Weekly review: ONE measured self-report per ISO week replaces the old
 // daily action logging. Base XP for showing up; met pledges add their own.
 const WEEKLY_REVIEW_XP = 60;
+// Which goal each kind of entry in the week's log counts for.
+const GOAL_OF = { breathe: "breathing", move: "moving", jar: "jar" };
+const APP_GOALS = Object.keys(GOAL_OF).length;
 const REVIEW_LIMIT = 260; // ~5 years of weekly reviews
 
 // Monthly mini re-assessment: short instruments recalibrate the survey-based
@@ -336,8 +340,9 @@ export class GameStateManager {
       levelYears: sanitizeLevelYears(parsed.levelYears),
       history: Array.isArray(parsed.history) ? parsed.history.slice(0, HISTORY_LIMIT) : [],
       goals: Array.isArray(parsed.goals)
-        ? parsed.goals.map(sanitizeImportedGoal).filter(Boolean).slice(0, PLEDGE_LIMIT)
+        ? parsed.goals.map(sanitizeImportedGoal).filter(Boolean).slice(0, PLEDGE_LIMIT + APP_GOALS)
         : [],
+      weekLog: sanitizeWeekLog(parsed.weekLog),
       reviews: Array.isArray(parsed.reviews)
         ? parsed.reviews.slice(-REVIEW_LIMIT).map(sanitizeImportedReview).filter(Boolean)
         : [],
@@ -589,7 +594,7 @@ export class GameStateManager {
   // formulas, grade every pledge against the measured week, and record it
   // all. Refuses a second submission in the same ISO week (the review UI
   // never offers one) so the base XP can't be farmed.
-  submitWeeklyReview(inputs) {
+  submitWeeklyReview(inputs, counts = {}) {
     if (!this.state.onboarded || !this.state.baseline) return null;
     const week = reviewWeekKey(new Date());
     const last = this.lastReview();
@@ -629,7 +634,7 @@ export class GameStateManager {
     // Grade every pledge against the measured week.
     let goalXp = 0;
     const goalResults = this.state.goals.map(goal => {
-      const graded = gradeGoal(goal, p);
+      const graded = gradeGoal(goal, p, counts);
       goal.lastResult = { week, value: graded.value, met: graded.met };
       goal.streak = graded.met ? (goal.streak || 0) + 1 : 0;
       if (graded.met) goalXp += goalTemplate(goal.templateId).xp;
@@ -661,15 +666,15 @@ export class GameStateManager {
   // --- PLEDGES (weekly quantity goals) ---
 
   addPledge(templateId, target) {
-    if (this.state.goals.length >= PLEDGE_LIMIT) {
-      return { ok: false, reason: tp("Pledge list is full (max {max}).", { max: PLEDGE_LIMIT }) };
+    if (!isAppGoal(templateId) && this.state.goals.filter(g => !isAppGoal(g.templateId)).length >= PLEDGE_LIMIT) {
+      return { ok: false, reason: tp("Your goal list is full (max {max}).", { max: PLEDGE_LIMIT }) };
     }
     if (this.state.goals.some(g => g.templateId === templateId)) {
-      return { ok: false, reason: t("You already have a pledge on that metric.") };
+      return { ok: false, reason: t("You already have this goal.") };
     }
     const pledge = createPledge(templateId, target);
     if (!pledge) {
-      return { ok: false, reason: t("Unknown pledge type.") };
+      return { ok: false, reason: t("Unknown kind of goal.") };
     }
     this.state.goals.push(pledge);
     this.saveState();
@@ -687,6 +692,49 @@ export class GameStateManager {
     goal.target = clampPledgeTarget(goal.templateId, target);
     this.saveState();
     return goal;
+  }
+
+  // --- THIS WEEK (what the mini apps count, week.js) ---
+
+  // A mini app's goal: the reader's own, or the one it would start with. It is
+  // kept only once they do something there or move it, so a mini app nobody
+  // opened is never a goal missed.
+  appGoal(templateId) {
+    return this.state.goals.find(g => g.templateId === templateId)
+      || { templateId, target: templateId === "jar" ? this.jarStart() : goalTemplate(templateId).def };
+  }
+
+  // A quarter of a usual month's savings, to the nearest hundred baht.
+  jarStart() {
+    const { savingsRate, income } = this.state.profile;
+    const week = savingsAmountFrom(savingsRate, income) * 12 / 52;
+    return clampPledgeTarget("jar", week >= 50 ? Math.round(week / 100) * 100 : undefined);
+  }
+
+  setAppGoal(templateId, target = this.appGoal(templateId).target) {
+    const goal = this.state.goals.find(g => g.templateId === templateId);
+    if (goal) return this.updatePledgeTarget(goal.id, target);
+    return this.addPledge(templateId, target).pledge;
+  }
+
+  // One thing done now. False when the browser would not keep it.
+  logWeek(what, now = new Date()) {
+    const log = logged(this.state.weekLog, what, now);
+    if (log !== this.state.weekLog) {
+      this.state.weekLog = log;
+      this.setAppGoal(GOAL_OF[what.type]);
+    }
+    return this.saveState();
+  }
+
+  undoWeek(type, now = new Date()) {
+    this.state.weekLog = withoutLast(this.state.weekLog, type, mondayOf(now));
+    return this.saveState();
+  }
+
+  setBreathed(on, yes) {
+    this.state.weekLog = breathed(this.state.weekLog, on, yes);
+    return this.saveState();
   }
 
   // --- CREW ROSTER (real friends from shared Crew Codes) ---

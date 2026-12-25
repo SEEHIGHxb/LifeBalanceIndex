@@ -1,5 +1,5 @@
 /* The Weekly Review and the Re-assessment (views/review.js, assessments.js: the questions themselves are in journey.css)
-   and Goals (views/quests.js). */
+   and the goals of This week (views/week-goals.js; the rest of that page is in week.css). */
 
 /* --- the list of screens under the keeper ----------------------------------- */
 
@@ -28,7 +28,7 @@
 .journey .easy-field[data-folded]:has(input:checked) .radio-option { flex-direction: row; gap: 10px; padding: 10px 20px 10px 14px; }
 .easy-change { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 4px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
 
-/* The pledges a screen's answers will check. */
+/* The goals a screen's answers will check. */
 .rv-pledges { margin-top: 26px; }
 .journey .rv-pledges .label { padding: 0; font-size: 1.1875rem; }
 .rv-pledges ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
@@ -67,7 +67,7 @@
 .rv-days .is-today { box-shadow: inset 0 0 0 2.5px #fff; }
 .rv-days img { position: absolute; top: -12px; right: -4px; width: 28px; height: 28px; }
 .rv-days .is-next { background: #fff; color: var(--ink); }
-.rv-done-cta, .rv-done-links { margin-top: 12px; }
+.rv-done-links { margin-top: 12px; }
 .ck-month { display: block; width: min(100%, 420px); height: 16px; margin-top: 12px; border: 2.5px solid #fff; border-radius: 8px; overflow: hidden; }
 .ck-month i { display: block; height: 100%; background: var(--key); }
 .rv-weeks { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 280px); gap: 12px; margin: 0; padding: 0 0 6px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -92,15 +92,15 @@
 html[lang="th"] .assess-journey .instrument-title { font-weight: 700; }
 .q-side .assess-done { position: absolute; z-index: 3; top: 14px; right: 14px; }
 
-/* --- Goals ------------------------------------------------------------------------------ */
+/* --- your goals ------------------------------------------------------------------------------ */
 
 .page-top-actions { margin-top: 16px; }
-/* Your pledges, under the first page's night sky: a kept one has its area's star lit. */
+/* Yours, under the first page's night sky: a kept one has its area's star lit. */
 .goals-mine { padding-block: 30px 34px; background: var(--night) url("../asterism/upright/kit/hill/sky-wide.webp") 50% 0 / 100% 210%; color: #fff; }
 .goals-mine .label { margin: 0; }
-.goals-mine :is(.pledge-count, .goals-none) { margin-bottom: 16px; font-weight: 600; }
+.goals-mine .pledge-count { margin-bottom: 16px; font-weight: 600; }
 .goals-mine .pledge { color: var(--ink); }
-.goals-catalog, .goals-effort { padding-top: 30px; }
+.goals-effort { padding-top: 30px; }
 .pledge-list { display: grid; gap: 12px; }
 .pledge, .cat { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px 18px 12px; border-radius: 22px; background: #fff; }
 .pledge-sticker, .pledge-sticker i { display: block; }
@@ -112,22 +112,18 @@ html[lang="th"] :is(.pledge, .cat) .card-title { font-weight: 700; }
 .pledge-met { color: var(--good); } .pledge-missed { color: var(--bad); }
 .pledge-meta { font-weight: 700; }
 .pledge-actions { margin-top: 10px; }
-.pledge-remove { min-height: 44px; padding: 6px 18px; font-size: 1rem; }
 .pledge-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pledge-ask p { flex-basis: 100%; font-weight: 700; }
-.goals-none, .goals-note { font-weight: 700; }
+.goals-note { font-weight: 700; }
 .goals-note { margin-bottom: 14px; }
 .cat-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.cat-form { grid-column: 2; display: grid; gap: 4px; margin-top: 8px; }
-.cat-form label { font-size: var(--text-base); font-weight: 700; }
-.cat-row { display: flex; gap: 10px; }
-.cat-row .form-control { flex: 1; min-width: 0; }
-.cat-add { flex: none; width: 56px; padding: 0; font-size: 1.625rem; }
-.cat-error { color: var(--bad); font-weight: 700; }
+.cat { grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; }
+.cat-add { min-height: 44px; padding: 6px 18px; }
 
 @container (min-width: 901px) {
   .pledge-list, .cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .pledge, .cat { grid-template-columns: 78px minmax(0, 1fr); padding: 20px 24px 22px 18px; }
+  .cat { grid-template-columns: 78px minmax(0, 1fr) auto; }
   .pledge-sticker img { width: 78px; height: 78px; }
 }
 
@@ -145,7 +141,5 @@ html[lang="th"] :is(.pledge, .cat) .card-title { font-weight: 700; }
   .rv-pledges ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .rv-pledges ul::-webkit-scrollbar { display: none; }
   .rv-pledge { scroll-snap-align: start; }
-  /* The tabs below already lead to Overview. */
-  .review-done .rv-done-links { display: none; }
   .checkin-view .rv-done-home { display: none; }
 }

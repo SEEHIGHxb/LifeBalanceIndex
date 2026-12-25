@@ -339,9 +339,9 @@ try {
   await advance(page, 2500);
   const home = await heroState(page);
   if (home.particles || home.styled.length) problems.push(`home: your star did not come home (${home.particles} particles, ${home.styled.join(" | ")})`);
-  // Leaving Home puts every moving piece back. The pledges stand in Goals' night, one card each.
-  await goTo(page, "quests");
-  if (!(await page.locator(".goals .goals-mine .pledge img").count())) problems.push("goals: the default pledges are not shown");
+  // Leaving Home puts every moving piece back. The goals stand in This week's night, one card each.
+  await goTo(page, "week");
+  if (!(await page.locator(".week .goals-mine .pledge img").count())) problems.push("week: the default goals are not shown");
   await goTo(page, "dashboard");
   if ((await heroState(page)).styled.length) problems.push("home: a redraw kept your star's old pose");
 
@@ -419,7 +419,7 @@ const openHash = async (page, hash, selector) => {
 };
 const pieceState = (page, root) => page.evaluate((r) => ({
   particles: document.querySelectorAll(`${r} .spr`).length,
-  styled: [...document.querySelectorAll(`${r} .lockup, ${r} .part, ${r} .pledge-sticker i, ${r} .rv-ending-curtain, .rv-wipe-window, .rv-wipe-window b`)]
+  styled: [...document.querySelectorAll(`${r} .lockup, ${r} .part, ${r} .pledge-sticker i, ${r} .wk-tile-star i, ${r} .rv-ending-curtain, .rv-wipe-window, .rv-wipe-window b`)]
     .map(el => el.getAttribute("style") || "").filter(Boolean)
 }), root);
 try {
@@ -438,32 +438,19 @@ try {
   if (nextTop.y !== 0) problems.push(`aspect: the next region opened ${nextTop.y}px down, not at its top`);
   if (nextTop.particles) problems.push(`aspect: ${nextTop.particles} particles burst on the next region`);
 
-  // Goals: the stickers stick on when the list comes into view, then settle.
-  await openHash(page, "#/quests", ".goals .pledge-list .pledge");
-  await page.evaluate(() => document.querySelector(".goals .pledge-list").scrollIntoView({ block: "center" }));
+  // This week: the stickers stick on when the list comes into view, then settle.
+  await openHash(page, "#/week", ".week .pledge-list .pledge");
+  await page.evaluate(() => document.querySelector(".week .pledge-list").scrollIntoView({ block: "center" }));
   await page.waitForTimeout(150);
   await advance(page, FRAME_MS * 4);
-  const sticking = await pieceState(page, ".goals");
-  if (!sticking.styled.length) problems.push("goals: no sticker stuck on");
+  const sticking = await pieceState(page, ".week");
+  if (!sticking.styled.length) problems.push("week: no sticker stuck on");
   await advance(page, 3000);
-  const stuck = await pieceState(page, ".goals");
-  if (stuck.styled.length) problems.push(`goals: stickers left mid-motion: ${stuck.styled.slice(0, 3).join(" | ")}`);
-  // The round "+" has no dot, before a hover and after it: the hover wraps
-  // the label in .pill__in, which draws a dot of its own (the owner, v147).
-  const addDot = () => page.evaluate(() => {
-    const b = document.querySelector(".goals .cat-add");
-    const inner = b.querySelector(".pill__in");
-    return [getComputedStyle(b, "::after").content, inner ? getComputedStyle(inner, "::after").content : "none"];
-  });
-  if ((await addDot()).some(c => c !== "none")) problems.push("goals: the + button shows a dot");
-  await page.hover(".goals .cat-add");
-  await advance(page, 300);
-  const hovered = await addDot();
-  if (hovered.some(c => c !== "none")) problems.push(`goals: the + button shows a dot after a hover (${hovered.join(", ")})`);
-
-  // The Weekly Review: the next region's photograph wipes over and away.
+  const stuck = await pieceState(page, ".week");
+  if (stuck.styled.length) problems.push(`week: stickers left mid-motion: ${stuck.styled.slice(0, 3).join(" | ")}`);
+  // Closing the week: the next region's photograph wipes over and away.
   await reviewDue(page);
-  await openHash(page, "#/review", "#rv-step-0:not(.d-none)");
+  await openHash(page, "#/week/close", "#rv-step-0:not(.d-none)");
   await page.click("#rv-step-0 .rv-next");
   await advance(page, 300);
   const wiping = await page.evaluate(() => ({
@@ -496,6 +483,7 @@ try {
   const ended = await pieceState(page, "#rv-ending");
   if (ended.particles || ended.styled.length) problems.push(`review: the ending left pieces behind (${ended.particles} particles)`);
   await page.click("#rv-ending .rv-continue");
+  await page.click("#wk-next-week .wk-next-go");
   await page.waitForSelector("#rv-done-head", { timeout: 5000 });
   await context.close();
 } catch (err) {
@@ -535,7 +523,7 @@ try {
   await page.click('#onboarding-form button[type="submit"]');
   // Onboarded: the wordmark becomes a link home only once there is a home.
   await page.waitForSelector('#brand-home[href="#/welcome"]', { state: "attached", timeout: 10000 });
-  await goTo(page, "quests");
+  await goTo(page, "week");
   await goTo(page, "dashboard");
   await page.waitForSelector(".home .home-star svg", { timeout: 10000 });
   const parked = await heroState(page);
@@ -547,7 +535,7 @@ try {
   if (zoomed.length) problems.push(`reduced: your star zoomed into its page (${zoomed.join(" | ")})`);
   // The review changes screen with no wipe at all.
   await reviewDue(page);
-  await openHash(page, "#/review", "#rv-step-0:not(.d-none)");
+  await openHash(page, "#/week/close", "#rv-step-0:not(.d-none)");
   await page.click("#rv-step-0 .rv-next");
   const hop = await page.evaluate(() => ({
     step: document.querySelector(".rv-step:not(.d-none)")?.dataset.step,
@@ -569,4 +557,4 @@ if (problems.length) {
   console.error("MOMENTS E2E FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log("moments e2e passed: the first page moves until it is paused and stands still under reduced motion, the journey opens, every answer moves the same way, The Market wipes and bursts and lands, The Highlands types its name, The Still Water wipes and bursts too, Home's star warps into its own page and flies back (the care notice too), a region page bursts nothing and opens the next at its top, Goals' stickers stick on, the review wipes between regions and bursts at its end, Lumi stays off, and reduced motion moves nothing");
+console.log("moments e2e passed: the first page moves until it is paused and stands still under reduced motion, the journey opens, every answer moves the same way, The Market wipes and bursts and lands, The Highlands types its name, The Still Water wipes and bursts too, Home's star warps into its own page and flies back (the care notice too), a region page bursts nothing and opens the next at its top, This week's stickers stick on, closing it wipes between regions and bursts at its end, Lumi stays off, and reduced motion moves nothing");

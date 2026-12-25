@@ -262,7 +262,7 @@ export function renderCheckin(containerId, state, onComplete) {
   const book = noteBook();
   const aboutRef = book.ref("checkin-about", [
     t("This re-assessment re-scores Mental, Relationships and Personal Goals with short questionnaires."),
-    t("Each aspect moves by at most 15 points per re-assessment, and consistent weekly reviews since the last one add a small bonus."),
+    t("Each aspect moves by at most 15 points per re-assessment, and closing your weeks steadily since the last one adds a small bonus."),
     t("Finishing it earns 40 points.")
   ].map(p => `<p>${escapeHtml(p)}</p>`).join(""));
 

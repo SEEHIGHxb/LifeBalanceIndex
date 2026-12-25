@@ -243,7 +243,7 @@ test("a review pays base XP plus each met pledge's XP, and grades every pledge",
   const m = onboardedManager();
   m.state.baseline.date = daysAgo(8);
   const before = m.state.profile.lifetimeXp;
-  // Default pledges: water>=2, exerciseDays>=3, sleep>=7. Meet water and sleep
+  // Default pledges: water>=2, moving>=150, sleep>=7. Meet water and sleep
   // (sleep 7 carried from onboarding); no exercise reported.
   const record = m.submitWeeklyReview({ waterLiters: 2 });
   assert.equal(record.goals.length, 3, "every pledge graded");
@@ -254,7 +254,7 @@ test("a review pays base XP plus each met pledge's XP, and grades every pledge",
   const water = m.state.goals.find(g => g.templateId === "water");
   assert.equal(water.streak, 1, "a met pledge starts a streak");
   assert.equal(water.lastResult.met, true);
-  const exercise = m.state.goals.find(g => g.templateId === "exerciseDays");
+  const exercise = m.state.goals.find(g => g.templateId === "moving");
   assert.equal(exercise.streak, 0, "a missed pledge resets its streak");
   assert.equal(exercise.lastResult.met, false);
 });

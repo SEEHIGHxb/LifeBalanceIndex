@@ -11,7 +11,7 @@
 //                             resumed draft lands on its first blank screen
 //   1. express onboarding  -> Home renders with a real baseline: your star,
 //                             and every aspect's score beside its average
-//   2. weekly review       -> measured quantities land, pledges grade, points pay
+//   2. closing the week    -> measured quantities land, goals grade, points pay
 //   3. EN -> TH toggle     -> persists across a full reload
 //   4. share sheet         -> a real 1080x1920 PNG comes out and the controls
 //                             actually change it. Flow 4 runs in Thai, because
@@ -77,7 +77,7 @@ async function goTo(route) {
 // The Weekly Review is one region per screen (redesign R4): fill what is on
 // each screen as it comes up, press Next through the wipes, submit from the
 // last, and leave the ending by its Continue button. `fill` maps input ids to
-// values. Resolves once the review is saved and the done page is up.
+// values. Resolves once the week is closed and This week is up.
 async function walkReview(fill = {}) {
   const current = () => page.evaluate(() => document.querySelector(".rv-step:not(.d-none)")?.dataset.step);
   for (let guard = 0; guard < 12; guard++) {
@@ -103,6 +103,7 @@ async function walkReview(fill = {}) {
   }, { timeout: 5000 });
   await page.waitForSelector("#rv-ending:not(.d-none) .rv-continue", { timeout: 5000 });
   await page.click("#rv-ending .rv-continue");
+  await page.click("#wk-next-week .wk-next-go");
   await page.waitForSelector("#rv-done-head", { timeout: 5000 });
 }
 
@@ -436,13 +437,13 @@ try {
   problems.push(`flow1 (full onboarding): ${err.message}`);
 }
 
-// --- FLOW 2: weekly review -> measured values land, pledges grade, points pay ---
+// --- FLOW 2: closing the week -> measured values land, goals grade, points pay ---
 // Onboarding counts as this week's measurement, so backdate the baseline a
 // week to make the review due, exactly as a returning user would find it.
-// What is due is a dot on the Weekly Review link (v157, in place of Overview's
+// What is due is a dot on the This week link (v157, in place of Overview's
 // To do), read by its element rather than its words.
 const dueDotShown = () =>
-  page.evaluate(() => !!document.querySelector('#navpill a[href="#/review"] .nav-dot'));
+  page.evaluate(() => !!document.querySelector('#navpill a[href="#/week"] .nav-dot'));
 
 try {
   const before = await readState();
@@ -452,11 +453,10 @@ try {
     problems.push("flow2: the nav marked a review due in the journey's own week");
   }
 
-  // The week of the journey: the review is not due, and says when it opens
-  // rather than "Reviewed this week." to someone who never did one.
-  await goTo("review");
+  // The week of the journey: nothing to close yet, and the page says when.
+  await goTo("week");
   const firstWeek = await page.textContent("#rv-done-head");
-  if (!/first review opens on/i.test(firstWeek)) problems.push(`flow2: the week of the journey said "${firstWeek}"`);
+  if (!/first week closes on/i.test(firstWeek)) problems.push(`flow2: the week of the journey said "${firstWeek}"`);
 
   await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem("lifequest_state"));
@@ -466,7 +466,8 @@ try {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector("#navpill:not(.d-none)", { timeout: 10000 });
   if (!(await dueDotShown())) problems.push("flow2: a review came due and the nav did not mark it");
-  await goTo("review");
+  // An address saved before v197 still leads to the closing.
+  await page.goto(`${BASE}/#/review`);
   await page.waitForSelector("#weekly-review-form", { timeout: 10000 });
 
   // The language button mid-review: the review has no draft, so before the fix
@@ -474,7 +475,8 @@ try {
   // twice so the flows after this one still start in English.
   await page.click(".rv-step:not(.d-none) .rv-next");
   await page.waitForSelector("#rv-step-1:not(.d-none)", { timeout: 5000 });
-  // The painted week: hard exercise Monday to Friday, by real clicks.
+  // The painted week, opened from its words: hard exercise Monday to Friday, by real clicks.
+  await page.click(".rv-step:not(.d-none) .wk .easy-change");
   for (let d = 0; d < 5; d++) await page.click(`.rv-step:not(.d-none) .wk-row[data-kind="vig"] .wk-cell >> nth=${d}`);
   await pressLang(page);
   await pressLang(page);
@@ -484,6 +486,7 @@ try {
   }));
   if (kept.step !== "rv-step-1") problems.push(`flow2: a language switch moved the review from rv-step-1 to ${kept.step}`);
   if (kept.days !== "5") problems.push(`flow2: a language switch dropped a painted review answer (5 -> ${kept.days})`);
+  if (await page.isVisible("#rv-step-1 .wk-said")) problems.push("flow2: the week's words stayed over another answer");
 
   // Newly painted hard days with no length yet are refused, not saved as 0.
   await page.click(".rv-step:not(.d-none) .rv-next");
@@ -561,7 +564,7 @@ try {
     .then(() => true, () => false);
   if (!birthdayAsked) problems.push("flow2: Your year no longer asks when your year turns");
 } catch (err) {
-  problems.push(`flow2 (weekly review): ${err.message}`);
+  problems.push(`flow2 (closing the week): ${err.message}`);
 }
 
 // --- FLOW 2b: the pages that used to take a wrong answer without a word ---
@@ -581,14 +584,39 @@ try {
     problems.push(`flow2b: a Re-assessment that is not due still asked its questions (${JSON.stringify(checkin).slice(0, 120)})`);
   }
 
-  // Goals: a blank target is refused with a message, not turned into 3.
-  await goTo("quests");
-  const pledgesBefore = (await readState()).goals.length;
+  // Goals: one is added, moved on its line by the keyboard, and taken away after a yes.
+  await goTo("week");
+  const goalsBefore = (await readState()).goals.length;
+  await page.click(".goals-offers > summary");
   const id = await page.evaluate(() => document.querySelector(".cat[data-template]")?.dataset.template);
-  await page.fill(`#cat-${id}`, "");
   await page.click(`[data-add="${id}"]`);
-  const goal = await page.evaluate((i) => document.getElementById(`cat-err-${i}`)?.textContent || "", id);
-  if (!goal || (await readState()).goals.length !== pledgesBefore) problems.push(`flow2b: a blank pledge target was accepted (${goal})`);
+  const added = (await readState()).goals.at(-1);
+  if (added.templateId !== id) problems.push(`flow2b: ${id} was not added (${added.templateId})`);
+  await page.keyboard.press("ArrowRight");
+  const moved = (await readState()).goals.at(-1);
+  if (!(moved.target > added.target)) problems.push(`flow2b: the goal's line was not focused or did not move it (${added.target} -> ${moved.target})`);
+  await page.click(`[data-remove="${added.id}"]`);
+  if ((await readState()).goals.length !== goalsBefore + 1) problems.push("flow2b: a goal went without asking");
+  await page.click(`[data-confirm-remove="${added.id}"]`);
+  if ((await readState()).goals.length !== goalsBefore) problems.push("flow2b: a goal said yes to was not taken away");
+
+  // The mini apps: what is done there is kept, counted on This week, and can be taken back.
+  await page.click('.wk-tile[href="#/week/walk"]');
+  await page.waitForSelector('.wk-play[data-play="walk"] .wk-add', { timeout: 10000 });
+  await page.focus(".wk-add");
+  for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
+  await page.click(".wk-go");
+  await page.click(".wk-back");
+  await page.waitForSelector(".wk-tiles", { timeout: 5000 });
+  const walkedWords = await page.textContent('.wk-tile[href="#/week/walk"]');
+  if (!/20 of 150 minutes/.test(walkedWords)) problems.push(`flow2b: a walk was not counted (${walkedWords.replace(/\s+/g, " ")})`);
+  await page.click('.wk-tile[href="#/week/save"]');
+  await page.click('.wk-play[data-play="save"] [data-note="100"]');
+  await page.click('.wk-play [data-note="20"]');
+  await page.click(".wk-undo");
+  const jar = (await readState()).weekLog.filter(e => e.type === "jar").map(e => e.n);
+  if (JSON.stringify(jar) !== "[100]") problems.push(`flow2b: the jar holds ${JSON.stringify(jar)}, not one 100 note`);
+  await page.click(".wk-back");
 
   // Profile: a cleared name is refused, not saved as "Guest".
   await goTo("profile");
@@ -857,7 +885,7 @@ try {
     localStorage.setItem("lifequest_state", JSON.stringify(s));
   });
   await page.reload({ waitUntil: "networkidle" });
-  await goTo("review");
+  await page.goto(`${BASE}/#/week/close`);
   await page.waitForSelector("#weekly-review-form", { timeout: 10000 });
 
   const days = await page.inputValue("#rev-weeklyVigorousDays");
@@ -905,7 +933,7 @@ try {
     localStorage.setItem("lifequest_state", JSON.stringify(s));
   });
   await page.reload({ waitUntil: "networkidle" });
-  await goTo("review");
+  await page.goto(`${BASE}/#/week/close`);
   await page.waitForSelector("#weekly-review-form", { timeout: 10000 });
   const offChips = await page.$$("#weekly-review-form .prefill-chip");
   if (offChips.length) problems.push(`flow6: ${offChips.length} chip(s) survived switching the connection off`);
@@ -963,4 +991,4 @@ if (problems.length) {
   console.error("E2E FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log("e2e passed: the first page, onboarding, the weekly review, TH persistence, the share card, the phone layout, the connected pre-fill, and the site menu all work");
+console.log("e2e passed: the first page, onboarding, closing the week, the mini apps, TH persistence, the share card, the phone layout, the connected pre-fill, and the site menu all work");

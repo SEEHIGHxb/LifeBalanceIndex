@@ -150,7 +150,7 @@ function strengthCriterion(profile) {
     return criterion(
       "activityStrength", "physical", CRITERION_STATUS.UNMEASURED,
       t("Muscle strengthening"),
-      t("The weekly review does not ask about strength training yet, so this cannot be checked."),
+      t("Closing the week does not ask about strength training yet, so this cannot be checked."),
       SOURCES.whoActivity2020
     );
   }

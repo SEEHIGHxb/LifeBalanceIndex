@@ -16,6 +16,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
 
+## [Unreleased]
+
+### Added
+- "This week": one page in place of Goals and the Weekly Review. Three mini apps live in their places: six slow breaths with Nim, a walk with Kao, a savings jar with Lumi. What you do there is counted for you, and each lights its star when its goal is reached.
+- Closing the week says your numbers instead of asking for them. You say yes or put them right, then keep each goal, or make it easier or a bit harder.
+
+### Changed
+- Pledges are called goals, and are moved on a line on the page. The old addresses still work.
+- New readers start with a goal of 150 minutes of movement a week in place of three days of exercise. Goals you already have stay as they are.
+
 ## [2.117.0] - 2026-12-25 · v196
 
 ### Added

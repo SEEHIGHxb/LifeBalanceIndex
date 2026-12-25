@@ -125,10 +125,10 @@ test("Lumi's tip is for your lowest aspect and links to it", () => {
   assert.match(out, /id="lumi-title"/);
 });
 
-test("Lumi falls back to the weekly review when there is no aspect to speak about", () => {
+test("Lumi falls back to this week when there is no aspect to speak about", () => {
   assert.equal(lowestAspect({}), null);
-  assert.match(getLumiTip({}), /weekly review/);
-  assert.match(lumiMarkup({}), /href="#\/review"/);
+  assert.match(getLumiTip({}), /Close each week/);
+  assert.match(lumiMarkup({}), /href="#\/week"/);
 });
 
 test("the floating bubble is gone and the header's star opens Lumi's panel", () => {

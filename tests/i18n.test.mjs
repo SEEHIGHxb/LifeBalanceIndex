@@ -41,10 +41,10 @@ test("setLang persists to its own storage key and rejects junk", () => {
 });
 
 test("tp interpolates named placeholders in both languages", () => {
-  const key = "{met}/{total} pledges met";
-  assert.equal(tp(key, { met: 3, total: 5 }), "3/5 pledges met");
+  const key = "{met}/{total} goals met";
+  assert.equal(tp(key, { met: 3, total: 5 }), "3/5 goals met");
   setLang("th");
-  assert.equal(tp(key, { met: 3, total: 5 }), "ทำได้ 3/5 คำมั่น");
+  assert.equal(tp(key, { met: 3, total: 5 }), "ทำได้ 3/5 เป้า");
 });
 
 test("tp interpolates an empty value without leaving a gap", () => {

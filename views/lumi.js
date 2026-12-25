@@ -50,7 +50,7 @@ export function lowestAspect(aspects) {
 // is not an aspect this app has a tip for.
 export function getLumiTip(aspects) {
   const key = lowestAspect(aspects);
-  return t(TIPS[key] || "Complete your weekly review to keep your assessment current and track your progress.");
+  return t(TIPS[key] || "Close each week to keep your star current and see how you move.");
 }
 
 export function lumiMarkup(aspects) {
@@ -58,7 +58,7 @@ export function lumiMarkup(aspects) {
   const tip = getLumiTip(aspects);
   const link = TIPS[key] && chapterOf(key)
     ? `<a class="pill" href="#/aspect/${key}">${escapeHtml(tp("Open {aspect} details", { aspect: aspectName(key) }))}</a>`
-    : `<a class="pill" href="#/review">${escapeHtml(t("Weekly Review"))}</a>`;
+    : `<a class="pill" href="#/week">${escapeHtml(t("This week"))}</a>`;
   return `
     <img class="lumi-img" src="./assets/lumi.png" alt="" width="256" height="256">
     <div class="lumi-body">

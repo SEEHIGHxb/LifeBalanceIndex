@@ -4,14 +4,17 @@
 // they are given (answers.js), so a visitor comes back to the same question. Lumi's own are the five opening ones: they
 // light no star and lead to "Where first?". On a computer the nine stand side by side, and "Start here" goes to the
 // place's own wide scene with its questions already open (place.html?talk=1). A tablet or a small window, for
-// which the wide scenes are not drawn, asks here too.
-// ?lang=en|th, ?at=hill|<place>, ?screen=welcome|ask|star|all|mine, ?q=<question number>, ?lit=<places shown as lit>
+// which the wide scenes are not drawn, asks here too. The keepers talk as they ask (talk.js, bust.js), and once a place is
+// done its keeper says goodbye in their own scene before the star rises.
+// ?lang=en|th, ?at=hill|<place>, ?screen=welcome|ask|bye|star|all|mine, ?q=<question number>, ?lit=<places shown as lit>
 import { HILL, TALL } from "./places.js";
 import { hillScene, moveHill } from "./hill.js";
 import { movePieces, pieceScene } from "./pieces.js";
 import { ENDING, loadWords, phrases, sentence, translator } from "./words.js";
 import { answersOf, canChange, characterOf, firstOpen, isDone, keep, progressOf, questionsOf, recapOf } from "./answers.js";
 import { helplines, minePage } from "./mine.js";
+import { bustMarkup, wake } from "./bust.js";
+import { TALK, goodbye, lineAt } from "./talk.js";
 import { keepLang, openResults, smallLinks, startLang } from "./host.js";
 import { createMotionButton } from "../shared/motion-button.js";
 import { prefersReducedMotion } from "../shared/motion.js";
@@ -56,7 +59,8 @@ function scene(p, tall = 46, { small = false, keeper = true } = {}) {
   return `<div class="scene" style="--foot:${p.foot[1]}"><div class="cut"><img class="painting" src="${ROOT}upright/kit/${p.kit}/wide.webp" alt="" style="translate:-50% 0">${who}</div></div>`;
 }
 const move = () => { moveHill(app, still); movePieces(app, still); };
-const own = (pair) => phrases(pair[state.lang === "th" ? 1 : 0]);
+const mine = (pair) => pair[state.lang === "th" ? 1 : 0], own = (pair) => phrases(mine(pair));
+let keeper = null;   // who asks now (bust.js)
 
 // The one button of a place's panel: start, carry on where it was left, look at its star, or go on to the next place.
 function onward(p) {
@@ -114,34 +118,57 @@ const screens = {
   ask() {
     const p = place(), all = questionsOf(p), q = all.find((x) => x.id === state.q) ?? all.find((x) => x.id === firstOpen(p)), given = answersOf(p)[q.id];
     const [n, m] = q.count, words = t(q.statement);
+    const line = given === undefined ? lineAt(p.chat, all, q) : null, lead = t(q.lead, {}, p.keeper);   // coming back to an answer, only the question
+    const bubbles = `${line ? `<p class="says talk">${say(mine(line))}</p>` : ""}<p class="says" id="lead">${say(lead)}</p>`;
     const panel = `<div class="steps" role="img" aria-label="${t("{n} of {m}", { n, m })}">${Array.from({ length: m }, (_, i) => `<i class="${i < n ? "done" : ""}"></i>`).join("")}</div>
-      <h1 class="q${words.length > LONG ? " long" : ""}" tabindex="-1">${say(words)}</h1>${q.options
+      <h1 class="q${words.length > LONG ? " long" : ""}" tabindex="-1" aria-describedby="chat">${say(words)}</h1>${q.options
     ? `<div class="answers">${q.options.map((o, i) => `<button class="answer${o.v === given ? " chosen" : ""}" type="button" data-n="${i}" aria-pressed="${o.v === given}">${say(t(o.l))}</button>`).join("")}</div>`
     : `<div class="count"><input inputmode="decimal" autocomplete="off" value="${given === undefined ? "" : grouped(given)}"><p class="wrong" role="alert"></p>${button(t("Next"), "")}</div>`}`;
     // The next question of the same place changes only its words: the scene behind goes on moving.
     const here = app.querySelector(`.ask[data-id="${p.id}"]`);
-    if (here) { here.querySelector(".panel").innerHTML = panel; here.querySelector(".says").innerHTML = say(t(q.lead, {}, p.keeper)); }
+    if (here) {
+      here.querySelector(".panel").innerHTML = panel;
+      if (line || here.querySelector(".talk") || here.dataset.lead !== lead) here.querySelector(".chat").innerHTML = bubbles;
+    }
     else {
       app.innerHTML = `<section class="place ask" data-id="${p.id}" style="${colours(p)}"><div class="scene">${scene(p, 0, { keeper: false })}
-        <img class="bust" src="${ROOT}assets/${p.face}.webp" alt="${t(p.keeper)}"><p class="says">${say(t(q.lead, {}, p.keeper))}</p></div><div class="panel">${panel}</div></section>`;
+        ${bustMarkup(`${ROOT}upright/kit/`, p.who, t(p.keeper), TALK[p.chat].pace)}<div class="chat" id="chat">${bubbles}</div></div><div class="panel">${panel}</div></section>`;
       move();
+      keeper = wake(app.querySelector(".bust"), still);
     }
+    const asked = app.querySelector(".ask"), chat = asked.querySelector(".chat");
+    if (line && chat.getBoundingClientRect().top < top.getBoundingClientRect().bottom) chat.querySelector(".talk").remove();   // no room for both: the question's own words stay
+    if (line || asked.dataset.lead !== lead) keeper.say(line ? mine(line) : lead);
+    asked.dataset.lead = lead;
     app.querySelector(".q").focus({ preventScroll: true });
     const go = (value) => {
       const again = isDone(p), next = keep(p, q.id, value);
       if (next) return show("ask", { q: next });
       settleAnswers();   // in the app: all nine done hands the answers over
-      if (isHill(p)) return show(isWhole() ? "welcome" : "all");
-      return again ? show("mine") : show("star", { fresh: p.id });
+      if (isHill(p)) return show(isWhole() ? "welcome" : again ? "all" : "bye");
+      return show(again ? "mine" : "bye");
     };
     let sent = false;   // two quick taps are one answer
     app.querySelectorAll(".answer").forEach((b) => b.addEventListener("click", () => {
       if (sent) return;
       sent = true;
+      keeper.nod();
       app.querySelectorAll(".answer").forEach((x) => { x.classList.toggle("chosen", x === b); x.setAttribute("aria-pressed", String(x === b)); });
       setTimeout(() => go(q.options[b.dataset.n].v), NEXT_MS);
     }));
-    if (q.input) askNumber(q, words, given, go);
+    if (q.input) askNumber(q, words, given, (n) => { keeper.nod(); go(n); });
+  },
+  // The keeper in their own scene, the place done: what they heard, a thought to take along, and the visitor's reply, which
+  // lights the star. Nothing has to be waited for.
+  bye() {
+    const p = place(), c = characterOf(p), { reply, call } = TALK[p.chat], lines = goodbye(p.chat, c);
+    app.innerHTML = `<section class="place bye${isHill(p) ? " first" : ""}" style="${colours(p)}">${scene(p, 46)}
+      <div class="panel"><h1 class="where" tabindex="-1" aria-describedby="chat">${star()}${t(p.keeper)}${isHill(p) ? "" : ` · ${t(p.name)}`}</h1>
+      <div class="thread" id="chat">${lines.map((l, i) => `<p class="says" style="--i:${i}">${say(mine(l))}</p>`).join("")}</div>${helplines(c, t)}
+      ${button(reply ? mine(reply) : t("Thank you, {name}", { name: call ? mine(call) : t(p.keeper) }), "data-reply")}</div></section>`;
+    app.querySelector(".where").focus({ preventScroll: true });
+    beat = 0;   // and a wave
+    move();
   },
   star() {
     const p = isHill(place()) ? TALL[0] : place(), next = TALL.find((x) => !isLit(x)), whole = isWhole(), c = characterOf(p);
@@ -186,6 +213,7 @@ function askNumber(q, words, given, go) {
     return box.focus();
   };
   app.querySelector(".count .go").addEventListener("click", send);
+  app.querySelector(".count").addEventListener("input", () => keeper.think());
   app.querySelector(".count").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); send(); } });
 }
 
@@ -210,6 +238,7 @@ app.addEventListener("click", (e) => {
   if (to("start")) start(to("start"));
   else if (to("again")) start(to("again"), true);
   else if (to("mine")) show("mine", { at: at(to("mine")) });
+  else if (to("reply") !== undefined) { if (isHill(place())) show("all"); else show("star", { fresh: place().id }); }
   else if (to("all") !== undefined) show("all");
   else if (to("results") !== undefined) openResults();
   else if (e.target.closest(".hill") && !e.target.closest(".ask")) tapStar(e);

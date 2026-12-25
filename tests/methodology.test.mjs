@@ -17,6 +17,7 @@ globalThis.document = {
   getElementById: () => ({
     set innerHTML(v) { captured.html = v; },
     get innerHTML() { return captured.html; },
+    querySelector: () => null,
     querySelectorAll: () => [],
     addEventListener: () => {}
   })

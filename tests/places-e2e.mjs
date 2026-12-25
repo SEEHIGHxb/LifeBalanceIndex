@@ -311,13 +311,22 @@ try {
     }
     await until(page, "the next question", (q) => document.querySelector(".q")?.innerText !== q, asked, 3000);
   };
+  // The keeper's goodbye after each place: what they heard and a line to keep, then the reader's own reply.
+  const sayGoodbye = async () => {
+    await page.waitForSelector(".bye .go");
+    if (!(await page.locator(".bye .thread .says").count())) problems.push("E: a goodbye with nothing said");
+    await page.tap(".bye .go");
+  };
   for (let i = 0; i < 5; i++) await answerOne();
+  await sayGoodbye();
   await page.waitForSelector(".all");
   // The two small ways out, under the list.
   if (!(await page.locator("#btn-restore-backup").count()) || !(await page.getAttribute(".small-links a", "href")).endsWith("/privacy.html")) problems.push("E: the list lost its backup or privacy link");
   if (await stored(page, "lifequest_state")) problems.push("E: the app was handed the answers with a place still open");
   await page.tap('.all [data-start="finance"], .all [data-start="market"]');
+  await page.waitForSelector(".q");
   while (await page.locator(".q").count()) await answerOne();
+  await sayGoodbye();
   await page.waitForSelector(".lights");
   if ((await page.locator(".low-star.lit").count()) !== 8) problems.push("E: not all eight stars are lit");
   await until(page, "the answers to reach the app", () => JSON.parse(localStorage.getItem("lifequest_state"))?.onboarded === true);

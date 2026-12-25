@@ -393,7 +393,7 @@ test("the Finance grade card does not contradict the percentile beside it", asyn
 test("an aspect page shows your character with its research and the made-up disclaimer", async () => {
   const { renderAspectPage } = await import("../views/aspect.js");
   const html = render(() => renderAspectPage(MAIN, STATE, "finance"));
-  assert.match(html, /class="panel statement aspect-character"/);
+  assert.match(html, /class="part-of aspect-who">\s*<div class="aspect-character">/);
   assert.match(html, /class="character-name">/);
   assert.match(html, /The four characters in this region: [^<]*<b>/, "the cast is in the note, yours in bold");
   assert.match(html, /made up for fun/);

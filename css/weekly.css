@@ -1,1037 +1,145 @@
-/* css/weekly.css - the weekly loop (redesign R4): the aspect pages
-   (views/aspect.js) and Goals (views/quests.js) as stage pages, and the
-   Weekly Review (views/review.js) in the journey's mission panel. Ported from
-   the approved prototype (docs/prototype/redesign/weekly.css). --px is the
-   stage page's prototype pixel (css/stage-page.css). */
+/* The Weekly Review and the Re-assessment (views/review.js, assessments.js: the questions themselves are in journey.css)
+   and Goals (views/quests.js). */
 
-/* ============================================================ aspect page */
+/* --- the list of screens under the keeper ----------------------------------- */
 
-/* The top's mark is the region's emblem, a picture rather than a sprite. */
-.aspect-page .page-top .mark img {
-  border-radius: 18%;
-  box-shadow: 0 calc(14 * var(--px)) calc(40 * var(--px)) rgba(0, 0, 0, 0.12);
-}
-/* Under the photograph, one line (v160): "D · 62/100 · Ahead of about 16% of
-   Thai adults". Where it stands wraps under itself, not under the letter. */
-.aspect-top-read { display: flex; align-items: baseline; gap: 0 max(10px, calc(20 * var(--px))); }
-.aspect-top-read .aspect-grade-glyph { display: inline; line-height: 1; }
-.aspect-top-read .aspect-score { white-space: nowrap; }
-.aspect-top-sep { color: var(--frame-muted); font-weight: 700; }
-.aspect-page .page-top-body .aspect-standing { flex: 1 1 0; min-width: 0; }
+.rv-progress { display: none; }
+.rv-steps { display: grid; gap: 2px; margin: 0; padding: 0 12px 14px; list-style: none; }
+.rv-steps :is(.rv-jump, .rv-stop) { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 10px 4px 6px; border: 0; border-radius: 14px; background: none; color: #fff; font: inherit; font-size: var(--text-base); font-weight: 600; line-height: 1.35; text-align: left; }
+.rv-steps img { flex: none; width: 34px; height: 34px; }
+.rv-steps li:not(.is-done, .is-now) img { opacity: 0.55; }
+.rv-steps .is-now .rv-stop { background: #fff; color: var(--ink); font-weight: 700; }
+.rv-jump { cursor: pointer; }
+.rv-jump::after { content: "\2713"; margin-left: auto; font-weight: 800; }
+.rv-steps .rv-jump:hover { background: rgba(255, 255, 255, 0.16); }
+.rv-steps .rv-jump:focus-visible { outline-color: #fff; box-shadow: none; }
 
-/* The long sections carry prose and small print, not one statement each: a
-   tighter measure than the Landing's. */
-.aspect-page .statement p,
-.aspect-page .statement li {
-  max-width: calc(1400 * var(--px));
-  margin: 0 0 calc(36 * var(--px));
-  font-weight: 500;
-  font-size: max(15px, calc(24 * var(--px)));
-  line-height: 1.8;
-  letter-spacing: normal;
-}
-.aspect-page .aspect-theme { font-style: italic; }
-/* The gauge and the mark to its note, side by side; the mark sits on the rail
-   rather than beside the bracket that hangs under it. */
-.gauge-row { display: flex; align-items: flex-start; gap: 6px; max-width: calc(1400 * var(--px)); }
-.gauge-row .gauge-track { flex: 1 1 auto; }
-.gauge-row .fn-ref { line-height: 1; }
-.aspect-page .grade-explainer { margin: calc(30 * var(--px)) 0 calc(30 * var(--px)); }
-.aspect-page .grade-explainer p { margin: 0; }
-.aspect-page .aspect-note { padding-left: calc(30 * var(--px)); border-left: 3px solid var(--frame-ink); }
-.aspect-page .aspect-note strong { color: inherit; }
-/* The guideline checks: open, under a heading with its note mark. */
-.aspect-page .criteria-card { margin: calc(40 * var(--px)) 0 0; }
-.aspect-page .criteria-card .card-header { display: inline; margin: 0; padding: 0; border: 0; font: inherit; color: var(--frame-ink); }
-.aspect-page .statement .criteria-head { margin: 0 0 calc(12 * var(--px)); font-weight: 700; font-size: max(15px, calc(24 * var(--px))); }
-/* Every check's name starts in one column, whatever its verdict's width (the
-   owner, v143): the rows share the list's two columns. */
-.aspect-page .criteria-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; }
-.aspect-page .criterion-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-.aspect-page .criterion-chip { justify-self: start; }
-/* A phone reads name first, the verdict at the line's end (v160). */
-@container (max-width: 900px) {
-  .aspect-page .criteria-list { display: block; }
-  .aspect-page .criterion-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .aspect-page .criterion-name { order: -1; }
-  .aspect-page .statement .criterion-row { margin: 0; padding: 8px 0; }
-}
-.aspect-society .gauge-track { max-width: calc(1400 * var(--px)); }
-.aspect-page .fact-list.facts { margin-top: calc(24 * var(--px)); }
-.aspect-page .statement .aspect-compare-link { margin: calc(28 * var(--px)) 0 0; font-weight: 700; color: var(--frame-ink); }
-.aspect-page .aspect-reading { margin-top: calc(28 * var(--px)); display: grid; gap: calc(16 * var(--px)); }
-.aspect-page .aspect-reading p { margin: 0; }
-.aspect-page .fn-body .criteria-card { margin: 0 0 12px; }
-
-/* One row per component: name, score, a meter in the region's hue, and what
-   it is made of. */
-.part-rows { margin: 0; padding: 0; list-style: none; }
-.part-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(200 * var(--px)) calc(420 * var(--px));
-  gap: calc(10 * var(--px)) calc(40 * var(--px));
-  align-items: center;
-  padding: calc(26 * var(--px)) 0;
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
-}
-.part-row:first-child { padding-top: 0; }
-.pr-name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px calc(24 * var(--px)); }
-.pr-name .card-title { margin: 0; font-size: max(15px, calc(26 * var(--px))); }
-.aspect-page .statement .pr-score { display: flex; align-items: baseline; gap: 8px; margin: 0; }
-.pr-score b { font-family: var(--frame-word); font-weight: 400; font-size: max(30px, calc(70 * var(--px))); line-height: 1; }
-.part-row .meter { width: 100%; max-width: none; margin: 0; }
-.aspect-page .statement .pr-desc { grid-column: 1 / -1; margin: 0; font-size: max(14px, calc(20 * var(--px))); color: #444444; }
-.fact-list { margin: 0; padding: 0; list-style: none; }
-.fact-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px calc(40 * var(--px));
-  padding: calc(30 * var(--px)) 0;
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
-}
-.fact-row:last-child { border-bottom: 0; }
-.fact-label { font-weight: 700; font-size: max(15px, calc(24 * var(--px))); }
-.fact-value { font-size: max(15px, calc(24 * var(--px))); }
-.fact-detail { grid-column: 1 / -1; font-size: max(13px, calc(19 * var(--px))); line-height: 1.7; color: #444444; }
-
-/* The trend: one strip of the last few weeks, oldest to newest. */
-.trend-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(24 * var(--px)); max-width: calc(1400 * var(--px)); margin: 0; padding: 0; list-style: none; }
-.aspect-page .statement .trend-cell {
-  display: grid;
-  gap: 4px;
-  max-width: none;
-  margin: 0;
-  padding: calc(24 * var(--px));
-  border-radius: calc(20 * var(--px));
-  background: var(--frame-card);
-  line-height: 1.2;
-}
-.trend-date { font-size: max(11px, calc(16 * var(--px))); font-weight: 700; letter-spacing: 0.04em; }
-.trend-score { font-family: var(--frame-word); font-weight: 400; font-size: max(28px, calc(70 * var(--px))); line-height: 1; }
-.trend-delta { min-height: 1.2em; font-weight: 700; font-size: max(12px, calc(18 * var(--px))); }
-
-/* Suggested focus, then how the aspect is re-measured. */
-.aspect-page .aspect-measured { margin-top: calc(40 * var(--px)); padding-top: calc(40 * var(--px)); border-top: 1px dashed rgba(0, 0, 0, 0.25); }
-.aspect-page .focus-list + .aspect-measured { margin-top: 0; border-top: 0; }
-.aspect-page .aspect-focus .wrap > div > .aspect-measured:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.aspect-page .aspect-measured .careers-head { margin: 0; font-size: max(15px, calc(26 * var(--px))); }
-
-.focus-list { margin: 0; padding: 0; list-style: none; }
-.aspect-page .focus-row { max-width: none; margin: 0; padding: calc(40 * var(--px)) 0; border-bottom: 1px dashed rgba(0, 0, 0, 0.25); }
-.aspect-page .focus-row:first-child { padding-top: 0; }
-.aspect-page .focus-row p { margin: 0; }
-.aspect-page .statement .focus-title { font-weight: 700; }
-
-/* ================================================================= goals */
-
-.goals-intro { color: #444444; }
-/* Compact since 2026-09-26: your pledges two to a line, the catalog one row
-   per pledge type, and smaller stickers. */
-.goals .pledge-sticker svg {
-  width: calc(130 * var(--px));
-  height: calc(130 * var(--px));
-  min-width: 56px;
-  min-height: 56px;
-  padding: calc(30 * var(--px));
-  border-width: calc(7 * var(--px));
-}
-.pledge-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(50 * var(--px)) calc(70 * var(--px)); }
-.goals .statement .pledge-list p { max-width: none; margin: 0 0 calc(8 * var(--px)); font-size: max(14px, calc(21 * var(--px))); line-height: 1.6; }
-.goals .statement .pledge-list .goals-none { grid-column: 1 / -1; }
-.pledge {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: calc(40 * var(--px));
-  align-items: start;
-}
-.pledge .card-title:focus-visible,
-.goals .label:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 4px; }
-.pledge .card-title:focus:not(:focus-visible),
-.goals .label:focus:not(:focus-visible) { outline: none; }
-/* The sticker's tilt is on the wrapper; the sticking-on moves the <i> inside,
-   so the tilt survives the motion ending. */
-.pledge-sticker { display: inline-block; line-height: 0; }
-.pledge-sticker i { display: block; will-change: transform; }
-.goals .statement .pledge-result { font-weight: 700; }
-.pledge-met { color: #1d6b3a; }
-.pledge-missed { color: #8a1c1c; }
-.goals .statement .pledge-meta { color: #444444; font-size: max(13px, calc(20 * var(--px))); }
-.pledge-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: calc(14 * var(--px)); }
-/* Remove is rarely used, so it is the smallest button on the page (the
-   owner, v146); 36px still clears the 24px target minimum. */
-.goals .pledge-remove {
-  min-height: 36px;
-  height: 36px;
-  padding: 0 16px;
-  gap: 8px;
-  font-size: 11px;
-}
-/* The first hover wraps the label in .pill__in (views/magnet.js), which then
-   draws the dot instead of the pill, so each rule names both. */
-.goals .pledge-remove::after,
-.goals .pledge-remove .pill__in::after { width: 5px; }
-/* Add is a round "+" (the owner, v146); its name is in aria-label. */
-.goals .cat-add {
-  width: max(48px, calc(88 * var(--px)));
-  padding: 0;
-  font-size: max(24px, calc(36 * var(--px)));
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.goals .cat-add::after,
-.goals .cat-add .pill__in::after { content: none; }
-.pledge-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.goals .statement .pledge-ask p { flex-basis: 100%; margin: 0; font-weight: 700; }
-
-.goals .statement .goals-note { margin: 0 0 calc(30 * var(--px)); font-weight: 600; font-size: max(14px, calc(22 * var(--px))); }
-.cat-list { margin: 0; padding: 0; list-style: none; }
-.cat {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) calc(560 * var(--px));
-  gap: calc(40 * var(--px));
-  align-items: center;
-  padding: calc(26 * var(--px)) 0;
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
-}
-.cat:first-child { padding-top: 0; }
-.cat:last-child { border-bottom: 0; }
-.goals .statement .cat p { max-width: none; margin: 0; font-size: max(14px, calc(21 * var(--px))); line-height: 1.6; }
-.cat .card-title { margin: 0; font-size: max(15px, calc(26 * var(--px))); }
-.cat-form { display: grid; gap: 6px; }
-.cat-row { display: flex; gap: 10px; align-items: center; }
-.cat-row .form-control { flex: 1; min-width: 0; }
-.cat-row .pill { flex: none; }
-.cat-form label { font-size: max(13px, calc(18 * var(--px))); font-weight: 700; }
-.cat-form .form-control {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1.5px solid rgba(0, 0, 0, 0.3);
-  border-radius: 12px;
-  background: #ffffff;
-  color: var(--frame-ink);
-  font-size: 16px;
-}
-.cat-form .form-control:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; }
-.cat-error { margin: 0; color: #8a1c1c; font-weight: 600; }
-.stage-page .pill:disabled { opacity: 0.45; cursor: not-allowed; }
-
-/* ========================================================= weekly review */
-
-.review .rv-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 48px;
-}
-/* The painted week and the learning steps are one field each, as wide as the
-   form (views/activity-fields.js). */
+.review .rv-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
 .review .rv-fields > .easy-field { grid-column: 1 / -1; }
-.review .form-group { margin-bottom: 20px; }
-.review .field-error { color: #8a1c1c; font-weight: 600; }
-.review .conn-banner { margin: 0 0 28px; background: var(--frame-card); border-radius: 16px; }
-.review .q-title[tabindex]:focus { outline: none; }
+.review .form-group { margin-bottom: 18px; }
+.review .conn-banner { margin: 0 0 22px; border-radius: 18px; background: #fff; }
+.pill-short { display: none; }
 
-/* The next region's photograph wipes over the screen between regions. Hidden
-   until a wipe runs; the window and the picture move in opposite directions
-   (views/review.js wipeTo). */
-.rv-wipe {
-  position: fixed;
-  inset: var(--frame-header-h) 0 0;
-  z-index: 30;
-  overflow: hidden;
-  visibility: hidden;
-  pointer-events: none;
-}
-.rv-wipe.on { visibility: visible; pointer-events: auto; }
-.rv-wipe-window,
-.rv-wipe-window b {
-  position: absolute;
-  inset: 0;
-  display: block;
-  overflow: hidden;
-  will-change: transform;
-}
-.rv-wipe-window b { background-size: cover; background-position: center; }
-.rv-wipe-window span {
-  position: absolute;
-  left: clamp(20px, 5vw, 136px);
-  bottom: clamp(24px, 6vh, 90px);
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: clamp(44px, 8vw, 150px);
-  line-height: 1;
-  color: #ffffff;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
-}
-
-/* The ending: dark, the star, what moved and the way on. The curtain lifts
-   off it (transform only); at rest it is scaled to nothing. */
-.rv-ending {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: calc(100vh - var(--frame-header-h));
-  min-height: calc(100svh - var(--frame-header-h));
-  padding: 48px 20px;
-  overflow: hidden;
-  border-radius: var(--journey-r);
-  background: #1b1b1b;
-  color: #ffffff;
-}
-.rv-ending-curtain {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: #808080;
-  transform: scaleY(0);
-  transform-origin: top;
-}
-.rv-ending-in { position: relative; z-index: 1; max-width: 720px; text-align: center; }
-.rv-ending-star { display: inline-block; width: clamp(88px, 10vw, 140px); aspect-ratio: 1; }
-.rv-ending-star svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.rv-ending h2 {
-  margin: 24px 0 20px;
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: clamp(40px, 6vw, 96px);
-  line-height: 1;
-  text-transform: uppercase;
-}
-.rv-ending h2:focus { outline: none; }
-.rv-ending p { margin: 0 0 10px; font-size: 18px; line-height: 1.6; }
-.rv-ending-xp { font-weight: 700; }
-.rv-continue {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  margin-top: 24px;
-  padding: 0 32px;
-  border: 0;
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--frame-ink);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.rv-continue::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.rv-continue:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
-
-/* Done for the week: the past reviews. */
-.rv-done-head {
-  margin: 0 0 calc(30 * var(--px));
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: max(34px, calc(110 * var(--px)));
-  line-height: 1;
-  text-transform: uppercase;
-}
-.rv-done-head:focus { outline: none; }
-.rv-done-note { margin: 0 0 calc(24 * var(--px)); font-size: max(15px, calc(24 * var(--px))); line-height: 1.8; }
-.rv-done-links { margin: calc(80 * var(--px)) 0 0; }
-.rv-done-cta { margin: 0 0 calc(40 * var(--px)); }
-
-/* v167: how far the month between re-assessments has run. */
-.ck-month {
-  display: block;
-  width: min(100%, 420px);
-  height: 6px;
-  overflow: hidden;
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.1);
-}
-.ck-month i { display: block; height: 100%; border-radius: inherit; background: var(--frame-dark); }
-.ck-recent .rv-weeks { margin-top: 0; }
-
-/* v166: this week, and the Monday the next review opens. */
-.rv-days {
-  display: flex;
-  gap: 6px;
-  margin: 0 0 calc(24 * var(--px));
-  padding: 0;
-  list-style: none;
-}
-.rv-days li {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  flex: 0 1 52px;
-  min-width: 0;
-  padding: 8px 0;
-  border-radius: 12px;
-  font-size: 12px;
-  line-height: 1.2;
-}
-.rv-days b { font-size: 18px; }
-.rv-days .is-past { opacity: 0.45; }
-.rv-days .is-today { box-shadow: inset 0 0 0 2px var(--frame-ink); }
-.rv-days .is-done { opacity: 1; }
-.rv-days svg { position: absolute; top: -6px; right: -2px; width: 16px; height: 16px; fill: #c99a3e; }
-.rv-days .is-next { margin-left: 14px; background: var(--frame-dark); color: #ffffff; }
-
-/* v166: the past reviews as cards in a sideways row. */
-.rv-weeks {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(78%, 280px);
-  gap: 14px;
-  margin: calc(40 * var(--px)) 0 0;
-  padding: 0 0 6px;
-  list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.rv-weeks::-webkit-scrollbar { display: none; }
-.rv-week {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 20px;
-  border-radius: 20px;
-  background: var(--frame-card);
-  scroll-snap-align: start;
-}
-.rv-week .newsrow-thumb { width: 48px; border-radius: 50%; }
-.rv-week-date { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #444444; }
-.rv-week-title { font-size: 16px; line-height: 1.35; }
-.rv-week-sub { font-size: 13.5px; line-height: 1.5; color: #444444; }
-
-/* v158, the owner's cut list. A monthly habit shows only last week's answer
-   until "Change" opens the list (views/activity-fields.js). Only while
-   something is chosen: with nothing chosen, every answer shows. */
+/* An answer from last week is folded to itself; "Change" opens the rest. */
 .easy-field[data-folded]:has(input:checked) .radio-option:not(:has(input:checked)),
 .easy-field[data-folded]:is(:has(input:checked), :has(.tally-item.is-on)) .tally-item:not(.is-on):not(:has(input:checked)),
-.easy-field[data-folded]:has(.tally-item.is-on) .wk-none,
-.easy-field[data-folded]:has(.tally-item.is-on) .tally-count,
-.easy-field[data-folded]:has(input:checked) .wk-none:not(:has(input:checked)),
-.easy-field[data-folded]:has(input:checked) .tally-count { display: none; }
+.easy-field[data-folded]:has(.tally-item.is-on) .wk-none:not(:has(input:checked)) { display: none; }
 .journey .easy-field[data-folded]:has(input:checked) .radio-group { display: flex; }
-.journey .easy-field[data-folded]:has(input:checked) .radio-option { flex-direction: row; gap: 10px; padding: 10px 22px 10px 16px; border-radius: 999px; }
-.easy-change {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin-top: 4px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
-  color: var(--frame-ink);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-  cursor: pointer;
-}
-.easy-change::after { content: "\203A"; text-decoration: none; }
-.easy-change:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-/* The phone's progress bar under the count; the desktop has room for both
-   the region's name and the count. */
-.rv-progress { display: none; }
+.journey .easy-field[data-folded]:has(input:checked) .radio-option { flex-direction: row; gap: 10px; padding: 10px 20px 10px 14px; }
+.easy-change { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 4px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
 
-/* v166, the owner's plan: the six screens down the side, the one open in
-   bold, the ones answered ticked and tappable. */
-.rv-steps {
-  display: grid;
-  gap: 2px;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.rv-steps :is(.rv-jump, .rv-stop) {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 44px;
-  padding: 4px 10px 4px 4px;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: var(--journey-muted);
-  font: inherit;
-  font-size: 14px;
-  line-height: 1.3;
-  text-align: left;
-}
-.rv-steps img {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 22%;
-}
-.rv-steps li:not(.is-done, .is-now) img { opacity: 0.45; }
-.rv-steps .is-now .rv-stop { background: rgba(255, 255, 255, 0.6); color: var(--frame-ink); font-weight: 700; }
-.rv-jump { color: var(--frame-ink); cursor: pointer; }
-.rv-jump::after { content: "\2713"; margin-left: auto; font-weight: 700; }
-.rv-jump:hover { background: rgba(0, 0, 0, 0.05); }
-.rv-jump:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; }
+/* The pledges a screen's answers will check. */
+.rv-pledges { margin-top: 26px; }
+.journey .rv-pledges .label { padding: 0; font-size: 1.1875rem; }
+.rv-pledges ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.rv-pledge { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 12px 16px; border-radius: 18px; background: var(--offer); }
+.rv-pledge-star { grid-row: span 2; }
+.rv-pledge-star img { display: block; width: 38px; height: 38px; }
+.rv-pledge span { font-size: var(--text-base); line-height: 1.5; }
 
-/* v166: the pledges a screen's answers will grade, under its boxes. */
-.rv-pledges { margin-top: 32px; }
-.rv-pledges ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 12px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.rv-pledge {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  gap: 2px 12px;
-  align-content: start;
-  padding: 14px 16px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.6);
-}
-.rv-pledge-star { grid-row: span 2; width: 26px; height: 26px; }
-.rv-pledge-star svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--journey-muted); stroke-width: 1.6; }
-.rv-pledge.is-kept .rv-pledge-star svg { fill: #c99a3e; stroke: none; }
-.rv-pledge b { font-size: 15px; }
-.rv-pledge span { font-size: 14px; line-height: 1.5; color: var(--journey-muted); }
+/* The next place wipes up over the screen while the questions change under it. */
+.rv-wipe { position: fixed; z-index: 30; inset: var(--frame-header-h) 0 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.rv-wipe.on { visibility: visible; pointer-events: auto; }
+.rv-wipe-window, .rv-wipe-window b { position: absolute; inset: 0; display: block; overflow: hidden; will-change: transform; }
+.rv-wipe-window b { background-size: cover; background-position: center; }
+.rv-wipe-window span { position: absolute; left: clamp(18px, 5vw, 96px); bottom: clamp(90px, 14vh, 120px); padding: 10px 24px 12px; border-radius: 20px; background: var(--ink); color: #fff; font: 600 clamp(1.75rem, 4vw, 3rem)/1.3 var(--display); }
 
-/* ================================================================ phones */
-@container (max-width: 900px) {
-  /* A phone screen is short: tighter sections and rows, same content. */
-  .aspect-page .statement { padding: calc(60 * var(--px)) 0 calc(56 * var(--px)); }
-  .aspect-page .statement p,
-  .aspect-page .statement li { margin-bottom: calc(24 * var(--px)); font-size: max(15px, calc(30 * var(--px))); line-height: 1.6; }
-  .part-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px calc(20 * var(--px)); padding: calc(20 * var(--px)) 0; }
-  .part-row .meter { grid-column: 1 / -1; }
-  .pr-score b { font-size: max(26px, calc(64 * var(--px))); }
-  .trend-strip { gap: calc(14 * var(--px)); }
-  .aspect-page .statement .trend-cell { padding: calc(18 * var(--px)); }
-  .trend-date { font-size: 10.5px; letter-spacing: 0; }
-  .aspect-page .focus-row { padding: calc(26 * var(--px)) 0; }
-  .aspect-page .aspect-measured .careers-head { font-size: max(15px, calc(28 * var(--px))); }
-  .pledge-list { grid-template-columns: minmax(0, 1fr); gap: calc(40 * var(--px)); }
-  .pledge { gap: calc(30 * var(--px)); }
-  /* The sticker beside the text, the target box and Add under both. */
-  .cat { grid-template-columns: auto minmax(0, 1fr); gap: calc(20 * var(--px)) calc(30 * var(--px)); padding: calc(34 * var(--px)) 0; }
-  .cat .pledge-sticker { align-self: start; }
-  .cat-form { grid-column: 1 / -1; }
-  .goals .statement .pledge-list p,
-  .goals .statement .cat p { font-size: max(14px, calc(28 * var(--px))); }
+/* --- the end of a form ---------------------------------------------------------- */
+
+.rv-ending { position: relative; display: grid; place-items: center; min-height: calc(100vh - var(--frame-header-h)); min-height: calc(100svh - var(--frame-header-h)); padding: 48px 20px; background: url("../asterism/upright/kit/hill/sky-wide.webp") 50% 20% / cover var(--night); color: #fff; overflow: hidden; }
+.rv-ending-curtain { position: absolute; z-index: 2; inset: 0; background: var(--gold); transform: scaleY(0); transform-origin: top; }
+.rv-ending-in { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; width: min(560px, 100%); padding: 30px 26px 32px; border-radius: 26px; background: var(--night); text-align: center; }
+.rv-ending-star { display: block; width: 150px; height: 150px; }
+.rv-ending-star img { display: block; width: 100%; height: 100%; }
+.rv-ending h2 { font: 600 2.125rem/1.35 var(--display); }
+.rv-ending h2:focus { outline: none; box-shadow: none; }
+.rv-ending p { font-size: 1.125rem; line-height: 1.6; }
+.rv-ending-xp { font-weight: 700; color: var(--key, #ffd86b); }
+.rv-continue { margin-top: 14px; background: #fff; border-color: #fff; color: var(--ink); }
+
+/* --- reviewed: the week, and the weeks before -------------------------------------- */
+
+.rv-done-head { font-size: 1.25rem; font-weight: 700; }
+.rv-done-head:focus { outline: none; box-shadow: none; }
+.rv-days { display: flex; gap: 4px; width: 100%; max-width: 420px; margin: 14px 0; padding: 0; list-style: none; }
+.rv-days li { position: relative; display: grid; justify-items: center; gap: 1px; flex: 1 1 0; min-width: 0; padding: 8px 0; border-radius: 14px; font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
+.rv-days b { font-size: 1.1875rem; }
+.rv-days .is-today { box-shadow: inset 0 0 0 2.5px #fff; }
+.rv-days img { position: absolute; top: -12px; right: -4px; width: 28px; height: 28px; }
+.rv-days .is-next { background: #fff; color: var(--ink); }
+.rv-done-cta, .rv-done-links { margin-top: 12px; }
+.ck-month { display: block; width: min(100%, 420px); height: 16px; margin-top: 12px; border: 2.5px solid #fff; border-radius: 8px; overflow: hidden; }
+.ck-month i { display: block; height: 100%; background: var(--key); }
+.rv-weeks { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 280px); gap: 12px; margin: 0; padding: 0 0 6px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rv-weeks::-webkit-scrollbar { display: none; }
+.rv-week { display: grid; align-content: start; gap: 6px; padding: 16px 18px 18px; border-radius: 22px; background: #fff; scroll-snap-align: start; }
+.rv-week .newsrow-thumb { width: 64px; height: 64px; }
+.newsrow-thumb img { display: block; width: 100%; height: 100%; }
+.rv-week-date { font-size: var(--text-sm); font-weight: 700; }
+.rv-week-title { font-size: 1.0625rem; line-height: 1.45; }
+.rv-week-sub { font-size: var(--text-base); line-height: 1.5; }
+
+/* --- an answered question of the Re-assessment, folded ------------------------------- */
+
+.checkin-view fieldset.q-folded { margin-bottom: 12px; }
+.checkin-view fieldset.q-folded legend { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.checkin-view fieldset.q-folded :is(.radio-group, .field-error), .checkin-view fieldset:not(.q-folded) .q-summary { display: none; }
+.q-summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px 8px 16px; border: 0; border-radius: 18px; background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 30%, #ffffff); font-weight: 700; text-align: left; }
+.q-summary::after { content: "\203A"; }
+.assess-journey .survey-page { min-height: 0; }
+.assess-journey .instrument-block + .instrument-block { margin-top: 30px; }
+.assess-journey .instrument-title { margin: 0 0 14px; font: 600 1.375rem/1.4 var(--display); }
+html[lang="th"] .assess-journey .instrument-title { font-weight: 700; }
+.q-side .assess-done { position: absolute; z-index: 3; top: 14px; right: 14px; }
+
+/* --- Goals ------------------------------------------------------------------------------ */
+
+.page-top-actions { margin-top: 16px; }
+.pledge-list { display: grid; gap: 12px; }
+.pledge, .cat { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px 18px 12px; border-radius: 22px; background: #fff; }
+.pledge-sticker, .pledge-sticker i { display: block; }
+.pledge-sticker img { display: block; width: 62px; height: 62px; }
+:is(.pledge, .cat) .card-title { font: 600 1.25rem/1.4 var(--display); }
+html[lang="th"] :is(.pledge, .cat) .card-title { font-weight: 700; }
+.pledge .card-title:focus { outline: none; box-shadow: none; }
+.pledge-result { font-weight: 700; }
+.pledge-met { color: var(--good); } .pledge-missed { color: var(--bad); }
+.pledge-meta { font-weight: 700; }
+.pledge-actions { margin-top: 10px; }
+.pledge-remove { min-height: 44px; padding: 6px 18px; font-size: 1rem; }
+.pledge-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pledge-ask p { flex-basis: 100%; font-weight: 700; }
+.goals-none, .goals-note { font-weight: 700; }
+.goals-note { margin-bottom: 14px; }
+.cat-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cat-form { grid-column: 2; display: grid; gap: 4px; margin-top: 8px; }
+.cat-form label { font-size: var(--text-base); font-weight: 700; }
+.cat-row { display: flex; gap: 10px; }
+.cat-row .form-control { flex: 1; min-width: 0; }
+.cat-add { flex: none; width: 56px; padding: 0; font-size: 1.625rem; }
+.cat-error { color: var(--bad); font-weight: 700; }
+
+@container (min-width: 901px) {
+  .pledge-list, .cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pledge, .cat { grid-template-columns: 78px minmax(0, 1fr); padding: 20px 24px 22px 18px; }
+  .pledge-sticker img { width: 78px; height: 78px; }
 }
+
 @media (max-width: 900px) {
   .review .rv-fields { grid-template-columns: minmax(0, 1fr); }
-
-  /* v158, the owner's cut list. The question names the region, so the top
-     line is the emblem, the count and a thin bar. */
-  .review .q-side .label,
-  .checkin-view .q-side .label { display: none; }
-  .review .q-side,
-  .checkin-view .q-side {
-    grid-template-areas:
-      "emblem count"
-      "emblem bar";
-  }
-  .review .rv-progress,
-  .checkin-view .rv-progress {
-    grid-area: bar;
-    display: block;
-    width: 100%;
-    max-width: 200px;
-    height: 4px;
-    overflow: hidden;
-    border-radius: 2px;
-    background: rgba(0, 0, 0, 0.12);
-  }
-  .review .rv-progress i,
-  .checkin-view .rv-progress i { display: block; height: 100%; background: var(--frame-dark); }
-  /* Back and Next stay just above the bottom bar, so Next is never a scroll
-     away; the screen's own wash behind them. */
-  .review .onb-nav,
-  .checkin-view .onb-nav {
-    position: sticky;
-    bottom: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px));
-    z-index: 4;
-    margin-top: 24px;
-    padding: 12px 0;
-    background: var(--chapter-wash, var(--frame-page));
-  }
-  .review .onboarding-error,
-  .checkin-view .onboarding-error { bottom: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px) + 88px); }
-  .review .onb-nav .pill-long,
-  .checkin-view .onb-nav .pill-long {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .review .onb-nav .pill-short,
-  .checkin-view .onb-nav .pill-short { display: inline; }
-
-  /* v166 (the review) and v167 (the re-assessment): the screens as a row of
-     emblems over the bar, the names read out but not shown; the big emblem
-     goes. */
-  :is(.review, .checkin-view) .q-side {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "steps" "bar";
-  }
-  :is(.review, .checkin-view) .q-side .q-emblem { display: none; }
-  :is(.review, .checkin-view) .rv-steps { grid-area: steps; display: flex; gap: 4px; }
-  :is(.review, .checkin-view) .rv-steps :is(.rv-jump, .rv-stop) { position: relative; width: 44px; padding: 6px; justify-content: center; }
-  :is(.review, .checkin-view) .rv-steps span:not(.rv-stop) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  :is(.review, .checkin-view) .rv-jump::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: var(--frame-dark);
-    color: #ffffff;
-    font-size: 10px;
-    line-height: 15px;
-    text-align: center;
-  }
-  :is(.review, .checkin-view) .rv-steps .is-now .rv-stop { box-shadow: inset 0 0 0 2px var(--frame-ink); }
-  :is(.review, .checkin-view) .rv-progress { max-width: none; }
-  .rv-pledges ul {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 82%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
+  /* The screens as a row of stars under the keeper. */
+  :is(.review, .checkin-view) .rv-steps { display: flex; justify-content: space-between; gap: 2px; padding: 8px 12px 30px; }
+  :is(.review, .checkin-view) .rv-steps :is(.rv-jump, .rv-stop) { position: relative; width: 48px; height: 48px; padding: 5px; justify-content: center; border-radius: 50%; }
+  :is(.review, .checkin-view) .rv-steps span:not(.rv-stop) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :is(.review, .checkin-view) .rv-jump::after { position: absolute; right: -2px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; color: var(--ink); font-size: 0.75rem; line-height: 18px; text-align: center; }
+  .review .onb-nav, .checkin-view .onb-nav { position: sticky; z-index: 6; bottom: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px)); margin: 24px -18px 0; padding: 12px 18px; background: var(--cream); }
+  .review .onboarding-error, .checkin-view .onboarding-error { bottom: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px) + 88px); }
+  :is(.review, .checkin-view) .onb-nav .pill-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :is(.review, .checkin-view) .onb-nav .pill-short { display: inline; }
+  .rv-pledges ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .rv-pledges ul::-webkit-scrollbar { display: none; }
   .rv-pledge { scroll-snap-align: start; }
-  .rv-days { gap: 4px; }
-  .rv-days .is-next { margin-left: 8px; }
-  .rv-weeks { grid-auto-columns: 78%; }
-
-  /* Done: a headline on one line, and no Overview button, which the bottom
-     bar already is. */
-  .rv-done-head { font-size: 36px; }
-  .review-done .rv-done-links,
+  /* The tabs below already lead to Overview. */
+  .review-done .rv-done-links { display: none; }
   .checkin-view .rv-done-home { display: none; }
 }
-
-/* ================================================================= Thai
-   No tracking for Thai, and the wordmark face has no Thai, so those headings
-   fall back to Sarabun at a heavier weight. */
-html[lang="th"] :is(.rv-continue, .rv-week-date) { letter-spacing: normal; }
-html[lang="th"] .rv-ending h2,
-html[lang="th"] .rv-done-head,
-html[lang="th"] .rv-wipe-window span { font-weight: 700; }
-
-/* Your character in this region (v122, characters.js): the name large, the
-   two sides it was drawn from, a tip, and the region's four with yours
-   filled in. */
-.aspect-page .statement .character-name {
-  margin: 0;
-  font-family: var(--frame-word);
-  font-size: max(40px, calc(96 * var(--px)));
-  line-height: 1.05;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-.aspect-page .statement .character-line { margin: calc(16 * var(--px)) 0 calc(28 * var(--px)); font-size: max(16px, calc(28 * var(--px))); line-height: 1.6; }
-.character-sides { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 calc(24 * var(--px)); padding: 0; list-style: none; }
-.character-sides li { font-size: max(14px, calc(21 * var(--px))); }
-.character-sides span { color: var(--frame-muted); }
-.aspect-page .statement .character-tip { margin: 0 0 calc(28 * var(--px)); font-size: max(15px, calc(22 * var(--px))); line-height: 1.6; }
-/* The notes at the page's end (views/helpers.js footnoteList), in the small
-   print of the section they close rather than the statement size. */
-.aspect-page .statement .fn-list > li,
-.goals .statement .fn-list > li,
-.compare .statement .fn-list > li,
-.profile-view .statement .fn-list > li,
-.deep-view .statement .fn-list > li,
-.checkin-view .statement .fn-list > li { max-width: calc(1400 * var(--px)); margin: 0; font-size: inherit; line-height: inherit; }
-.aspect-page .statement .fn-body p,
-.aspect-page .statement .fn-body li,
-.goals .statement .fn-body p,
-.goals .statement .fn-body li,
-.compare .statement .fn-body p,
-.profile-view .statement .fn-body p,
-.deep-view .statement .fn-body p,
-.checkin-view .statement .fn-body p { max-width: none; margin: 0 0 8px; font-size: inherit; line-height: inherit; }
-.fn-points { margin: 0 0 8px; padding-left: 1.2em; }
-html[lang="th"] .aspect-page .statement .character-name { letter-spacing: 0; text-transform: none; line-height: 1.4; }
-
-/* ================================================== aspect page, v161 */
-/* The owner's layout rules (2026-10-01, after fastwork.com): sheets that
-   slide over each other, the parts as a stepper, the suggestions as a rail,
-   three sizes of type, rounded edges everywhere. */
-
-/* Three sizes: the reading at the top is large; names and titles are
-   medium; the rest is small and grey, so the eye knows where to land. */
-.aspect-page {
-  --t-lg: max(20px, calc(40 * var(--px)));
-  --t-md: max(16px, calc(26 * var(--px)));
-  --t-sm: max(13.5px, calc(21 * var(--px)));
-  --ink-soft: #4a4a4a;
-  --card-round: max(18px, calc(36 * var(--px)));
-}
-.aspect-page .statement p,
-.aspect-page .statement li { font-size: var(--t-sm); line-height: 1.6; color: var(--ink-soft); }
-.aspect-page .page-top-body .aspect-standing { font-size: var(--t-lg); line-height: 1.35; }
-.aspect-page .statement .character-line,
-.aspect-page .statement .focus-title,
-.aspect-page .statement .criteria-head,
-.aspect-page .aspect-measured .careers-head,
-.aspect-page .ps-card .card-title { font-size: var(--t-md); line-height: 1.45; color: var(--frame-ink); }
-.aspect-page .statement .character-tip strong,
-.aspect-page .character-sides b { color: var(--frame-ink); }
-.aspect-page .criterion-name { font-size: var(--t-sm); font-weight: 600; color: var(--frame-ink); }
-
-/* Rounded edges: the emblem, the cards, the chips. */
-/* v163: circles (the owner), the top's, the next sheet's and the ribbon's. */
-.aspect-page .page-top .mark,
-.aspect-page .page-top .mark img { border-radius: 50%; }
-.aspect-page .page-top .mark { overflow: hidden; }
-
-/* The sheets no longer pin and slide on a phone (v186, the owner's pick
-   "B": "too much of movement"); see "one sheet, in chapters" below. A laptop
-   reads the sections as static cards (v170). */
-
-/* The parts stepper: the tabs beside the card on a laptop, a tap picking it. */
-.ps-pin {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: calc(48 * var(--px));
-  align-items: start;
-}
-.ps-tabs { display: grid; gap: 4px; }
-.ps-tab {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  font-size: var(--t-md);
-  text-align: left;
-  color: var(--frame-muted);
-  cursor: pointer;
-}
-.ps-tab-score { font-family: var(--frame-word); font-weight: 400; }
-.ps-tab[aria-selected="true"] { background: var(--frame-ink); color: #ffffff; font-weight: 700; }
-.ps-tab:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; }
-.ps-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 10px 16px;
-  align-items: center;
-  padding: max(20px, calc(44 * var(--px)));
-  border-radius: var(--card-round);
-  background: var(--frame-card);
-}
-/* The cards share one cell, so the block is as tall as the tallest and does
-   not jump between parts; the ones not on show are hidden from everyone. */
-.ps-cards { display: grid; }
-.ps-card { grid-area: 1 / 1; }
-.ps-card[hidden] { display: grid; visibility: hidden; }
-.aspect-page .ps-card .card-title { margin: 0; }
-.ps-card .meter { grid-column: 1 / -1; width: 100%; max-width: none; margin: 0; }
-.aspect-page .statement .ps-card .pr-desc { grid-column: 1 / -1; margin: 0; }
-
-/* The suggestions (v173, the owner, as on Overview): on a laptop the cards
-   stand side by side and wrap, nothing to scroll; a phone keeps the sideways
-   rail, the next card cut at the edge. */
-.aspect-page .focus-rail {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 14px;
-}
-.aspect-page .focus-rail::-webkit-scrollbar { display: none; }
-.aspect-page .focus-rail .focus-row {
-  scroll-snap-align: start;
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: max(18px, calc(40 * var(--px)));
-  border: 0;
-  border-radius: var(--card-round);
-  background: var(--frame-card);
-}
-.aspect-page .focus-rail + .aspect-measured { margin-top: calc(40 * var(--px)); border-top: 0; padding-top: 0; }
-
-@container (max-width: 900px) {
-  .aspect-page {
-    --t-lg: 19px;
-    --t-md: 15.5px;
-    --t-sm: 13.5px;
-  }
-  .aspect-page .statement p,
-  .aspect-page .statement li { font-size: var(--t-sm); line-height: 1.55; }
-}
-
-/* ===================================== one sheet, in chapters (v186, phone)
-   The owner's pick "B", 2026-10-03: under the photograph the sections read
-   straight down as one sheet, in numbered chapters, with a hairline between.
-   The parts are rows, every one shown; the suggestions a numbered list.
-   Nothing slides sideways and nothing pins; each chapter fades up once as it
-   arrives (views/aspect-sheets.js bindChapters). Three tiers of type, so the
-   eye knows where to land: the chapter's number and the character's name;
-   the titles; the reading. */
-.aspect-page { counter-reset: chapter; }
-@container (max-width: 900px) {
-  .aspect-page > .panel + .panel { border-top: 0; border-radius: 0; }
-  /* The next region's sheet keeps its rounded top: it is still pulled up. */
-  .aspect-page > .panel + .next-aspect { border-radius: 22px 22px 0 0; }
-  .aspect-page > .panel.statement .wrap { padding-top: 0; }
-  .aspect-page > .panel.statement + .panel.statement > .wrap { border-top: 1px solid rgba(27, 27, 27, 0.1); padding-top: 28px; }
-  .aspect-page .statement { padding: 0 0 30px; }
-  .aspect-page > .page-top + .panel.statement,
-  .aspect-page > .notice-panel + .page-top + .panel.statement { padding-top: 8px; }
-  .aspect-page .statement .split { gap: 16px; }
-
-  /* The chapter's heading: its number, outlined, where the brackets were. */
-  .aspect-page .chapter-label { display: flex; align-items: baseline; gap: 12px; font-size: 15px; letter-spacing: 0.1em; }
-  .aspect-page .chapter-label .label-paren { display: none; }
-  .aspect-page > .panel.statement:not(.aspect-notes) .chapter-label { counter-increment: chapter; }
-  .aspect-page > .panel.statement:not(.aspect-notes) .chapter-label::before {
-    content: counter(chapter, decimal-leading-zero);
-    font: 400 44px/0.8 var(--frame-word);
-    letter-spacing: 0;
-    color: transparent;
-    -webkit-text-stroke: 1.2px var(--frame-ink);
-  }
-
-  /* Tidy lines: no ragged last line, headings balanced across theirs. */
-  .aspect-page .statement p,
-  .aspect-page .statement li { text-wrap: pretty; }
-  .aspect-page .statement .character-name,
-  .aspect-page .statement .character-line,
-  .aspect-page .statement .focus-title,
-  .aspect-page .ps-card .card-title { text-wrap: balance; }
-
-  /* 01 Your character: the name, the line under it, the two sides, and the
-     tip set off by a rule in the region's colour. */
-  .aspect-page .statement .character-name { font-size: 40px; line-height: 1; color: var(--frame-ink); }
-  .aspect-page .statement .character-line { margin: 8px 0 14px; font-size: var(--t-md); line-height: 1.5; color: var(--frame-ink); }
-  .aspect-page .character-sides { gap: 6px 22px; margin: 0 0 16px; }
-  .aspect-page .character-sides li { font-size: var(--t-sm); }
-  .aspect-page .statement .character-tip { margin: 0; padding-left: 12px; border-left: 3px solid var(--hue, var(--frame-ink)); font-size: var(--t-sm); line-height: 1.55; }
-
-  /* 02 What it's made of: every part a row, its name and score on one line,
-     the meter under them, what it measures in small print. */
-  .ps-pin { display: block; }
-  .aspect-page .ps-tabs { display: none; }
-  .aspect-page .ps-cards { display: grid; gap: 22px; }
-  .aspect-page .ps-card,
-  .aspect-page .ps-card[hidden] { grid-area: auto; display: grid; visibility: visible; gap: 8px 12px; padding: 0; border-radius: 0; background: none; }
-  .aspect-page .ps-card .card-title { font-size: var(--t-md); font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; }
-  .aspect-page .ps-card .pr-score b { font-size: 26px; }
-  .aspect-page .ps-card .meter { height: 6px; border-radius: 3px; }
-  .aspect-page .statement .ps-card .pr-desc { font-size: 13px; line-height: 1.5; color: var(--frame-muted); }
-  .aspect-page .statement .aspect-compare-link { margin-top: 20px; font-size: var(--t-sm); }
-
-  /* 03 Where to start: a list, each step marked by a short rule in the
-     region's colour (numbers here would read as more chapters). */
-  .aspect-page .focus-rail { display: grid; grid-template-columns: none; grid-auto-flow: row; gap: 20px; margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
-  .aspect-page .focus-rail .focus-row { grid-template-columns: 22px minmax(0, 1fr); gap: 4px 10px; padding: 0; border-radius: 0; background: none; }
-  .aspect-page .focus-rail .focus-row::before {
-    content: "";
-    grid-row: span 2;
-    width: 14px;
-    height: 3px;
-    margin-top: 0.62em;
-    border-radius: 2px;
-    background: var(--hue, var(--frame-ink));
-  }
-  .aspect-page .statement .focus-title { margin: 0; font-size: var(--t-md); line-height: 1.35; }
-  .aspect-page .statement .focus-text { margin: 0; }
-
-  /* Arriving: set by bindChapters on chapters below the fold, phone only. */
-  .aspect-page > .panel.arrives { opacity: 0; transform: translateY(14px); transition: opacity 520ms ease, transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .aspect-page > .panel.arrives.is-in { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .aspect-page > .panel.arrives { opacity: 1; transform: none; transition: none; } }
-html[data-reduce-motion] .aspect-page > .panel.arrives { opacity: 1; transform: none; transition: none; }
-html[lang="th"] .aspect-page .chapter-label { letter-spacing: normal; font-size: 16px; }
-
-
-/* v162 (the owner): the notes folded at every width; the fold stands in for
-   the section's label. The footer's links are in the menu, so the aspect
-   pages, which end on the next region's sheet, drop the footer. */
-.aspect-page .has-notes-fold .label { display: none; }
-.aspect-page .has-notes-fold .split > div:last-child { grid-column: -2 / -1; }
-body:has(.aspect-page) .site-footer { display: none; }
-
-/* The next region's sheet (views/aspect.js nextSection): its top edge peeks
-   up with the emblem in a ring, and --pull (0 to 1, views/aspect-sheets.js)
-   fills the ring as the sheet is pulled up. */
-.aspect-page > .next-aspect {
-  display: flex;
-  flex-direction: column;
-  min-height: var(--room, 100vh);
-  padding: 0;
-  overflow: hidden;
-  border-radius: calc(36 * var(--px)) calc(36 * var(--px)) 0 0;
-}
-.next-pull {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  justify-content: flex-end;
-  text-align: right;
-  min-height: 112px;
-  padding: 18px var(--gutter);
-  color: var(--frame-ink);
-  text-decoration: none;
-}
-.next-mark { position: relative; flex: none; width: 76px; height: 76px; }
-.next-mark img {
-  position: absolute;
-  inset: 9px;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  transform: scale(calc(0.9 + 0.2 * var(--pull, 0)));
-}
-.next-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-.next-ring circle {
-  fill: none;
-  stroke: var(--next-hue);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - 100 * var(--pull, 0));
-}
-/* An empty ring still shows as a faint track, so there is a ring to fill. */
-.next-mark::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border: 4px solid color-mix(in srgb, var(--next-hue) 25%, transparent);
-  border-radius: 50%;
-}
-.next-name {
-  font-family: var(--frame-word);
-  font-size: max(26px, calc(56 * var(--px)));
-  line-height: 1;
-  text-transform: uppercase;
-}
-.next-name small { display: block; margin-top: 4px; font-family: inherit; font-size: 0.5em; }
-.next-pull:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: -6px; }
-.next-plate {
-  flex: 1;
-  margin: 0 var(--gutter) var(--gutter);
-  border-radius: var(--card-round, 24px);
-  background-size: cover;
-  background-position: center;
-  opacity: calc(0.55 + 0.45 * var(--pull, 0));
-}
-/* The hint without words (v163, the owner: on the right, with ">>"): two
-   chevrons run toward the emblem, over and over, until the pull begins. */
-.next-chev { display: flex; flex: none; gap: 2px; color: var(--next-hue); }
-.next-chev i {
-  display: block;
-  width: 11px;
-  height: 11px;
-  border-top: 3px solid currentColor;
-  border-right: 3px solid currentColor;
-  transform: rotate(45deg);
-}
-@keyframes next-chev {
-  0%, 100% { opacity: 0.25; translate: -3px 0; }
-  50% { opacity: 1; translate: 3px 0; }
-}
-.next-aspect:not(.is-pulling) .next-chev i { animation: next-chev 1.4s ease-in-out infinite; }
-.next-aspect:not(.is-pulling) .next-chev i + i { animation-delay: 0.18s; }
-@media (prefers-reduced-motion: reduce) { .next-aspect .next-chev i { animation: none; } }
-html[data-reduce-motion] .next-aspect .next-chev i { animation: none; }
-
-/* The ribbon (views/aspect-ribbon.js): in the wordmark's place once the
-   page's top has gone by. */
-.site-header .aspect-ribbon {
-  position: absolute;
-  top: 50%;
-  left: var(--ribbon-x, 120px);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-items: center;
-  gap: 4px 9px;
-  max-width: var(--ribbon-w, 220px);
-  padding: 5px 14px 5px 5px;
-  border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--hue) 16%, #ffffff);
-  color: var(--frame-ink);
-  font: inherit;
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(calc(-50% + 8px));
-  transition: opacity 200ms ease, transform 200ms ease;
-  pointer-events: none;
-}
-.site-header.ribbon-on .aspect-ribbon { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
-.site-header .wordmark { transition: opacity 200ms ease, transform 200ms ease; }
-.site-header.ribbon-on .wordmark { opacity: 0; transform: translateY(-8px); pointer-events: none; }
-body.menu-open .site-header.ribbon-on .wordmark { opacity: 1; transform: none; pointer-events: auto; }
-body.menu-open .site-header .aspect-ribbon { opacity: 0; pointer-events: none; }
-.ribbon-mark { grid-row: 1 / 3; width: 32px; height: 32px; border-radius: 50%; }
-.ribbon-name {
-  overflow: hidden;
-  font-family: var(--frame-word);
-  font-size: 17px;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  text-align: left;
-}
-.ribbon-dots { display: flex; gap: 4px; }
-.ribbon-dots i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--frame-ink) 22%, transparent); }
-.ribbon-dots i.on { background: var(--hue); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hue) 30%, transparent); }
-.aspect-ribbon:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .site-header .aspect-ribbon, .site-header .wordmark { transition: none; } }
-html[data-reduce-motion] .site-header .aspect-ribbon,
-html[data-reduce-motion] .site-header .wordmark { transition: none; }
-/* v170 (the owner: "a bit too much to the right"): the phone header is not a
-   size container, so the old @container rule never applied; a media query does. */
-@media (max-width: 900px) {
-  .site-header .aspect-ribbon { left: 50%; max-width: calc(100% - 150px); gap: 3px 8px; padding-right: 12px; translate: -50% 0; }
-  .ribbon-mark { width: 28px; height: 28px; }
-  .ribbon-name { font-size: 15px; }
-  .ribbon-dots { gap: 3px; }
-  .ribbon-dots i { width: 5px; height: 5px; }
-}
-
-/* The switch to the next region (views/aspect-sheets.js openNext): the
-   named pairs morph, the rest of the page crossfades quickly. */
-::view-transition-group(lbi-sheet),
-::view-transition-group(lbi-plate),
-::view-transition-group(lbi-emblem),
-::view-transition-group(lbi-name) {
-  animation-duration: 560ms;
-  animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 260ms; }
-::view-transition-old(lbi-name),
-::view-transition-new(lbi-name) { height: 100%; object-fit: contain; }
-/* A snapshot is not clipped by its element's own rounding, so the emblem's
-   circle is kept on the morph's layer. */
-::view-transition-group(lbi-emblem) { border-radius: 50%; overflow: hidden; }

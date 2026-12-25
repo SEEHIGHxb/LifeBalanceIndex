@@ -12,7 +12,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CHAPTERS } from "../views/journey.js";
+import { TALL } from "../asterism/upright/places.js";
 import { INSTRUMENTS, DEEP_INSTRUMENTS, isBestAnswerFirst } from "../surveys.js";
 import { DEEP_NORM } from "../scoring.js";
 import { AREAS } from "../asterism/shared/questionnaire/areas.js";
@@ -20,7 +20,7 @@ import { keeperChat } from "../asterism/shared/lumi-chat/keeper-chat.js";
 import { instrumentBlock, deepInstrumentBlock } from "../views/instrument-forms.js";
 
 const css = readFileSync(new URL("../css/journey.css", import.meta.url), "utf8");
-const frame = readFileSync(new URL("../css/frame.css", import.meta.url), "utf8");
+const base = readFileSync(new URL("../index.css", import.meta.url), "utf8");
 const phoneAt = css.indexOf("@media (max-width: 900px)");
 const desktop = css.slice(0, phoneAt);
 const phone = css.slice(phoneAt, css.indexOf("\n}\n", phoneAt));
@@ -99,12 +99,14 @@ const ratio = (a, b) => {
 test("the chosen answer is a soft tint of its region, with dark ink that reads easily", () => {
   const chosen = body(css, ".journey .radio-option:has(input:checked)");
   assert.doesNotMatch(chosen, /--frame-dark|#ffffff;/, "the near-black fill with white text is gone");
-  assert.match(chosen, /color: var\(--frame-ink\);/);
   const [, pct] = chosen.match(/background: color-mix\(in srgb, var\(--chapter-hue[^)]*\) (\d+)%, #ffffff\);/) ?? [];
   assert.ok(pct, "the fill is the region's hue mixed with white");
-  const ink = frame.match(/--frame-ink: (#[0-9a-f]{6});/i)[1];
-  for (const { region, hue, wash } of CHAPTERS) {
-    const fill = mix(hue, Number(pct), "#ffffff");
+  const ink = base.match(/--ink: (#[0-9a-f]{6});/i)[1];
+  const wash = base.match(/--cream: (#[0-9a-f]{6});/i)[1];
+  // The place's own colour (v196), which every question page sets as its hue.
+  assert.match(css, /--chapter-hue: var\(--key\);/);
+  for (const { id: region, key } of TALL) {
+    const fill = mix(key, Number(pct), "#ffffff");
     assert.ok(ratio(ink, fill) >= 7, `${region}: ink on the chosen answer is ${ratio(ink, fill).toFixed(2)}:1, under 7:1`);
     // Still tells itself apart from the page and the white answers around it.
     assert.ok(lum(fill) < lum(wash), `${region}: the chosen answer is paler than the page behind it`);

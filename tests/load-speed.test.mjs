@@ -66,8 +66,8 @@ test("the Thai dictionary loads before a Thai reader sees a word", async () => {
 });
 
 test("the first screen's two fonts are preloaded", () => {
-  for (const font of ["anton-latin", "inter-latin"]) {
-    assert.match(html, new RegExp(`<link rel="preload" href="\\./assets/fonts/${font}\\.woff2" as="font" type="font/woff2" crossorigin>`));
+  for (const font of ["fredoka-latin", "nunito-latin"]) {
+    assert.match(html, new RegExp(`<link rel="preload" href="\\./asterism/shared/fonts/${font}\\.woff2" as="font" type="font/woff2" crossorigin>`));
   }
 });
 

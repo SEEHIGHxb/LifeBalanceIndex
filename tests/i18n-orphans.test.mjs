@@ -33,7 +33,10 @@ function sourceFiles() {
     ...readdirSync(root).filter(f => f.endsWith(".js") && f !== "th.js"),
     ...readdirSync(join(root, "views")).filter(f => f.endsWith(".js")).map(f => join("views", f)),
     "index.html",
-    "privacy.html"
+    "privacy.html",
+    // The keepers' names and the pause button's words, which the app shares with the painted places.
+    "asterism/upright/places.js",
+    "asterism/shared/motion-button.js"
   ];
 }
 

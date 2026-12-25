@@ -1,590 +1,107 @@
-/* css/more.css - the rest of the map (redesign R5): Side by Side
-   (views/leaderboard.js), the share poster (views/share.js), Your year
-   (views/yearreview.js), the text pages Profile and Methodology, and Lumi's
-   panel (views/lumi.js). Ported from the approved prototype
-   (docs/prototype/redesign/more.css). --px is the stage page's prototype
-   pixel (css/stage-page.css). */
+/* The other pages: Side by Side, Your year, Profile, Methodology, the in-depth questions, Privacy, and Lumi's tip. */
+.linkbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 0.2em; }
+.pill-light { background: #fff; color: var(--ink); }
+.pill-light:hover { background: var(--offer); color: var(--ink); }
+.pill-danger { background: var(--bad); border-color: var(--bad); }
+.pill-danger:hover { background: #7f1d23; border-color: #7f1d23; }
+.code-error, .year-error, .profile-error { margin-top: 8px; color: var(--bad); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.textsec > div > p, .textsec li { max-width: 72ch; }
+.textsec > div > * + * { margin-top: 12px; }
+.textsec ul:not([class]), .textsec ol:not([class]) { display: grid; gap: 8px; padding-left: 1.3em; }
 
-/* A text button: underlined, never a pill. */
-.linkbtn {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--frame-ink);
-  font: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-.linkbtn:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-.stage-page .pill-light { background: var(--frame-card); color: var(--frame-ink); }
+/* --- Side by Side --------------------------------------------------------- */
 
-/* Fields on a stage page: the journey's boxes. */
-.stage-page .form-group { margin: 0 0 20px; }
-.stage-page .form-group label,
-.textpage .profile-field-head {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--frame-ink);
-}
-.stage-page .form-control {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1.5px solid rgba(0, 0, 0, 0.3);
-  border-radius: 12px;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-  font-size: 16px;
-}
-.stage-page .form-control:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; }
-.stage-page .form-control[aria-invalid="true"] { border-color: #8a1c1c; }
-.stage-page .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-.stage-page .field-error,
-.code-error,
-.year-error,
-.profile-error { margin: 8px 0 0; color: #8a1c1c; font-weight: 600; font-size: 15px; }
-.stage-page .field-note { color: #444444; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: calc(50 * var(--px)) 0 0; }
-
-/* ========================================================== side by side */
-
-.code-field { max-width: calc(1300 * var(--px)); margin-top: calc(60 * var(--px)); }
-.code-field label { display: block; margin-bottom: 10px; font-weight: 700; font-size: 15px; }
-.code-row { display: flex; gap: 12px; align-items: center; }
-.stage-page .code-input { flex: 1; min-width: 0; font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
-
-.stage-page .codes-fold summary {
-  display: list-item;
-  padding: 10px 0;
-  font-weight: 700;
-  font-size: max(15px, calc(24 * var(--px)));
-  cursor: pointer;
-}
-.stage-page .codes-fold summary:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-.stage-page .codes-fold[open] summary { margin-bottom: calc(30 * var(--px)); }
-.stage-page .codes p { font-size: max(15px, calc(24 * var(--px))); margin-bottom: 0; }
-.stage-page .compare-learn p { margin: 0 0 calc(30 * var(--px)); font-size: max(15px, calc(26 * var(--px))); }
-
-.stage-page .duo { padding: calc(100 * var(--px)) 0 calc(90 * var(--px)); }
-.duo .split { --col: 704; }
-.duo-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px calc(50 * var(--px));
-  margin: 0 0 calc(40 * var(--px));
-  padding: 0;
-  list-style: none;
-  font-weight: 700;
-  font-size: max(13px, calc(16 * var(--px)));
-}
-/* A pasted name can be one long unbroken handle: it wraps instead of pushing
-   the page wide. */
-.duo-legend li,
-.people-rm .linkbtn { min-width: 0; overflow-wrap: anywhere; }
-.duo-legend i { display: inline-block; width: 22px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
-.lg-you { background: #e2b866; border: 1.5px solid #a88752; }
-.lg-them { background: rgba(27, 27, 27, 0.6); border: 1.5px solid var(--frame-dark); }
-.lg-avg { border: 1.5px dashed var(--frame-ink); }
-.people { display: flex; flex-wrap: wrap; gap: 10px; }
-.stage-page .people .pill { white-space: normal; text-transform: none; letter-spacing: normal; }
-.stage-page .people .pill[aria-checked="true"] { background: var(--frame-dark); color: #ffffff; }
-.people-rm { display: flex; flex-wrap: wrap; gap: 0 calc(40 * var(--px)); margin: 8px 0 calc(40 * var(--px)); }
-.people-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; flex-basis: 100%; margin: 8px 0; }
-.stage-page .people-ask p { flex-basis: 100%; max-width: none; margin: 0; font-weight: 700; font-size: 15px; line-height: 1.6; }
-.duo-fig { width: min(100%, calc(760 * var(--px))); aspect-ratio: 1; }
+.code-field { max-width: 720px; margin-top: 18px; }
+.code-field label { display: block; margin-bottom: 6px; font-weight: 700; }
+.code-row { display: flex; gap: 10px; }
+.code-row .code-input { flex: 1; min-width: 0; }
+.codes-fold summary { display: flex; align-items: center; min-height: 48px; font: 600 1.25rem/1.4 var(--display); cursor: pointer; }
+html[lang="th"] .codes-fold summary { font-weight: 700; }
+.codes-fold summary::after { content: ""; width: 9px; height: 9px; margin: -5px 0 0 12px; border: solid currentColor; border-width: 0 3px 3px 0; border-radius: 1px; transform: rotate(45deg); }
+.codes-fold[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+.duo-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; list-style: none; font-weight: 700; }
+.duo-legend li, .people-rm .linkbtn { min-width: 0; overflow-wrap: anywhere; }
+.duo-legend i { display: inline-block; width: 24px; height: 14px; margin-right: 8px; border: 2px solid var(--ink); border-radius: 8px; vertical-align: -1px; }
+.lg-you { background: #f0b93f; }
+.lg-them { background: #8fb8f2; }
+.duo-legend .lg-avg { border-style: dashed; }
+.people { display: flex; flex-wrap: wrap; gap: 8px; }
+.people .pill[aria-checked="true"] { background: var(--ink); color: #fff; }
+.people-rm { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 4px 0 14px; }
+.people-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex-basis: 100%; padding: 14px 18px; border-radius: 18px; background: var(--offer); }
+.people-ask p { flex-basis: 100%; font-weight: 700; }
+.duo-fig { width: min(100%, 460px); aspect-ratio: 1; margin-inline: auto; }
 .duo-fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.stage-page .duo .duo-switch { margin: calc(30 * var(--px)) 0 0; }
-
-/* The eight aspects as one table (2026-09-26; it was a card each). Many
-   people scroll the table sideways, never the page. */
-.compare-aspects .label { margin-bottom: calc(40 * var(--px)); }
-.sbs-scroll { overflow-x: auto; }
+.duo-switch { display: grid; justify-items: center; margin-top: 8px; }
+.sbs-scroll { overflow-x: auto; padding: 6px 18px; border-radius: 22px; background: #fff; }
 .sbs-table { width: 100%; border-collapse: collapse; }
-.sbs-table th,
-.sbs-table td {
-  padding: calc(18 * var(--px)) calc(20 * var(--px));
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
-  text-align: right;
-  vertical-align: middle;
-}
-.sbs-table thead th {
-  font-weight: 700;
-  font-size: max(12px, calc(18 * var(--px)));
-  /* Whole words; only a pasted name too long for any line breaks inside. */
-  overflow-wrap: break-word;
-  vertical-align: bottom;
-}
-.sbs-table tbody th { text-align: left; padding-left: 0; }
-.sbs-table tbody th a { display: flex; align-items: center; gap: calc(24 * var(--px)); color: inherit; text-decoration: none; }
-.sbs-table tbody th a:hover .sbs-name { text-decoration: underline; text-underline-offset: 0.15em; }
-.sbs-table tbody th a:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-.sbs-emblem { display: grid; place-items: center; flex: none; width: max(40px, calc(90 * var(--px))); aspect-ratio: 1; border-radius: calc(16 * var(--px)); }
-.sbs-emblem img { width: 78%; height: auto; }
-.sbs-name { display: grid; font-weight: 700; font-size: max(14px, calc(22 * var(--px))); letter-spacing: 0.04em; text-transform: uppercase; }
-.sbs-name small { font-weight: 500; font-size: 0.8em; letter-spacing: normal; text-transform: none; color: #444444; }
-.sbs-table td b { font-family: var(--frame-word); font-weight: 400; font-size: max(24px, calc(52 * var(--px))); line-height: 1; }
+.sbs-table :is(th, td) { padding: 10px 8px; text-align: right; vertical-align: middle; }
+.sbs-table tr + tr :is(th, td) { border-top: 2px solid var(--cream); }
+.sbs-table thead th { font-size: var(--text-sm); font-weight: 700; line-height: 1.35; vertical-align: bottom; overflow-wrap: anywhere; }
+.sbs-table :is(tbody th, td):first-child { padding-left: 0; } .sbs-table :is(th, td):last-child { padding-right: 0; }
+.sbs-table tbody th { text-align: left; }
+.sbs-table tbody th a { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
+.sbs-table tbody th a:hover .sbs-name b { text-decoration: underline; text-underline-offset: 0.2em; }
+.sbs-emblem { flex: none; width: 46px; height: 46px; }
+.sbs-name { display: grid; font: 600 1.125rem/1.35 var(--display); }
+html[lang="th"] .sbs-name { font-weight: 700; }
+.sbs-name small { font: 600 var(--text-sm)/1.45 var(--font-sans); }
 .sbs-table td { white-space: nowrap; }
-.sbs-table .sbs-avg { opacity: 0.62; }
-.sbs-table thead th:nth-child(3) { font-weight: 800; }
-.sbs-mark { display: inline-block; width: 1.2em; font-size: max(12px, calc(18 * var(--px))); text-align: center; }
+.sbs-table td b { font: 600 1.625rem/1.1 var(--display); }
+.sbs-table .sbs-avg b { color: var(--soft); }
+.sbs-mark { display: inline-block; width: 1.3em; font-size: var(--text-sm); text-align: center; }
 
-/* ============================================================ share poster
-   The sheet the share button opens (openDialog): the choices beside the
-   poster on a laptop, under it on a phone. */
-.share-sheet {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 32px;
-  align-items: stretch;
-  width: min(920px, calc(100vw - 32px));
-  max-height: 92vh;
-  max-height: 92dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding: 32px;
-  border-radius: 28px;
-  background: var(--frame-page);
-  color: var(--frame-ink);
-  font-family: var(--font-sans);
-}
-/* Quiet (v184, the owner, 2026-10-03: "too dense"): only what cannot be done
-   on the card stays beside it, the shape and the two ways out, unlabelled. */
-.share-side { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; order: -1; }
-.share-title {
-  margin: 0;
-  padding-right: 52px;
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: clamp(30px, 4vw, 48px);
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-.share-set { display: flex; gap: 6px; }
-.share-care { margin: 0; font-size: 14px; line-height: 1.7; padding-left: 14px; border-left: 3px solid var(--frame-ink); font-weight: 600; }
-/* Save filled, Share outlined, the same size (v183), as pills (v184).
-   Close is the cross in the corner. */
-.share-actions { display: grid; gap: 10px; width: 100%; margin-top: auto; }
-.share-act {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 0 24px;
-  border: 1.5px solid var(--frame-dark);
-  border-radius: 999px;
-  background: var(--frame-dark);
-  color: #ffffff;
-  font: 400 20px/1 var(--frame-word);
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.share-act.is-send { background: transparent; color: var(--frame-ink); }
-.share-act.is-send:hover { background: var(--frame-card); }
-.share-act svg { order: -1; flex: none; width: 22px; height: 22px; }
-.share-act:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-.share-x {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1.5px solid rgba(0, 0, 0, 0.14);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--frame-ink);
-  cursor: pointer;
-}
-.share-x:hover { background: var(--frame-card); }
-.share-x svg { width: 18px; height: 18px; }
-.share-x:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-/* The views as symbols (v182), quiet until chosen (v184): the chosen one
-   sits on a white chip, the others are muted. */
-.share-sheet .share-shape {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--frame-muted);
-  cursor: pointer;
-}
-.share-shape svg { display: block; width: 24px; height: 24px; }
-.share-sheet .share-shape:hover { color: var(--frame-ink); }
-.share-sheet .share-shape[aria-pressed="true"] { background: var(--frame-card); color: var(--frame-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
-.share-sheet .share-shape:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
+/* --- Your year ------------------------------------------------------------ */
 
-/* THE STACK (v182): both cards, the other one tucked behind and turned with
-   its edge showing (views/share.js BACK holds the same pose). A drag writes
-   its own transform; at rest the stylesheet places them. */
-.share-stage { display: grid; justify-items: center; align-content: center; gap: 16px; user-select: none; -webkit-user-select: none; }
-.share-stack {
-  position: relative;
-  width: min(84%, calc(70vh * 9 / 16));
-  width: min(84%, calc(70dvh * 9 / 16));
-  aspect-ratio: 9 / 16;
-  margin-right: 10%;
-  border-radius: 18px;
-  touch-action: pan-y;
-}
-.share-stack:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 6px; }
-.share-card {
-  position: absolute;
-  inset: 0;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-  transform-origin: 50% 85%;
-  transition: transform 460ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 460ms ease;
-  cursor: grab;
-}
-.share-card.is-front { z-index: 2; }
-.share-card:not(.is-front) { z-index: 1; transform: translateX(15%) scale(0.9) rotate(4deg); filter: brightness(0.93); cursor: pointer; }
-.share-stack.is-dragging .share-card { transition: none; cursor: grabbing; }
-/* The canvas carries a 1080x1920 backing store; the card only scales it. */
-.share-preview { display: block; width: 100%; height: 100%; pointer-events: none; }
-/* The turn over (views/share.js FLIP_HALF_MS is half of it). */
-.share-preview.is-flipping { animation: share-flip 340ms ease-in-out; }
-@keyframes share-flip {
-  50% { transform: perspective(900px) rotateY(90deg); }
-}
-/* The hint sits in the card's empty foot, on the front card only. */
-.share-flip-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 4.5%;
-  transform: translateX(-50%);
-  font: 600 11px var(--font-sans);
-  white-space: nowrap;
-  color: rgba(27, 27, 27, 0.5);
-  pointer-events: none;
-}
-.share-card[data-theme="navy"] .share-flip-hint { color: rgba(255, 255, 255, 0.55); }
-.share-card:not(.is-front) .share-flip-hint { display: none; }
-/* The words round the card (v185, laptop only): what it shows runs up the
-   card's left edge like a book's spine, and the shape it is drawn as stands
-   as a big outlined word under the shapes. */
-.share-stage { position: relative; padding-left: 52px; }
-.share-spine {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  writing-mode: vertical-rl;
-  transform: translateY(-50%) rotate(180deg);
-  white-space: nowrap;
-  font: 700 11px var(--font-sans);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--frame-muted);
-}
-.share-spine b { font: 400 30px/1 var(--frame-word); letter-spacing: 0.04em; color: var(--frame-ink); }
-.share-drawn { display: grid; gap: 6px; }
-.share-drawn span { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--frame-muted); }
-.share-drawn b {
-  font: 400 clamp(56px, 8vw, 96px)/0.85 var(--frame-word);
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--frame-ink);
-}
-html[lang="th"] .share-spine,
-html[lang="th"] .share-drawn span { letter-spacing: normal; }
-html[lang="th"] .share-spine b,
-html[lang="th"] .share-drawn b { font-weight: 700; }
+.ypoints { margin-bottom: 14px; font: 600 1.375rem/1.2 var(--display); }
+.ypoints b { font-weight: 600; font-size: 4.25rem; line-height: 1; }
+.newslist { display: grid; gap: 10px; list-style: none; }
+.newsrow { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; min-height: 78px; padding: 12px 18px 12px 12px; border-radius: 18px; background: #fff; text-decoration: none; }
+a.newsrow:hover { box-shadow: 0 0 0 3px var(--ink); }
+.newsrow-thumb { display: block; width: 54px; height: 54px; }
+.newsrow-thumb svg { display: block; width: 100%; height: 100%; }
+.newsrow-meta { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: var(--text-sm); font-weight: 600; color: var(--soft); }
+.newsrow-title { font-weight: 700; } .newsrow-title small { display: block; font-size: var(--text-sm); font-weight: 600; }
+.news-note { margin: -6px 0 12px; } .ymeter { margin-bottom: 10px; } .newsrow-title .meter { max-width: 420px; margin-top: 8px; }
+.newsrow-delta { font: 600 1.75rem/1 var(--display); color: var(--deep); }
+.year-form { max-width: 560px; margin-top: 18px; }
+.year-form .year-form-head { margin-bottom: 12px; font-weight: 700; }
 
-/* Two dots under the stack (v184): there is a second card, and which one is
-   in front. Each is a 24px button round an 8px dot; the front one stretches. */
-.share-dots { display: flex; gap: 4px; }
-.share-style {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.share-style i { width: 8px; height: 8px; border-radius: 4px; background: var(--frame-muted); opacity: 0.45; transition: width 250ms ease, opacity 250ms ease; }
-.share-style[aria-pressed="true"] i { width: 22px; background: var(--frame-ink); opacity: 1; }
-.share-style:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; border-radius: 6px; }
-@media (prefers-reduced-motion: reduce) {
-  .share-card { transition: none; }
-  .share-preview.is-flipping { animation: none; }
-}
-html[data-reduce-motion] .share-card { transition: none; }
-html[data-reduce-motion] .share-preview.is-flipping { animation: none; }
+/* --- Profile, Methodology, Privacy ---------------------------------------- */
 
-/* ============================================================== your year */
+.profile-who { font-weight: 700; }
+.profile-field-head { display: block; margin-bottom: 6px; font-weight: 700; }
+.profile-view .textsec > div { max-width: 820px; }
+.component-row + .component-row { margin-top: 10px; }
+.component-detail { margin-top: 6px; }
 
-.stage-page .year-points .ypoints {
-  margin: 0 0 calc(40 * var(--px));
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: max(22px, calc(56 * var(--px)));
-  line-height: 1;
-  letter-spacing: normal;
-}
-.ypoints b { font-weight: 400; font-size: max(64px, calc(220 * var(--px))); }
-.ymeter { width: 100%; max-width: calc(1300 * var(--px)); margin: 0 0 calc(80 * var(--px)); }
-.ymeter i,
-.year-filed .meter i { background: #a88752; }
-.newsrow-delta { font-family: var(--frame-word); font-size: max(28px, calc(64 * var(--px))); line-height: 1; }
-.newsrow-title .meter { width: calc(600 * var(--px)); margin-top: calc(20 * var(--px)); }
-.year-form { max-width: calc(1200 * var(--px)); margin-top: calc(40 * var(--px)); }
-.stage-page .year-form .year-form-head { margin: 0 0 16px; font-weight: 700; font-size: 16px; }
+/* --- the in-depth questions ------------------------------------------------ */
 
-/* ============================================================= text pages
-   Profile and Methodology: no motion, a head and labelled sections. */
-.textpage { padding-bottom: calc(80 * var(--px)); }
-.pagehead { padding: calc(330 * var(--px)) 0 calc(170 * var(--px)); }
-.pagehead-word {
-  margin: 0 0 calc(80 * var(--px));
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: max(44px, calc(170 * var(--px)));
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-.pagehead p {
-  max-width: calc(1500 * var(--px));
-  margin: 0 0 calc(40 * var(--px));
-  font-weight: 500;
-  font-size: max(16px, calc(32 * var(--px)));
-  line-height: 1.9;
-}
-/* A text page's labels are sentences, so they wrap within their column. */
-.textpage .label { white-space: normal; padding-right: calc(60 * var(--px)); }
-.textpage .statement p,
-.textpage .statement li {
-  max-width: calc(1400 * var(--px));
-  margin: 0 0 calc(30 * var(--px));
-  font-weight: 500;
-  font-size: max(15px, calc(22 * var(--px)));
-  line-height: 1.8;
-  letter-spacing: normal;
-}
-.textpage .profile-note { color: #444444; }
-.creed .aspect-blurb.methodology-nongoal {
-  font-weight: 700;
-  font-size: max(18px, calc(40 * var(--px)));
-  line-height: 1.75;
-}
-.stage-page .pill-danger { background: #8a1c1c; color: #ffffff; }
-.textpage .conn-row {
-  margin: 0;
-  padding: calc(40 * var(--px)) 0;
-  border: 0;
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
-  border-radius: 0;
-}
-.textpage .conn-name { font-family: var(--font-sans); font-size: 18px; }
-.textpage .conn-role { font-size: 14px; color: #444444; }
-.textpage .conn-status { margin: 8px 0 0; }
-.textpage .component-row { padding: calc(44 * var(--px)) 0; border-bottom: 1px dashed rgba(0, 0, 0, 0.25); }
-.textpage .component-row:first-child { padding-top: 0; }
-.textpage .component-head { font-weight: 700; font-size: max(16px, calc(28 * var(--px))); }
-.textpage .component-detail { margin-top: 12px; font-size: max(15px, calc(21 * var(--px))); line-height: 1.8; }
-.textpage .provenance-scroll { margin: calc(40 * var(--px)) 0; }
-.textpage .provenance-table { font-size: 14px; }
+.assess-done { width: fit-content; padding: 4px 14px; border-radius: 16px; background: var(--good); color: #fff; font-size: var(--text-sm); font-weight: 700; }
+.assess-submit { margin-top: 26px; }
 
-/* ================================================================== lumi */
+/* --- Lumi's tip, under the bar --------------------------------------------- */
 
-.lumi-btn svg { width: 26px; height: 26px; }
-.lumi {
-  position: fixed;
-  top: calc(var(--frame-header-h) - 4px);
-  right: var(--frame-gutter);
-  z-index: 320;
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
-  width: min(calc(100vw - 32px), 420px);
-  padding: 20px;
-  border-radius: 24px;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
-  transform-origin: 100% 0;
-}
-.lumi[hidden] { display: none; }
-.lumi:focus { outline: none; }
-.lumi:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-.lumi-img { display: block; width: 100%; height: auto; border-radius: 18%; }
-.lumi-label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
-.lumi-tip { min-height: 3.4em; margin: 8px 0 14px; font-weight: 600; font-size: 16px; line-height: 1.7; }
-.lumi-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
-.lumi .pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: var(--frame-dark);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-.lumi .pill:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-
-/* ================================================================ phones */
-/* ====================================================== the assessments
-   The Re-assessment and the in-depth assessment (redesign R6): a text page's
-   head, then the journey's mission panels stacked, one per aspect, each in
-   its region's wash. Nothing moves; the panels are data-quiet. */
-.assess-journey {
-  display: grid;
-  gap: 12px;
-  padding: 0 0 calc(80 * var(--px));
-  background: none;
-}
-.assess-journey .survey-page { min-height: 0; }
-.assess-journey .instrument-block {
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(0, 0, 0, 0.18);
-}
-.assess-journey .instrument-title {
-  margin: 0 0 16px;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 18px;
-  color: var(--frame-ink);
-}
-.assess-journey .onb-note { color: #444444; font-size: 15px; line-height: 1.55; }
-/* The in-depth assessment names each questionnaire in the journey's small
-   source line (v154), with the room the title line had above the questions. */
-.assess-journey .instrument-block > .onb-source { margin: 0 0 16px; }
-.assess-done {
-  margin: 0;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--frame-dark);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.assess-submit { margin-top: 40px; }
-.assess-journey .onb-resume { width: auto; margin: 0; }
-.assess-journey .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lumi-btn svg, .lumi-btn img { width: 28px; height: 28px; }
+.lumi-panel { position: fixed; z-index: 320; top: calc(var(--frame-header-h) + 4px); right: 16px; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; width: min(calc(100vw - 32px), 430px); padding: 18px; border-radius: 22px; background: var(--night); color: #fff; }
+.lumi-panel[hidden] { display: none; }
+.lumi-img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.lumi-label { font-weight: 700; }
+.lumi-tip { min-height: 3.2em; margin: 4px 0 12px; font-weight: 600; }
+.lumi-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.lumi-panel .pill { background: #fff; border-color: #fff; color: var(--ink); }
+.lumi-panel :focus-visible { outline-color: #fff; box-shadow: none; }
 
 @container (max-width: 900px) {
-  .stage-page .grid-2 { grid-template-columns: minmax(0, 1fr); }
-  .q-side .assess-done { grid-area: theme; justify-self: start; margin-top: 8px; }
-  .code-row { flex-wrap: wrap; }
-  .stage-page .code-input { flex-basis: 100%; }
-  .stage-page .duo { padding: calc(90 * var(--px)) 0 calc(80 * var(--px)); }
-  .sbs-table th,
-  .sbs-table td { padding: calc(20 * var(--px)) calc(6 * var(--px)); }
+  .code-row { flex-wrap: wrap; } .code-row .code-input { flex-basis: 100%; }
+  .sbs-scroll { padding: 4px 14px; }
   .sbs-emblem { display: none; }
-  .sbs-name { font-size: max(13px, calc(26 * var(--px))); }
-  .sbs-table td b { font-size: max(22px, calc(60 * var(--px))); }
-  .ypoints b { font-size: calc(180 * var(--px)); }
-  .newsrow-delta { font-size: calc(40 * var(--px)); }
-  .newsrow-title .meter { width: 100%; }
-  .pagehead { padding-top: calc(250 * var(--px)); }
-  .pagehead-word { font-size: calc(96 * var(--px)); }
-  .pagehead p { font-size: max(16px, calc(34 * var(--px))); }
-  .textpage .statement p,
-  .textpage .statement li { font-size: max(15px, calc(28 * var(--px))); }
-  .creed .aspect-blurb.methodology-nongoal { font-size: max(18px, calc(40 * var(--px))); }
-  .textpage .component-detail { font-size: max(15px, calc(28 * var(--px))); }
+  .sbs-table :is(th, td) { padding-inline: 4px; }
+  .sbs-name { font-size: 1rem; }
+  .newsrow { padding-right: 14px; }
 }
-@media (max-width: 720px) {
-  /* One screen, no scrolling (the owner, 2026-10-03), and not all at the
-     bottom: a small title, the card in the middle sized from what is left of
-     the height, its dots, the shapes, then Save with a round Share beside
-     it. --share-phone-rest is everything but the stack. */
-  .share-sheet { --share-phone-rest: 290px; display: flex; flex-direction: column; align-items: stretch; padding: 16px; gap: 14px; }
-  .share-side { display: contents; }
-  .share-title { order: -1; font-size: 24px; min-height: 40px; display: flex; align-items: center; }
-  .share-x { top: 14px; right: 14px; width: 40px; height: 40px; }
-  .share-stage { gap: 12px; padding-left: 0; }
-  .share-spine, .share-drawn { display: none; }
-  .share-stack {
-    width: min(70%, calc((92vh - var(--share-phone-rest)) * 9 / 16));
-    width: min(70%, calc((92dvh - var(--share-phone-rest)) * 9 / 16));
-  }
-  .share-option { align-self: center; }
-  .share-actions { display: flex; margin-top: 0; }
-  /* On a phone Share leads (the owner, 2026-10-03): the big filled pill, with
-     Save a small round outline beside it. With no Share, Save fills the row. */
-  .share-act.is-send { flex: 1; background: var(--frame-dark); color: #ffffff; }
-  .share-act.is-save:not(:only-child) { flex: none; width: 56px; padding: 0; background: transparent; color: var(--frame-ink); }
-  .share-act.is-save:only-child { flex: 1; }
-  .share-act.is-save:not(:only-child) .share-act-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container (min-width: 901px) {
+  .duo-in { display: grid; grid-template-columns: minmax(0, 1fr) 460px; align-items: center; gap: 40px; }
+  .newslist.is-two { grid-template-columns: 1fr 1fr; gap: 14px; }
 }
-
-/* ================================================================= Thai
-   No tracking for Thai, and the wordmark face has no Thai, so those headings
-   fall back to Sarabun at a heavier weight. */
-html[lang="th"] .share-act,
-html[lang="th"] .lumi .pill,
-html[lang="th"] .lumi-label,
-html[lang="th"] .assess-done { letter-spacing: normal; }
-html[lang="th"] .share-title,
-html[lang="th"] .share-act,
-html[lang="th"] .pagehead-word,
-html[lang="th"] .ypoints { font-weight: 700; }
-html[lang="th"] .sbs-name { letter-spacing: normal; text-transform: none; }
-
-/* ============================================================= Privacy
-   privacy.html: the text page with no scripts, so no menu and no language
-   button; the wordmark and the pill lead back to the app. */
-.privacy-page .pagehead .privacy-updated { font-size: 15px; color: #444444; }
-
-/* v159, the owner's cut list: an answered Re-assessment question folds to
-   its answer, the question on one line and the answer a button that opens
-   it again (views/assessments.js). */
-.checkin-view fieldset.q-folded { margin-bottom: 12px; }
-.checkin-view fieldset.q-folded legend {
-  display: block;
-  width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.checkin-view fieldset.q-folded .radio-group,
-.checkin-view fieldset.q-folded .field-error { display: none; }
-.checkin-view fieldset:not(.q-folded) .q-summary { display: none; }
-.q-summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 18px 8px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 30%, #ffffff);
-  color: var(--frame-ink);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.q-summary::after { content: "\203A"; }
-.q-summary:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }

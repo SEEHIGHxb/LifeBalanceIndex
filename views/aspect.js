@@ -55,19 +55,14 @@ import { criteriaForAspect } from "../criteria.js";
 import { CHAPTERS } from "./journey.js";
 import { bindAspectSheets, disposeAspectSheets } from "./aspect-sheets.js";
 import { onRouteEnd } from "./motion-mount.js";
-import { topMarkup, renderStagePage } from "./stage-page.js";
+import { label, topMarkup, renderStagePage } from "./stage-page.js";
+import { character as characterStars, colours, keeperSays, meter, placeOf, smallScene, starImg, wideScene } from "./place-scene.js";
 import { dotDate } from "./news.js";
 import {
   escapeHtml, percentilePhrase, methodTag, mentalHealthNotice,
   criteriaCard, criteriaNote, sourceList, noteBook, footnoteList, bindFootnotes,
   CHECKIN_ASPECTS
 } from "./helpers.js";
-
-// A chapter's heading (v186, the owner's pick "B"): the stage page's
-// "(Label)", its brackets apart so a phone can set the chapter's number in
-// their place (css/weekly.css, "one sheet, in chapters").
-const chapterLabel = (text) =>
-  `<h2 class="label chapter-label"><span class="label-paren" aria-hidden="true">(</span>${escapeHtml(text)}<span class="label-paren" aria-hidden="true">)</span></h2>`;
 
 // Four weeks fit across a phone; the trend is the direction, not the archive.
 const TREND_CELLS = 4;
@@ -181,8 +176,7 @@ function factsNote(detail) {
 // --- sections ---------------------------------------------------------------
 
 function noticeSection(a) {
-  if (!a.notice) return "";
-  return `<section class="panel notice-panel"><div class="wrap">${mentalHealthNotice(a.notice)}</div></section>`;
+  return a.notice ? `<section class="part-of notice-panel">${mentalHealthNotice(a.notice)}</section>` : "";
 }
 
 // Under the photograph, one line (v160): the grade, the score and where they
@@ -206,14 +200,14 @@ function topBody(a, book) {
     const note = gradeNote(a);
     ref = book.ref("grade", `${blurb(a)}${note.line}${note.why}${comparisonNote(a.b)}`);
   }
-  const sep = '<span class="aspect-top-sep" aria-hidden="true">·</span>';
-  const letter = grade ? `
-      <span class="aspect-grade-glyph grade-${grade.grade.toLowerCase()}">${escapeHtml(grade.grade)}</span>
-      <span class="sr-only">${t(grade.label)}</span>${sep}` : "";
+  const letter = grade ? `<b>${escapeHtml(grade.grade)}</b><span class="sr-only">${t(grade.label)}</span>` : "";
   return `
-    <div class="aspect-top-read">${letter}
-      <span class="aspect-score"><span class="aspect-score-value">${detail.score}</span><span class="aspect-score-max">/100</span></span>${sep}
-      <p class="page-top-lead aspect-standing">${escapeHtml(standingLine(a))}${ref}</p>
+    <div class="aspect-top-read">
+      <div class="grade">${starImg(a.key, "")}${letter}</div>
+      <div>
+        <p class="aspect-score"><span class="aspect-score-value">${detail.score}</span><span class="aspect-score-max">/100</span></p>
+        <p class="aspect-standing">${escapeHtml(standingLine(a))}${ref}</p>
+      </div>
     </div>${readingNotes(a, book)}`;
 }
 
@@ -224,17 +218,18 @@ function characterSection(a, book) {
   const c = a.character;
   if (!c) return "";
   return `
-    <section class="panel statement aspect-character"><div class="wrap split">
-      ${chapterLabel(t("Your character"))}
-      <div>
+    <section class="part-of aspect-who">
+      <div class="aspect-character">
+        <div class="character-art">${characterStars(a.key, c.index)}</div>
+        <h2 class="label">${escapeHtml(t("Your character"))}</h2>
         <p class="character-name">${escapeHtml(c.name)}</p>
         <p class="character-line">${escapeHtml(c.line)}${book.ref("character", characterNote(c))}</p>
         <ul class="character-sides">
           ${c.sides.map(s => `<li><span>${escapeHtml(s.label)}</span> <b>${escapeHtml(s.value)}</b></li>`).join("")}
         </ul>
-        <p class="character-tip"><strong>${t("Try this:")}</strong> ${escapeHtml(c.tip)}</p>
       </div>
-    </div></section>`;
+      <div class="character-tip">${keeperSays(placeOf(a.key), `<span>${escapeHtml(c.tip)}</span>`, { title: t("Try this:").replace(/:$/, "") })}</div>
+    </section>`;
 }
 
 function gauge(b) {
@@ -286,40 +281,15 @@ function compareNote(a) {
   return `${figure}${checks}`;
 }
 
-// "What it's made of" as a stepper (v161, the owner: "bring the details"):
-// the parts as tabs, each with its score, and one card at a time with the
-// score, a meter in the region's hue and what it is made of. A tap on a tab
-// shows its card (since v170 on a laptop too; the scroll no longer picks it);
-// on a phone the tabs run sideways as chips.
-function partTab(c, i) {
-  return `
-        <button type="button" class="ps-tab" role="tab" id="ps-tab-${i}" aria-controls="ps-card-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
-          <span class="ps-tab-name">${escapeHtml(c.label)}</span><b class="ps-tab-score">${escapeHtml(c.value)}</b>
-        </button>`;
-}
-
-function partCard(c, i, chapter) {
-  const value = Number(c.value) || 0;
-  return `
-        <article class="ps-card" role="tabpanel" id="ps-card-${i}" aria-labelledby="ps-tab-${i}"${i ? " hidden" : ""}>
-          <h3 class="card-title">${escapeHtml(c.label)}</h3>
+// One part of the score: its name, its own score as a bar in the place's colour, and what it was read from.
+const partCard = (c) => `
+        <li class="part-card">
+          <h3>${escapeHtml(c.label)}</h3>
           <p class="pr-score"><b>${escapeHtml(c.value)}</b><span class="sr-only"> ${escapeHtml(t("out of 100"))}</span></p>
-          <span class="meter" aria-hidden="true"><i style="width: ${value}%; background: ${chapter.hue};"></i></span>
+          ${meter(Number(c.value) || 0)}
           <p class="pr-desc">${escapeHtml(c.detail)}</p>
-        </article>`;
-}
+        </li>`;
 
-function partsStepper(components, chapter) {
-  return `
-    <div class="parts-stepper" data-step="0">
-      <div class="ps-pin">
-        <div class="ps-tabs" role="tablist" aria-label="${escapeHtml(t("What it's made of"))}">${components.map(partTab).join("")}
-        </div>
-        <div class="ps-cards">${components.map((c, i) => partCard(c, i, chapter)).join("")}
-        </div>
-      </div>
-    </div>`;
-}
 
 // The facts measured but not scored, under the components with no heading of
 // their own (the owner, v143). Why they are not scored is their note, marked
@@ -336,24 +306,24 @@ function factsBlock(detail, book) {
 }
 
 function partsSection(a, book) {
-  const { detail, chapter } = a;
+  const { detail } = a;
   const rows = detail.components.length
-    ? partsStepper(detail.components, chapter)
+    ? `<ul class="part-cards">${detail.components.map(partCard).join("")}</ul>`
     : `<p class="aspect-note">${t("Baseline survey data needed for this breakdown.")}</p>`;
   const facts = factsBlock(detail, book);
   const compare = compareNote(a);
   const link = compare ? `<p class="aspect-compare-link">${t("How you compare")}${book.ref("compare", compare)}</p>` : "";
   return `
-    <section class="panel statement aspect-parts"><div class="wrap split">
-      ${chapterLabel(t("What it's made of"))}
-      <div>${rows}${facts}${link}</div>
-    </div></section>`;
+    <section class="aspect-parts">
+      ${label(t("What it's made of"))}
+      ${rows}${facts}${link}
+    </section>`;
 }
 
 // The last few weekly snapshots as one strip, oldest to newest, each with its
 // change on the week before. The change reads as a sign and a number; a screen
 // reader hears the whole sentence.
-function trendCell(s, prev) {
+function trendCell(s, prev, key) {
   const d = prev ? s.value - prev.value : null;
   const said = d === null ? "" : d === 0
     ? t("Same as the week before")
@@ -361,8 +331,9 @@ function trendCell(s, prev) {
   const dir = d === null || d === 0 ? "flat" : d > 0 ? "up" : "down";
   return `
     <li class="trend-cell trend-${dir}">
-      <span class="trend-date">${escapeHtml(dotDate(s.date))}</span>
+      <span class="trend-star" style="--size: ${(0.45 + 0.55 * Math.max(0, Math.min(100, s.value)) / 100).toFixed(2)};">${starImg(key)}</span>
       <b class="trend-score" aria-hidden="true">${escapeHtml(s.value)}</b>
+      <span class="trend-date">${escapeHtml(dotDate(s.date))}</span>
       <small class="trend-delta" aria-hidden="true">${d === null ? "" : escapeHtml(signed(d))}</small>
       <span class="sr-only">${escapeHtml(tp("Score {n}", { n: s.value }))}${said ? `, ${escapeHtml(said)}` : ""}</span>
     </li>`;
@@ -375,10 +346,10 @@ function trendSection(a) {
   if (series.length < 2) return "";
   const offset = series.length > TREND_CELLS ? 1 : 0;
   return `
-    <section class="panel statement aspect-trend"><div class="wrap split">
-      ${chapterLabel(t("Trend"))}
-      <div><ol class="trend-strip">${series.slice(offset).map((s, k) => trendCell(s, series[k + offset - 1])).join("")}</ol></div>
-    </div></section>`;
+    <section class="aspect-trend">
+      ${label(t("Trend"))}
+      <ol class="trend-strip">${series.slice(offset).map((s, k) => trendCell(s, series[k + offset - 1], a.key)).join("")}</ol>
+    </section>`;
 }
 
 // The suggestions as a sideways rail of cards (v161, the owner's layout
@@ -386,7 +357,7 @@ function trendSection(a) {
 function focusCard(s) {
   return `
         <li class="focus-row">
-          <p class="focus-title">${escapeHtml(s.title)}</p>
+          <h3 class="focus-title">${escapeHtml(s.title)}</h3>
           <p class="focus-text">${escapeHtml(s.text)}</p>
         </li>`;
 }
@@ -397,22 +368,19 @@ function focusCard(s) {
 function focusSection(a) {
   if (!a.suggestions.length) return "";
   return `
-    <section class="panel statement aspect-focus"><div class="wrap split">
-      ${chapterLabel(t("Where to start"))}
-      <div>
-        <ul class="focus-list focus-rail">${a.suggestions.map(focusCard).join("")}
-        </ul>
-      </div>
-    </div></section>`;
+    <section class="part-of aspect-focus">
+      ${label(t("Where to start"))}
+      <ul class="focus-list">${a.suggestions.map(focusCard).join("")}</ul>
+    </section>`;
 }
 
 function notesSection(notes) {
   if (!notes.length) return "";
   return `
-    <section class="panel statement aspect-notes"><div class="wrap split">
-      ${chapterLabel(t("Notes and sources"))}
+    <section class="part-of aspect-notes">
+      ${label(t("Notes and sources"))}
       <div>${footnoteList(notes)}</div>
-    </div></section>`;
+    </section>`;
 }
 
 // The next region's sheet at the foot of the page (v162, the owner: "a way to
@@ -429,17 +397,18 @@ function nextSection(a) {
   const next = nextChapter(a.key);
   if (!next) return "";
   const name = t(ASPECT_META[next.aspect].label);
+  const place = placeOf(next.aspect);
   return `
-    <section class="panel next-aspect" style="background: ${next.wash}; --next-hue: ${next.hue};" data-next="${escapeHtml(next.aspect)}">
+    <section class="next-aspect" style="${colours(place)}" data-next="${escapeHtml(next.aspect)}">
       <a class="next-pull" href="#/aspect/${escapeHtml(next.aspect)}" aria-label="${escapeHtml(tp("Next: {region}, {aspect}", { region: next.region, aspect: name }))}">
-        <span class="next-name" aria-hidden="true">${escapeHtml(next.region)} <small>${escapeHtml(name)}</small></span>
-        <span class="next-chev" aria-hidden="true"><i></i><i></i></span>
         <span class="next-mark">
           <svg class="next-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="100"/></svg>
-          <img src="./assets/emblems/${next.art}.webp" alt="" width="224" height="224" decoding="async">
+          ${starImg(next.aspect)}
         </span>
+        <span class="next-name" aria-hidden="true">${escapeHtml(next.region)} <small>${escapeHtml(name)}</small></span>
+        <span class="next-chev" aria-hidden="true"><i></i><i></i></span>
       </a>
-      <div class="next-plate" style="background-image: url('./assets/regions/${next.art}.jpg');" aria-hidden="true"></div>
+      <div class="next-plate">${wideScene(place)}<div class="is-tall">${smallScene(place)}</div></div>
     </section>`;
 }
 
@@ -452,8 +421,8 @@ function ribbonMarkup(a) {
   const at = CHAPTERS.indexOf(chapter);
   const dots = CHAPTERS.map((c, i) => `<i${i === at ? ' class="on"' : ""}></i>`).join("");
   return `
-      <button type="button" class="aspect-ribbon" hidden style="--hue: ${chapter.hue};" aria-label="${escapeHtml(tp("Back to the top of {region}", { region: chapter.region }))}">
-        <img class="ribbon-mark" src="./assets/emblems/${chapter.art}.webp" alt="" width="224" height="224" decoding="async">
+      <button type="button" class="aspect-ribbon" hidden aria-label="${escapeHtml(tp("Back to the top of {region}", { region: chapter.region }))}">
+        <span class="ribbon-mark">${starImg(a.key, "")}</span>
         <span class="ribbon-name" aria-hidden="true">${escapeHtml(chapter.region)}</span>
         <span class="ribbon-dots" aria-hidden="true">${dots}</span>
       </button>`;
@@ -468,20 +437,12 @@ export function aspectMarkup(a) {
   const parts = partsSection(a, book);
   const focus = focusSection(a);
   return `
-    <div class="stage-page aspect-page" data-aspect="${escapeHtml(a.key)}" data-hue="${chapter.hue}" style="--hue: ${chapter.hue};">
+    <div class="stage-page aspect-page" data-aspect="${escapeHtml(a.key)}" style="${colours(placeOf(a.key))}">
       ${ribbonMarkup(a)}
       ${noticeSection(a)}
-      ${topMarkup({
-        mark: `<img src="./assets/emblems/${chapter.art}.webp" alt="" width="224" height="224" decoding="async">`,
-        word: chapter.region,
-        inc: detail.label,
-        wash: chapter.wash,
-        plate: `./assets/regions/${chapter.art}.jpg`,
-        body: top
-      })}
+      ${topMarkup({ aspect: a.key, word: chapter.region, small: detail.label, body: top, before: `<a class="back-link" href="#/dashboard">← ${escapeHtml(t("Overview"))}</a>` })}
       ${character}
-      ${parts}
-      ${trendSection(a)}
+      <div class="part-of aspect-made">${parts}${trendSection(a)}</div>
       ${focus}
       ${notesSection(book.notes)}
       ${nextSection(a)}

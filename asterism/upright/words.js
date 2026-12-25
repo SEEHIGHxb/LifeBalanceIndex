@@ -10,7 +10,7 @@ const WORDS = {
   "Where first?": "ไปที่ไหนก่อนดี", "Eight places": "แปดสถานที่", "Your eight stars": "ดาวทั้งแปดดวงของคุณ", "See your eight stars": "ดูดาวทั้งแปดดวง",
   "Pause motion": "หยุดภาพเคลื่อนไหว", "Play motion": "เล่นภาพเคลื่อนไหว", "Last: five about you": "อีกห้าข้อ เกี่ยวกับตัวคุณ",
   "Eight parts of your life": "แปดด้านของชีวิตคุณ", "{n} of 8 stars": "ดาว {n} จาก 8 ดวง", "{name} is lit": "ดาวแห่ง{name}|สว่างแล้ว",
-  "Change my answers": "แก้คำตอบ"
+  "Change my answers": "แก้คำตอบ", "Thank you, {name}": "ขอบคุณนะ {name}"
 };
 export const ENDING = { hook: ["Look up. That's you, all of it.", "ลองมองขึ้นไปสิ|นั่นคือตัวคุณ|ทั้งหมดเลย"],
   line: ["Come back whenever you change.", "กลับมาได้เสมอ|เมื่อคุณเปลี่ยนไป"] };

@@ -1,34 +1,30 @@
-// The Phase 4 art set (docs/interactive-web-plan.md §6): the sprite sheet, the
-// region emblems and the asset budget. The budget is the phase's exit
-// criterion, so it is held here rather than checked once by hand:
-//   the motion modules ≤ 20 KB gzipped (redesign, 2026-09-25), SVG sprites ≤ 25 KB, and each
-//   raster emblem ≤ 20 KB at its display size.
+// The app's picture set and its budget (docs/interactive-web-plan.md §6). Since
+// v196 every page is dressed from the painted places: a star and a small scene
+// for each area, a wide painting for a computer, and the keepers. The budget
+// is held here rather than checked once by hand.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { installDom } from "./dom-stub.mjs";
 
 installDom();
 const { CHAPTERS } = await import("../views/journey.js");
 const { RADAR_KEYS } = await import("../chart.js");
+const { TALL } = await import("../asterism/upright/places.js");
 
 const url = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path) => readFileSync(url(path), "utf8");
 const bytes = (path) => statSync(url(path)).size;
-const SPRITES = read("assets/sprites.svg");
-
-function symbolPath(id) {
-  const m = new RegExp(`<symbol id="${id}"[^>]*>\\s*<path d="([^"]+)"`).exec(SPRITES);
-  return m && m[1];
-}
+const KIT = "asterism/upright/kit";
+const KB = 1024;
 
 // Raised from "motion.js ≤ 6 KB" to "the motion modules together ≤ 20 KB" for
 // the redesign, approved by the owner on 2026-09-25 (docs/redesign-build-plan.md
 // §4, decision 2): the prototype's motion is far bigger than Phase 4's. Views
 // that animate (views/dashboard.js) are views and count like
 // any other; the stage page's sections (views/stage-page.js) are motion code.
-const MOTION_MODULES = ["motion.js", "views/motion-mount.js", "views/stage.js", "views/stage-page.js"];
+const MOTION_MODULES = ["motion.js", "views/motion-mount.js", "views/stage.js", "views/stage-page.js", "views/place-scene.js"];
 
 test("budget: the motion modules are at most 20 KB gzipped together", () => {
   const size = MOTION_MODULES
@@ -37,88 +33,69 @@ test("budget: the motion modules are at most 20 KB gzipped together", () => {
   assert.ok(size <= 20 * 1024, `the motion modules are ${size} bytes gzipped`);
 });
 
-test("budget: the sprite sheet is at most 25 KB", () => {
-  assert.ok(bytes("assets/sprites.svg") <= 25 * 1024);
+test("every area has its place, in the app's own order", () => {
+  assert.deepEqual(TALL.map(p => p.chat), RADAR_KEYS);
+  assert.deepEqual(CHAPTERS.map(c => c.aspect), RADAR_KEYS);
 });
 
-test("budget: every region has a WebP emblem of at most 20 KB", () => {
-  for (const chapter of CHAPTERS) {
-    const path = `assets/emblems/${chapter.art}.webp`;
+test("budget: every area's star, small scene, keeper and wide painting is there and light enough", () => {
+  const isWebp = (path) => {
     assert.ok(existsSync(url(path)), `${path} is missing`);
     const head = readFileSync(url(path)).subarray(0, 12);
-    assert.equal(head.toString("latin1", 0, 4), "RIFF", `${path} is not a RIFF file`);
-    assert.equal(head.toString("latin1", 8, 12), "WEBP", `${path} is not WebP`);
-    assert.ok(bytes(path) <= 20 * 1024, `${path} is ${bytes(path)} bytes`);
-  }
+    assert.equal(head.toString("latin1", 0, 4) + head.toString("latin1", 8, 12), "RIFFWEBP", `${path} is not WebP`);
+  };
+  TALL.forEach((p, i) => {
+    for (const [path, most] of [
+      [`${KIT}/hill/star-${i + 1}.webp`, 30], [`${KIT}/${p.kit}/small.webp`, 125],
+      [`${KIT}/${p.kit}/keeper-1.webp`, 50], [`assets/places/${p.id}.webp`, 300]
+    ]) {
+      isWebp(path);
+      assert.ok(bytes(path) <= most * KB, `${path} is ${bytes(path)} bytes, over ${most} KB`);
+    }
+  });
 });
 
-test("sprites: the glint is the symbols.md S2 silhouette", () => {
-  assert.equal(symbolPath("glint"), "M12 0 Q13 11 24 12 Q13 13 12 24 Q11 13 0 12 Q11 11 12 0Z");
-});
-
-test("sprites: one motif per aspect, identical to the chapter's own", () => {
-  assert.deepEqual(CHAPTERS.map(c => c.aspect), RADAR_KEYS);
-  for (const chapter of CHAPTERS) {
-    assert.equal(symbolPath(`motif-${chapter.aspect}`), chapter.motif, `motif-${chapter.aspect} drifted`);
-  }
-});
-
-// v168, the owner: the bursts fly each region's emblem as a small pattern of
-// gilt stars (an asterism), and the line motifs are the emblems in one line.
-test("sprites: one asterism per aspect, gilt stars on lines in the region's hue, and the bursts use them", () => {
-  for (const chapter of CHAPTERS) {
-    const open = `<symbol id="asterism-${chapter.aspect}"`;
-    const at = SPRITES.indexOf(open);
-    const body = at < 0 ? null : [null, SPRITES.slice(at, SPRITES.indexOf("</symbol>", at))];
-    assert.ok(body, `#asterism-${chapter.aspect} is missing`);
-    assert.match(body[1], /<path d="M[^"]+" fill="none"[^>]*stroke-width="1\.7"/, `${chapter.aspect}: no lines`);
-    const stars = (body[1].match(/fill="#C99A3E"[^>]*/) || []).length;
-    assert.equal(stars, 1, `${chapter.aspect}: no gilt stars`);
-    assert.doesNotMatch(body[1], / stroke="#/, `${chapter.aspect}: the lines must take the region's hue from the <svg>`);
-  }
-  const stage = read("views/stage.js");
-  assert.match(stage, /#asterism-\$\{escapeHtml\(motif\)\}/, "the burst particles draw the asterisms");
-  assert.doesNotMatch(read("views/journey.js"), /M2 11a10 5 0 0 1 20 0/, "the Still Water's old ripples are gone");
-});
-
-test("sprites: every <use> in the app points at a symbol that exists", () => {
-  const ids = new Set([...SPRITES.matchAll(/<symbol id="([^"]+)"/g)].map(m => m[1]));
-  const files = ["index.html", "views/stage.js", "views/dashboard.js", "views/onboarding.js"];
-  const sources = files.map(read).join("\n");
-  // Literal ("sprites.svg#star") and through the SPRITES constant
-  // ("${SPRITES}#star"). A reference built from a key ("#motif-${aspect}")
-  // is checked for every aspect below instead.
-  const refs = [...sources.matchAll(/(?:sprites\.svg|\$\{SPRITES\})#([\w-]+)/g)].map(m => m[1])
-    .filter(ref => !ref.endsWith("-"));
-  // The footer star; the floor only proves the regex still matches something.
-  assert.ok(refs.length >= 1, `only ${refs.length} sprite references found`);
-  for (const ref of refs) assert.ok(ids.has(ref), `#${ref} is not in assets/sprites.svg`);
-  for (const chapter of CHAPTERS) assert.ok(ids.has(`motif-${chapter.aspect}`), `#motif-${chapter.aspect} is missing`);
-});
-
-test("offline: the service worker precaches the sprites and every emblem", () => {
+test("offline: the worker keeps every star, small scene and keeper, and the whole kept set stays under 1.8 MB", () => {
   const sw = read("sw.js");
-  assert.ok(sw.includes('"./assets/sprites.svg"'));
-  for (const chapter of CHAPTERS) {
-    assert.ok(sw.includes(`"./assets/emblems/${chapter.art}.webp"`), `${chapter.art} emblem not precached`);
-  }
+  TALL.forEach((p, i) => {
+    for (const path of [`${KIT}/hill/star-${i + 1}.webp`, `${KIT}/${p.kit}/small.webp`, `${KIT}/${p.kit}/keeper-1.webp`]) {
+      assert.ok(sw.includes(`"./${path}"`), `${path} is not precached`);
+    }
+  });
+  const kept = [...sw.matchAll(/"\.\/([^"?]+\.(?:webp|png|jpg))(?:\?[^"]*)?"/g)].map(m => m[1]);
+  const total = kept.reduce((sum, path) => sum + bytes(path), 0);
+  assert.ok(total < 1.8 * KB * KB, `the kept pictures are ${Math.round(total / KB)} KB`);
 });
 
-test("no layout shift: every journey emblem is sized before it loads, and lazy", async () => {
-  // The mission panel shows the region's emblem beside every question and on
-  // its chapter ending (redesign R2): one per content screen plus one per
-  // ending. All but the current screen are hidden, hence lazy.
+test("offline: the worker stores the places' files where it looks for them", () => {
+  const sw = read("sw.js");
+  assert.match(sw, /const isArt = cacheFor\(full\) === ART_CACHE;/);
+  assert.match(sw, /\(isArt \? art : shell\)\.put\(url, res\)/);
+});
+
+test("the site is published with the wide paintings", () => {
+  assert.match(read(".github/workflows/ci.yml"), /cp assets\/places\/\*\.webp _site\/assets\/places\//);
+  assert.equal(readdirSync(url("assets/places")).length, TALL.length);
+});
+
+test("the bursts fly the area's own painted star", () => {
+  assert.match(read("views/stage.js"), /starImg\(/);
+});
+
+test("the questions' pictures load only when their screen opens", async () => {
+  // Every question screen has its place and keeper beside it; all but the
+  // open one are hidden, hence lazy.
   const dom = installDom();
   const { renderOnboarding } = await import("../views/onboarding.js");
   renderOnboarding("main-view", () => {});
   const html = dom.html["main-view"] || "";
-  const imgs = [...html.matchAll(/<img [^>]*src="\.\/assets\/emblems\/[^"]+"[^>]*>/g)].map(m => m[0]);
-  const endings = imgs.filter(img => img.includes("ending-emblem"));
-  assert.equal(endings.length, CHAPTERS.length, "one emblem per chapter ending");
-  assert.ok(imgs.length > endings.length, "the question screens carry their region's emblem too");
-  for (const img of imgs) {
-    assert.match(img, /width="224" height="224"/);
-    assert.match(img, /loading="lazy"/);
-    assert.match(img, /alt=""/);
+  const sides = html.split('<div class="q-keeper">').slice(1).map(s => s.slice(0, s.indexOf('<p class="label">')));
+  assert.ok(sides.length > CHAPTERS.length, `${sides.length} question screens with a keeper`);
+  for (const side of sides) {
+    for (const [img] of side.matchAll(/<img [^>]*>/g)) {
+      assert.match(img, /loading="lazy"/);
+      assert.match(img, /alt="/);
+    }
   }
+  assert.equal((html.match(/class="ending-photo"/g) || []).length, CHAPTERS.length, "one place per chapter ending");
 });

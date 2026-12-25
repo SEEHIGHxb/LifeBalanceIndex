@@ -12,7 +12,7 @@ let dom;
 beforeEach(() => { dom = installDom(); });
 
 installDom();
-const { renderDashboard, yourStarSvg, litSkySlots, effortCounts } = await import("../views/dashboard.js");
+const { renderDashboard, yourStarSvg, effortCounts } = await import("../views/dashboard.js");
 const { yearMarkup } = await import("../views/yearreview.js");
 const { CHAPTERS } = await import("../views/journey.js");
 
@@ -112,9 +112,9 @@ test("the top names the Balance Index for readers, and keeps no headline (v172)"
   // On a laptop Where to start is three cards side by side; only a phone scrolls.
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../css/home.css", import.meta.url), "utf8");
-  const base = css.match(/\n\.start-rail \{[^}]*\}/)[0];
-  assert.match(base, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
-  assert.doesNotMatch(base, /overflow-x/);
+  const [phone, wide] = [...css.matchAll(/\.start-rail \{[^}]*\}/g)].map(m => m[0]);
+  assert.match(phone, /overflow-x: auto/);
+  assert.match(wide, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)[^}]*overflow: visible/);
 });
 
 test("every aspect is one row that links to its aspect and ticks its average", () => {
@@ -123,7 +123,7 @@ test("every aspect is one row that links to its aspect and ticks its average", (
   for (const chapter of CHAPTERS) {
     assert.match(html, new RegExp(`class="aspect-row" href="#/aspect/${chapter.aspect}"`));
   }
-  assert.equal((html.match(/<em style="left: \d+%;"><\/em>/g) || []).length, 8);
+  assert.equal((html.match(/<em style="left:\d+%"><\/em>/g) || []).length, 8);
 });
 
 // v141 (the owner): Overview keeps to what a first-time reader needs; the
@@ -165,7 +165,7 @@ test("Overview shows your effort, not chores: no To do, Recent or level (v157)",
   for (const gone of ["home-todo", "(To do)", "(Recent)", 'href="#/year"', "backup-nudge-export", "birthday-prompt-dismiss"]) {
     assert.ok(!html.includes(gone), `Overview still renders ${gone}`);
   }
-  assert.match(html, /class="panel home-effort"/);
+  assert.match(html, /class="part-of home-effort"/);
   assert.ok(html.indexOf("home-top") < html.indexOf("home-effort"), "the effort row follows your star");
   assert.ok(html.indexOf("home-effort") < html.indexOf("home-aspects"), "and comes before the aspects");
 });
@@ -212,40 +212,27 @@ test("Your year's Recent list is newest first, at most five, escaped, and skips 
   assert.doesNotMatch(hostile, /<b> \+3/);
 });
 
-test("the pledge wall appears only with pledges, and says in words what it shows", () => {
-  assert.doesNotMatch(render(STATE), /class="wall"/);
+test("the pledges' night appears only with pledges, and says in words what it shows", () => {
+  assert.doesNotMatch(render(STATE), /home-pledges/);
   const html = render({ ...STATE, goals: [{ id: "g", templateId: "sleep", target: 7 }] });
-  // v164: the sky fills the pledges' own sheet, behind the count and cards.
-  assert.match(html, /<section class="panel home-pledges">\s*<div class="wall" aria-hidden="true">/);
+  assert.match(html, /<section class="home-pledges">/);
   assert.match(html, /1 active this week/);
-  // A strip, not a screen: a few stars per column, not a wall of them.
-  const perColumn = html.split('class="wall-col"').slice(1).map(c => (c.match(/class="sky-star/g) || []).length);
-  assert.equal(perColumn.length, 6);
-  assert.ok(perColumn.every(n => n <= 3), `columns hold ${perColumn.join(",")} stars`);
   // Never reviewed: nothing lit, and no claim about keeping anything.
-  assert.doesNotMatch(html, /is-lit/);
+  assert.doesNotMatch(html, /is-kept/);
   assert.doesNotMatch(html, /kept at your last review/);
 });
 
-// The night sky (v127): one gilt star lit per pledge kept at the last review.
-test("the night sky lights one star for each pledge kept, and says so in words", () => {
+// A kept pledge has its area's painted star; the rest have the unlit one (v196).
+test("each pledge kept has its area's star lit, and the count says so in words", () => {
   const goals = [
     { id: "a", templateId: "sleep", target: 7, lastResult: { week: "2026-W39", value: 8, met: true } },
     { id: "b", templateId: "water", target: 2, lastResult: { week: "2026-W39", value: 1, met: false } },
     { id: "c", templateId: "exerciseDays", target: 3, lastResult: { week: "2026-W39", value: 4, met: true } }
   ];
   const html = render({ ...STATE, goals });
-  assert.equal((html.match(/class="sky-star is-lit"/g) || []).length, 2);
+  const stars = [...html.matchAll(/class="pc-star" aria-hidden="true"><img src="[^"]*\/(star[^"]*)\.webp"/g)].map(m => m[1]);
+  assert.deepEqual(stars, ["star-2", "star", "star-2"], "sleep and exercise are The Highlands', the second star");
   assert.match(html, /2 kept at your last review/);
-});
-
-test("the lit stars spread across the sky and never exceed it", () => {
-  assert.equal(litSkySlots(0).size, 0);
-  assert.deepEqual([...litSkySlots(1)], [9]);
-  const six = [...litSkySlots(6)];
-  assert.equal(six.length, 6);
-  assert.equal(new Set(six.map(n => Math.floor(n / 3))).size, 6, "six kept pledges, one star in each column");
-  assert.equal(litSkySlots(99).size, 18);
 });
 
 test("the care notice leads the page, before your star", () => {

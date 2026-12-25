@@ -158,63 +158,11 @@ function contrastRatio(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-test("every chapter declares art that is present, in budget and precached", () => {
-  // FAILS ON THE DEFECT, and there are three defects here a green suite would
-  // otherwise ship.
-  //
-  // A chapter with no `art` paints url("./assets/regions/undefined.jpg") --
-  // one region with no background, which is exactly the kind of thing that
-  // survives a manual click-through of whichever chapter you happened to test.
-  //
-  // Art missing from the sw.js precache works perfectly online and leaves that
-  // region bare offline, which cannot be caught except by testing offline.
-  //
-  // And these are the heaviest assets in the repo by an order of magnitude.
-  // They are full-frame 1280px JPEGs because they are now viewport-filling
-  // backgrounds rather than 400px bands; the whole set is precached, so every
-  // byte is paid by every install whether or not the reader gets that far.
-  const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  const seen = new Set();
-  for (const chapter of CHAPTERS) {
-    assert.match(
-      chapter.art ?? "", /^[a-z][a-z-]*$/,
-      `${chapter.region} has no usable art slug. It must be a lowercase ` +
-      "filename stem, and it must NOT be derived from `region` -- that is a " +
-      "t() string and changes with the reader's language."
-    );
-    assert.ok(!seen.has(chapter.art), `two chapters share the art "${chapter.art}"`);
-    seen.add(chapter.art);
-
-    const file = new URL(`../assets/regions/${chapter.art}.jpg`, import.meta.url);
-    assert.ok(
-      existsSync(file),
-      `assets/regions/${chapter.art}.jpg is missing, so ${chapter.region} has no background`
-    );
-    const kb = statSync(file).size / 1024;
-    assert.ok(
-      kb < 180,
-      `assets/regions/${chapter.art}.jpg is ${Math.round(kb)} KB. The budget is ` +
-      "180 KB: all eight are precached, so this is weight every install pays " +
-      "whether or not the reader ever reaches that region."
-    );
-    assert.ok(
-      sw.includes(`"./assets/regions/${chapter.art}.jpg"`),
-      `assets/regions/${chapter.art}.jpg is not in the sw.js APP_SHELL, so it ` +
-      "renders online and is missing offline"
-    );
-  }
-  assert.equal(seen.size, 8, "expected eight distinct region images");
-});
-
 test("the region art is the ending's photograph, and carries no text", () => {
-  // Redesign R2. The art used to be a full-screen layer behind the questions,
-  // which is why every surface over it needed a measured veil (and why
-  // assets/regions/contrast.json existed, deleted in R2). Now each question sits on its
-  // region's plain wash, and the photograph appears only on the chapter
-  // ending, as a panel holding nothing but the emblem. No word anywhere
-  // depends on the contrast of a picture, so there is no veil to keep honest.
-  // This fails if text lands on the photograph or the background layer is
-  // brought back.
+  // The region's picture shows on the chapter's ending, as a panel holding
+  // nothing but its star. No word depends on the contrast of a picture, so
+  // there is no veil to keep honest. This fails if text lands on it, or a
+  // full-screen picture goes behind the questions again.
   const src = readFileSync(new URL("../views/onboarding.js", import.meta.url), "utf8");
   assert.doesNotMatch(src, /--journey-art/, "the region art is being painted behind the questions again");
   const photo = src.match(/<div class="ending-photo"[\s\S]*?\n {4}<\/div>/);
@@ -259,18 +207,6 @@ test("every region wash keeps the journey's inks readable on it", () => {
   // Two regions sharing a wash would make travelling between them invisible,
   // which is the entire point of the feature.
   assert.equal(washes.size, CHAPTERS.length, "two chapters share a wash");
-});
-
-test("a motif is path data and cannot carry markup", () => {
-  // views/onboarding.js drops this straight into a d="" attribute. Path data is
-  // commands and numbers, so there is nothing to escape -- but only while that
-  // stays true. A motif holding a tag or a quote would be an injection point in
-  // a file that currently has none.
-  for (const chapter of CHAPTERS) {
-    assert.ok(chapter.motif, `${chapter.aspect}: no motif`);
-    assert.doesNotMatch(chapter.motif, /[<>"']/, `${chapter.aspect}: motif contains markup, not path data`);
-    assert.match(chapter.motif, /^M[\d\s.-]/, `${chapter.aspect}: motif does not begin with a moveto`);
-  }
 });
 
 test("exactly one screen per chapter is marked as its first", () => {

@@ -343,13 +343,13 @@ test("one draw's canvas state never carries into the next (the sheet reuses its 
 test("the line under the star follows the labels: the index with Score, your constellation with Character", () => {
   const constellation = { complete: true, code: "TGPE-AWRC", left: 0 };
   const score = draw({ detail: "full" }, { constellation }).texts;
-  assert.ok(score.includes("BALANCE INDEX") && score.includes("58"), "Score dropped the Balance Index");
-  assert.ok(!score.includes("TGPE-AWRC") && !score.includes("YOUR CONSTELLATION"), "Score drew the constellation");
+  assert.ok(score.includes("Balance Index") && score.includes("58"), "Score dropped the Balance Index");
+  assert.ok(!score.includes("TGPE-AWRC") && !score.includes("Your constellation"), "Score drew the constellation");
 
   const ctx = draw({ detail: "character" }, { constellation });
-  assert.ok(ctx.texts.includes("YOUR CONSTELLATION"), "Character left out the heading");
+  assert.ok(ctx.texts.includes("Your constellation"), "Character left out the heading");
   assert.ok(ctx.texts.includes("TGPE-AWRC"), "Character left out the code");
-  assert.ok(!ctx.texts.includes("BALANCE INDEX") && !ctx.texts.includes("58"), "Character still drew the Balance Index");
+  assert.ok(!ctx.texts.includes("Balance Index") && !ctx.texts.includes("58"), "Character still drew the Balance Index");
   assert.deepEqual(ctx.points.filter(p => p.y < SAFE_TOP || p.y > SAFE_LOW), []);
 });
 
@@ -359,14 +359,15 @@ test("Character draws your constellation's name and subtitle above its code", ()
   const constellation = { complete: true, code: "TGPE-AWRC", left: 0, name: { title: "Pleiades", subtitle: "The Bright Hearth" } };
   assert.deepEqual(storyCardData({ constellation }).constellation, { code: "TGPE-AWRC", name: "Pleiades", subtitle: "The Bright Hearth" });
   const ctx = draw({ detail: "character" }, { constellation });
-  for (const s of ["YOUR CONSTELLATION", "PLEIADES", "The Bright Hearth", "TGPE-AWRC"]) assert.ok(ctx.texts.includes(s), `missing ${s}`);
+  for (const s of ["Your constellation", "Pleiades", "The Bright Hearth", "TGPE-AWRC"]) assert.ok(ctx.texts.includes(s), `missing ${s}`);
   assert.deepEqual(ctx.points.filter(p => p.y < SAFE_TOP || p.y > SAFE_LOW), []);
   const score = draw({ detail: "full" }, { constellation }).texts;
-  assert.ok(!score.includes("PLEIADES"), "Score drew the name");
+  assert.ok(!score.includes("Pleiades"), "Score drew the name");
 });
 
-// v192: Thai has no italic or Anton, so its name and subtitle draw upright.
-test("a Thai constellation name draws upright, never a fake italic", () => {
+// v192: Thai has no italic, so its name and subtitle draw upright. Since v196
+// no language's do: the app's own faces have no italic either.
+test("a constellation's name draws upright, never a fake italic", () => {
   const constellation = { complete: true, code: "TGPE-AWRC", left: 0, name: { title: "ดาวลูกไก่", subtitle: "เตาไฟที่สว่างไสว" } };
   const fontOf = (title, subtitle) => {
     const ctx = stubContext();
@@ -379,12 +380,12 @@ test("a Thai constellation name draws upright, never a fake italic", () => {
   const th = fontOf("ดาวลูกไก่", "เตาไฟที่สว่างไสว");
   assert.doesNotMatch(th["เตาไฟที่สว่างไสว"], /italic/);
   assert.match(th["ดาวลูกไก่"], /^700 /);
-  assert.match(fontOf("Pleiades", "The Bright Hearth")["The Bright Hearth"], /^italic/, "English keeps its italic");
+  assert.doesNotMatch(fontOf("Pleiades", "The Bright Hearth")["The Bright Hearth"], /italic/);
 });
 
 test("before every region has a character, Character shows a dash under the heading", () => {
   const partial = draw({ detail: "character" }, { constellation: { complete: false, code: null, left: 3 } }).texts;
-  assert.ok(partial.includes("YOUR CONSTELLATION"));
+  assert.ok(partial.includes("Your constellation"));
   assert.ok(!partial.some(s => /^[A-Z]{4}-[A-Z]{4}$/.test(s)), "no constellation before all eight regions");
   assert.ok(partial.filter(s => s === "–").length >= 1);
   assert.ok(!partial.includes("58"), "the Balance Index stood in for the code");

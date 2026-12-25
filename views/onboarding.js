@@ -46,7 +46,8 @@ import { ONB_NUMERIC_IDS, surveyDataFrom } from "../onboarding-payload.js";
 import { CHAPTERS, allScreens } from "./journey.js";
 import { progressMarkup, paintProgress } from "./journey-progress.js";
 import { mountMotion, writeMotionStyle } from "./motion-mount.js";
-import { typedMarkup, typeIn, settleIn, burst, onAbort, SPRITES, isQuietChapter } from "./stage.js";
+import { typedMarkup, typeIn, burst, onAbort, isQuietChapter } from "./stage.js";
+import { askSide, bindNods, colours, HILL_PLACE, keeperAsks, placeOf, starImg, wideScene } from "./place-scene.js";
 import { animate, easeStar, isReduced } from "../motion.js";
 import { SOURCES } from "../benchmarks.js";
 import { INSTRUMENTS } from "../surveys.js";
@@ -81,32 +82,6 @@ function buildScreens() {
   return out;
 }
 
-// The region's emblem. Decorative (alt=""): the region's name is beside it.
-// Sized so nothing shifts when it loads, and lazy because every screen but one
-// is hidden.
-export function emblemImg(chapter, cls) {
-  return `<img class="${cls}" src="./assets/emblems/${chapter.art}.webp" alt="" width="224" height="224" loading="lazy" decoding="async">`;
-}
-
-// The panel's left column: which region, and its emblem. No "Region n of 8"
-// (the header's star counts) and no theme line (the ending carries it): the
-// owner, v149. The prologue is outside the eight regions, so it carries the
-// gilt star instead of an emblem.
-function sideMarkup(chapter) {
-  if (!chapter) {
-    return `
-      <div class="q-side">
-        <p class="label">(${escapeHtml(t("Setting out"))})</p>
-        <svg class="q-emblem q-emblem-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="${SPRITES}#star"/></svg>
-      </div>`;
-  }
-  return `
-    <div class="q-side">
-      <p class="label">(${escapeHtml(chapter.region)})</p>
-      ${emblemImg(chapter, "q-emblem")}
-    </div>`;
-}
-
 // A chapter ending: the region's photograph, then the reader's own answers and
 // one fact about the world.
 //
@@ -121,9 +96,10 @@ function endingMarkup(chapterIndex, nav) {
   const chapter = CHAPTERS[chapterIndex];
   const source = SOURCES[chapter.fact.source];
   return `
-    <div class="ending-photo" style="background-image: url('./assets/regions/${chapter.art}.jpg');" aria-hidden="true">
+    <div class="ending-photo" aria-hidden="true">
+      ${wideScene(placeOf(chapter.aspect))}
       <i class="ending-curtain"></i>
-      ${emblemImg(chapter, "ending-emblem")}
+      <span class="ending-emblem">${starImg(chapter.aspect)}</span>
     </div>
     <div class="burst-layer" aria-hidden="true"></div>
     <div class="q-split">
@@ -172,7 +148,7 @@ export function renderOnboarding(containerId, onComplete) {
       </div>`;
 
     const chapter = screen.chapter >= 0 ? CHAPTERS[screen.chapter] : null;
-    const themed = chapter ? ` style="--chapter-hue: ${chapter.hue}; --chapter-wash: ${chapter.wash};"` : "";
+    const themed = ` style="${colours(chapter ? placeOf(chapter.aspect) : HILL_PLACE)}"`;
     const quiet = chapter && isQuietChapter(chapter) ? " data-quiet" : "";
 
     if (screen.kind === "ending") {
@@ -195,7 +171,7 @@ export function renderOnboarding(containerId, onComplete) {
         ${screen.instrument ? `data-instrument="${screen.instrument}"` : ""}
         ${screen.conditional ? `data-conditional="${screen.conditional}"` : ""}>
         <div class="q-split">
-          ${sideMarkup(chapter)}
+          ${askSide(chapter?.aspect, chapter ? chapter.region : t("Setting out"))}
           <div class="q-main">
             <h2 class="q-title">${typedMarkup(screen.title)}</h2>
             ${screen.source ? `<p class="onb-source">${escapeHtml(tp("Questionnaire: {name}", { name: screen.source }))}</p>` : ""}
@@ -232,6 +208,7 @@ export function renderOnboarding(containerId, onComplete) {
   // The learning question and the painted week write the old number boxes'
   // values (views/activity-fields.js).
   bindActivityFields(form);
+  bindNods(form);
   // The header's progress pill (index.html). Absent outside the app shell,
   // which is fine: the status line carries the same count.
   const pill = document.getElementById("journey-progress");
@@ -302,10 +279,10 @@ export function renderOnboarding(containerId, onComplete) {
   // simply there. Each scene hangs off a fresh mount, so moving on mid-scene
   // lands every piece in its finished state (views/stage.js onAbort).
 
-  // A question screen: the emblem settles and the title types in. The answer
+  // A question screen: the keeper says it and the title types in. The answer
   // pills rise by CSS, the same for every option.
   const playArrival = (page, signal) => {
-    settleIn(page.querySelector(".q-emblem"), { signal }).catch(reportMotion);
+    keeperAsks(page);
     typeIn(page.querySelector(".q-title .typed"), { msPerChar: TYPE_MS_PER_CHAR, signal }).catch(reportMotion);
   };
 

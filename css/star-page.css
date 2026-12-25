@@ -5,17 +5,18 @@
    the footer steps aside. Light and Dark are the share card's two styles, so
    the page previews the card's ground. */
 
-.star-page { --sp-bg: #f4efe4; --sp-ink: #1b1b1b; --sp-muted: #4a4a4a; --sp-gap: clamp(12px, 2.2vh, 24px); }
-.star-page[data-theme="navy"] { --sp-bg: #16213e; --sp-ink: #ffffff; --sp-muted: #c9ccd6; }
+.star-page { --sp-bg: var(--cream); --sp-ink: var(--ink); --sp-muted: var(--soft); --sp-gap: clamp(12px, 2.2vh, 24px); }
+.star-page[data-theme="navy"] { --sp-bg: var(--night); --sp-ink: #ffffff; --sp-muted: #dcdff5; }
 body:has(.star-page) .site-footer { display: none; }
 /* The frame is at least a window tall below the header; here the stage is
    exactly the rest of the window, so that floor would add a scroll. */
 body:has(.star-page) .app-container { min-height: 0; }
+.stage-page.star-page { padding-bottom: 0; }
 
 .star-page .sp-stage {
   position: relative;
-  height: calc(100vh - var(--frame-header-h));
-  height: calc(100svh - var(--frame-header-h));
+  height: calc(100vh - var(--frame-header-h) - var(--nav-bar-h) - env(safe-area-inset-bottom, 0px));
+  height: calc(100svh - var(--frame-header-h) - var(--nav-bar-h) - env(safe-area-inset-bottom, 0px));
   min-height: 460px;
   overflow: hidden;
   border-radius: 0;
@@ -28,7 +29,7 @@ body:has(.star-page) .app-container { min-height: 0; }
    and rings fly out of the star, and a disc of the page's own ground opens
    over the night from where the star lands. The night and the effects are
    only there while the stage is blooming. */
-.star-page .sp-stage[data-blooming] { background: var(--frame-page); transition: none; }
+.star-page .sp-stage[data-blooming] { background: var(--cream); transition: none; }
 .star-page :is(.sp-bloom, .sp-night) {
   position: absolute;
   left: 50%;
@@ -55,7 +56,7 @@ body:has(.star-page) .app-container { min-height: 0; }
   width: 120px;
   height: 120px;
   box-sizing: border-box;
-  border: 3px solid #e2b866;
+  border: 3px solid #ffd86b;
   border-radius: 50%;
 }
 .star-page .sp-stage:not([data-blooming]) :is(.sp-night, .sp-fx) { display: none; }
@@ -65,7 +66,7 @@ body:has(.star-page) .app-container { min-height: 0; }
    same faint specks, so the figure's sky and the page's are one. */
 .star-page .sp-stage[data-blooming="radar"] :is(.sp-night, .sp-fx),
 .star-page .sp-stage[data-blooming="asterism"] .sp-fx { display: none; }
-.star-page .sp-stage[data-blooming="asterism"] .sp-night { background: #1b1b1b; }
+.star-page .sp-stage[data-blooming="asterism"] .sp-night { background: var(--ink); }
 /* The sky's specks sit on a layer of their own that does not grow with the
    black, so they never crowd into a lattice while it opens; they fade in
    once it has filled the page. */
@@ -89,7 +90,7 @@ body:has(.star-page) .app-container { min-height: 0; }
 }
 /* While the stars are drawn on the sky, their labels are light to read on
    it, and darken again as the sky fades into the page's style. */
-.star-page .sp-stage[data-sky] .sp-labels { --sp-ink: #f4efe4; --sp-muted: #c9ccd6; }
+.star-page .sp-stage[data-sky] .sp-labels { --sp-ink: var(--cream); --sp-muted: #dcdff5; }
 .star-page :is(.sp-label, .sp-value) { transition: color 450ms ease; }
 /* The shape folds and its rays open about the figure's centre; each star
    pops about its own. */
@@ -110,22 +111,14 @@ body:has(.star-page) .app-container { min-height: 0; }
   row-gap: var(--sp-gap);
   height: 100%;
   box-sizing: border-box;
-  padding: var(--sp-gap) var(--frame-gutter);
+  padding: var(--sp-gap) clamp(18px, 4vw, 40px);
 }
 .star-page .sp-head { grid-area: head; display: flex; align-items: center; gap: 16px; min-width: 0; }
 .star-page .sp-figure { grid-area: fig; container-type: size; min-width: 0; min-height: 0; height: 100%; display: grid; place-items: center; }
 .star-page .sp-controls { grid-area: controls; justify-self: center; }
 .star-page .sp-share { grid-area: share; margin: 0; }
 
-.star-page .sp-title {
-  margin: 0;
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: clamp(26px, 4.5vh, 44px);
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--sp-ink);
-}
+.star-page .sp-title { margin: 0; font: 600 clamp(26px, 4.5vh, 44px)/1.3 var(--display); white-space: nowrap; color: var(--sp-ink); }
 
 /* The square the star and its labels share: as big as the cell allows. */
 .star-page .sp-square { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
@@ -135,7 +128,7 @@ body:has(.star-page) .app-container { min-height: 0; }
   position: absolute;
   width: max-content;
   max-width: 30%;
-  font-size: clamp(11px, 1.8cqh, 16px);
+  font-size: clamp(12px, 1.8cqh, 16px);
   line-height: 1.25;
   color: var(--sp-ink);
 }
@@ -161,23 +154,21 @@ body:has(.star-page) .app-container { min-height: 0; }
 .star-page .sp-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px 20px; min-width: 0; }
 @media (max-width: 1180px) { .star-page .sp-controls { column-gap: 12px; } }
 .star-page .sp-control { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.star-page .sp-control-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sp-muted); }
-.star-page .sp-group { flex-wrap: nowrap; }
-.star-page .sp-opt { min-height: 36px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+.star-page .sp-control-label { font-size: var(--text-sm); font-weight: 700; color: var(--sp-ink); }
+.star-page .sp-group { display: flex; flex-wrap: nowrap; gap: 2px; padding: 4px; border-radius: 24px; background: #fff; }
+.star-page .sp-opt { min-height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: none; color: var(--ink); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color 0.16s; }
 
 /* On the dark ground the switches and the star's guides turn light. */
-.star-page[data-theme="navy"] .shape-switch { background: rgba(255, 255, 255, 0.1); }
-.star-page[data-theme="navy"] .sp-opt { color: #ffffff; }
-.star-page[data-theme="navy"] .sp-opt[aria-pressed="true"] { background: #ffffff; color: #16213e; }
-.star-page[data-theme="navy"] :is(.sp-opt, .shape-dot):focus-visible { outline-color: #ffffff; }
+.star-page .sp-opt[aria-pressed="true"] { background: var(--gold); }
+.star-page[data-theme="navy"] .shape-dot:focus-visible { outline-color: #ffffff; }
 .star-page[data-theme="navy"] .shape-dot { color: #ffffff; }
-.star-page[data-theme="navy"] .dial-ring { color: #e2d3b4; }
+.star-page[data-theme="navy"] .dial-ring { color: #ffd86b; }
 .star-page[data-theme="navy"] .dial-band { stroke: rgba(255, 255, 255, 0.12); }
-.star-page[data-theme="navy"] .dial-ticks line { stroke: #e2d3b4; stroke-opacity: 0.6; }
+.star-page[data-theme="navy"] .dial-ticks line { stroke: #ffd86b; stroke-opacity: 0.6; }
 .star-page[data-theme="navy"] .dial-mark { fill: #ffffff; }
-.star-page[data-theme="navy"] .dial-hint { color: #c9ccd6; }
-.star-page[data-theme="navy"] .shape .sh-grid { stroke: #e2d3b4; }
-.star-page[data-theme="navy"] #sp-share { background: #ffffff; color: #16213e; }
+.star-page[data-theme="navy"] .dial-hint { color: #dcdff5; }
+.star-page[data-theme="navy"] .shape .sh-grid { stroke: #ffd86b; }
+.star-page[data-theme="navy"] #sp-share { background: #ffffff; color: var(--ink); }
 
 /* A phone, or a tablet held upright: one column. The way back and the
    heading on the top line, the star in the height left over with its eight

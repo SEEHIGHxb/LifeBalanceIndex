@@ -66,7 +66,7 @@ test("a Re-assessment not yet due names the day and keeps Overview off the phone
   } finally {
     stateManager.isCheckinDue = due;
   }
-  assert.match(html(), /<p><a class="pill rv-done-home" href="#\/dashboard">Overview<\/a><\/p>/, "inside the head's gutter");
+  assert.match(html(), /<p class="rv-done-links"><a class="pill[^"]* rv-done-home" href="#\/dashboard">Overview<\/a><\/p>/);
   assert.match(read("css/weekly.css"), /\.checkin-view \.rv-done-home \{ display: none; \}/);
 });
 
@@ -118,7 +118,7 @@ test("the in-depth assessment shows plain names and keeps its explanations in no
     assert.doesNotMatch(out, gone);
   }
   // One note on the page, then one per section, listed at its end.
-  assert.match(out, /class="panel statement textsec deep-notes"/);
+  assert.match(out, /class="part-of textsec deep-notes"/);
   assert.equal((out.match(/<li id="fn-/g) || []).length, 1 + DEEP_SECTIONS.length);
   assert.match(out, /id="fn-deep-finance"[\s\S]*onboarding used 5/);
 });
@@ -136,7 +136,7 @@ test("privacy.html is the text page in the frame, still without a script", () =>
   // Every section of the statement survived the move.
   for (const heading of ["What data the app holds", "Where it is stored", "When data leaves your device",
     "Connected apps", "Third parties", "Deleting your data", "Thailand PDPA note", "Not medical advice"]) {
-    assert.match(page, new RegExp(`<h2 class="label">\\(${heading}\\)</h2>`), `${heading} is missing`);
+    assert.match(page, new RegExp(`<h2 class="label">${heading}</h2>`), `${heading} is missing`);
   }
 });
 

@@ -1,405 +1,82 @@
-/* css/frame.css - the redesign's frame (R1, docs/redesign-build-plan.md):
-   the header with the Anton wordmark, the burger menu that replaced the
-   bottom tab bar, the desktop quick links and the footer. Taken from the
-   approved prototype (docs/prototype/redesign/proto.css), in fixed CSS px
-   with clamp() instead of the prototype's 2545px reference scale.
+/* The frame around every page: the bar on top, the four tabs under the thumb on a phone, the menu, the footer and the
+   short messages. The bar is cream so a scene or a night sky below it starts at its own edge. */
+:root { --frame-header-h: 64px; --nav-bar-h: 0px; --side: max(28px, calc((100vw - 1064px) / 2)); }
 
-   Loaded by index.html only, after index.css. privacy.html keeps the old
-   header and footer rules in index.css until R6 moves it into the frame. */
+.site-header { position: sticky; top: 0; z-index: 300; display: flex; align-items: center; gap: 12px; height: var(--frame-header-h); padding: 0 28px; background: var(--cream); }
+.burger, .circlebtn, #motion { display: grid; place-content: center; place-items: center; flex: none; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: var(--ink); color: #fff; }
+.burger { gap: 5px; }
+.burger span { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: #fff; transition: transform 0.3s, opacity 0.15s; }
+.circlebtn { padding: 0 12px; font: 600 0.9375rem/1 var(--display); }
+#motion, .lumi-btn { padding: 0; }
+.wordmark { font: 600 1.25rem/1 var(--display); }
+.wordmark a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; text-decoration: none; }
+.header-actions { display: flex; gap: 8px; margin-left: auto; }
 
-:root {
-  --frame-page: #fbfaf8;      /* soft off-white (v124; v123 #faf8f3 read too yellow, the owner: "not grey, off-white") */
-  --frame-card: #ffffff;
-  --frame-dark: #1b1b1b;
-  --frame-ink: #000000;
-  --frame-muted: #595959;      /* 7.0:1 on the white footer card */
-  --frame-word: 'Anton', 'Sarabun', Impact, sans-serif;
-  --frame-dur: 520ms;
-  --frame-ease: cubic-bezier(.65, 0, .35, 1);
-  --frame-gutter: clamp(16px, 5.3vw, 136px);
-  --frame-menu-w: 70.1vw;
-  --frame-header-h: 72px;
-}
+.navpill { display: flex; align-items: center; gap: 4px; margin-left: 10px; }
+.navpill a { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 700; line-height: 1.3; white-space: nowrap; text-decoration: none; }
+.navpill a:hover { background: #fff; }
+.navpill a[aria-current="page"] { background: var(--gold); }
+.nav-ico { width: 22px; height: 22px; flex: none; }
+.nav-short { display: none; }
+.nav-dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--bad); }
 
-body { background-color: var(--frame-page); }
+/* --- the menu ------------------------------------------------------------ */
 
-/* ------------------------------------------------------------- header
-   Sticky on the page colour rather than floating over the content as in
-   the prototype: the screens inside are still the old ones (R2-R5 replace
-   them), and their text would run under a transparent header. */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0;
-  flex-wrap: nowrap;
-  height: var(--frame-header-h);
-  margin: 0;
-  padding: 0 var(--frame-gutter);
-  border: 0;
-  background: var(--frame-page);
-  transition: background-color 160ms linear;
-}
-
-.burger {
-  appearance: none;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  flex: none;
-  /* A real 44x44 target (WCAG 2.5.5) with the 28px bars drawn in its middle;
-     the negative margin keeps the bars, not the box, on the gutter. */
-  width: 44px;
-  height: 44px;
-  margin-left: -8px;
-  display: grid;
-  place-content: center;
-  gap: 5px;
-}
-.burger span {
-  display: block;
-  width: 28px;
-  height: 2px;
-  background: var(--frame-ink);
-  transition: transform var(--frame-dur) var(--frame-ease), opacity 160ms linear, background-color 160ms linear;
-}
-
-.wordmark {
-  margin: 0 0 0 clamp(20px, 5vw, 120px);
-  font-size: inherit;
-  line-height: 1;
-}
-.wordmark a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: clamp(18px, 1.3vw, 30px);
-  letter-spacing: 0.01em;
-  color: var(--frame-ink);
-  text-decoration: none;
-  transition: color 160ms linear;
-}
-.wordmark-mark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3em;
-}
-.wordmark small { font-size: 0.62em; }
-
-.navpill {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  height: 44px;
-  padding: 0 26px;
-  background: var(--frame-card);
-  border-radius: 999px;
-  transition: opacity 220ms linear;
-}
-.navpill a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--frame-ink);
-  text-decoration: none;
-}
-.navpill a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-
-.site-header .header-actions {
-  margin-left: auto;
-  display: flex;
-  gap: 8px;
-}
-.circlebtn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 0;
-  padding: 0;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.burger:focus-visible,
-.wordmark a:focus-visible,
-.navpill a:focus-visible,
-.circlebtn:focus-visible {
-  outline: 2px solid var(--frame-ink);
-  outline-offset: 3px;
-}
-
-/* ----------------------------------------------------------- the menu
-   A dark panel from the left while the page slides aside. `visibility`
-   waits for the slide to finish before hiding, so nothing in the closed
-   menu can take focus. */
-.site-menu {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 250;
-  width: var(--frame-menu-w);
-  overflow: auto;
-  padding: calc(var(--frame-header-h) + 48px) 24px 60px clamp(24px, 5.5vw, 140px);
-  background: var(--frame-dark);
-  color: #ffffff;
-  border-radius: 0 24px 24px 0;
-  transform: translateX(-100%);
-  visibility: hidden;
-  transition: transform var(--frame-dur) var(--frame-ease), visibility 0s linear var(--frame-dur);
-}
-#page {
-  transition: transform var(--frame-dur) var(--frame-ease);
-}
-
+.site-menu { position: fixed; inset: 0; z-index: 250; visibility: hidden; opacity: 0; overflow: auto; padding: calc(var(--frame-header-h) + 34px) var(--side) 60px; background: var(--night) url("../asterism/upright/kit/hill/sky-wide.webp") 50% 0 / max(100vw, 290vh) auto no-repeat; color: #fff; transition: opacity 0.25s, visibility 0s 0.25s; }
 body.menu-open { overflow: hidden; }
-body.menu-open .site-menu {
-  transform: none;
-  visibility: visible;
-  transition-delay: 0s, 0s;
-}
-body.menu-open #page { transform: translateX(var(--frame-menu-w)); }
-/* Over the dark panel the header's marks turn white and its page colour goes.
-   Two classes and an element, so no screen's own header rule can win. */
-body.menu-open > .site-header {
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-body.menu-open .burger span { background: #ffffff; }
-body.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(30deg); }
+body.menu-open .site-menu { visibility: visible; opacity: 1; transition-delay: 0s; }
+body.menu-open > .site-header { background: none; }
+body.menu-open :is(.wordmark a, .header-actions) { color: #fff; }
+body.menu-open #navpill { visibility: hidden; }
+body.menu-open .burger { background: #fff; }
+body.menu-open .burger span { background: var(--ink); }
+body.menu-open .burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
 body.menu-open .burger span:nth-child(2) { opacity: 0; }
-body.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-30deg); }
-body.menu-open .wordmark a { color: #ffffff; }
-body.menu-open .navpill { opacity: 0; pointer-events: none; }
-body.menu-open .burger:focus-visible,
-body.menu-open .wordmark a:focus-visible { outline-color: #ffffff; }
-
-.menu-cols {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 32px;
-  max-width: 1500px;
-}
-.menu-group { margin: 0 0 56px; }
-.menu-top {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  margin: 0 0 14px;
-  font-size: clamp(28px, 2.6vw, 66px);
-  font-weight: 500;
-  line-height: 1.15;
-  color: #ffffff;
-  text-decoration: none;
-}
-.menu-sub { list-style: none; margin: 0; padding: 0; }
-.menu-sub a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ffffff;
-  opacity: 0.85;
-  text-decoration: none;
-}
-.menu-sub a:hover,
-.menu-sub a[aria-current="page"] { opacity: 1; }
-/* A border, not text-decoration: an underline does not reach into the
-   inline-block letter cells. */
-.site-menu a[aria-current="page"] .menu-line {
-  padding-bottom: 0.12em;
-  border-bottom: 2px solid currentColor;
-}
-.site-menu a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
-
-/* Each character starts as a small gilt star (symbols.md S1, the prototype's
-   g-star) and becomes its letter. The star is a data: image, which the CSP's
-   img-src allows, so the reveal adds no request. */
-/* One line each: the cells are inline-blocks, so a wrap could fall between
-   any two of them, splitting a Thai word the browser would never break. */
+body.menu-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.menu-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
+.menu-top { display: block; width: max-content; max-width: 100%; margin-bottom: 8px; color: #fff; font: 600 1.75rem/1.3 var(--display); text-decoration: none; }
+.menu-sub { list-style: none; }
+.menu-sub a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; font-weight: 700; text-decoration: none; }
+.menu-sub img { width: 28px; height: 28px; }
+.site-menu a:hover .menu-line, .site-menu a[aria-current="page"] .menu-line { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.site-menu a:focus-visible, body.menu-open .site-header :focus-visible { outline-color: #fff; box-shadow: none; }
 .menu-line { white-space: nowrap; }
-.ch {
-  position: relative;
-  display: inline-block;
-  white-space: pre;
-}
+/* Each line is written letter by letter, a small star going ahead of it (views/menu.js). */
+.ch { position: relative; display: inline-block; white-space: pre; }
 .ch.hid { color: transparent; }
-.ch.hid::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 55%;
-  width: 0.9em;
-  height: 0.9em;
-  min-width: 10px;
-  min-height: 10px;
-  transform: translate(-50%, -50%);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3 L55.74 36.14 L71.92 28.08 L63.86 44.26 L97 50 L63.86 55.74 L71.92 71.92 L55.74 63.86 L50 97 L44.26 63.86 L28.08 71.92 L36.14 55.74 L3 50 L36.14 44.26 L28.08 28.08 L44.26 36.14Z' fill='%23F0D8A8' stroke='%23A88752' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-}
+.ch.hid::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.7em; height: 0.7em; translate: -50% -50%; background: url("../asterism/upright/kit/hill/star.webp") center / contain no-repeat; }
 
-/* ------------------------------------------------------------- footer */
-.site-footer {
-  position: relative; /* above the night sky on Home (css/home.css) */
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 24px 48px;
-  margin-top: auto;
-  padding: 36px 40px;
-  border: 0;
-  border-radius: 24px;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-}
-.footer-mark {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-}
-.footer-mark .brand-star { width: 56px; height: 56px; }
-.footer-mark span {
-  font-family: var(--frame-word);
-  font-size: 18px;
-  line-height: 1;
-  text-align: center;
-}
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-/* 24px tall: WCAG 2.2 SC 2.5.8 (Target Size, Minimum), as before the redesign. */
-.site-footer .footer-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--frame-ink);
-  text-decoration: none;
-}
-/* On a touchscreen, a thumb's 44px (WCAG 2.5.5, Apple's HIG): 24px was the
-   minimum, and three links of it stacked are easy to miss-tap. */
-@media (pointer: coarse) {
-  .site-footer .footer-links a { min-height: 44px; }
-}
-.site-footer .footer-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-.site-footer .footer-links a:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  margin: 0;
-  font-size: 12px;
-  color: var(--frame-muted);
-}
+/* --- the footer and the short messages ----------------------------------- */
 
-/* ------------------------------------------------------------- phones */
+.site-footer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 32px; margin-top: auto; padding: 22px var(--side) 26px; }
+.footer-mark { display: flex; align-items: center; gap: 8px; font: 600 1.125rem/1 var(--display); }
+.footer-mark img { width: 34px; height: 34px; }
+.footer-links, .footer-meta { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: var(--text-base); font-weight: 600; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-meta { color: var(--soft); }
+.toast { position: fixed; z-index: 1100; inset: auto 16px calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px) + 18px); width: fit-content; max-width: min(460px, calc(100% - 32px)); margin-inline: auto; padding: 14px 22px; border: 2px solid #fff; border-radius: 22px; background: var(--ink); color: #fff; font-family: var(--font-sans); font-size: 1rem; font-weight: 700; line-height: 1.45; text-align: center; pointer-events: none; }
+.toast-warning { background: var(--bad); }
+
+html[lang="th"] :is(.wordmark, .menu-top) { font-weight: 700; }
+
+/* --- a phone: the four pages under the thumb ----------------------------- */
+
+@media (max-width: 1080px) and (min-width: 901px) { .navpill a { padding: 0 11px; font-size: 1rem; } .navpill .nav-ico { display: none; } }
+
 @media (max-width: 900px) {
-  :root {
-    --frame-menu-w: 100vw;
-    --frame-header-h: 60px;
-  }
-  .navpill { display: none; }
-  .wordmark { margin-left: 20px; }
-  .site-menu { border-radius: 0; padding-left: 24px; }
-  .menu-cols { grid-template-columns: minmax(0, 1fr); }
-  .menu-group { margin-bottom: 36px; }
-  .menu-top { font-size: 30px; }
-  .menu-sub a { min-height: 44px; font-size: 15px; }
-  .site-footer {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    padding: 28px 24px;
-  }
-}
-
-/* ------------------------------------------------------------- Thai
-   Tracking and uppercase are Latin habits (see the Thai block at the top of
-   index.css): reset wherever this sheet sets them. */
-html[lang="th"] .wordmark a,
-html[lang="th"] .navpill a,
-html[lang="th"] .circlebtn,
-html[lang="th"] .menu-sub a,
-html[lang="th"] .site-footer .footer-links a {
-  letter-spacing: normal;
-}
-html[lang="th"] .menu-top { line-height: 1.4; }
-
-/* ------------------------------------------------------ reduced motion
-   The device setting and the in-app switch (motion.js mirrors it onto
-   <html>) both show the end state: the menu and the page arrive at once. */
-@media (prefers-reduced-motion: reduce) {
-  .site-header,
-  .burger span,
-  .wordmark a,
-  .navpill,
-  .site-menu,
-  #page { transition: none; }
-}
-html[data-reduce-motion] .site-header,
-html[data-reduce-motion] .burger span,
-html[data-reduce-motion] .wordmark a,
-html[data-reduce-motion] .navpill,
-html[data-reduce-motion] .site-menu,
-html[data-reduce-motion] #page { transition: none; }
-
-/* ------------------------------------------------------------- toasts
-   v167, the owner: a short message, in the site's own face and dark, centred
-   over the foot of the page and clear of the phone's bottom bar (app.js
-   showToast moves and fades it). */
-.toast {
-  position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 28px;
-  z-index: 1100;
-  width: fit-content;
-  max-width: min(440px, calc(100% - 32px));
-  margin-inline: auto;
-  padding: 12px 20px;
-  border-radius: 16px;
-  background: var(--frame-dark);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.45;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-  pointer-events: none;
-}
-.toast-warning { background: var(--color-crimson); }
-@media (max-width: 900px) {
-  .toast { bottom: calc(var(--nav-bar-h, 64px) + env(safe-area-inset-bottom, 0px) + 12px); }
+  :root { --nav-bar-h: 66px; --side: 18px; --frame-header-h: 60px; }
+  .site-header { gap: 8px; padding: 0 14px; }
+  .site-menu { padding-top: calc(var(--frame-header-h) + 16px); }
+  .menu-cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .menu-top { margin-bottom: 2px; font-size: 1.625rem; }
+  #navpill:not(.d-none) { position: fixed; z-index: 40; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; height: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)); border-top: 2px solid var(--ink); background: #fff; }
+  #navpill a { flex-direction: column; justify-content: center; gap: 2px; min-height: 0; padding: 0 2px; border-radius: 14px; font-size: var(--text-xs); text-align: center; white-space: normal; }
+  .nav-long { display: none; } .nav-short { display: inline; }
+  #navpill a:focus-visible { outline-offset: -3px; box-shadow: none; }
+  #navpill .nav-ico { width: 24px; height: 24px; }
+  #navpill .nav-dot { position: absolute; top: 5px; left: calc(50% + 11px); box-shadow: 0 0 0 2px #fff; }
+  body:has(#navpill:not(.d-none)) #page { padding-bottom: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px)); }
+  body.menu-open #navpill { display: none; }
+  .site-footer { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 8px 20px; }
+  .footer-mark { display: none; }
 }

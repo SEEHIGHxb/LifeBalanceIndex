@@ -24,23 +24,16 @@ import { SOURCES } from "../benchmarks.js";
 import { escapeHtml, noteBook, footnoteList, sourceList, bindFootnotes } from "./helpers.js";
 import { onAbort } from "./stage.js";
 import { topMarkup, label, renderStagePage } from "./stage-page.js";
-import { asterismPoints, asterismMarkup, bindAsterismRedraw } from "./asterism-mark.js";
-import { chapterOf, motifIcon } from "./news.js";
+import { starImg } from "./place-scene.js";
 import { writeMotionStyle } from "./motion-mount.js";
 import { animate, spring } from "../motion.js";
 
-// A sticker sticks on: it drops in large and turned, and springs flat. Its
-// resting tilt comes from its place in the list, never from what it says.
+// A sticker sticks on: it drops in large and turned, and springs flat.
 const STICK = { scale: 1.35, turn: -30, stiffness: 420, damping: 16, fadeMs: 150, staggerMs: 90 };
 const STICK_THRESHOLD = 0.3;
-const tiltOf = (k) => ((k * 37) % 13) - 6;
 
-
-function sticker(aspect, k) {
-  const chapter = chapterOf(aspect);
-  const hue = chapter ? chapter.hue : "var(--frame-ink)";
-  return `<span class="pledge-sticker diecut" style="--hue: ${hue}; transform: rotate(${tiltOf(k)}deg);" aria-hidden="true"><i>${motifIcon(aspect)}</i></span>`;
-}
+// The painted star of the area a pledge belongs to.
+const sticker = (aspect) => `<span class="pledge-sticker" aria-hidden="true"><i>${starImg(aspect)}</i></span>`;
 
 // Nothing until the first review has graded it (the owner, v145).
 function resultLine(goal, tmpl) {
@@ -61,7 +54,7 @@ function noteRef(book, templateId, tmpl) {
   return book.ref(`goal-${templateId}`, `<p>${escapeHtml(t(tmpl.note))}</p>${src ? sourceList([src]) : ""}`);
 }
 
-function pledgeCard(goal, k, confirming, book) {
+function pledgeCard(goal, confirming, book) {
   const tmpl = goalTemplate(goal.templateId);
   if (!tmpl) return "";
   const id = escapeHtml(goal.id);
@@ -75,7 +68,7 @@ function pledgeCard(goal, k, confirming, book) {
     : `<button type="button" class="pill pill-light pledge-remove" data-pledge-id="${id}" aria-label="${escapeHtml(`${t("Remove")} · ${title}`)}">${t("Remove")}</button>`;
   return `
     <article class="pledge" data-pledge="${id}">
-      ${sticker(tmpl.aspect, k)}
+      ${sticker(tmpl.aspect)}
       <div class="pledge-body">
         <h3 class="card-title" tabindex="-1">${title}</h3>
         <p class="pledge-desc">${tp(tmpl.desc, { target: escapeHtml(goal.target) })}${noteRef(book, goal.templateId, tmpl)}</p>
@@ -100,13 +93,13 @@ function targetProblem(id, value) {
 // One row per pledge type you do not have yet: what it is, its target box and
 // a "+" to add it. A full list leaves every row there but disabled, so the
 // reader can still see what there is.
-function catalogRow(id, k, full, book) {
+function catalogRow(id, full, book) {
   const tmpl = goalTemplate(id);
   const off = full ? " disabled" : "";
   const title = t(tmpl.title);
   return `
     <li class="cat" data-template="${id}">
-      ${sticker(tmpl.aspect, k)}
+      ${sticker(tmpl.aspect)}
       <div class="cat-text">
         <h3 class="card-title">${title}</h3>
         <p class="card-desc"><span id="cat-desc-${id}">${tp(tmpl.desc, { target: tmpl.def })}</span>${noteRef(book, id, tmpl)}</p>
@@ -122,7 +115,7 @@ function catalogRow(id, k, full, book) {
     </li>`;
 }
 
-export function goalsMarkup(state, { confirm = null, mark = asterismMarkup() } = {}) {
+export function goalsMarkup(state, { confirm = null } = {}) {
   const pledges = state.goals || [];
   // Order the catalog so pledges for the lowest-graded aspects lead. Grades
   // come from the same benchmarks Home grades on. A bare state (no profile,
@@ -139,41 +132,36 @@ export function goalsMarkup(state, { confirm = null, mark = asterismMarkup() } =
   const offered = ids.filter(id => !taken.has(id));
   // Built in reading order, so the notes number the way the page reads.
   const book = noteBook();
-  const mine = pledges.map((g, k) => pledgeCard(g, k, confirm === g.id, book)).join("");
-  const catalog = offered.map((id, k) => catalogRow(id, k, full, book)).join("");
+  const mine = pledges.map(g => pledgeCard(g, confirm === g.id, book)).join("");
+  const catalog = offered.map(id => catalogRow(id, full, book)).join("");
   return `
     <div class="stage-page goals">
       ${topMarkup({
-        mark,
+        aspect: "personalGoals",
         word: t("Weekly Pledges"),
-        inc: active,
-        tapLabel: t("Play with the star"),
+        small: active,
         body: `
           <p class="goals-intro">${t("Your weekly review checks each pledge for you.")}</p>
-          <p class="page-top-actions"><a class="pill" href="#/review">${due ? t("Start Weekly Review") : t("Weekly Review")}</a></p>`
+          <p class="page-top-actions"><a class="pill pill-gold" href="#/review">${due ? t("Start Weekly Review") : t("Weekly Review")}</a></p>`
       })}
-      <section class="panel statement goals-mine"><div class="wrap split">
-        <h2 class="label" id="pledges-label" tabindex="-1">(${escapeHtml(t("Your pledges"))})</h2>
-        <div>
-          <div class="pledge-list">
-            ${mine || `<p class="goals-none">${t("No pledges yet.")}</p>`}
-          </div>
-          <p class="sr-only" id="goals-live" aria-live="polite"></p>
+      <section class="part-of goals-mine">
+        <h2 class="label" id="pledges-label" tabindex="-1">${escapeHtml(t("Your pledges"))}</h2>
+        <div class="pledge-list">
+          ${mine || `<p class="goals-none">${t("No pledges yet.")}</p>`}
         </div>
-      </div></section>
+        <p class="sr-only" id="goals-live" aria-live="polite"></p>
+      </section>
       ${offered.length ? `
-      <section class="panel statement goals-catalog"><div class="wrap split">
+      <section class="part-of goals-catalog">
         ${label(t("Add a Pledge"))}
-        <div>
-          ${catalogNote ? `<p class="goals-note">${catalogNote}</p>` : ""}
-          <ul class="cat-list">${catalog}</ul>
-        </div>
-      </div></section>` : ""}
+        ${catalogNote ? `<p class="goals-note">${catalogNote}</p>` : ""}
+        <ul class="cat-list">${catalog}</ul>
+      </section>` : ""}
       ${book.notes.length ? `
-      <section class="panel statement goals-notes"><div class="wrap split">
+      <section class="part-of goals-notes">
         ${label(t("Notes and sources"))}
         <div>${footnoteList(book.notes)}</div>
-      </div></section>` : ""}
+      </section>` : ""}
     </div>`;
 }
 
@@ -230,18 +218,16 @@ function mountStickers(root, scope, fresh) {
 // 4. RENDER GOALS (weekly pledges). `view` is the page's own redraw: which
 // pledge is asking to be removed, which was just added, where focus goes and
 // what to say about it.
-let goalsSky = null;
+let drawn = false;
 
 export function renderQuests(containerId, state, view = {}) {
   const container = document.getElementById(containerId);
   if (!container) return;
   const { confirm = null, fresh = null, focus = null, live = "" } = view;
-  // A visit draws a new asterism; the page's own redraws (a pledge added or
-  // removed) keep it, standing still, rather than replay it on every tap.
-  const redrawn = Object.keys(view).length > 0 && goalsSky;
-  if (!redrawn) goalsSky = asterismPoints();
-  const mark = asterismMarkup(goalsSky, { still: Boolean(redrawn) });
-  const scope = renderStagePage(container, () => goalsMarkup(state, { confirm, mark }));
+  // The page's own redraws (a pledge added or removed) play no entrance again.
+  const redrawn = Object.keys(view).length > 0 && drawn;
+  drawn = true;
+  const scope = renderStagePage(container, () => goalsMarkup(state, { confirm }), { calm: redrawn });
   // Listeners go on the page, not the container: the container outlives every
   // view, and a redraw would stack a second set on it.
   const root = container.querySelector(".goals");
@@ -254,7 +240,6 @@ export function renderQuests(containerId, state, view = {}) {
     }
   }
   bindFootnotes(root);
-  bindAsterismRedraw(root);
   if (focus) root.querySelector(focus)?.focus();
   const liveEl = root.querySelector("#goals-live");
   if (live && liveEl) liveEl.textContent = live;

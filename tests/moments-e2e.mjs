@@ -15,23 +15,20 @@
 //   2. The Market's ending: the star reads 1 / 8, the photograph wipes up,
 //      sixteen particles burst, and afterwards nothing is left parked.
 //   3. The Highlands' first screen: every letter of its title starts hidden
-//      and all have typed in by the end, the emblem settled.
+//      and all have typed in by the end.
 //   4. The Still Water's ending wipes and bursts like any region: no region
 //      is quiet since v161 (the owner, 2026-10-01).
 //   5. Reduced motion (the device setting): not one style is written on a
 //      moving piece of the journey or Home, no frame is ever asked for, and
 //      Home's star stays put when tapped.
-//   7. The weekly loop (R4): an aspect page's emblem bursts and comes home, and
-//      so does The Commons' (v161); Goals' stickers stick on and settle;
+//   7. The weekly loop (R4): an aspect page bursts nothing (v170); Goals' stickers stick on and settle;
 //      the Weekly Review wipes the next region's photograph over and away,
 //      and its ending lifts its curtain and bursts, leaving nothing parked.
-//   6. Home: a tap on your star bursts sixteen stars and motifs and it comes
-//      home; the pledge wall drifts with the scroll; the share card assembles
-//      in its preview. Beside the care notice Home is calm (nothing typed,
-//      the wall does not drift), but your star still warps to its page.
+//   6. Home: a tap on your star warps into its page and it flies home; the
+//      pledges are shown; the share card assembles in its preview. Beside the
+//      care notice nothing is typed, but your star still warps to its page.
 //
-// The art set: the ending's emblem loads without a layout shift, and the
-// sprite sheet's star really draws.
+// The art set: the ending's star loads without a layout shift.
 //
 // Usage: node tests/moments-e2e.mjs <base-url>
 import { chromium } from "playwright";
@@ -156,18 +153,16 @@ async function walkToEnding(page, chapter) {
 // Reads the ending's pieces: particles on screen and any inline style left.
 const endingState = (page) => page.evaluate(() => {
   const pg = document.querySelector(".survey-page:not(.d-none)");
-  const img = pg.querySelector(".ending-emblem");
+  const img = pg.querySelector(".ending-emblem img");
   return {
     count: document.getElementById("progress-count").textContent,
     particles: pg.querySelectorAll(".burst-layer .spr").length,
     curtain: pg.querySelector(".ending-curtain")?.getAttribute("style") || "",
-    parked: [...pg.querySelectorAll(".ending-photo [style], .chapter-recap [style], .chapter-fact[style]")]
+    parked: [...pg.querySelectorAll(".ending-photo > [style]:not(.scene), .chapter-recap [style], .chapter-fact[style]")]
       .map(el => el.getAttribute("style")).filter(Boolean),
     emblem: img ? { loaded: img.complete && img.naturalWidth > 0, w: img.getBoundingClientRect().width } : null
   };
 });
-
-// A <use> into assets/sprites.svg that failed to resolve draws nothing.
 
 const browser = await chromium.launch();
 
@@ -254,30 +249,18 @@ try {
   const end = await endingState(page);
   if (end.particles) problems.push(`market: ${end.particles} particles left behind`);
   if (end.curtain || end.parked.length) problems.push(`market: pieces left parked: ${[end.curtain, ...end.parked].join(" | ")}`);
-  if (!end.emblem?.loaded) problems.push("market: the region's emblem did not load");
+  if (!end.emblem?.loaded) problems.push("market: the region's star did not load");
   const shifted = await page.evaluate(() => globalThis.__shift);
   if (shifted > 0) problems.push(`market: the ending shifted the layout (CLS ${shifted.toFixed(4)})`);
-  // The sprite sheet draws. The footer's star steps aside on a phone (v155),
-  // so it is shown for the reading and put back.
-  const sheetDrawn = await page.evaluate(() => {
-    const mark = document.querySelector(".footer-mark");
-    if (mark) mark.style.display = "grid";
-    const use = document.querySelector(".brand-star use");
-    const drawn = !!use && use.getBBox().width > 0;
-    if (mark) mark.style.display = "";
-    return drawn;
-  });
-  if (!sheetDrawn) problems.push("sprites: the footer star did not draw");
 
-  // The Highlands' first screen: its title types in and its emblem settles.
+  // The Highlands' first screen: its title types in.
   await next(page);
   const typing = () => page.evaluate(() => {
     const pg = document.querySelector(".survey-page:not(.d-none)");
     return {
       chapter: pg.dataset.chapter,
       off: pg.querySelectorAll(".q-title .tc.off").length,
-      letters: pg.querySelectorAll(".q-title .tc").length,
-      emblem: pg.querySelector(".q-emblem")?.getAttribute("style") || ""
+      letters: pg.querySelectorAll(".q-title .tc").length
     };
   });
   const opening = await typing();
@@ -287,7 +270,7 @@ try {
   }
   await advance(page, 4000);
   const typed = await typing();
-  if (typed.off || typed.emblem) problems.push(`opening: left parked (${typed.off} letters hidden, emblem "${typed.emblem}")`);
+  if (typed.off) problems.push(`opening: ${typed.off} letters left hidden`);
 
   if (!(await walkToEnding(page, 2))) throw new Error("never reached The Still Water's ending");
   const water = await endingState(page);
@@ -356,12 +339,8 @@ try {
   await advance(page, 2500);
   const home = await heroState(page);
   if (home.particles || home.styled.length) problems.push(`home: your star did not come home (${home.particles} particles, ${home.styled.join(" | ")})`);
-  // The pledge wall drifts with the scroll, and only then.
-  await page.evaluate(() => document.querySelector(".home .wall")?.scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(100);
-  const drift = await page.evaluate(() => [...document.querySelectorAll(".home .wall-col")].map(c => c.style.transform));
-  if (!drift.length) problems.push("home: the default pledges drew no wall");
-  else if (!drift.some(Boolean)) problems.push("home: the wall did not move with the scroll");
+  // The pledges stand in the night, one card each.
+  if (!(await page.locator(".home .home-pledges .pledge-card img").count())) problems.push("home: the default pledges are not shown");
   // Leaving Home puts every moving piece back.
   await goTo(page, "quests");
   await goTo(page, "dashboard");
@@ -397,18 +376,13 @@ try {
 }
 
 // ...and beside the care notice Home is calm: the headline is not parked for
-// typing and the wall does not drift, but a tap on the star still warps into
+// typing, but a tap on the star still warps into
 // its page and flies home again (the owner, v140: "Full warp always").
 try {
   const { context, page } = await openJourney(browser);
   await finishJourney(page);
   if (!(await page.locator(".care-banner").count())) throw new Error("this reader was meant to see the care notice");
   if ((await heroState(page)).hidden) problems.push("quiet home: text was parked for typing beside the care notice");
-  await page.evaluate(() => document.querySelector(".home .wall")?.scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(100);
-  const drift = await page.evaluate(() => [...document.querySelectorAll(".home .wall-col")].map(c => c.style.transform).filter(Boolean));
-  if (drift.length) problems.push("quiet home: the wall drifted beside the care notice");
-  await page.evaluate(() => window.scrollTo(0, 0));
   await page.click(".home .star-hit");
   await page.waitForSelector(".star-page .sp-mark svg.shape", { timeout: 10000 });
   await advance(page, FRAME_MS * 3 + 300);
@@ -455,8 +429,8 @@ try {
 
   // A region page bursts nothing (v170, the owner): no tap on its emblem, and
   // opening the next region lands at its top with no particles.
-  await openHash(page, "#/aspect/physical", ".aspect-page .page-top .mark img");
-  if (await page.$(".aspect-page .page-top .mark-hit")) problems.push("aspect: the emblem still has a tap to burst");
+  await openHash(page, "#/aspect/physical", ".aspect-page .page-top .hero-scene");
+  if (await page.$(".aspect-page .page-top .mark-hit")) problems.push("aspect: the star still has a tap to burst");
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.click(".aspect-page .next-pull");
   await page.waitForSelector('.aspect-page[data-aspect="mental"]', { timeout: 5000 });

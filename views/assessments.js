@@ -16,9 +16,9 @@ import {
 import { escapeHtml, scrollIntoViewGently, noteBook, footnoteList, bindFootnotes } from "./helpers.js";
 import { applyDraft, saveDraft, clearDraft } from "../draft.js";
 import { isCarrying, carriedStep } from "./lang-carry.js";
-import { pageHead, textSection } from "./stage-page.js";
-import { emblemImg } from "./onboarding.js";
+import { renderStagePage, topMarkup, textSection } from "./stage-page.js";
 import { chapterOf, aspectName, dotDate, shiftSummary, motifThumb, biggestShift } from "./news.js";
+import { askSide, bindNods, colours, keeperAsks, placeOf } from "./place-scene.js";
 import { stepperMarkup } from "./stepper.js";
 import { endingMarkup, playEnding } from "./ending.js";
 import { mountMotion } from "./motion-mount.js";
@@ -29,16 +29,11 @@ import { isReduced } from "../motion.js";
 // data-quiet keeps the answer pills from rising as they do in the journey.
 // `inner` and `sideExtra` are markup the caller built.
 function assessPanel(aspect, inner, { id = "", cls = "", sideExtra = "" } = {}) {
-  const chapter = chapterOf(aspect);
   return `
     <section class="survey-page assess-panel${cls ? ` ${cls}` : ""}" data-quiet${id ? ` id="${id}"` : ""}
-      style="--chapter-hue: ${chapter.hue}; --chapter-wash: ${chapter.wash};">
+      style="${colours(placeOf(aspect))}">
       <div class="q-split">
-        <div class="q-side">
-          <p class="label">(${escapeHtml(chapter.region)})</p>
-          ${emblemImg(chapter, "q-emblem")}
-          ${sideExtra}
-        </div>
+        ${askSide(aspect, chapterOf(aspect).region, sideExtra)}
         <div class="q-main">${inner}</div>
       </div>
     </section>`;
@@ -168,6 +163,7 @@ function bindCheckinScreens(form, count, errorEl) {
     save();
     toForm(form);
     page(i).querySelector(".q-title")?.focus({ preventScroll: true });
+    keeperAsks(page(i));
   };
   // An answer is the reader acting on the message, so it goes; the inline
   // "Required." stays on whatever is still unanswered.
@@ -225,15 +221,12 @@ function checkinNotDue(container, state) {
   const recent = past.length
     ? textSection(t("Recent"), `<ul class="rv-weeks">${past.map(checkinCard).join("")}</ul>`, "ck-recent")
     : "";
-  container.innerHTML = `
+  renderStagePage(container, () => `
     <div class="stage-page textpage assess checkin-view">
-      ${pageHead(t("Re-assessment"), [
-        escapeHtml(line),
-        ...(next ? [monthBar(next)] : []),
-        `<a class="pill rv-done-home" href="#/dashboard">${t("Overview")}</a>`
-      ])}
+      ${topMarkup({ word: t("Re-assessment"), body: `<p>${escapeHtml(line)}</p>${next ? monthBar(next) : ""}
+        <p class="rv-done-links"><a class="pill pill-light rv-done-home" href="#/dashboard">${t("Overview")}</a></p>` })}
       ${recent}
-    </div>`;
+    </div>`);
 }
 
 // The ending (views/ending.js) in place of the page: what moved in each
@@ -273,9 +266,9 @@ export function renderCheckin(containerId, state, onComplete) {
     t("Finishing it earns 40 points.")
   ].map(p => `<p>${escapeHtml(p)}</p>`).join(""));
 
-  container.innerHTML = `
+  renderStagePage(container, () => `
     <div class="stage-page textpage assess checkin-view">
-      ${pageHead(t("Re-assessment"), [`${escapeHtml(t("Answer for the last few weeks."))}${aboutRef}`])}
+      ${topMarkup({ word: t("Re-assessment"), body: `<p>${escapeHtml(t("Answer for the last few weeks."))}${aboutRef}</p>`, cls: "is-short" })}
       <div class="journey assess-journey">
         <div id="checkin-resume" class="onb-resume d-none">
           <span>${t("Picked up where you left off.")}</span>
@@ -287,8 +280,7 @@ export function renderCheckin(containerId, state, onComplete) {
         <section class="rv-ending d-none" id="rv-ending" aria-labelledby="rv-ending-title"></section>
       </div>
       ${textSection(t("Notes and sources"), footnoteList(book.notes), "checkin-notes")}
-    </div>
-  `;
+    </div>`);
   bindFootnotes(container);
 
   // Draft persistence, same contract as onboarding: seven instruments answered
@@ -308,6 +300,7 @@ export function renderCheckin(containerId, state, onComplete) {
   if (Number.isInteger(step) && step > 0 && step < groups.length) screens.show(step, { announce: false });
   checkinForm.addEventListener("input", screens.save);
   checkinForm.addEventListener("change", screens.save);
+  bindNods(checkinForm);
   bindFolding(checkinForm);
 
   checkinForm.addEventListener("submit", (e) => {
@@ -386,18 +379,15 @@ export function renderDeepAssessment(containerId, state, onComplete) {
   };
 
   const sections = DEEP_SECTIONS.map(sectionCard).join("");
-  container.innerHTML = `
+  renderStagePage(container, () => `
     <div class="stage-page textpage assess deep-view">
-      ${pageHead(t("In-depth assessment"), [
-        `${escapeHtml(t("Optional. Save each section on its own."))}${aboutRef}`
-      ])}
+      ${topMarkup({ word: t("In-depth assessment"), body: `<p>${escapeHtml(t("Optional. Save each section on its own."))}${aboutRef}</p>` })}
       <div class="journey assess-journey">
         ${sections}
         <p id="deep-error" class="onboarding-error d-none" role="alert"></p>
       </div>
       ${textSection(t("Notes and sources"), footnoteList(book.notes), "deep-notes")}
-    </div>
-  `;
+    </div>`);
   bindFootnotes(container);
 
   container.querySelectorAll(".deep-form").forEach(form => {
@@ -408,6 +398,7 @@ export function renderDeepAssessment(containerId, state, onComplete) {
     const saveDeep = () => saveDraft(draftKey, form, {});
     form.addEventListener("input", saveDeep);
     form.addEventListener("change", saveDeep);
+    bindNods(form);
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();

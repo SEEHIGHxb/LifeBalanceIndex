@@ -36,7 +36,7 @@ import {
 import { isoWeekKey } from "../season.js";
 import { t, tp, dateLocale } from "../i18n.js";
 import { deviceReducesMotion, isReduced, setReduceMotionPref } from "../motion.js";
-import { textSection, pageHead, label } from "./stage-page.js";
+import { textSection, topMarkup, label, renderStagePage } from "./stage-page.js";
 
 const AGE_MIN = 15;
 const AGE_MAX = 100;
@@ -145,10 +145,10 @@ function connectionRow(source, meta, enabled, read) {
 // explains moves to numbered notes at its end).
 function notedSection(labelText, ref, inner) {
   return `
-    <section class="panel statement textsec"><div class="wrap split">
-      <h2 class="label">(${escapeHtml(labelText)})${ref}</h2>
+    <section class="part-of textsec">
+      <h2 class="label">${escapeHtml(labelText)}${ref}</h2>
       <div>${inner}</div>
-    </div></section>`;
+    </section>`;
 }
 
 // --- MOTION ---
@@ -217,9 +217,10 @@ export function renderProfile(containerId, state, onSaved) {
   const sinceExport = stateManager.needsBackupNudge() ? stateManager.daysSinceLastExport() : null;
   const backupLine = sinceExport === null ? "" : ` <strong>${escapeHtml(tp("Last backup {days} days ago.", { days: sinceExport }))}</strong>`;
 
-  container.innerHTML = `
+  renderStagePage(container, () => `
     <div class="stage-page textpage profile-view">
-      ${pageHead(t("Profile"), [`<span class="profile-who"><strong>${escapeHtml(p.name)}</strong> · ${t("Lv.")}${escapeHtml(p.level)}</span> <a class="profile-year" href="#/year">${escapeHtml(t("Your year"))}</a>`])}
+      ${topMarkup({ word: t("Profile"), body: `<p class="profile-who">${escapeHtml(p.name)} · ${t("Lv.")}${escapeHtml(p.level)}</p>
+        <p><a class="pill" href="#/year">${escapeHtml(t("Your year"))}</a></p>` })}
 
       ${notedSection(t("About you"), aboutRef, `
         ${textField("pf-name", t("Name"), p.name, 'maxlength="40"')}
@@ -260,12 +261,11 @@ export function renderProfile(containerId, state, onSaved) {
           <input type="file" id="import-file-input" accept="application/json,.json" class="d-none">
         </p>`)}
 
-      <section class="panel statement textsec profile-notes"><div class="wrap split">
+      <section class="part-of textsec profile-notes">
         ${label(t("Notes and sources"))}
         <div>${footnoteList(book.notes)}</div>
-      </div></section>
-    </div>
-  `;
+      </section>
+    </div>`);
   bindFootnotes(container);
 
   // A toggle redraws its OWN status line and nothing else: the form above can

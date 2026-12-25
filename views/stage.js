@@ -15,12 +15,12 @@
 //   - Screen readers never hear the letter cells: the full text sits in an
 //     .sr-only span and the cells are aria-hidden.
 
+import { escapeHtml } from "./helpers.js";
 import { animate, loop, spring, linear } from "../motion.js";
 import { writeMotionStyle } from "./motion-mount.js";
 import { graphemes } from "../i18n.js";
-import { escapeHtml } from "./helpers.js";
+import { starImg } from "./place-scene.js";
 
-export const SPRITES = "./assets/sprites.svg";
 
 // Quiet regions, where nothing bursts or types. The Still Water and The
 // Commons were quiet until v161, when the owner retired the rule (2026-10-01:
@@ -93,18 +93,12 @@ export function settleIn(el, { scale = 0.86, drop = 0, stiffness = 300, damping 
   });
 }
 
-// One burst particle: every third a gilt star, the rest a region's asterism
-// (its emblem traced in gilt stars, v168) with lines in its hue, taken in turn
-// from `motifs` ({ motif, hue } pairs). It comes from the sprite sheet, so no
-// path data is inlined.
+// One burst particle: the painted star of an area, taken in turn from `motifs`
+// ({ motif, hue } pairs), or the plain one.
 function particle(i, motifs) {
   const el = document.createElement("span");
-  const { motif, hue } = motifs.length ? motifs[i % motifs.length] : {};
-  const star = !motif || i % 3 === 2;
-  el.className = star ? "spr" : "spr spr--motif";
-  el.innerHTML = star
-    ? `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="${SPRITES}#star"/></svg>`
-    : `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="${escapeHtml(hue)}"><use href="${SPRITES}#asterism-${escapeHtml(motif)}"/></svg>`;
+  el.className = "spr";
+  el.innerHTML = starImg(motifs.length ? motifs[i % motifs.length].motif : null, "");
   return el;
 }
 

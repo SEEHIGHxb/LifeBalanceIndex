@@ -35,7 +35,7 @@ function fontFaces() {
     family: (block.match(/font-family:\s*'([^']+)'/) || [])[1],
     weight: (block.match(/font-weight:\s*(\d+)/) || [])[1],
     range: (block.match(/unicode-range:\s*([^;]+);/) || [])[1] || "",
-    src: (block.match(/url\("\.\/([^"]+)"\)/) || [])[1]
+    src: (block.match(/url\("(?:\.\/)?([^"]+)"\)/) || [])[1]
   }));
 }
 
@@ -67,20 +67,16 @@ test("the sans stack names a family that can actually render Thai", () => {
   );
 });
 
-test("the serif and sans stacks do not resolve Thai to the SAME family", () => {
-  // The original bug in its purest form: both stacks ending on Sarabun meant
-  // the two roles were one role. If this passes only because the serif stack
-  // has no Thai face at all, the test above has already failed.
+test("Thai headings stand apart from Thai text by weight", () => {
+  // Latin has two faces, Fredoka for headings and Nunito for text; Thai has
+  // Sarabun for both (v196), so its hierarchy is weight, and the heavy weight
+  // must be a real file: a browser's smeared bold closes up Thai's loops.
   const css = read("index.css");
-  const serif = css.match(/--font-serif:\s*([^;]+);/)[1];
-  const sans = css.match(/--font-sans:\s*([^;]+);/)[1];
-  const families = [...new Set(thaiFaces().map(f => f.family))];
-  const first = (stack) => families.find(fam => stack.includes(`'${fam}'`));
-  assert.notEqual(
-    first(serif), first(sans),
-    "serif and sans resolve Thai to the same face, so Thai readers see no " +
-    "typographic hierarchy at all"
-  );
+  const [serif, sans] = ["serif", "sans"].map(name => css.match(new RegExp(`--font-${name}:\\s*([^;]+);`))[1]);
+  assert.match(serif, /'Fredoka'/);
+  assert.match(sans, /'Nunito'/);
+  assert.match(css, /html\[lang="th"\][^{]*h2[^{]*\{[^}]*font-weight: 700;/, "Thai headings are bold");
+  assert.ok(thaiFaces().some(f => f.weight === "700"), "and the bold is a real face");
 });
 
 test("every Thai face ships on disk and is precached for offline use", () => {
@@ -178,31 +174,24 @@ function sizeOf(selector) {
   return rule ? rule[1] : null;
 }
 
-test("the app's own composite is set smaller than a sourced figure", () => {
-  const scale = typeScale();
-  const composite = sizeOf(".balance-index-value");
-  const cited = sizeOf(".aspect-grade-glyph");
-  assert.ok(composite && cited, "both figures must size themselves from the scale");
-  assert.ok(
-    scale[composite] < scale[cited],
-    `the Balance Index is set at ${composite} (${scale[composite]}rem) and the ` +
-    `letter grade at ${cited} (${scale[cited]}rem). The Index is the one figure ` +
-    `in this app that no published source stands behind, and it must not be ` +
-    `the louder of the two.`
-  );
+test("every page that shows the app's own composite marks it as the app's own", () => {
+  // The Index and the 0-100 score are this app's figures, and since v196 they
+  // are set large, so the mark that leads to that sentence stands beside them.
+  const home = read("views/dashboard.js");
+  assert.match(home, /class="balance-index-title">\$\{t\("Balance Index"\)\}\$\{footnoteRef\("index", "1"\)\}/);
+  assert.match(home, /this app's own/);
+  assert.match(read("views/aspect.js"), /the score is this app's own composite/);
 });
 
-test("the cited grade outranks the uncited score on the aspect header", () => {
-  const scale = typeScale();
-  const glyph = sizeOf(".aspect-grade-glyph");
-  const score = sizeOf(".aspect-score-value");
-  assert.ok(glyph && score, "both aspect-header figures must size from the scale");
-  assert.ok(
-    scale[glyph] > scale[score],
-    `the letter grade (${glyph}) must be set larger than the 0-100 score ` +
-    `(${score}): the letter is read off the cited percentile, the score is ` +
-    `this app's own composite`
-  );
+test("the cited grade leads the uncited score on the aspect header", () => {
+  // The letter is read off the cited percentile; it comes first, on the
+  // area's star, a badge taller than the score beside it.
+  const top = read("views/aspect.js");
+  assert.ok(top.indexOf('class="grade">') < top.indexOf('class="aspect-score">'));
+  const css = read("css/aspect.css");
+  const star = Number(css.match(/\.grade \{[^}]*width: (\d+)px/)[1]);
+  const score = Number(css.match(/\.aspect-score-value \{ font-size: ([\d.]+)rem/)[1]) * 16;
+  assert.ok(star > score, `the star is ${star}px and the score ${score}px`);
 });
 
 test("the percentile's range is drawn on the rail, not only stated in small text", () => {

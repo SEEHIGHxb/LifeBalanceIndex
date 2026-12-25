@@ -159,10 +159,11 @@ test("every 100vh is followed by a dvh or svh override in the same rule", () => 
 test("on a phone the eight aspects are compact list rows: emblem, name, score, bar", () => {
   // The owner, 2026-09-26: a long page loses the reader before the bottom,
   // so all eight fit one screen. First as two-by-four tiles; since v156 (the
-  // owner's phone cut list) as list rows with a 40px emblem, about 60px each.
+  // owner's phone cut list) as list rows, about 60px each; since v196 the emblem is the area's painted
+  // star, 50px because a star's points leave its corners empty.
   const css = read("css/home.css");
   const phone = css.slice(css.indexOf("@container (max-width: 900px)"));
-  assert.match(phone, /\.aspect-row,[^{]*\{[^}]*grid-template-columns: 40px minmax\(0, 1fr\) auto;/);
+  assert.match(phone, /\.aspect-row[^{]*\{[^}]*grid-template-columns: 50px minmax\(0, 1fr\) auto;/);
   assert.match(phone, /"emblem name score"\s*"emblem meter score"/, "the bar sits under the name, the score beside both");
-  assert.match(phone, /\.ar-emblem \{[^}]*width: 40px/);
+  assert.match(phone, /\.ar-emblem \{[^}]*width: 50px/);
 });

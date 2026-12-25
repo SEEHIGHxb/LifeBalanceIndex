@@ -1,93 +1,23 @@
-// views/aspect-sheets.js - the aspect page's scrolling (v161, the owner's
-// layout rules of 2026-10-01, after fastwork.com):
-//
-//   sheets    on a phone every section is a rounded sheet that pins once it
-//             has been read to its end, and the next one slides up over it.
-//             A sheet shorter than the screen pins under the header; a
-//             taller one pins when its bottom reaches the bottom of the
-//             screen, so nothing in it is ever covered before it is seen.
-//             A laptop reads them as static cards (v170, the owner).
-//   stepper   "What it's made of" is a list of parts and one card; a tap on
-//             a part shows its card (since v170 the scroll no longer picks
-//             it on a laptop).
-//   words     no paragraph ends on a lone word (views/lone-words.js).
-//   chapters  since v186 (the owner's pick "B") a phone no longer pins the
-//             sheets: the sections read as one sheet in numbered chapters,
-//             each fading up once as it arrives (bindChapters).
-//
-// CSS does the pinning (css/weekly.css .aspect-page .panel); views/sheets.js
-// measures where each sheet may pin. Reduced motion turns the pinning off in
-// CSS.
+// views/aspect-sheets.js - how an area's page moves: past its end a pull opens the next area (the owner, v163), the
+// bar on top says where you are once the page's own top has gone (views/aspect-ribbon.js), and no paragraph ends on a
+// lone word (views/lone-words.js).
 
 import { isReduced } from "../motion.js";
 import { tightenLoneWords } from "./lone-words.js";
 import { bindRibbon } from "./aspect-ribbon.js";
-import { bindSheets, frame, isPhone } from "./sheets.js";
+
+const PHONE = "(max-width: 900px)";
+const isPhone = () => typeof matchMedia === "function" && matchMedia(PHONE).matches;
+
+// The header's height, and the room between it and the bottom tabs.
+function frame() {
+  const header = document.querySelector(".site-header")?.offsetHeight || 0;
+  const bottom = isPhone() ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-bar-h")) || 0 : 0;
+  return { header, room: innerHeight - header - bottom };
+}
 
 // One page at a time: a new render tears down the last one's listeners.
 let teardown = null;
-
-// --- the parts stepper ---------------------------------------------------------
-
-function showStep(stepper, i) {
-  stepper.querySelectorAll(".ps-tab").forEach((tab, k) => {
-    tab.setAttribute("aria-selected", String(k === i));
-    tab.tabIndex = k === i ? 0 : -1;
-  });
-  stepper.querySelectorAll(".ps-card").forEach((card, k) => { card.hidden = k !== i; });
-  stepper.dataset.step = String(i);
-}
-
-function bindStepper(stepper, signal) {
-  const tabs = [...stepper.querySelectorAll(".ps-tab")];
-  const go = (i) => {
-    const k = (i + tabs.length) % tabs.length;
-    showStep(stepper, k);
-    return k;
-  };
-  stepper.addEventListener("click", (e) => {
-    const tab = e.target.closest(".ps-tab");
-    if (!tab) return;
-    go(tabs.indexOf(tab));
-  }, { signal });
-  // The arrow keys move along the parts, as in any tab list.
-  stepper.addEventListener("keydown", (e) => {
-    const at = tabs.indexOf(e.target.closest(".ps-tab"));
-    if (at < 0) return;
-    const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
-    if (to === undefined) return;
-    e.preventDefault();
-    tabs[go(to)].focus();
-  }, { signal });
-}
-
-// --- the chapters arriving (v186) ---------------------------------------------
-//
-// On a phone the sections are one sheet in numbered chapters, and each one
-// fades up once as it first comes into view: the only movement left in the
-// read (the owner, 2026-10-03: "too much of movement"). A laptop, reduced
-// motion or a browser without IntersectionObserver shows them as they are.
-
-const ARRIVE_SHARE = 0.15;
-
-function bindChapters(page, signal) {
-  if (!isPhone() || isReduced() || typeof IntersectionObserver !== "function") return;
-  const chapters = [...page.querySelectorAll(":scope > .panel.statement")];
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      e.target.classList.add("is-in");
-      io.unobserve(e.target);
-    }
-  }, { threshold: ARRIVE_SHARE });
-  for (const c of chapters) {
-    // Already on screen as the page opens: shown at once, no fade.
-    if (c.getBoundingClientRect().top < innerHeight) continue;
-    c.classList.add("arrives");
-    io.observe(c);
-  }
-  signal.addEventListener("abort", () => io.disconnect());
-}
 
 // --- the pull to the next region ---------------------------------------------
 //
@@ -149,8 +79,8 @@ function holdScroll() {
 // top's emblem, its name grows into the title, its photograph into the plate.
 const MORPH = [
   ["lbi-sheet", ":scope", ".page-top"],
-  ["lbi-plate", ".next-plate", ".page-top-plate"],
-  ["lbi-emblem", ".next-mark img", ".page-top .mark img"],
+  ["lbi-plate", ".next-plate", ".hero-scene"],
+  ["lbi-emblem", ".next-mark img", ".grade img"],
   ["lbi-name", ".next-name", ".page-top-word"]
 ];
 
@@ -280,10 +210,7 @@ export function bindAspectSheets(root) {
   for (const type of ["scroll", "resize", "touchstart", "touchend"]) {
     addEventListener(type, guard, { signal, capture: true, passive: true });
   }
-  bindSheets(page, signal);
   bindRibbon(page, signal);
-  page.querySelectorAll(".parts-stepper").forEach(s => bindStepper(s, signal));
   page.querySelectorAll(".next-aspect").forEach(s => bindPull(s, signal));
-  bindChapters(page, signal);
   tightenLoneWords(page, signal);
 }

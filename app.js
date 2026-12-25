@@ -17,6 +17,7 @@ import { httpsUpgradeUrl } from "./secure-context.js";
 import { bringAnswers, shouldBringAnswers } from "./moved.js";
 import { keepFresh } from "./release.js";
 import { forgetChats } from "./places-progress.js";
+import { createMotionButton } from "./asterism/shared/motion-button.js";
 
 const TOAST_DURATION_MS = 1600;
 const TABS = ["dashboard", "review", "quests", "leaderboard"];
@@ -103,6 +104,8 @@ function applyChromeTranslations() {
   setText("skip-link", t("Skip to main content"));
   setText("navpill-dashboard", t("Overview"));
   setText("navpill-review", t("Weekly Review"));
+  setText("navpill-review-short", t("Review"));
+  motionButton?.show();
   setText("navpill-quests", t("Goals"));
   setText("navpill-leaderboard", t("Side by Side"));
   setText("footer-privacy", t("Privacy & Data"));
@@ -135,6 +138,16 @@ function setupSkipLink() {
     const main = document.getElementById("main-view");
     if (main) main.focus();
   });
+}
+
+// The button that pauses what moves by itself (WCAG 2.2.2), the places' own: one choice for the whole app.
+let motionButton = null;
+function setupMotionButton() {
+  const actions = document.querySelector(".header-actions");
+  if (motionButton || !actions) return;
+  motionButton = createMotionButton({ t, onChange: (paused) => document.body.classList.toggle("stopped", paused) });
+  document.body.classList.toggle("stopped", motionButton.paused());
+  actions.prepend(motionButton.el);
 }
 
 function setupLanguageToggle() {
@@ -184,6 +197,7 @@ function initializeApp() {
   applyChromeTranslations();
   setupSkipLink();
   setupLanguageToggle();
+  setupMotionButton();
   bindMenu();
   // The pills lean toward the pointer on every page (views/magnet.js).
   bindMagnet(document.getElementById("page"));

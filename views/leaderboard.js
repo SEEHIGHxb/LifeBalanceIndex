@@ -34,6 +34,7 @@ import { CHAPTERS } from "./journey.js";
 import { topMarkup, label, renderStagePage } from "./stage-page.js";
 import { shapeFigure, shapeDial, shapeSwitchMarkup, bindShapeSwitch, adoptShape, morphShape, readShapeView } from "./shape.js";
 import { aspectName } from "./news.js";
+import { placeOf, starImg } from "./place-scene.js";
 
 const COPIED_MS = 1500;
 
@@ -82,10 +83,10 @@ function codesSection(myCode, folded, book) {
           <p id="friend-error" class="code-error d-none" role="alert"></p>
         </form>`;
   return `
-    <section class="panel statement codes"><div class="wrap split">
+    <section class="part-of codes">
       ${label(t("Comparison Codes"))}
       <div>${folded ? `<details class="codes-fold"><summary>${t("Share or add a code")}</summary>${inner}</details>` : inner}</div>
-    </div></section>`;
+    </section>`;
 }
 
 // One figure shared by two (views/shape.js): in the star each ray is split
@@ -95,7 +96,7 @@ function codesSection(myCode, folded, book) {
 function duoFigure(state, them, view) {
   const dots = CHAPTERS.map((c, i) => {
     const a = -Math.PI / 2 + i * Math.PI / 4;
-    return `<circle cx="${(50 + 49 * Math.cos(a)).toFixed(2)}" cy="${(50 + 49 * Math.sin(a)).toFixed(2)}" r="1.3" fill="${c.hue}"/>`;
+    return `<circle cx="${(50 + 49 * Math.cos(a)).toFixed(2)}" cy="${(50 + 49 * Math.sin(a)).toFixed(2)}" r="1.6" fill="${placeOf(c.aspect).key}"/>`;
   }).join("");
   return `<div class="duo-fig">${shapeDial(shapeFigure({ view, you: scoresOf(state.aspects), them: scoresOf(them.aspects), avg: AVERAGES, extra: dots }), view)}</div>`;
 }
@@ -139,14 +140,15 @@ function duoSection(state, friends, pick, confirm, view) {
         <li><i class="lg-them"></i><span id="duo-them-name">${escapeHtml(them.name)}</span></li>
         <li><i class="lg-avg"></i>${t("Population average")}</li>
       </ul>
-      ${peopleMarkup(friends, pick, confirm)}
-      ${duoFigure(state, them, view)}
-      <p class="duo-switch">${shapeSwitchMarkup(view)}</p>`;
+      ${peopleMarkup(friends, pick, confirm)}`;
   return `
-    <section class="panel statement duo"><div class="wrap split">
-      <h2 class="label" id="duo-label" tabindex="-1">(${escapeHtml(t("Ray by ray"))})</h2>
-      <div>${body}</div>
-    </div></section>`;
+    <section class="part-of duo">
+      <h2 class="label" id="duo-label" tabindex="-1">${escapeHtml(t("Ray by ray"))}</h2>
+      <div class="duo-in">
+        <div>${body}</div>
+        <div>${duoFigure(state, them, view)}<div class="duo-switch">${shapeSwitchMarkup(view)}</div></div>
+      </div>
+    </section>`;
 }
 
 // One cell of the table: a score and whether it clears the average there.
@@ -167,7 +169,7 @@ function aspectTable(state, friends) {
     const key = chapter.aspect;
     return `
       <tr>
-        <th scope="row"><a href="#/aspect/${key}"><span class="sbs-emblem" style="background: ${chapter.wash};"><img src="./assets/emblems/${chapter.art}.webp" alt="" width="224" height="224" loading="lazy" decoding="async"></span><span class="sbs-name">${escapeHtml(chapter.region)}<small>${escapeHtml(aspectName(key))}</small></span></a></th>
+        <th scope="row"><a href="#/aspect/${key}"><span class="sbs-emblem">${starImg(key)}</span><span class="sbs-name">${escapeHtml(chapter.region)}<small>${escapeHtml(aspectName(key))}</small></span></a></th>
         <td class="sbs-avg"><b>${escapeHtml(AVERAGE_ASPECT_SCORES[key])}</b></td>
         ${scoreCell((state.aspects || {})[key], key, true)}
         ${friends.map(f => scoreCell((f.aspects || {})[key], key, false)).join("")}
@@ -195,33 +197,28 @@ export function compareMarkup(state, { pick = 0, confirm = null } = {}) {
   const codesFirst = anyone ? "" : codesSection(myCode, false, book);
   const duo = duoSection(state, friends, Math.min(pick, Math.max(0, friends.length - 1)), confirm, view);
   const table = anyone ? `
-      <section class="panel statement compare-aspects"><div class="wrap">
-        <h2 class="label">(${escapeHtml(t("Eight aspects, side by side"))})${book.ref("reading", `<p>${t("Not a ranking.")} ${t("Where you differ, not who is ahead.")}</p><p>${escapeHtml(t("▲ marks a score at or above the population average, ▽ one below it."))}</p>`)}</h2>
+      <section class="part-of compare-aspects">
+        <h2 class="label">${escapeHtml(t("Eight aspects, side by side"))}${book.ref("reading", `<p>${t("Not a ranking.")} ${t("Where you differ, not who is ahead.")}</p><p>${escapeHtml(t("▲ marks a score at or above the population average, ▽ one below it."))}</p>`)}</h2>
         ${aspectTable(state, friends)}
-      </div></section>` : "";
+      </section>` : "";
   const codesLast = anyone ? codesSection(myCode, true, book) : "";
   return `
     <div class="stage-page compare">
-      ${topMarkup({
-        mark: shapeFigure({ view, you: scoresOf(state.aspects) }),
-        word: t("Side by Side"),
-        inc: count,
-        tapLabel: t("Play with the star")
-      })}
+      ${topMarkup({ aspect: "relationships", word: t("Side by Side"), body: `<p>${escapeHtml(t("Not a ranking."))}${count ? ` ${count}` : ""}</p>` })}
       ${codesFirst}
       ${duo}
       ${table}
       ${learn ? `
-      <section class="panel statement compare-learn"><div class="wrap split">
+      <section class="part-of compare-learn">
         ${label(t("What they have cleared"))}
         <div>${learn}</div>
-      </div></section>` : ""}
+      </section>` : ""}
       ${codesLast}
       ${book.notes.length ? `
-      <section class="panel statement compare-notes"><div class="wrap split">
+      <section class="part-of compare-notes">
         ${label(t("Notes and sources"))}
         <div>${footnoteList(book.notes)}</div>
-      </div></section>` : ""}
+      </section>` : ""}
     </div>`;
 }
 

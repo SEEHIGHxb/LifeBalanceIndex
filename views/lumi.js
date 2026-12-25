@@ -13,10 +13,11 @@
 
 import { t, tp } from "../i18n.js";
 import { escapeHtml } from "./helpers.js";
-import { SPRITES, QUIET_ASPECTS, typedMarkup, typeIn, settleIn } from "./stage.js";
+import { QUIET_ASPECTS, typedMarkup, typeIn, settleIn } from "./stage.js";
 import { chapterOf, aspectName } from "./news.js";
 import { closeMenu } from "./menu.js";
 import { isReduced } from "../motion.js";
+import { starImg } from "./place-scene.js";
 
 const TIP_MS_PER_CHAR = 32;
 const SETTLE = { scale: 0.94, drop: -18, stiffness: 380, damping: 24 };
@@ -61,7 +62,7 @@ export function lumiMarkup(aspects) {
   return `
     <img class="lumi-img" src="./assets/lumi.png" alt="" width="256" height="256">
     <div class="lumi-body">
-      <h2 class="lumi-label" id="lumi-title">(${escapeHtml(t("Lumi's tip"))})</h2>
+      <h2 class="lumi-label" id="lumi-title">${escapeHtml(t("Lumi's tip"))}</h2>
       <p class="lumi-tip">${typedMarkup(tip)}</p>
       <div class="lumi-row">
         ${link}
@@ -149,7 +150,7 @@ export function bindLumi(getState) {
   const panel = panelEl();
   if (!button || !panel) return;
   bound = true;
-  button.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="${SPRITES}#star"/></svg>`;
+  button.innerHTML = starImg(null, "");
   button.addEventListener("click", () => (isOpen() ? closeLumi({ restoreFocus: true }) : openLumi()));
   panel.addEventListener("click", (e) => {
     if (e.target.closest("[data-lumi-close]")) closeLumi({ restoreFocus: true });

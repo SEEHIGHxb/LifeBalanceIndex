@@ -46,62 +46,62 @@ export const SAFE_LOW = STORY_H - SAFE_BOTTOM;
 export const DETAIL_LEVELS = ["full", "character"];
 
 // THE POSTER (redesign R5; docs/prototype/redesign/social.js posterSvg). The
-// card is the prototype's 9:16 poster: ASTERISM in the wordmark face, your
+// card is the prototype's 9:16 poster: Asterism in the wordmark face, your
 // star as a die-cut sticker (a white cut edge, lifted on a soft shadow,
 // turned a few degrees), each region named at its own point (v138), and the
-// Balance Index under it. Light is the page's paper; Dark is the menu's navy. Every color is a
+// Balance Index under it. Light is the page's cream; Dark is the menu's night. Every color is a
 // literal: the sticker's are the gilt star's (symbols.md S1).
 export const THEMES = {
   paper: {
-    bg: "#f4efe4",
-    ink: "#1b1b1b",
-    muted: "#4a4a4a",
-    accent: "#6d2e3f",
+    bg: "#fbf5e6",
+    ink: "#2e241b",
+    muted: "#5a4c3f",
+    accent: "#7a4a12",
     cut: "#ffffff",
     lift: "rgba(0, 0, 0, 0.25)",
-    starGround: "#fbf3e2",
-    star: "#e2b866",
+    starGround: "#ffffff",
+    star: "#f0b93f",
     starLine: "#a88752",
-    core: "#fbf8f1",
-    coreLine: "#6f7d64"
+    core: "#ffffff",
+    coreLine: "#2e241b"
   },
   navy: {
-    bg: "#16213e",
+    bg: "#14183f",
     ink: "#ffffff",
-    muted: "#c9ccd6",
-    accent: "#e6b8c4",
+    muted: "#dcdff5",
+    accent: "#ffd86b",
     cut: "#ffffff",
     lift: "rgba(0, 0, 0, 0.45)",
-    starGround: "#fbf3e2",
-    star: "#e2b866",
+    starGround: "#ffffff",
+    star: "#f0b93f",
     starLine: "#a88752",
-    core: "#fbf8f1",
-    coreLine: "#6f7d64"
+    core: "#ffffff",
+    coreLine: "#2e241b"
   }
 };
 
-// Each region's hue (views/journey.js CHAPTERS), for the labels' dots. A
+// Each region's colour (asterism/upright/places.js), for the labels' dots. A
 // literal copy for the same reason as the themes; tests/rest-of-map.test.mjs
 // holds the two together.
 export const REGION_HUES = {
-  finance: "#d9a441",
-  physical: "#3fa796",
-  mental: "#5b8dd9",
-  relationships: "#d9738f",
-  personalGoals: "#e08a3c",
-  socialContribution: "#8d6fd1",
-  environment: "#2e9e5b",
-  humanityFuture: "#5a63b8"
+  finance: "#f0b93f",
+  physical: "#4fd0bd",
+  mental: "#8fb8f2",
+  relationships: "#f58bab",
+  personalGoals: "#ffa24d",
+  socialContribution: "#b99cf5",
+  environment: "#62cf8f",
+  humanityFuture: "#98a2ff"
 };
 
 // Font stacks carry Sarabun in second place so Thai falls through to it
 // instead of rendering as tofu. Canvas honours a stack exactly like CSS.
 // Since v182 nothing on the card is set in the serif (the name went, and the
 // code is set like the index), so it carries no serif stack to drift.
-const SANS = "'Inter', 'Sarabun', system-ui, sans-serif";
-// The wordmark face (css/frame.css --frame-word). It has no Thai, so a Thai
+const SANS = "'Nunito', 'Sarabun', system-ui, sans-serif";
+// The wordmark face (index.css --display). It has no Thai, so a Thai
 // line in it falls through to Sarabun, as it does on the page.
-const WORD = "'Anton', 'Sarabun', Impact, sans-serif";
+const WORD = "'Fredoka', 'Sarabun', system-ui, sans-serif";
 
 // Baselines, all inside the safe band. The star is sized so a label at each
 // of its points still fits between it and the card's edge.
@@ -235,7 +235,7 @@ function tracePath(ctx, pts) {
 
 // The asterism's night and its light (css/shape.css), the same in both themes:
 // the sky is the sticker, and a star reads best on it whatever sits behind.
-const SKY = { night: "#1b1b1b", speck: "rgba(255, 255, 255, 0.55)", line: "rgba(240, 216, 168, 0.75)", star: "#f6e3b8", glow: "#f0d8a8" };
+const SKY = { night: "#14183f", speck: "rgba(255, 255, 255, 0.55)", line: "rgba(240, 216, 168, 0.75)", star: "#f6e3b8", glow: "#f0d8a8" };
 // Fixed specks on the sky, as fractions of the radius from the centre.
 const SKY_SPECKS = [[-0.56, -0.42], [0.5, -0.66], [0.7, 0.3], [-0.4, 0.62], [0.16, 0.8], [-0.8, 0.1], [0.34, -0.2], [-0.2, -0.72], [0.84, -0.16], [-0.66, 0.46]];
 const RINGS = [0.25, 0.5, 0.75];
@@ -418,7 +418,7 @@ function drawRegionLabels(ctx, theme, data, detail, grow) {
     // A score is a numeral in the display face; a character is words. The dash
     // sits in the display face too, muted.
     const numeral = /^\d+$/.test(value);
-    ctx.font = numeral || value === NONE ? font(400, 32, WORD) : font(400, 22, SANS);
+    ctx.font = numeral || value === NONE ? font(600, 32, WORD) : font(600, 22, SANS);
     ctx.fillStyle = numeral ? theme.ink : theme.muted;
     ctx.textAlign = side === "r" ? "left" : side === "l" ? "right" : "center";
     const valueX = side === "r" ? at.x + DOT_SPACE : side === "l" ? at.x : at.x + DOT_SPACE / 2;
@@ -453,9 +453,9 @@ export function drawStoryCard(ctx, data, opts = {}) {
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = theme.ink;
-  ctx.font = font(400, 112, WORD);
-  ctx.fillText("ASTERISM", mid, LAYOUT.wordmark);
-  ctx.font = font(400, 24, SANS);
+  ctx.font = font(600, 112, WORD);
+  ctx.fillText("Asterism", mid, LAYOUT.wordmark);
+  ctx.font = font(600, 24, SANS);
   ctx.fillStyle = theme.muted;
   ctx.fillText("asterism.plainpoint.net", mid, LAYOUT.url);
 
@@ -477,23 +477,23 @@ function drawFoot(ctx, theme, data, detail, maxWidth) {
   ctx.textBaseline = "alphabetic";
   ctx.font = font(700, 24, SANS);
   ctx.fillStyle = theme.muted;
-  ctx.fillText(t(coded ? "Your constellation" : "Balance Index").toUpperCase(), mid, LAYOUT.footLabel);
+  ctx.fillText(t(coded ? "Your constellation" : "Balance Index"), mid, LAYOUT.footLabel);
   const named = coded && data.constellation?.name;
   if (named) {
     // Thai has no Anton and no italic (v192): its name sets bold in Sarabun
     // and its subtitle upright, never a slanted fake.
     const thai = THAI.test(data.constellation.name + data.constellation.subtitle);
-    ctx.font = thai ? font(700, 64, SANS) : font(400, 72, WORD);
+    ctx.font = thai ? font(700, 64, SANS) : font(600, 72, WORD);
     ctx.fillStyle = theme.ink;
-    ctx.fillText(fitText(ctx, data.constellation.name.toUpperCase(), maxWidth), mid, LAYOUT.footName);
-    ctx.font = font(thai ? 400 : "italic 400", 34, SANS);
+    ctx.fillText(fitText(ctx, data.constellation.name, maxWidth), mid, LAYOUT.footName);
+    ctx.font = font(600, 34, SANS);
     ctx.fillText(fitText(ctx, data.constellation.subtitle, maxWidth), mid, LAYOUT.footSub);
     ctx.font = font(700, 22, SANS);
     ctx.fillStyle = theme.muted;
     ctx.fillText(data.constellation.code, mid, LAYOUT.footCode);
     return;
   }
-  ctx.font = font(400, 72, WORD);
+  ctx.font = font(600, 72, WORD);
   ctx.fillStyle = value === NONE ? theme.muted : theme.ink;
   ctx.fillText(fitText(ctx, value, maxWidth), mid, LAYOUT.footValue);
 }

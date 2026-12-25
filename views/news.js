@@ -5,8 +5,8 @@
 import { t } from "../i18n.js";
 import { ASPECT_LABELS } from "../chart.js";
 import { CHAPTERS } from "./journey.js";
-import { SPRITES } from "./stage.js";
 import { escapeHtml } from "./helpers.js";
+import { starImg } from "./place-scene.js";
 
 export const chapterOf = (aspect) => CHAPTERS.find(c => c.aspect === aspect);
 
@@ -37,27 +37,15 @@ export const biggestShift = (shifts) => {
   return moved.reduce((a, b) => (Math.abs(b[1]) > Math.abs(a[1]) ? b : a))[0];
 };
 
-export const motifIcon = (aspect) =>
-  `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="${SPRITES}#motif-${aspect}"/></svg>`;
-
-const STAR_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="${SPRITES}#star"/></svg>`;
-
-// A row's thumbnail with the gilt star, or `svg` (trusted markup) in its place.
-export const starThumb = (svg = STAR_SVG) => `<span class="newsrow-thumb newsrow-star">${svg}</span>`;
-
-// A row's thumbnail: the region's motif on its wash, or the gilt star.
-export function motifThumb(aspect) {
-  const chapter = aspect && chapterOf(aspect);
-  if (!chapter) return starThumb();
-  return `<span class="newsrow-thumb" style="background: ${chapter.wash}; --hue: ${chapter.hue};">${motifIcon(aspect)}</span>`;
-}
+// A row's picture: the painted star of the area that moved most, or the unlit star, or `svg` (trusted markup).
+export const starThumb = (svg = starImg(null)) => `<span class="newsrow-thumb">${svg}</span>`;
+export const motifThumb = (aspect) => starThumb(starImg(aspect && chapterOf(aspect) ? aspect : null));
 
 // One row. `thumb` is trusted markup; everything else, the link included, is
 // escaped here.
 export function newsRow({ date = "", kind, thumb, title, sub = "", href = "" }) {
   const inner = `
-    <span class="newsrow-meta">${date ? `<span class="newsrow-date">${escapeHtml(date)}</span>` : ""}<span class="newsrow-kind">${escapeHtml(kind)}</span></span>
     ${thumb}
-    <span class="newsrow-title">${escapeHtml(title)}${sub ? `<small>${escapeHtml(sub)}</small>` : ""}</span>`;
+    <span class="newsrow-title"><span class="newsrow-meta">${date ? `<span class="newsrow-date">${escapeHtml(date)}</span>` : ""}<span class="newsrow-kind">${escapeHtml(kind)}</span></span>${escapeHtml(title)}${sub ? `<small>${escapeHtml(sub)}</small>` : ""}</span>`;
   return href ? `<li><a class="newsrow" href="${escapeHtml(href)}">${inner}</a></li>` : `<li class="newsrow">${inner}</li>`;
 }

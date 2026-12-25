@@ -17,6 +17,7 @@
 import { t, graphemes } from "../i18n.js";
 import { isReduced } from "../motion.js";
 import { escapeHtml } from "./helpers.js";
+import { starImg } from "./place-scene.js";
 
 // Letters start turning at 480ms and every line is done by 1040ms, as in the
 // approved prototype (V6_REVIEW #7).
@@ -51,8 +52,8 @@ function lineHtml(text) {
   return `<span class="sr-only">${escapeHtml(text)}</span><span class="menu-line" aria-hidden="true">${cells}</span>`;
 }
 
-const link = (href, text, cls = "") =>
-  `<a class="${cls}" href="${href}">${lineHtml(text)}</a>`;
+const link = (href, text, cls = "", star = "") =>
+  `<a class="${cls}" href="${href}">${star}${lineHtml(text)}</a>`;
 
 const group = (top, subs = []) => `
   <div class="menu-group">
@@ -83,7 +84,7 @@ function menuHtml(onboarded) {
     link("#/leaderboard", t("Side by Side"))
   ]);
   const regions = group(`<h2 class="menu-top">${lineHtml(t("Aspects"))}</h2>`,
-    REGIONS.map(([key, region]) => link(`#/aspect/${key}`, t(region))));
+    REGIONS.map(([key, region]) => link(`#/aspect/${key}`, t(region), "", starImg(key))));
   const you = group(`<h2 class="menu-top">${lineHtml(t("You"))}</h2>`, [
     link("#/profile", t("Profile")),
     link("#/year", t("Your year")),

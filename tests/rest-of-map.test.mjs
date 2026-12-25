@@ -21,6 +21,7 @@ const { renderProfile } = await import("../views/profile.js");
 const { renderMethodology } = await import("../views/methodology.js");
 const { lumiMarkup, lowestAspect, getLumiTip } = await import("../views/lumi.js");
 const { REGION_HUES } = await import("../story-card.js");
+const { TALL } = await import("../asterism/upright/places.js");
 const { CHAPTERS } = await import("../views/journey.js");
 
 const ASPECTS = {
@@ -42,8 +43,8 @@ const person = (id, name, v) => ({ id, name, aspects: Object.fromEntries(Object.
 test("with no one added the page is the codes alone, and says so once", () => {
   renderLeaderboard(MAIN, STATE, () => {});
   const out = html();
-  assert.doesNotMatch(out, /statement duo|compare-aspects|btn-share-radar/, "nothing to lay over your star, no second share button");
-  assert.match(out, /<h2 class="page-top-word">Side by Side <small><\/small><\/h2>/, "no \"You + 0\"");
+  assert.doesNotMatch(out, /part-of duo|compare-aspects|btn-share-radar/, "nothing to lay over your star, no second share button");
+  assert.match(out, /<h2 class="page-top-word">Side by Side<\/h2>\s*<p>Not a ranking\.<\/p>/, "no \"You + 0\"");
   assert.match(out, /Send your code to someone, and paste theirs below\.<sup class="fn-ref"><a id="fnref-codes"/);
   assert.match(out, /<label for="my-comparison-code">Your code<\/label>/);
   assert.match(out, /<li id="fn-codes"[^>]*>[\s\S]*A code carries only a name and the eight aspect scores/);
@@ -53,11 +54,11 @@ test("the page's promise and the ▲ ▽ marks are one note on the table, not a 
   renderLeaderboard(MAIN, { ...STATE, friends: [person("f1", "Ann", 90)] }, () => {});
   const out = html();
   assert.doesNotMatch(out, /page-top-lead|duo-note|Pick whose shape|btn-share-radar/);
-  assert.match(out, /<small>You \+ 1<\/small>/);
+  assert.match(out, /<p>Not a ranking\. You \+ 1<\/p>/);
   // One person: nothing to pick, so no picker; Remove stays.
   assert.doesNotMatch(out, /role="radiogroup"/);
   assert.match(out, /data-friend-id="f1"/);
-  assert.match(out, /\(Eight aspects, side by side\)<sup class="fn-ref"><a id="fnref-reading"/);
+  assert.match(out, /Eight aspects, side by side<sup class="fn-ref"><a id="fnref-reading"/);
   assert.match(out, /<li id="fn-reading"[^>]*>[\s\S]*Not a ranking\. Where you differ, not who is ahead\.[\s\S]*▲ marks a score/);
   // Notes number in reading order: the table's comes before the folded codes'.
   assert.ok(out.indexOf('id="fn-reading"') < out.indexOf('id="fn-codes"'));
@@ -81,7 +82,7 @@ test("everyone keeps the order they were added in, whatever their scores", () =>
 test("the codes lead when no one is added, and fold away last once someone is", () => {
   renderLeaderboard(MAIN, STATE, () => {});
   const empty = html();
-  assert.ok(empty.indexOf("statement codes") > -1 && empty.indexOf("statement codes") < empty.indexOf("compare-notes"), "with no one added the codes come first");
+  assert.ok(empty.indexOf("part-of codes") > -1 && empty.indexOf("part-of codes") < empty.indexOf("compare-notes"), "with no one added the codes come first");
   assert.doesNotMatch(empty, /codes-fold/);
   renderLeaderboard(MAIN, { ...STATE, friends: [person("f1", "Ann", 20)] }, () => {});
   const some = html();
@@ -108,7 +109,7 @@ test("removing someone asks on the page first", () => {
 
 // --- Your year ----------------------------------------------------------------
 
-test("the year's hero is YEAR and your level, and a loss reads with a real minus", () => {
+test("the year's top is your year's number, and a loss reads with a real minus", () => {
   const state = {
     ...STATE,
     profile: { ...STATE.profile, birthMonth: 3, birthDay: 14, season: { startDate: "2026-03-13T17:00:00.000Z", earnedXp: 10, possibleXp: 40 } },
@@ -118,15 +119,14 @@ test("the year's hero is YEAR and your level, and a loss reads with a real minus
     ]
   };
   const out = yearMarkup(state, new Date("2026-09-25T00:00:00Z"));
-  assert.match(out, /class="word">YEAR</);
-  assert.match(out, /class="inc">34</);
+  assert.match(out, /<h2 class="page-top-word">Year 34 <small>Your year<\/small><\/h2>/);
   assert.match(out, /class="newsrow-delta">−5</, "finance 60 -> 55 is shown as −5");
   assert.match(out, /id="year-birthday-form"/, "the day your year turns stays on the page");
 });
 
 test("the years filed are listed newest first", () => {
   const out = yearMarkup({ ...STATE, levelYears: [{ level: 32, xp: 5, possible: 9, ratio: 0.5 }, { level: 33, xp: 7, possible: 9, ratio: 0.7 }] });
-  const years = [...out.matchAll(/class="newsrow-kind">Year (\d+)</g)].map(m => m[1]);
+  const years = [...out.matchAll(/class="newsrow-title">Year (\d+)</g)].map(m => m[1]);
   assert.deepEqual(years, ["33", "32"]);
 });
 
@@ -163,7 +163,7 @@ test("Profile shows plain labels and keeps its explanations in notes", () => {
     ["pf-family", "Sent to family a month (baht)"]]) {
     assert.match(out, new RegExp(`<label for="${id}">${text.replace(/[()]/g, "\\$&")}</label>`), `#${id} is not labelled "${text}"`);
   }
-  assert.match(out, /class="pagehead-word">Profile</);
+  assert.match(out, /class="page-top-word">Profile</);
   assert.match(out, /id="pf-save" class="pill">Save</);
   assert.match(out, /id="btn-reset-data" class="pill pill-danger">Reset</);
   assert.doesNotMatch(out, /class="profile-note">(?!Stored only)/, "an explanation is still on the page, not in a note");
@@ -205,7 +205,7 @@ test("the floating bubble is gone and the header's star opens Lumi's panel", () 
   const page = read("index.html");
   assert.doesNotMatch(page, /assistant-mount|speech-bubble/);
   assert.match(page, /id="btn-lumi"[^>]*aria-controls="lumi-panel"/);
-  assert.match(page, /<aside id="lumi-panel" class="lumi" role="dialog" aria-labelledby="lumi-title"[^>]*hidden>/);
+  assert.match(page, /<aside id="lumi-panel" class="lumi-panel" role="dialog" aria-labelledby="lumi-title"[^>]*hidden>/);
   assert.doesNotMatch(read("app.js"), /triggerLumiMessage|LUMI_PHONE_MAX_PX/);
   assert.doesNotMatch(read("index.css"), /assistant-wrapper|speech-bubble/);
 });
@@ -213,7 +213,8 @@ test("the floating bubble is gone and the header's star opens Lumi's panel", () 
 // --- the share poster ---------------------------------------------------------------
 
 test("the poster's region dots are the regions' own hues", () => {
-  for (const chapter of CHAPTERS) {
-    assert.equal(REGION_HUES[chapter.aspect], chapter.hue, `${chapter.aspect}'s dot drifted from its region`);
+  // The places' own colours, as on every page (v196).
+  for (const { chat: aspect, key } of TALL) {
+    assert.equal(REGION_HUES[aspect], key, `${aspect}'s dot drifted from its region`);
   }
 });

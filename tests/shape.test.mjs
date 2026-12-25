@@ -125,7 +125,7 @@ test("the chosen view is remembered, and anything else reads as the star", () =>
   assert.equal(readShapeView(), "star");
 });
 
-test("the share card draws every view inside the card, under the ASTERISM wordmark", () => {
+test("the share card draws every view inside the card, under the Asterism wordmark", () => {
   const points = [];
   const texts = [];
   const ctx = new Proxy({ measureText: s => ({ width: String(s).length * 14 }) }, {
@@ -148,7 +148,7 @@ test("the share card draws every view inside the card, under the ASTERISM wordma
   }
   assert.ok(points.length > 0);
   assert.deepEqual(points.filter(p => !Number.isFinite(p.x) || p.x < 0 || p.x > STORY_W), []);
-  assert.ok(texts.includes("ASTERISM"));
+  assert.ok(texts.includes("Asterism"));
   assert.ok(!texts.includes("LIFE BALANCE INDEX"));
 });
 

@@ -39,9 +39,10 @@ import { goalTemplate } from "../goals.js";
 import { openShareSheet } from "./share.js";
 import { shapeFigure, shapeDial, shapeSwitchMarkup, bindShapeSwitch, adoptShape, readShapeView } from "./shape.js";
 import { CHAPTERS } from "./journey.js";
-import { SPRITES, onAbort } from "./stage.js";
-import { chapterOf, aspectName, motifThumb, starThumb } from "./news.js";
+import { onAbort } from "./stage.js";
+import { chapterOf, aspectName } from "./news.js";
 import { label, renderStagePage } from "./stage-page.js";
+import { colours, hillTop, HILL_PLACE, keeperSays, meter, paintedStar, placeOf, smallScene, starImg } from "./place-scene.js";
 import { markZoom, takeZoom, zoomFrom } from "./star-zoom.js";
 import { writeMotionStyle, onRouteEnd } from "./motion-mount.js";
 import { tightenLoneWords } from "./lone-words.js";
@@ -54,29 +55,6 @@ import {
 
 // The effort row counts up once as the page opens, unless the page is calm.
 const COUNT_MS = 900;
-// The night sky under the pledges (v127, the owner chose it over the sticker
-// wall): six drifting columns of stars, three each. Where each star sits in
-// its column, as [left %, top %, size in prototype px]; fixed, not random, so
-// the sky is the same on every visit and in the tests.
-const SKY = [
-  [[22, 18, 46], [70, 52, 22], [34, 84, 30]],
-  [[64, 10, 26], [26, 44, 54], [72, 78, 20]],
-  [[40, 24, 20], [78, 58, 38], [18, 88, 26]],
-  [[70, 16, 34], [30, 50, 22], [62, 82, 50]],
-  [[28, 12, 24], [66, 40, 48], [36, 76, 20]],
-  [[58, 22, 50], [22, 60, 26], [74, 90, 22]]
-];
-const SKY_STARS = SKY.flat().length;
-// How far a wall column drifts across the wall's pass through the screen, in
-// prototype px (1/2545 of the page's width). Kept under the columns' head
-// start above the strip (.wall-col's margin in css/home.css).
-const WALL_DRIFT = 120;
-const DESKTOP_REF = 2545;
-
-// --- your star ------------------------------------------------------------
-// The symmetric star (chart.js starOutline/starRay) in a 100x100 box: the
-// outline in the gilt star's line, each ray filled in gold to its score over
-// a pale ground. Rays follow CHAPTERS order, which is RADAR_KEYS order.
 const STAR_R = 47;
 export const STAR_INK = { ground: "#FBF3E2", fill: "#E2B866", line: "#A88752" };
 const attr = (pts) => pts.map(p => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
@@ -163,7 +141,7 @@ export function readHome(state) {
 
 function noticeSection(h) {
   if (!h.careNotice) return "";
-  return `<section class="panel notice-panel"><div class="wrap">${mentalHealthNotice(h.careNotice, { closable: true })}</div></section>`;
+  return `<section class="part-of notice-panel">${mentalHealthNotice(h.careNotice, { closable: true })}</section>`;
 }
 
 // Sharing is this icon (Android's share mark) beside the view switch; the
@@ -248,18 +226,16 @@ function bindNameLine() {
 
 function topSection(h) {
   return `
-    <section class="panel home-top">
-      <div class="wrap home-top-grid">
+    <section class="page-top home-top" style="${colours(HILL_PLACE)}">
+      ${hillTop()}
+      <div class="page-top-panel home-top-grid">
         <h2 class="sr-only">${escapeHtml(tp("Your star — Balance Index {n}", { n: h.index }))}</h2>
         <div class="home-star-col">
           <div class="home-star">
-            <div class="home-star-mark">${shapeDial(shapeFigure({ view: h.view, you: h.scores }), h.view)}</div>
+            <div class="home-star-mark">${shapeDial(shapeFigure({ view: h.view, you: h.scores }) + paintedStar(h.state.aspects), h.view)}</div>
             <a class="star-hit" href="#/star" aria-label="${escapeHtml(t("Open your star"))}"></a>
           </div>
-          <div class="home-tools">
-            ${shapeSwitchMarkup(h.view)}
-            <button type="button" id="btn-share-radar" class="share-btn" title="${escapeHtml(t("Share your star"))}">${SHARE_ICON}<span class="share-text">${escapeHtml(t("Share your star"))}</span></button>
-          </div>
+          ${shapeSwitchMarkup(h.view)}
         </div>
         <div class="home-reading">
           ${nameLine(h.profile.name)}
@@ -270,14 +246,13 @@ function topSection(h) {
             </div>
             <p class="balance-index-title">${t("Balance Index")}${footnoteRef("index", "1")}</p>
           </div>
-          ${constellationBlock(h.constellation)}
         </div>
+        ${constellationBlock(h.constellation)}
+        <button type="button" id="btn-share-radar" class="share-btn" title="${escapeHtml(t("Share your star"))}">${SHARE_ICON}<span class="share-text">${escapeHtml(t("Share your star"))}</span></button>
       </div>
     </section>`;
 }
 
-// What you have done so far, as four figures (the owner, v157): the page's
-// reward, before anything asks for more.
 function effortSection(h) {
   const e = h.effort;
   const figure = (value, max, caption) => `
@@ -286,7 +261,7 @@ function effortSection(h) {
       <span class="effort-caption">${escapeHtml(caption)}</span>
     </li>`;
   return `
-    <section class="panel home-effort"><div class="wrap split">
+    <section class="part-of home-effort">
       ${label(t("Your effort so far"))}
       <ul class="effort-list">
         ${figure(e.regions, CHAPTERS.length, t("regions explored"))}
@@ -294,7 +269,7 @@ function effortSection(h) {
         ${figure(e.reviews, 0, t("weekly reviews"))}
         ${figure(e.kept, 0, t("pledges kept"))}
       </ul>
-    </div></section>`;
+    </section>`;
 }
 
 // A button's label, and the one word it shortens to on a phone, where the
@@ -318,13 +293,14 @@ function aspectRow(h, chapter, i) {
     : "";
   // Your character here (characters.js).
   const who = characterFor(h.state, key);
+  const place = placeOf(key);
   return `
-    <li><a class="aspect-row" href="#/aspect/${key}" aria-label="${escapeHtml(tp("Open {aspect} details", { aspect: aspectName(key) }))}" style="--hue: ${chapter.hue}; --wash: ${chapter.wash};">
-      <span class="ar-emblem"><img src="./assets/emblems/${chapter.art}.webp" alt="" width="224" height="224" loading="lazy" decoding="async"></span>
-      <span class="ar-name"><b>${escapeHtml(chapter.region)}</b><small>${escapeHtml(aspectName(key))}</small></span>
+    <li><a class="aspect-row" href="#/aspect/${key}" aria-label="${escapeHtml(tp("Open {aspect} details", { aspect: aspectName(key) }))}" style="${colours(place)}">
+      <span class="ar-scene">${smallScene(place)}</span>
+      <span class="ar-emblem">${starImg(key)}</span>
+      <span class="ar-name"><b>${escapeHtml(chapter.region)}</b><small>${escapeHtml(aspectName(key))}${who ? ` · <span class="ar-character">${escapeHtml(who.name)}</span>` : ""}</small></span>
       <span class="ar-score">${escapeHtml(score)}${estimate}</span>
-      <span class="ar-meter"><span class="meter" aria-hidden="true"><i style="width: ${Number(score) || 0}%;"></i><em style="left: ${Number(avg) || 0}%;"></em></span></span>
-      <span class="ar-character">${who ? escapeHtml(who.name) : ""}</span>
+      <span class="ar-meter">${meter(Number(score) || 0, Number(avg) || 0)}</span>
     </a></li>`;
 }
 
@@ -334,7 +310,7 @@ function deepOffer(h) {
   return `
     <div class="todo deep-offer">
       <p class="todo-text"><strong class="todo-title">${t("Want sharper scores?")}</strong></p>
-      <span class="todo-actions"><a href="#/deep" class="pill pill-light">${h.deepDone > 0 ? shortLabel(t("Continue in-depth"), t("Continue")) : shortLabel(t("Start in-depth assessment"), t("Start"))}</a></span>
+      <span class="todo-actions"><a href="#/deep" class="pill">${h.deepDone > 0 ? shortLabel(t("Continue in-depth"), t("Continue")) : shortLabel(t("Start in-depth assessment"), t("Start"))}</a></span>
     </div>`;
 }
 
@@ -350,14 +326,12 @@ function aspectsKey(h) {
 
 function aspectsSection(h) {
   return `
-    <section class="panel home-aspects"><div class="wrap split">
+    <section class="part-of home-aspects">
       ${label(t("Your eight aspects"))}
-      <div>
-        <ul class="aspect-rows">${CHAPTERS.map((c, i) => aspectRow(h, c, i)).join("")}</ul>
-        ${aspectsKey(h)}
-        ${deepOffer(h)}
-      </div>
-    </div></section>`;
+      <ul class="aspect-rows">${CHAPTERS.map((c, i) => aspectRow(h, c, i)).join("")}</ul>
+      ${aspectsKey(h)}
+      ${deepOffer(h)}
+    </section>`;
 }
 
 // Notes and sources, last on the page (v141): the method and the sources the
@@ -381,61 +355,35 @@ function notesSection(h) {
     });
   }
   return `
-    <section class="panel statement home-notes"><div class="wrap split">
+    <section class="part-of home-notes">
       ${label(t("Notes and sources"))}
       ${footnoteList(notes)}
-    </div></section>`;
+    </section>`;
 }
 
-// A suggestion's thumbnail: the region it is for, or your star.
-const thumbFor = (aspect, h) => (aspect && chapterOf(aspect) ? motifThumb(aspect) : starThumb(yourStarSvg(h.scores)));
-
-// Where to start: the recommendations, each opening its aspect page. Your
-// recent records moved to Your year (v157). Since v164 a sideways rail of
-// cards, each with its whole tip (the phone's rows cut it short).
-function startCard(s, h) {
+// A suggestion, said by the keeper of the area it is for; one for the whole star is Lumi's.
+function startCard(s) {
   const c = chapterOf(s.aspect);
-  const inner = `
-    ${thumbFor(s.aspect, h)}
-    <span class="start-kind">${escapeHtml(s.aspectLabel)}</span>
-    <b class="start-title">${escapeHtml(s.title)}</b>
-    <span class="start-text">${escapeHtml(s.text)}</span>`;
-  return c
-    ? `<li><a class="start-card" href="#/aspect/${c.aspect}" style="--hue: ${c.hue}; --wash: ${c.wash};">${inner}</a></li>`
-    : `<li><div class="start-card">${inner}</div></li>`;
+  return `<li>${keeperSays(c ? placeOf(c.aspect) : HILL_PLACE, `<span class="start-text">${escapeHtml(s.text)}</span>`, { title: s.title, href: c ? `#/aspect/${c.aspect}` : "" })}</li>`;
 }
 
 function newsSection(h) {
   if (!h.suggestions.length) return "";
   return `
-    <section class="panel home-news">
-      <div class="wrap split">
-        ${label(t("Where to start"))}
-        <ul class="start-rail">${h.suggestions.map(s => startCard(s, h)).join("")}</ul>
-      </div>
+    <section class="part-of home-news">
+      ${label(t("Where to start"))}
+      <ul class="start-rail">${h.suggestions.map(startCard).join("")}</ul>
     </section>`;
 }
 
-// Which of the sky's star slots are lit: one per pledge kept at the last
-// weekly review, spread across the columns rather than bunched at the start.
-export function litSkySlots(kept) {
-  const n = Math.max(0, Math.min(SKY_STARS, kept));
-  return new Set(Array.from({ length: n }, (_, i) => Math.floor(((i + 0.5) * SKY_STARS) / n)));
-}
-
-// One active pledge as a card on the sky, its star gilt if it was kept at the
-// last review. The count line says the same in words.
+// Each pledge under the first page's night sky: a kept one has its area's star lit.
 function pledgeCard(goal) {
   const tmpl = goalTemplate(goal.templateId);
   const kept = goal.lastResult?.met === true;
-  const star = kept
-    ? `<svg viewBox="0 0 100 100"><use href="${SPRITES}#star"/></svg>`
-    : `<svg viewBox="0 0 24 24"><use href="${SPRITES}#star-line"/></svg>`;
   return `
     <li class="pledge-card${kept ? " is-kept" : ""}">
-      <i class="pc-star" aria-hidden="true">${star}</i>
-      <b>${escapeHtml(t(tmpl.title))}</b>
-      <span>${tp(tmpl.desc, { target: escapeHtml(goal.target ?? tmpl.def) })}</span>
+      <span class="pc-star" aria-hidden="true">${starImg(kept ? tmpl.aspect : null)}</span>
+      <p><b>${escapeHtml(t(tmpl.title))}</b> ${tp(tmpl.desc, { target: escapeHtml(goal.target ?? tmpl.def) })}</p>
     </li>`;
 }
 
@@ -448,23 +396,14 @@ function wallSection(h) {
   if (!goals.length) return "";
   const reviewed = goals.some(g => g.lastResult);
   const kept = goals.filter(g => g.lastResult?.met).length;
-  const lit = litSkySlots(kept);
-  const star = ([x, y, size], n) => lit.has(n)
-    ? `<i class="sky-star is-lit" style="left: ${x}%; top: ${y}%; --s: ${size};"><svg viewBox="0 0 100 100"><use href="${SPRITES}#star"/></svg></i>`
-    : `<i class="sky-star" style="left: ${x}%; top: ${y}%; --s: ${Math.round(size * 0.6)};"><svg viewBox="0 0 24 24"><use href="${SPRITES}#star-line"/></svg></i>`;
-  const cols = SKY.map((col, c) => `<div class="wall-col">${col.map((p, k) => star(p, c * col.length + k)).join("")}</div>`).join("");
   const keptLine = reviewed ? ` · ${escapeHtml(tp("{kept} kept at your last review", { kept }))}` : "";
   return `
-    <section class="panel home-pledges">
-      <div class="wall" aria-hidden="true">${cols}</div>
-      <div class="wrap split">
-        ${label(t("Your pledges"))}
-        <div class="pledge-body">
-          <p class="pledge-count"><span>${escapeHtml(tp("{n} active this week", { n: goals.length }))}${keptLine}</span> <a class="pill pill-light" href="#/quests">${escapeHtml(t("Goals"))}</a></p>
-          <ul class="pledge-cards">${goals.map(pledgeCard).join("")}</ul>
-        </div>
-      </div>
-    </section>`;
+    <section class="home-pledges"><div class="night-in">
+      ${label(t("Your pledges"))}
+      <p class="pledge-count">${escapeHtml(tp("{n} active this week", { n: goals.length }))}${keptLine}</p>
+      <a class="pill" href="#/quests">${escapeHtml(t("Goals"))}</a>
+      <ul class="pledge-cards">${goals.map(pledgeCard).join("")}</ul>
+    </div>    </section>`;
 }
 
 export function homeMarkup(h) {
@@ -491,28 +430,6 @@ function mountStar(root, scope, from) {
   const figure = mark.querySelector("svg.shape") ?? mark;
   scope.listen(hit, "click", () => markZoom(figure));
   zoomFrom(mark, from, scope, [], figure);
-}
-
-// The wall's columns drift with the scroll, alternate ones up and down. Tied
-// to the scroll rather than a clock, so nothing moves while the reader is
-// still (WCAG 2.2.2) and there is no loop to leave running.
-function mountWall(root, scope) {
-  const wall = root.querySelector(".wall");
-  if (!wall) return;
-  const cols = [...wall.querySelectorAll(".wall-col")];
-  const frame = () => {
-    const b = wall.getBoundingClientRect();
-    const u = Math.max(-1, Math.min(1, (innerHeight / 2 - (b.top + b.height / 2)) / innerHeight));
-    const px = wall.clientWidth / DESKTOP_REF;
-    cols.forEach((col, i) => {
-      const y = (i % 2 ? 1 : -1) * u * WALL_DRIFT * px;
-      writeMotionStyle(col, { transform: `translateY(${y.toFixed(1)}px)` });
-    });
-  };
-  onAbort(scope.signal, () => cols.forEach(col => writeMotionStyle(col, { transform: "" })));
-  scope.listen(window, "scroll", frame, { passive: true });
-  scope.listen(window, "resize", frame, { passive: true });
-  frame();
 }
 
 // The effort figures count up from zero, once, as the page opens.
@@ -567,7 +484,6 @@ export function renderDashboard(containerId, state) {
       mountStar(container, scope, zoom);
       if (!calm) {
         mountEffort(container, scope);
-        mountWall(container, scope);
       }
     } catch (err) {
       console.error("Home motion failed:", err);

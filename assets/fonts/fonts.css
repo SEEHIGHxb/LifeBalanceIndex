@@ -1,58 +1,39 @@
-/* Self-hosted font faces.
- *
- * Generated from the Google Fonts css2 payload, then vendored so the app has
- * no third-party origins at runtime: the CSP drops fonts.googleapis.com and
- * fonts.gstatic.com entirely, the privacy page's "no third parties" claim
- * holds, and the service worker can cache the faces for true offline use.
- *
- * Subsets: latin + latin-ext (Source Serif 4, Inter), thai (Sarabun, Maitree).
- *
- * Maitree is the Thai SERIF. Source Serif 4 declares Latin ranges only, so a
- * Thai heading used to skip it and land on Sarabun — a sans — which quietly
- * deleted the serif/sans contrast the whole visual hierarchy is built on for
- * every Thai reader. Maitree and Sarabun are both Cadson Demak faces designed
- * to sit together, so Maitree:Sarabun in Thai is the same pairing that
- * Source Serif 4:Inter is in Latin. Because each face is subsetted by
- * unicode-range, one stack serves both scripts: Latin resolves to the Latin
- * face and Thai to the Thai one, including inside a single mixed run.
- * To refresh, re-run the generator and commit the new .woff2 files.
- *
- * Inter and Source Serif 4 are VARIABLE fonts: Google serves the same file for
- * every weight. They are declared once per subset with a weight range, because
- * one file per weight meant downloading the same bytes up to four times.
- */
-
-/* Inter latin-ext, variable 400-700 */
+/* The app's letters: Fredoka for headings and numbers, Nunito for text, Sarabun for the Thai of both. Fredoka and Nunito
+   are the places' own files, so a visitor who comes from the opening questions already has them. All are served from
+   here: no visitor's address goes to a font service. SIL Open Font License 1.1. */
+/* Letters beyond the common ones, for names such as Łucja: fetched only when one is on the page. */
 @font-face {
-  font-family: 'Inter';
+  font-family: "Fredoka";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("./inter-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("../../asterism/shared/fonts/fredoka-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
-/* Inter latin, variable 400-700 */
 @font-face {
-  font-family: 'Inter';
+  font-family: "Nunito";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 200 1000;
   font-display: swap;
-  src: url("./inter-latin.woff2") format('woff2');
+  src: url("../../asterism/shared/fonts/nunito-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../../asterism/shared/fonts/fredoka-latin.woff2") format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
-/* Sarabun 400 thai */
 @font-face {
-  font-family: 'Sarabun';
+  font-family: 'Nunito';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 1000;
   font-display: swap;
-  src: url("./sarabun-thai-400.woff2") format('woff2');
-  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+  src: url("../../asterism/shared/fonts/nunito-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
-/* Sarabun 500 thai */
 @font-face {
   font-family: 'Sarabun';
   font-style: normal;
@@ -61,8 +42,6 @@
   src: url("./sarabun-thai-500.woff2") format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
-
-/* Sarabun 600 thai */
 @font-face {
   font-family: 'Sarabun';
   font-style: normal;
@@ -71,8 +50,6 @@
   src: url("./sarabun-thai-600.woff2") format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
-
-/* Sarabun 700 thai */
 @font-face {
   font-family: 'Sarabun';
   font-style: normal;
@@ -80,66 +57,4 @@
   font-display: swap;
   src: url("./sarabun-thai-700.woff2") format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
-}
-
-/* Source Serif 4 latin-ext, variable 400-700 */
-@font-face {
-  font-family: 'Source Serif 4';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("./source-serif-4-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-/* Source Serif 4 latin, variable 400-700 */
-@font-face {
-  font-family: 'Source Serif 4';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("./source-serif-4-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* Maitree 400 thai */
-@font-face {
-  font-family: 'Maitree';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./maitree-thai-400.woff2") format('woff2');
-  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
-}
-
-/* Maitree 600 thai */
-@font-face {
-  font-family: 'Maitree';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("./maitree-thai-600.woff2") format('woff2');
-  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
-}
-
-/* Maitree 700 thai */
-@font-face {
-  font-family: 'Maitree';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("./maitree-thai-700.woff2") format('woff2');
-  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
-}
-
-/* Anton 400 latin: the redesign's wordmark face (css/frame.css). Latin only,
-   18.6 KB; it has no Thai, and a Thai run falls through to Sarabun. SIL Open
-   Font License 1.1, OFL-Anton.txt beside this file. */
-@font-face {
-  font-family: 'Anton';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./anton-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

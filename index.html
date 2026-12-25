@@ -11,13 +11,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://lbi.plainpoint.net; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <!-- The first page is asterism/welcome.html; a first visit leaves for it before
        anything below is asked for (places-door.js). -->
-  <script src="./places-door.js?v=195"></script>
+  <script src="./places-door.js?v=196"></script>
   <!-- viewport-fit=cover is required for env(safe-area-inset-*) to resolve, which the
        fixed mobile tab bar uses to clear the iPhone home indicator. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Asterism: Life Balance Index</title>
   <meta name="description" content="Assess your wellbeing across eight life aspects against cited Thai and international benchmarks. Local-first: your answers never leave your device, and there is no account.">
-  <meta name="theme-color" content="#24344d">
+  <meta name="theme-color" content="#fbf5e6">
   <link rel="canonical" href="https://asterism.plainpoint.net/">
   <!-- Link previews. og:image reuses the maskable app icon: it is the only
        image we ship that reads at small sizes, and shipping a dedicated
@@ -33,26 +33,28 @@
   <link rel="icon" type="image/png" href="./assets/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
-  <!-- Source Serif 4 (headings) + Inter (body) + Sarabun (Thai glyphs),
-       vendored under assets/fonts. Self-hosting removes the round-trip to
+  <!-- Fredoka (headings) + Nunito (body) + Sarabun (Thai glyphs), served
+       from here. Self-hosting removes the round-trip to
        Google on every cold load, makes the PWA genuinely offline-capable,
        and means no visitor IP is disclosed to a third party. -->
-  <link rel="stylesheet" href="./assets/fonts/fonts.css?v=195">
-  <link rel="stylesheet" href="./index.css?v=195">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css?v=196">
+  <link rel="stylesheet" href="./index.css?v=196">
   <!-- The redesign's frame; loaded after index.css so it wins where both
        style the same element. One sheet per redesign area, each under 800
        lines (docs/redesign-build-plan.md §3). -->
-  <link rel="stylesheet" href="./css/frame.css?v=195">
-  <link rel="stylesheet" href="./css/stage-page.css?v=195">
-  <link rel="stylesheet" href="./css/home.css?v=195">
-  <link rel="stylesheet" href="./css/journey.css?v=195">
-  <link rel="stylesheet" href="./css/weekly.css?v=195">
-  <link rel="stylesheet" href="./css/more.css?v=195">
-  <link rel="stylesheet" href="./css/shape.css?v=195">
-  <link rel="stylesheet" href="./css/star-page.css?v=195">
-  <link rel="stylesheet" href="./css/phone.css?v=195">
+  <link rel="stylesheet" href="./asterism/upright/scene.css?v=196">
+  <link rel="stylesheet" href="./css/frame.css?v=196">
+  <link rel="stylesheet" href="./css/stage-page.css?v=196">
+  <link rel="stylesheet" href="./css/home.css?v=196">
+  <link rel="stylesheet" href="./css/aspect.css?v=196">
+  <link rel="stylesheet" href="./css/journey.css?v=196">
+  <link rel="stylesheet" href="./css/weekly.css?v=196">
+  <link rel="stylesheet" href="./css/more.css?v=196">
+  <link rel="stylesheet" href="./css/share.css?v=196">
+  <link rel="stylesheet" href="./css/shape.css?v=196">
+  <link rel="stylesheet" href="./css/star-page.css?v=196">
   <!-- The line to drag for a number, shared with the places (views/number-lines.js). -->
-  <link rel="stylesheet" href="./asterism/shared/number-line.css?v=195">
+  <link rel="stylesheet" href="./asterism/shared/number-line.css?v=196">
   <!-- Starts a Thai reader's dictionary with the core (lang-preload.js). -->
   <script async fetchpriority="high" src="./lang-preload.js"></script>
   <!-- The core every screen needs: listed here, it is
@@ -94,10 +96,20 @@
   <link rel="modulepreload" href="./views/news.js">
   <link rel="modulepreload" href="./views/lumi.js">
   <link rel="modulepreload" href="./views/activity-fields.js">
+  <link rel="modulepreload" href="./views/place-scene.js">
+  <link rel="modulepreload" href="./asterism/shared/motion-button.js">
+  <link rel="modulepreload" href="./asterism/shared/stars/patterns.js">
+  <link rel="modulepreload" href="./asterism/places/rig.js">
+  <link rel="modulepreload" href="./asterism/upright/places.js">
+  <link rel="modulepreload" href="./asterism/upright/hill.js">
+  <link rel="modulepreload" href="./asterism/upright/pieces.js">
+  <link rel="modulepreload" href="./asterism/upright/living.js">
+  <link rel="modulepreload" href="./asterism/upright/bust.js">
+  <link rel="modulepreload" href="./asterism/upright/talk.js">
   <!-- The wordmark and body faces of the first screen, found only once
      fonts.css has loaded otherwise. -->
-  <link rel="preload" href="./assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./asterism/shared/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./asterism/shared/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <!-- Skip link (WCAG 2.4.1). href is #main-view for the semantics and for the
@@ -114,12 +126,12 @@
     <button id="btn-menu" class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
     <!-- The wordmark is a mark: ASTERISM in both languages. Its
          accessible name is the translated app name, which app.js writes. -->
-    <h1 class="wordmark"><a id="brand-home" href="#/dashboard"><span class="wordmark-mark" aria-hidden="true">ASTERISM</span><span class="sr-only" id="brand-name">Asterism: Life Balance Index</span></a></h1>
+    <h1 class="wordmark"><a id="brand-home" href="#/dashboard"><span class="wordmark-mark" aria-hidden="true">Asterism</span><span class="sr-only" id="brand-name">Asterism: Life Balance Index</span></a></h1>
     <nav id="navpill" class="navpill d-none" aria-label="Sections">
       <!-- On a phone these are the bottom bar (css/phone.css, v155), each
            with its icon; the label is the span, which app.js translates. -->
       <a href="#/dashboard"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="navpill-dashboard">Overview</span></a>
-      <a href="#/review"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></g></svg><span id="navpill-review">Weekly Review</span></a>
+      <a href="#/review"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></g></svg><span id="navpill-review" class="nav-long">Weekly Review</span><span id="navpill-review-short" class="nav-short">Review</span></a>
       <a href="#/quests"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V4h11l-2.5 4.5L17 13H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="navpill-quests">Goals</span></a>
       <a href="#/leaderboard"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></g></svg><span id="navpill-leaderboard">Side by Side</span></a>
     </nav>
@@ -136,7 +148,7 @@
 
   <!-- Lumi's tip (views/lumi.js), outside #page like the header, so it stays
        usable whatever the page behind it is doing. Filled when opened. -->
-  <aside id="lumi-panel" class="lumi" role="dialog" aria-labelledby="lumi-title" tabindex="-1" hidden></aside>
+  <aside id="lumi-panel" class="lumi-panel" role="dialog" aria-labelledby="lumi-title" tabindex="-1" hidden></aside>
 
   <!-- Filled by views/menu.js. Hidden (visibility) while closed, so nothing in
        it can take focus until the burger opens it. -->
@@ -159,8 +171,7 @@
       <!-- symbols.md S1 Gilt star over the stacked wordmark, as in the
            prototype's footer. Decorative: the links carry the meaning. -->
       <div class="footer-mark" aria-hidden="true">
-        <svg class="brand-star" viewBox="0 0 100 100" width="56" height="56" focusable="false"><use href="./assets/sprites.svg#star"/></svg>
-        <span>ASTERISM</span>
+        <img src="./asterism/upright/kit/hill/star-1.webp" alt="" width="34" height="34" loading="lazy"><span>Asterism</span>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a id="footer-privacy" href="./privacy.html">Privacy &amp; Data</a>
@@ -172,6 +183,6 @@
   </div>
 
   <!-- Core Scripts -->
-  <script type="module" src="./app.js?v=195"></script>
+  <script type="module" src="./app.js?v=196"></script>
 </body>
 </html>

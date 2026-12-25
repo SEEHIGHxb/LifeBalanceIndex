@@ -20,18 +20,6 @@ button:focus-visible, .strip:focus-visible { outline: 3px solid #fff; outline-of
 
 /* One place: its painting, its keeper, its panel. */
 .place { position: relative; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--deep); overflow: hidden; }
-.scene { position: relative; overflow: hidden; container-type: size; }
-/* Filled by the cut, moved up or down so the keeper's feet (--foot) stand clear of the panel. */
-.cut { --h: max(100cqh, 100cqw / var(--ratio, 0.6)); position: absolute; top: clamp(100cqh - var(--h), 93cqh - var(--foot, 0.8) * var(--h), 0px); left: 50%; height: var(--h); aspect-ratio: var(--ratio, 0.6); translate: -50% 0; }
-.cut > img.painting { position: absolute; height: 100%; width: auto; max-width: none; left: 50%; }
-/* Drawn as separate pieces (pieces.js): the layers a little larger than the frame, so none shows its edge as it slides. */
-.pieces { --ratio: 0.6667; opacity: 0; transition: opacity 0.4s; }
-.pieces.ready { opacity: 1; }
-.pieces > :is(canvas, .base) { position: absolute; left: -1.8%; top: -1.8%; width: 103.6%; }
-.keeper { position: absolute; translate: -50% -100%; }
-.keeper img { display: block; height: 100%; }
-.keeper::before { content: ""; position: absolute; left: 50%; bottom: -1.5%; width: 74%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #1a1420a0, #1a142000); }
-.keeper img { position: relative; }
 
 .panel { position: relative; z-index: 2; padding: 22px 22px max(18px, env(safe-area-inset-bottom)); background: var(--deep); color: #fff; }
 .where { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; font-size: 16px; }
@@ -43,35 +31,6 @@ html[lang="th"] .hook { font-weight: 700; line-height: 1.36; min-height: 2.72em;
 .more { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 0; font-size: 15px; font-weight: 600; }
 .more button { min-height: 44px; padding: 0 2px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
-/* The first page: the Hill of Low Stars in layers (hill.js). */
-.hill { background: #ffd97c; height: 100%; }
-.hill > * { position: absolute; }
-.hill .sky-back, .hill .sky-back img { inset: 0; width: 100%; height: 100%; }
-.hill .far-stars { inset: 0; }
-.hill .far-stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: far 4.5s var(--d) ease-in-out infinite; }
-@keyframes far { 50% { opacity: 0.25; } }
-/* The land, painted wide: as wide as the scene, or as tall as its place in it needs. The crest runs on down in its own foot colour. */
-.hill .land { left: 50%; translate: -50% 0; }
-.hill .ridge { width: max(112%, 120cqh); top: 66%; }
-.hill .village { width: max(124%, 116cqh); top: 72.5%; }
-.hill .crest { width: max(136%, 150cqh); top: 76%; height: 40%; background: linear-gradient(#0000 24cqh, #2b6b67 24cqh); }
-.hill .crest img { display: block; width: 100%; }
-.hill .blade { transform-origin: 50% 100%; translate: -50% -100%; }
-.hill .blade img { display: block; height: 100%; width: auto; max-width: none; }
-.hill .blade .turned { transform: scaleX(-1); }
-.hill .bloom { transform-origin: 50% 260%; translate: -50% -50%; }   /* swings from the foot of its hidden stem */
-.hill .seed, .hill .moth { left: 0; top: 0; z-index: 2; pointer-events: none; }
-.hill .seed img { display: block; height: 100%; }
-.hill .moth { width: 7cqh; height: 5cqh; z-index: 5; }
-.hill .moth img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.hill .moth img + img, .hill .moth.shut img { opacity: 0; }
-.hill .moth.shut img + img { opacity: 1; }
-.hill .keeper { z-index: 3; }
-.hill .low-star { aspect-ratio: 1; translate: -50% -50%; z-index: 1; }
-.hill .low-star:is([data-n="0"], [data-n="5"]) { z-index: 3; }
-.hill .low-star > * { display: block; width: 100%; height: 100%; overflow: visible; }
-.hill .lumi { transform-origin: 50% 100%; }
-.hill .lumi img { opacity: 0; } .hill .lumi img + img { position: absolute; inset: 0; } .hill .lumi .now { opacity: 1; }
 .ask .scene > .scene { position: absolute; inset: 0; }
 .line { margin: -8px 0 18px; font-size: 17px; font-weight: 600; text-wrap: pretty; }
 .first .hook { min-height: 0 !important; }
@@ -88,7 +47,12 @@ html[lang="th"] .hook { font-weight: 700; line-height: 1.36; min-height: 2.72em;
 /* Asking: the keeper leans in over the panel, the answers fill the thumb's half. */
 .ask .panel { background: var(--cream); color: var(--ink); padding-top: 20px; min-height: 56svh; display: flex; flex-direction: column; }
 .ask .bust { position: absolute; z-index: 3; left: 4%; bottom: -14px; height: 74%; max-height: 270px; }
-.says { position: absolute; z-index: 6; right: 14px; bottom: 16px; max-width: 47%; margin: 0; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #fff; font-size: 15px; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+/* What the keeper says: one bubble for their own line, one for the question's. */
+.chat { position: absolute; z-index: 6; right: 14px; bottom: 16px; width: 47%; display: grid; justify-items: start; gap: 6px; }
+.says { margin: 0; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.45; text-wrap: balance; transform-origin: 0 100%; animation: pop 0.34s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.talk { background: var(--deep); color: #fff; border-radius: 16px; }
+.talk + .says { animation-delay: 0.3s; }
+@keyframes pop { from { opacity: 0; transform: scale(0.72); } 40% { opacity: 1; } }
 .steps { display: flex; gap: 5px; margin: 0 0 14px; }
 .steps i { flex: 1; height: 5px; border-radius: 3px; background: #2e241b26; }
 .steps i.done { background: var(--deep); }
@@ -100,27 +64,20 @@ html[lang="th"] .hook { font-weight: 700; line-height: 1.36; min-height: 2.72em;
 .answer.chosen { background: var(--deep); color: #fff; }
 .q.long { font-size: 18.5px; line-height: 1.36; }
 .wrong { margin: 6px 0 0; font-weight: 700; } .wrong:empty { display: none; }
-@media (max-height: 700px) { .ask .panel { padding: 14px 18px max(12px, env(safe-area-inset-bottom)); } .steps { margin-bottom: 10px; } .q { margin-bottom: 10px; } .q.long { font-size: 17px; } .answers { gap: 6px; } .answer { min-height: 46px; padding: 6px 16px; font-size: 16px; } }
+@media (max-height: 700px) { .chat { bottom: 12px; width: 49%; gap: 5px; } .chat .says { padding: 7px 12px; font-size: 14px; line-height: 1.4; } .ask .panel { padding: 14px 18px max(12px, env(safe-area-inset-bottom)); } .steps { margin-bottom: 10px; } .q { margin-bottom: 10px; } .q.long { font-size: 17px; } .answers { gap: 6px; } .answer { min-height: 46px; padding: 6px 16px; font-size: 16px; } }
 .count { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding-top: 22px; }
 .count .number-line { --nl-ink: var(--ink); --nl-fill: var(--deep); --nl-knob: #fff; --nl-track: #2e241b2e; }
 .count input:not([type="range"]) { border: 2px solid var(--deep); border-radius: 14px; background: #fff; color: var(--ink); font: 700 22px/1 "Nunito", sans-serif; }
 .ask .go { margin-top: 18px; background: var(--deep); color: #fff; }
 
-/* The star just lit (hill.js): it comes up to the middle of the sky, lights there and goes back among the others. */
-.low-star.lit::before { content: ""; position: absolute; inset: -42%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--key) 70%, #fff) 30%, #fff0); opacity: 0.6; }
-.hill .low-star.rising > * { position: absolute; inset: 0; }
-.low-star.rising { animation: rise 4.6s both; }
-.low-star.rising .glass { animation: lights 4.6s both; }
-.low-star.rising::before { animation: shines 4.6s both; }
-.low-star.rising::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--key); border-radius: 50%; animation: ring 4.6s both; }
-@keyframes rise { 0%, 5% { animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); z-index: 6; } 32%, 68% { left: 50%; top: 29%; height: 27%; z-index: 6; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); } }
-@keyframes lights { 0%, 36% { opacity: 0; scale: 1; } 40% { opacity: 1; scale: 1.16; } 47% { scale: 1; } }
-@keyframes shines { 0%, 36% { opacity: 0; } 42% { opacity: 1; } }
-@keyframes ring { 0%, 36% { scale: 0.9; opacity: 0; } 38% { opacity: 1; } 62%, 100% { scale: 2.6; opacity: 0; } }
-.hill .threads { inset: 0; width: 100%; height: 100%; }
-.threads line { stroke: #fff3c4; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.now .threads line { animation: far-in 0.5s calc(4.5s + var(--i) * 0.28s) both; }
-@keyframes far-in { from { opacity: 0; } }
+/* Goodbye: the keeper's words as a chat under them, your reply at the end of it. */
+.bye .where { margin: 0 0 12px; font: 700 16px/1.4 "Nunito", "Sarabun", sans-serif; }
+.where:focus { outline: none; }
+.thread { display: grid; justify-items: start; gap: 8px; margin: 0 0 18px; }
+.thread .says { max-width: min(92%, 34ch); font-size: 18px; padding: 12px 16px; animation-delay: calc(0.35s + var(--i) * 0.75s); }
+.bye .keeper { max-height: 68cqh; }   /* a short scene: their head stays clear of the buttons at the top */
+.bye .go { width: auto; min-width: 58%; margin-left: auto; padding: 0 26px; background: var(--key); border-radius: 18px 18px 4px 18px; }
+
 .help { list-style: none; display: grid; gap: 6px; margin: 0 0 18px; padding: 12px 16px; border-radius: 16px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 600; }
 .help a { display: inline-block; padding: 4px 0; color: inherit; font-weight: 800; white-space: nowrap; }
 

@@ -1,481 +1,91 @@
-/* css/home.css - Home (views/dashboard.js). First the redesign's full-screen
-   stage (R3); compact since 2026-09-26, with the map the owner approved then:
-   the page is opened every week, so it reads at a glance. It is still a stage
-   page (css/stage-page.css holds the panels, labels and the news list); --px
-   is the stage page's prototype pixel. */
+/* The Overview (views/dashboard.js): your star over the hill, your effort, the eight places, where to start, your pledges. */
+.home-top-grid { display: grid; grid-template-columns: 158px minmax(0, 1fr); align-items: center; gap: 0 18px; }
+.home-star-col { display: grid; justify-items: center; }
+.home-star { position: relative; width: 158px; }
+.star-hit { position: absolute; inset: 14%; z-index: 1; border-radius: 50%; }
+/* The star is the painted one while the dial shows it as a star, and the drawn figure for the other two. */
+.dial-fig > .your-star { position: absolute; inset: 0; transition: opacity 0.3s; opacity: 0; }
+.dial-fig:has(> svg[data-view="star"]) > .your-star { opacity: 1; }
+.dial-fig:has(> .your-star):has(> svg[data-view="star"]) > svg { opacity: 0; }
+.home-name { font-weight: 700; }
+.home-name.is-asking { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; margin-bottom: 10px; }
+.home-name.is-asking label { grid-column: 1 / -1; font-size: var(--text-base); }
+.home-name.is-asking input { width: 100%; min-width: 0; min-height: 44px; padding: 6px 12px; border: 2px solid #fff; border-radius: 14px; background: #fff; color: var(--ink); font-weight: 600; }
+.home-name.is-asking .pill { min-height: 44px; padding: 4px 16px; }
+.balance-index-figure { display: flex; align-items: baseline; gap: 2px; font-family: var(--display); font-weight: 600; line-height: 1; }
+.balance-index-value { font-size: 4.25rem; }
+.balance-index-max { font-size: 1.375rem; }
+.balance-index-title { margin-top: 4px; font-weight: 700; }
+.home-type { grid-column: 1 / -1; margin-top: 18px; padding-right: 60px; }
+.home-type-label, .home-type-sub, .home-type-count { font-weight: 700; }
+.home-type-name { font: 600 2rem/1.3 var(--display); }
+html[lang="th"] .home-type-name { font-weight: 700; line-height: 1.45; }
+.share-btn { position: absolute; right: var(--side); bottom: 26px; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); }
+.share-btn:hover { background: var(--gold); }
+.share-ico { width: 24px; height: 24px; }
+.share-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* Tighter panels than the stage's statements. */
-.home .statement,
-.home .home-aspects { padding: calc(100 * var(--px)) 0 calc(90 * var(--px)); }
-.home .home-aspects .split { --col: 704; }
+.effort-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; }
+.effort-item { display: grid; padding: 14px 16px; border-radius: 18px; background: #fff; }
+.effort-value { font: 600 2.125rem/1.15 var(--display); }
+.effort-value b { font-weight: 600; }
+.effort-value small { font-size: 1.125rem; }
+.effort-caption { font-size: var(--text-base); font-weight: 600; line-height: 1.45; }
 
-/* ------------------------------------------------------------ the top */
-.home-top {
-  overflow: hidden;
-  padding: calc(110 * var(--px)) 0 calc(100 * var(--px));
-}
-.home-top-grid {
-  display: grid;
-  grid-template-columns: calc(560 * var(--px)) minmax(0, 1fr);
-  gap: calc(144 * var(--px));
-  align-items: center;
-}
-/* The star and its switch (star / radar / asterism, views/shape.js). */
-.home-star-col { display: flex; flex-direction: column; align-items: center; gap: calc(44 * var(--px)); }
-.home-star-col .home-star { width: 100%; }
-.home-star { position: relative; aspect-ratio: 1; }
-.home-star-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.star-hit {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-}
-.star-hit:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 6px; }
-/* The name (views/dashboard.js nameLine): asked on one quiet line, then shown there. */
-.home-name { margin: 0 0 calc(34 * var(--px)); font-weight: 700; font-size: max(18px, calc(34 * var(--px))); line-height: 1.4; overflow-wrap: anywhere; }
-.home-name:focus { outline: none; }
-.home-name.is-asking { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 16px; }
-.home-name input {
-  flex: 0 1 220px; min-width: 120px; min-height: 44px; padding: 8px 2px; border: 0; border-bottom: 1.5px solid var(--frame-ink); border-radius: 0;
-  background: none; color: var(--frame-ink); font: inherit; font-weight: 400;
-}
-.home-name input:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 4px; }
-.home-top .balance-index { display: flex; gap: calc(60 * var(--px)); align-items: flex-start; margin: 0 0 calc(30 * var(--px)); }
-.home-top .balance-index-value {
-  font-family: var(--frame-word);
-  font-size: max(56px, calc(200 * var(--px)));
-  color: var(--frame-ink);
-  line-height: 0.9;
-}
-.home-top .balance-index-max { font-size: max(14px, calc(24 * var(--px))); font-weight: 700; }
-.home-top .balance-index { align-items: flex-end; }
-.home-top .balance-index-title { margin: 0 0 calc(12 * var(--px)); font-weight: 700; font-size: max(16px, calc(28 * var(--px))); }
-.home-headline { margin: 0 0 calc(30 * var(--px)); font-weight: 700; font-size: max(16px, calc(30 * var(--px))); line-height: 1.5; }
-/* Your constellation (v171; the code only since v172). */
-.home-type { margin: 0; }
-.home-type p { margin: 0; }
-.home-type-label { font-size: max(12px, calc(18 * var(--px))); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--frame-muted); }
-/* v190: the name leads, in the wordmark's face; the subtitle reads like a
-   title under it; the code drops to a quiet tracked line. */
-.home-type-name { margin: calc(6 * var(--px)) 0 0; font-family: var(--frame-word); font-size: max(32px, calc(64 * var(--px))); font-weight: 400; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; }
-.home-type-sub { margin: calc(6 * var(--px)) 0 calc(10 * var(--px)); font-family: 'Source Serif 4', 'Maitree', Georgia, serif; font-style: italic; font-size: max(18px, calc(28 * var(--px))); line-height: 1.2; }
-.home-type-code { font-weight: 700; letter-spacing: 0.16em; }
-.home-type-why { margin: 0 0 1em; padding: 0; list-style: none; display: grid; gap: 0.6em; }
-.home-type-why b { display: block; font-size: 0.86em; letter-spacing: 0.08em; text-transform: uppercase; }
-.home-type-count { font-size: max(13px, calc(20 * var(--px))); color: var(--frame-muted); }
-/* v192: Thai has no Anton and no italic, so the name sets in Sarabun with
-   room for its marks above and below, the subtitle upright in Maitree, and
-   the labels lose their tracking. The code now lives in note 3. */
-html[lang="th"] .home-type-name { font-family: 'Sarabun', sans-serif; font-weight: 700; font-size: max(28px, calc(52 * var(--px))); line-height: 1.35; letter-spacing: 0; }
-html[lang="th"] .home-type-sub { margin-top: calc(2 * var(--px)); font-family: 'Maitree', 'Sarabun', serif; font-style: normal; line-height: 1.5; }
-html[lang="th"] :is(.home-type-label, .home-type-why b) { letter-spacing: 0; }
-
-/* The notes folded at every width; the fold stands in for the label. */
-.home .has-notes-fold .label { display: none; }
-.home .has-notes-fold .split > :last-child { grid-column: -2 / -1; }
-/* Under the star: the view switch, and share as a round icon (v157). */
-.home-tools { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.share-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1.5px solid var(--frame-ink);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--frame-ink);
-  cursor: pointer;
-}
-.share-btn:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-.share-ico { display: block; width: 20px; height: 20px; }
-.share-text {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* ------------------------------------------------------- your effort (v157)
-   What you have done, as four figures: the page's reward. */
-.home-effort { padding: calc(70 * var(--px)) 0 calc(60 * var(--px)); }
-.home-effort .split { --col: 704; }
-.effort-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px calc(40 * var(--px)); margin: 0; padding: 0; list-style: none; }
-.effort-item { display: grid; align-content: start; gap: 6px; }
-.effort-value { font-family: var(--frame-word); font-size: max(32px, calc(84 * var(--px))); line-height: 1; color: var(--frame-ink); }
-.effort-value b { font-weight: inherit; }
-.effort-value small { margin-left: 2px; font-size: 0.42em; }
-.effort-caption { font-size: max(12px, calc(18 * var(--px))); font-weight: 600; line-height: 1.3; color: #444444; }
-
-/* -------------------------------------------------------------- to do */
-.todo-list { display: grid; gap: calc(30 * var(--px)); margin: 0; padding: 0; list-style: none; }
-.todo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px calc(60 * var(--px));
-  padding-bottom: calc(30 * var(--px));
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
-}
-.todo:last-child { border-bottom: 0; padding-bottom: 0; }
-.home .todo-text { flex: 1 1 calc(900 * var(--px)); margin: 0; font-size: max(15px, calc(22 * var(--px))); line-height: 1.7; }
-.home .todo-done .todo-text { color: #444444; }
-.home .todo.deep-offer { margin-top: calc(40 * var(--px)); padding: calc(30 * var(--px)) 0 0; border-top: 1px dashed rgba(0, 0, 0, 0.25); border-bottom: 0; }
-.todo-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-/* The phone's short button words (the phone block below). */
-.pill-short { display: none; }
-
-/* ------------------------------------------------ the eight aspect rows */
-.aspect-rows { margin: 0; padding: 0; list-style: none; }
-.aspect-row {
-  display: grid;
-  grid-template-columns: calc(110 * var(--px)) minmax(0, 1.1fr) calc(150 * var(--px)) minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: calc(40 * var(--px));
-  align-items: center;
-  padding: calc(22 * var(--px)) 0;
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
-  color: inherit;
-  text-decoration: none;
-}
-.aspect-rows > li:first-child .aspect-row { padding-top: 0; }
-.aspect-row:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 4px; }
-.aspect-row:hover .ar-name b { text-decoration: underline; text-underline-offset: 0.15em; }
-.ar-emblem {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: calc(18 * var(--px));
-  overflow: hidden;
-  /* The emblems' own cream (the owner, v157): the aspect's colour is on its bar. */
-  background: #f9f4e8;
-}
+/* One place: its star, its name, its score and a bar in its own colour. On a computer its scene stands on top. */
+.aspect-rows { display: grid; gap: 10px; list-style: none; }
+.aspect-row, .aspect-row:visited { position: relative; display: grid; align-items: center; height: 100%; border-radius: 22px; background: #fff; color: var(--ink); text-decoration: none; overflow: hidden; }
+.aspect-row:hover { box-shadow: 0 0 0 3px var(--deep); }
+.ar-scene { display: none; }
+.ar-emblem { grid-area: emblem; } .ar-name { grid-area: name; } .ar-score { grid-area: score; } .ar-meter { grid-area: meter; }
 .ar-emblem img { display: block; width: 100%; height: auto; }
-.ar-name { display: grid; gap: 2px; min-width: 0; }
-.ar-name b { font-size: max(14px, calc(22 * var(--px))); letter-spacing: 0.04em; text-transform: uppercase; }
-.ar-name small { font-size: max(12px, calc(17 * var(--px))); font-weight: 500; color: #444444; }
-.ar-score { font-family: var(--frame-word); font-size: max(34px, calc(84 * var(--px))); line-height: 1; text-align: right; }
-.ar-meter { display: grid; gap: 6px; }
-.ar-meter .meter { position: relative; width: 100%; max-width: none; margin: 0; overflow: visible; }
-.ar-meter .meter i { background: var(--hue); }
-/* The population average, ticked across the bar. */
-.ar-meter .meter em {
-  position: absolute;
-  top: -4px;
-  bottom: -4px;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--frame-ink);
-}
-/* A score from default answers carries a small dagger (the notes say why). */
-.ar-est { margin-left: 0.08em; font-size: 0.4em; vertical-align: super; }
-/* Your character in the region, on the right (v141). */
-.ar-character { min-width: 0; font-weight: 700; font-size: max(14px, calc(22 * var(--px))); text-align: right; }
-/* What the tick and the dagger mean, under the rows. */
-.aspects-key { display: flex; flex-wrap: wrap; gap: 4px calc(40 * var(--px)); margin: calc(30 * var(--px)) 0 0; font-size: max(13px, calc(18 * var(--px))); color: #444444; }
+.ar-name b { display: block; font: 600 1.125rem/1.35 var(--display); }
+html[lang="th"] .ar-name b { font-weight: 700; }
+.ar-name small { display: block; font-size: var(--text-sm); font-weight: 600; line-height: 1.45; }
+.ar-score { font: 600 1.875rem/1 var(--display); color: var(--deep); }
+.ar-est { font-size: 1.125rem; }
+.aspects-key { margin-top: 14px; font-size: var(--text-base); font-weight: 600; }
+.deep-offer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding: 12px 12px 12px 18px; border-radius: 22px; background: var(--offer); }
+.deep-offer .pill { white-space: nowrap; }
+.deep-offer .pill-long { display: none; } .deep-offer .pill-short { display: inline; }
 
-/* ------------------------------------------------ notes and sources (v141) */
-.fn-ref { font-size: 0.62em; line-height: 0; }
-.fn-ref a { padding: 0 0.15em; font-weight: 700; color: inherit; text-decoration: none; }
-.fn-ref a:focus-visible,
-.fn-mark:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; }
-.fn-list { display: grid; gap: calc(30 * var(--px)); margin: 0; padding: 0; list-style: none; font-size: max(14px, calc(20 * var(--px))); line-height: 1.7; }
-.fn-list > li { display: grid; grid-template-columns: 2em minmax(0, 1fr); scroll-margin: 96px; border-radius: 6px; }
-.fn-list > li:focus { outline: none; background: rgba(226, 184, 102, 0.18); transition: background-color 1.2s ease-out; }
-.fn-mark { align-self: start; font-weight: 700; color: inherit; text-decoration: none; }
-.fn-ref a:hover,
-.fn-mark:hover { text-decoration: underline; }
-.home-notes .fn-body p { margin: 0; font-size: inherit; line-height: inherit; }
-.fn-sources { margin: 10px 0 0; padding: 0; list-style: none; }
-/* v187 (the owner): ink and hairlines, not browser blue. The bracketed detail
-   sits on a grey line under the name; the arrow says the page opens elsewhere. */
-.fn-sources li + li { border-top: 1px solid #e6e3de; }
-.fn-sources a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1.2em;
-  gap: 14px;
-  padding: 10px 2px;
-  color: var(--frame-ink);
-  text-decoration: none;
-  line-height: 1.5;
-}
-.fn-src-text { min-width: 0; }
-.fn-src-name { text-wrap: pretty; }
-.fn-src-detail { display: block; font-size: 0.86em; color: var(--frame-muted); text-wrap: pretty; }
-.fn-src-arrow { color: var(--frame-muted); transition: transform 0.2s ease-out, color 0.2s ease-out; }
-.fn-sources a:hover .fn-src-name,
-.fn-sources a:focus-visible .fn-src-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.fn-sources a:hover .fn-src-arrow { transform: translate(2px, -2px); color: var(--frame-ink); }
-.fn-sources a:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; border-radius: 4px; }
-@media (prefers-reduced-motion: reduce) { .fn-src-arrow { transition: none; } }
-html[data-reduce-motion] .fn-src-arrow { transition: none; }
-@media (pointer: coarse) { .fn-ref a, .fn-mark { padding: 10px 6px; } }
-
-/* ---------------------------------------------------- where to start */
-/* v172 (the owner): on a laptop the (at most three) cards stand side by
-   side, nothing to scroll. A phone keeps v164's sideways rail, the next card
-   cut at the edge to say there is more. */
-.home-news { padding: calc(100 * var(--px)) 0 calc(90 * var(--px)); }
-.start-rail {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+.start-rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 330px); gap: 12px; margin-inline: calc(-1 * var(--side)); padding: 4px var(--side); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--side); scrollbar-width: none; list-style: none; }
 .start-rail::-webkit-scrollbar { display: none; }
-.start-rail > li { display: grid; scroll-snap-align: start; }
-.start-card {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: max(18px, calc(40 * var(--px)));
-  border-radius: max(18px, calc(36 * var(--px)));
-  background: var(--frame-card);
-  color: inherit;
-  text-decoration: none;
-}
-.start-card .newsrow-thumb { width: 48px; margin-bottom: 4px; border-radius: 50%; }
-.start-kind { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #444444; }
-.start-title { font-size: max(16px, calc(26 * var(--px))); line-height: 1.3; }
-.start-text { font-size: max(13px, calc(19 * var(--px))); line-height: 1.55; color: #444444; }
-a.start-card:hover .start-title { text-decoration: underline; text-underline-offset: 0.15em; }
-a.start-card:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
+.start-rail > li { scroll-snap-align: start; }
 
-/* ------------------------------------------- the pledges on the night sky */
-/* v164: one dark sheet. The sky (.wall) fills it from behind; the count and
-   the pledges as cards sit on it. */
-.home > .home-pledges {
-  overflow: hidden;
-  padding: calc(90 * var(--px)) 0 calc(110 * var(--px));
-  background-color: var(--night);
-  background-image: var(--night-specks);
-  color: #f4efe4;
-}
-.home-pledges .split { --col: 704; position: relative; z-index: 1; }
-.home-pledges .label { color: rgba(244, 239, 228, 0.72); }
-.home-pledges .pledge-count { color: #ffffff; }
-.pledge-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 12px;
-  margin: calc(36 * var(--px)) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.pledge-card {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 4px 12px;
-  align-content: start;
-  padding: 16px 18px;
-  border: 1px solid rgba(244, 239, 228, 0.14);
-  border-radius: 18px;
-  background: rgba(20, 18, 14, 0.55);
-  backdrop-filter: blur(3px);
-}
-.pc-star { grid-row: span 2; width: 30px; height: 30px; }
-.pc-star svg { display: block; width: 100%; height: 100%; fill: #6b6250; }
-.pledge-card.is-kept .pc-star svg { fill: #e2b866; filter: drop-shadow(0 0 8px rgba(240, 216, 168, 0.45)); }
-.pledge-card b { font-size: 15px; color: #ffffff; }
-.pledge-card span { font-size: 13px; line-height: 1.45; color: rgba(244, 239, 228, 0.72); }
-.pledge-count {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px calc(40 * var(--px));
-  margin: 0;
-  font-weight: 700;
-  font-size: max(15px, calc(26 * var(--px)));
-}
-/* The pledge sky (v127): its stars drift with the scroll in six columns.
-   Since v164 it fills the pledges' sheet from behind. */
-.wall {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  overflow: hidden;
-}
-/* Each column is taller than the sheet by more than it drifts (WALL_DRIFT in
-   views/dashboard.js), so no drift empties an edge. */
-.wall-col { position: relative; margin: calc(-140 * var(--px)) 0; will-change: transform; }
-.sky-star {
-  position: absolute;
-  width: calc(var(--s) * 1.4 * var(--px));
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-}
-.sky-star svg { display: block; width: 100%; height: 100%; overflow: visible; fill: #4a4436; }
-/* The dim stars twinkle while the reader scrolls (views/night-sky.js sets
-   .sky-awake), each out of step with its neighbours. */
-.sky-star:not(.is-lit) { animation: twinkle 2.4s ease-in-out infinite paused; }
-.sky-star:nth-child(2) { animation-delay: -0.8s; }
-.sky-star:nth-child(3) { animation-delay: -1.6s; }
-.sky-awake .sky-star:not(.is-lit) { animation-play-state: running; }
-.sky-star.is-lit svg { filter: drop-shadow(0 0 calc(10 * var(--px)) rgba(240, 216, 168, 0.35)); }
+/* The pledges, under the same sky as the first page: a kept one has its star lit. */
+.home-pledges { background: var(--night) url("../asterism/upright/kit/hill/sky-wide.webp") 50% 0 / 100% 210%; color: #fff; }
+.night-in { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 30px var(--side) 34px; }
+.home-pledges .label { margin: 0; }
+.pledge-count { grid-row: 2; font-weight: 600; }
+.home-pledges .pill { grid-column: 2; grid-row: 1 / span 2; background: #fff; border-color: #fff; color: var(--ink); }
+.home-pledges .pill:hover { background: var(--gold); border-color: var(--gold); }
+.pledge-cards { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 16px; list-style: none; }
+.pledge-card { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; border-radius: 18px; background: #fff; color: var(--ink); font-size: var(--text-base); font-weight: 600; }
+.pc-star { flex: none; width: 52px; height: 52px; } .pc-star img { width: 100%; height: 100%; }
+.pledge-card b { display: block; font: 600 1.125rem/1.35 var(--display); }
+html[lang="th"] .pledge-card b { font-weight: 700; }
+.home-type-why { display: grid; gap: 6px; padding-left: 1.2em; }
 
-/* ------------------------------------------------------------- phones */
 @container (max-width: 900px) {
-  .home .statement,
-  .home .home-aspects,
-  .home-news { padding: calc(90 * var(--px)) 0 calc(80 * var(--px)); }
-  .home-pledges { padding: calc(70 * var(--px)) 0 calc(60 * var(--px)); }
-  .home-top { padding: 16px 0 24px; }
-  /* The phone's Overview (the owner's cut lists, v156 and v157): list rows
-     with a trailing action, as YouTube Music lays them out. The top: the star
-     beside the index, the switch and share under them, then the headline. */
-  .home-top-grid {
-    grid-template-columns: calc(300 * var(--px)) minmax(0, 1fr);
-    grid-template-areas:
-      "name name"
-      "star index"
-      "tools tools"
-      "type type";
-    gap: 12px 16px;
-    align-items: center;
-  }
-  .home-star-col,
-  .home-reading { display: contents; }
-  .home-name { grid-area: name; margin: 0; }
-  .home-name.is-asking label { flex: 1 0 100%; }
-  .home-name input { flex: 1 1 120px; }
-  .home-top .home-star { grid-area: star; }
-  .home-top .balance-index { grid-area: index; flex-direction: column; align-items: flex-start; gap: calc(10 * var(--px)); margin: 0; }
-  .home-tools { grid-area: tools; justify-content: space-between; }
-  .home-type { grid-area: type; margin: 0; }
-  .home-effort { padding: 24px 0; }
-  .effort-list { gap: 12px; }
-  .effort-value { font-size: 28px; }
-  .effort-caption { font-size: 12px; }
-  /* "Goals" is a link at the end of the pledges' header row, not a pill. */
-  .pledge-count a.pill {
-    min-height: 44px;
-    height: auto;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--frame-ink);
-    font-size: 14px;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .pledge-count a.pill::after,
-  .pledge-count a.pill .pill__in::after {
-    content: "\203A";
-    width: auto;
-    aspect-ratio: auto;
-    border-radius: 0;
-    background: none;
-    font-size: 18px;
-    line-height: 1;
-  }
-  .todo-actions .pill-long {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .todo-actions .pill-short { display: inline; }
-
-  /* The section names as header rows. */
-  .home .label { font-size: 18px; letter-spacing: 0; text-transform: none; white-space: normal; }
-
-  /* To do: the words on the left, a short button trailing them. */
-  .todo,
-  .home .todo.deep-offer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
-    align-items: center;
-    padding: 12px 0;
-  }
-  .todo-list { gap: 0; }
-  .todo:first-child { padding-top: 0; }
-  .home .todo.deep-offer { margin-top: 16px; padding-bottom: 0; }
-  .home .todo-text { font-size: 15px; line-height: 1.4; }
-  .todo-title { display: block; }
-  .todo-body { display: block; font-size: 13px; color: #444444; }
-  .todo-actions { gap: 8px; }
-  .todo-actions .pill { position: relative; min-height: 40px; padding: 0 16px; font-size: 12px; letter-spacing: 0.06em; }
-  .todo-actions .pill::after,
-  .todo-actions .pill .pill__in::after { content: none; }
-
-  /* The eight aspects as eight list rows: the emblem, the region with the
-     aspect and your character under it, the score, and a thin bar. All
-     eight fit one phone screen. */
-  .aspect-row,
-  .aspect-rows > li:first-child .aspect-row {
-    grid-template-columns: 40px minmax(0, 1fr) auto;
-    grid-template-areas:
-      "emblem name score"
-      "emblem meter score";
-    gap: 4px 12px;
-    padding: 8px 0;
-  }
-  .ar-emblem { grid-area: emblem; width: 40px; border-radius: 50%; }
-  .ar-name { grid-area: name; }
-  .ar-name b { font-size: 13px; }
-  .ar-name small { font-size: 12px; }
-  .ar-score { grid-area: score; }
-  .ar-meter { grid-area: meter; }
-  .ar-meter .meter { height: 4px; }
-  .ar-meter .meter em { top: -3px; bottom: -3px; }
-  /* Your character, at the end of the aspect's line. */
-  .ar-character { grid-area: name; align-self: end; justify-self: end; font-size: 12px; }
-  .aspects-key { margin-top: 12px; font-size: 12px; }
-
-  /* Where to start: the rail runs to the screen's edges. */
-  .start-rail {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 82%;
-    padding-bottom: 6px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
-  }
-  .start-title { font-size: 15.5px; }
-  .start-text { font-size: 13.5px; }
-
-  /* Your pledges: the header row ends on "Goals"; the count is under it,
-     then the pledges as a rail. */
-  .home > .home-pledges { padding: 24px 0 40px; }
-  .home-pledges .split { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
-  .home-pledges .pledge-body,
-  .pledge-count { display: contents; }
-  .pledge-count > span { grid-column: 1 / -1; font-size: 15px; }
-  .pledge-count a.pill { grid-row: 1; grid-column: 2; color: #f4efe4; }
-  .pledge-cards {
-    grid-column: 1 / -1;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 78%;
-    margin: 12px calc(-1 * var(--gutter)) 0;
-    padding: 0 var(--gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-  .pledge-cards::-webkit-scrollbar { display: none; }
-  .pledge-card { scroll-snap-align: start; }
+  .aspect-row, .aspect-row:visited { grid-template-columns: 50px minmax(0, 1fr) auto; grid-template-areas: "emblem name score" "emblem meter score"; gap: 5px 12px; padding: 11px 16px 13px 12px; border-radius: 18px; }
+  .ar-emblem { width: 50px; }
 }
-
-/* ------------------------------------------------------------- Thai
-   No tracking and no uppercase for Thai (the Thai block in index.css). */
-html[lang="th"] :is(.ar-name b, .start-kind) { letter-spacing: 0; text-transform: none; }
-
+@container (min-width: 901px) {
+  .home-top-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-content: center; }
+  .home-star { width: 200px; }
+  .balance-index-value { font-size: 5rem; }
+  .home-type { padding-right: 40px; }
+  .share-btn { right: 28px; bottom: 28px; }
+  .effort-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .aspect-rows { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .aspect-row, .aspect-row:visited { grid-template: 190px 1fr auto / minmax(0, 1fr) auto; grid-template-areas: "scene scene" "name score" "meter meter"; gap: 8px 10px; padding-bottom: 18px; }
+  .ar-scene { display: block; grid-area: scene; height: 190px; } .ar-scene .scene { height: 100%; }
+  .ar-emblem { position: absolute; top: 158px; right: 12px; width: 50px; }
+  .ar-name { align-self: start; padding-left: 16px; } .ar-score { align-self: end; padding-right: 16px; } .ar-meter { margin: 0 16px; }
+  .start-rail { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; overflow: visible; }
+  .night-in { padding-block: 44px 48px; }
+  .pledge-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .deep-offer { width: fit-content; min-width: 420px; }
+  .deep-offer .pill-long { display: inline; } .deep-offer .pill-short { display: none; }
+}

@@ -5,8 +5,9 @@
 // or scolds an answer.
 
 import { writeMotionStyle } from "./motion-mount.js";
-import { burst, onAbort, SPRITES, isQuietChapter } from "./stage.js";
+import { burst, onAbort, isQuietChapter } from "./stage.js";
 import { chapterOf } from "./news.js";
+import { starImg } from "./place-scene.js";
 import { escapeHtml } from "./helpers.js";
 import { tp, t } from "../i18n.js";
 import { animate, easeStar } from "../motion.js";
@@ -20,11 +21,11 @@ export function endingMarkup({ title, lines, xp }) {
     <i class="rv-ending-curtain" aria-hidden="true"></i>
     <div class="burst-layer" aria-hidden="true"></div>
     <div class="rv-ending-in">
-      <span class="rv-ending-star" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="${SPRITES}#star"/></svg></span>
+      <span class="rv-ending-star" aria-hidden="true">${starImg(null, "")}</span>
       <h2 id="rv-ending-title" tabindex="-1">${escapeHtml(title)}</h2>
       ${lines.filter(Boolean).map(line => `<p>${escapeHtml(line)}</p>`).join("")}
       <p class="rv-ending-xp">${escapeHtml(tp("+{xp} points", { xp }))}</p>
-      <button type="button" class="rv-continue">${t("Continue")}</button>
+      <button type="button" class="pill rv-continue">${t("Continue")}</button>
     </div>`;
 }
 

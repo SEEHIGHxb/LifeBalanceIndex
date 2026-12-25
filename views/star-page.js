@@ -22,6 +22,7 @@ import { renderStagePage } from "./stage-page.js";
 import { markZoom, takeZoom, enterStar, leaveStar } from "./star-zoom.js";
 import { enterRadar, leaveRadar, enterAsterism, leaveAsterism } from "./star-shape-zoom.js";
 import { escapeHtml } from "./helpers.js";
+import { placeOf } from "./place-scene.js";
 
 // Each view has its own way in and out (the owner, v152): the star's warp,
 // the radar folding and opening, the asterism drawn star by star.
@@ -48,7 +49,7 @@ function optGroup(group, labelText, options, current) {
   const id = `sp-${group}-label`;
   return `<div class="sp-control sp-control-${group} sp-fade">
       <span class="sp-control-label" id="${id}">${escapeHtml(labelText)}</span>
-      <div class="shape-switch sp-group" role="group" aria-labelledby="${id}">
+      <div class="sp-group" role="group" aria-labelledby="${id}">
         ${options.map(([value, label]) => optButton(group, value, label, value === current)).join("")}
       </div>
     </div>`;
@@ -65,7 +66,7 @@ export function starLabelsMarkup(state, detail) {
     const value = legendValue(detail, score, labels[c.aspect].character);
     const left = (50 + cos * LABEL_R).toFixed(1);
     const top = (50 + Math.sin(angle) * LABEL_R).toFixed(1);
-    return `<li class="sp-label" data-side="${side}" style="left: ${left}%; top: ${top}%; --hue: ${c.hue};">` +
+    return `<li class="sp-label" data-side="${side}" style="left: ${left}%; top: ${top}%; --hue: ${placeOf(c.aspect).key};">` +
       `<span class="sp-label-in"><span class="sp-region">${escapeHtml(c.region)}</span>` +
       (value ? ` <span class="sp-value">${escapeHtml(value)}</span>` : "") +
       `</span></li>`;
@@ -79,7 +80,7 @@ export function starPageMarkup(h, prefs) {
   const labels = DETAIL_LABELS();
   return `
     <div class="stage-page star-page" data-theme="${prefs.theme}">
-      <section class="panel sp-stage">
+      <section class="sp-stage">
         <i class="sp-night" aria-hidden="true"></i>
         <i class="sp-specks" aria-hidden="true"></i>
         <i class="sp-bloom" aria-hidden="true"></i>

@@ -34,10 +34,11 @@ import {
 } from "../connections.js";
 import { isoWeekKey, reviewWeekKey } from "../season.js";
 import { mountMotion, writeMotionStyle } from "./motion-mount.js";
-import { typedMarkup, typeIn, settleIn, onAbort, SPRITES, isQuietChapter } from "./stage.js";
+import { typedMarkup, typeIn, onAbort, isQuietChapter } from "./stage.js";
 import { stepperMarkup } from "./stepper.js";
 import { endingMarkup, playEnding } from "./ending.js";
-import { label } from "./stage-page.js";
+import { label, renderStagePage, topMarkup } from "./stage-page.js";
+import { askSide, bindNods, colours, keeperAsks, placeOf, placePicture, starImg } from "./place-scene.js";
 import { chapterOf, dotDate, shiftSummary, motifThumb, biggestShift } from "./news.js";
 import { goalTemplate } from "../goals.js";
 import { animate, easeStar, isReduced } from "../motion.js";
@@ -270,9 +271,7 @@ function pledgesMarkup(step, goals) {
     const tmpl = goalTemplate(goal.templateId);
     if (!tmpl || !step.fields.includes(PLEDGE_BOX[tmpl.field] ?? tmpl.field)) return [];
     const kept = goal.lastResult?.met === true;
-    const star = kept
-      ? `<svg viewBox="0 0 100 100"><use href="${SPRITES}#star"/></svg>`
-      : `<svg viewBox="0 0 24 24"><use href="${SPRITES}#star-line"/></svg>`;
+    const star = starImg(kept ? step.aspect : null);
     return [`
       <li class="rv-pledge${kept ? " is-kept" : ""}">
         <i class="rv-pledge-star" aria-hidden="true">${star}</i>
@@ -295,15 +294,11 @@ function stepMarkup(step, i, { box, intro, goals }) {
   const submit = `<span class="pill-long">${t("Complete Weekly Review")}</span><span class="pill-short" aria-hidden="true">${t("Finish")}</span>`;
   return `
     <section class="survey-page rv-step${i ? " d-none" : ""}" id="rv-step-${i}" data-step="${i}"${quiet}
-      style="--chapter-hue: ${chapter.hue}; --chapter-wash: ${chapter.wash};">
+      style="${colours(placeOf(step.aspect))}">
       <div class="q-split">
-        <div class="q-side">
-          <p class="label">(${escapeHtml(chapter.region)})</p>
-          <img class="q-emblem" src="./assets/emblems/${chapter.art}.webp" alt="" width="224" height="224" loading="lazy" decoding="async">
-          <p class="q-count sr-only">${escapeHtml(tp("Weekly Review · {i} / {n}", { i: i + 1, n: STEPS.length }))}</p>
+        ${askSide(step.aspect, chapter.region, `<p class="q-count sr-only">${escapeHtml(tp("Weekly Review · {i} / {n}", { i: i + 1, n: STEPS.length }))}</p>
           ${stepperMarkup(STEPS.map(st => ({ aspect: st.aspect, part: st.part ? t(st.part) : "" })), i)}
-          <span class="rv-progress" aria-hidden="true"><i style="width: ${progress}%;"></i></span>
-        </div>
+          <span class="rv-progress" aria-hidden="true"><i style="width: ${progress}%;"></i></span>`)}
         <div class="q-main">
           <h3 class="q-title" tabindex="-1">${typedMarkup(title)}</h3>
           ${i === 0 ? intro : ""}
@@ -374,7 +369,7 @@ function weekStrip(reviews, now = new Date()) {
       k === 6 && "is-next"
     ].filter(Boolean).join(" ");
     const star = at === doneDay
-      ? `<svg viewBox="0 0 100 100"><use href="${SPRITES}#star"/></svg>`
+      ? starImg(null, "")
       : "";
     return `<li${cls ? ` class="${cls}"` : ""}><span>${escapeHtml(letter.format(d))}</span><b>${d.getDate()}</b>${star}</li>`;
   }).join("");
@@ -401,7 +396,7 @@ function doneMarkup(state) {
   const rows = reviews.slice(-PAST_ROWS).reverse().map(weekCard).join("");
   const checkin = stateManager.isCheckinDue() ? `
     <p class="rv-done-note">${t("Your monthly re-assessment is due.")}</p>
-    <p class="rv-done-cta"><a class="pill" href="#/checkin">${t("Start Re-assessment")}</a></p>` : "";
+    <p class="rv-done-cta"><a class="pill pill-gold" href="#/checkin">${t("Start Re-assessment")}</a></p>` : "";
   // No reviews yet: the journey was this week's measurement, and the first
   // review opens next Monday. "Reviewed this week." over an empty list said
   // otherwise.
@@ -414,19 +409,12 @@ function doneMarkup(state) {
     : `<p class="rv-done-note">${tp("Next review opens {date}.", { date: nextReviewDate() })}</p>`;
   return `
     <div class="stage-page review-done">
-      <section class="panel news rv-done">
-        <div class="wrap split news-block">
-          <div class="news-side">${label(first ? t("Weekly Review") : t("Past Reviews"))}</div>
-          <div>
-            <h2 class="rv-done-head" id="rv-done-head" tabindex="-1">${head}</h2>
-            ${weekStrip(reviews)}
-            ${note}
-            ${checkin}
-            ${rows ? `<ul class="rv-weeks">${rows}</ul>` : ""}
-            <p class="rv-done-links"><a class="pill" href="#/dashboard">${t("Overview")}</a></p>
-          </div>
-        </div>
-      </section>
+      ${topMarkup({ word: t("Weekly Review"), body: `
+        <p class="rv-done-head" id="rv-done-head" tabindex="-1">${head}</p>
+        ${weekStrip(reviews)}
+        ${note}${checkin}
+        <p class="rv-done-links"><a class="pill pill-light" href="#/dashboard">${t("Overview")}</a></p>` })}
+      ${rows ? `<section class="part-of rv-past">${label(t("Past Reviews"))}<ul class="rv-weeks">${rows}</ul></section>` : ""}
     </div>`;
 }
 
@@ -437,7 +425,7 @@ function doneMarkup(state) {
 // picture inside moves the other way, so the edge sweeps and the picture holds
 // still: a wipe in transforms alone. Resolves when the wipe is over.
 function wipeTo(overlay, chapter, land, signal) {
-  overlay.innerHTML = `<i class="rv-wipe-window"><b style="background-image: url('./assets/regions/${chapter.art}.jpg'); background-color: ${chapter.wash};"><span>${escapeHtml(chapter.region)}</span></b></i>`;
+  overlay.innerHTML = `<i class="rv-wipe-window"><b style="background-image: url('${placePicture(chapter.aspect)}'); background-color: ${placeOf(chapter.aspect).deep};"><span>${escapeHtml(chapter.region)}</span></b></i>`;
   const win = overlay.firstElementChild;
   const pic = win.firstElementChild;
   let landed = false;
@@ -470,7 +458,7 @@ export function renderReview(containerId, state, onComplete) {
   if (!container) return;
 
   if (!stateManager.isWeeklyReviewDue()) {
-    container.innerHTML = doneMarkup(state);
+    renderStagePage(container, () => doneMarkup(state));
     return;
   }
   container.innerHTML = formMarkup(state);
@@ -528,8 +516,8 @@ export function renderReview(containerId, state, onComplete) {
     toTop();
     page(i).querySelector(".q-title")?.focus({ preventScroll: true });
     const live = signal || mountMotion().signal;
+    keeperAsks(page(i));
     if (!forward || isReduced() || isQuietChapter(stepChapter(i))) return;
-    settleIn(page(i).querySelector(".q-emblem"), { signal: live }).catch(reportMotion);
     typeIn(page(i).querySelector(".q-title .typed"), { msPerChar: TYPE_MS_PER_CHAR, signal: live }).catch(reportMotion);
   };
 
@@ -551,6 +539,7 @@ export function renderReview(containerId, state, onComplete) {
   // from an earlier week is dropped. Only when the draft was actually saved
   // mid-review does it say so: after a language switch the reader never left.
   bindActivityFields(form);
+  bindNods(form);
   const draft = readDraft(DRAFT_KEY);
   let draftStep = null;
   if (draft && draft.week !== week) clearDraft(DRAFT_KEY);

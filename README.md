@@ -157,17 +157,19 @@ entry points in `index.html`/`app.js` and `CACHE_NAME` in `sw.js`.
 
 ## Design
 
-Formal / academic look: warm-paper background (`#f7f5f0`), white cards, muted
-borders, navy primary (`#24344d`) with a restrained burgundy accent (`#6d2e3f`).
-Headings are set in **Source Serif 4**, body text in **Inter**, and Thai in
-**Sarabun**; numeric readouts use a monospace stack. Flat surfaces, thin borders,
-~4px radii — no gradients, glows, or text-shadows.
+The app's pages share the look of the painted places in `asterism/`: warm paper
+(`#fbf5e6`), white rounded cards, dark brown ink, and each area's own deep and
+key colours taken from its place. A page opens on a painted scene with its
+keeper, then plain sections. Headings are set in **Fredoka**, text in
+**Nunito**, and Thai in **Sarabun** for both, with headings in bold. The scenes,
+stars and keepers come from `views/place-scene.js`; the page frame from
+`css/stage-page.css` and `views/stage-page.js`.
 
 ## Project layout
 
 | File | Responsibility |
 |------|----------------|
-| `index.html` / `index.css` | Shell and formal design system |
+| `index.html` / `index.css` | Shell, colours, type and shared controls |
 | `app.js` | Coordinator: navigation, toasts, level-up modal, guidance assistant |
 | `state.js` | `GameStateManager`: persistence, migration, scoring, goals, points |
 | `benchmarks.js` | Population percentile benchmarks with cited sources |

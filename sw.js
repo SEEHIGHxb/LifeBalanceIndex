@@ -21,7 +21,7 @@
 // while the version is unchanged.
 const IS_DEV = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 
-const CACHE_NAME = "lifequest-v195";
+const CACHE_NAME = "lifequest-v196";
 
 // The painted places (asterism/) are 94 MB of pictures, so they are not in the
 // shell: each one is kept as it is first visited. Their pictures and fonts go
@@ -29,7 +29,7 @@ const CACHE_NAME = "lifequest-v195";
 // checks the name, and says the new one when a picture changes), so a release
 // that leaves them alone does not make a reader fetch them again. Their code
 // is kept with the release, as it imports the app's own modules.
-const ART_CACHE = "asterism-art-8e9b7da34aeb";
+const ART_CACHE = "asterism-art-4b7dc86e2fde";
 const ART_PATH = /\/asterism\/.+\.(webp|png|woff2)$/;
 
 const APP_SHELL = [
@@ -45,7 +45,8 @@ const APP_SHELL = [
   "./css/more.css",
   "./css/shape.css",
   "./css/star-page.css",
-  "./css/phone.css",
+  "./css/aspect.css",
+  "./css/share.css",
   "./asterism/shared/number-line.css",
   "./app.js",
   "./version.js",
@@ -80,14 +81,23 @@ const APP_SHELL = [
   "./views/journey-progress.js",
   "./views/number-lines.js",
   "./asterism/shared/number-line.js",
+  "./asterism/shared/motion-button.js",
+  "./asterism/shared/stars/patterns.js",
+  "./asterism/places/rig.js",
+  "./asterism/upright/scene.css",
+  "./asterism/upright/places.js",
+  "./asterism/upright/hill.js",
+  "./asterism/upright/pieces.js",
+  "./asterism/upright/living.js",
+  "./asterism/upright/bust.js",
+  "./asterism/upright/talk.js",
   "./views/stage-page.js",
-  "./views/asterism-mark.js",
+  "./views/place-scene.js",
   "./views/shape.js",
   "./views/star-page.js",
   "./views/dial-zoom.js",
   "./views/star-zoom.js",
   "./views/star-shape-zoom.js",
-  "./views/night-sky.js",
   "./views/stage.js",
   "./views/news.js",
   "./views/dashboard.js",
@@ -95,7 +105,6 @@ const APP_SHELL = [
   "./views/aspect-ribbon.js",
   "./views/aspect-sheets.js",
   "./views/lone-words.js",
-  "./views/sheets.js",
   "./views/stepper.js",
   "./views/ending.js",
   "./views/assessments.js",
@@ -124,54 +133,58 @@ const APP_SHELL = [
   "./i18n.js",
   "./th.js",
   "./manifest.webmanifest",
-  "./assets/lumi.png?v=195",
-  // The eight region chapter plates. 0.73 MB for the set, which is why they
-  // are band-cropped JPEGs and not the 10.3 MB of source PNGs they came from.
-  "./assets/regions/market.jpg",
-  "./assets/regions/highlands.jpg",
-  "./assets/regions/still-water.jpg",
-  "./assets/regions/commons.jpg",
-  "./assets/regions/workshop.jpg",
-  "./assets/regions/crossroads.jpg",
-  "./assets/regions/wildwood.jpg",
-  "./assets/regions/lookout.jpg",
-  // Phase 4 art set: the sprite sheet (star, glint, motifs) and the eight
-  // region emblems, 4-11 KB each. Precached so an offline journey is whole.
-  "./assets/sprites.svg",
-  "./assets/emblems/market.webp",
-  "./assets/emblems/highlands.webp",
-  "./assets/emblems/still-water.webp",
-  "./assets/emblems/commons.webp",
-  "./assets/emblems/workshop.webp",
-  "./assets/emblems/crossroads.webp",
-  "./assets/emblems/wildwood.webp",
-  "./assets/emblems/lookout.webp",
+  "./assets/lumi.png?v=196",
+  // The painted stars, the hill, and each place's small picture with its
+  // keeper: about 1.4 MB, so every page has its place and its star offline.
+  // The wide paintings, the keepers' faces and the moving pieces (8 MB more)
+  // are kept as they are first seen. All of it goes in ART_CACHE.
+  "./asterism/upright/kit/hill/star.webp",
+  "./asterism/upright/kit/hill/star-1.webp",
+  "./asterism/upright/kit/hill/star-2.webp",
+  "./asterism/upright/kit/hill/star-3.webp",
+  "./asterism/upright/kit/hill/star-4.webp",
+  "./asterism/upright/kit/hill/star-5.webp",
+  "./asterism/upright/kit/hill/star-6.webp",
+  "./asterism/upright/kit/hill/star-7.webp",
+  "./asterism/upright/kit/hill/star-8.webp",
+  "./asterism/upright/kit/hill/sky-wide.webp",
+  "./asterism/upright/kit/hill/sky-tall.webp",
+  "./asterism/upright/kit/hill/ridge.webp",
+  "./asterism/upright/kit/hill/crest.webp",
+  "./asterism/upright/kit/hill/village.webp",
+  "./asterism/upright/kit/hill/lumi-1.webp",
+  "./asterism/upright/kit/market/small.webp",
+  "./asterism/upright/kit/market/keeper-1.webp",
+  "./asterism/upright/kit/highlands/small.webp",
+  "./asterism/upright/kit/highlands/keeper-1.webp",
+  "./asterism/upright/kit/still-water/small.webp",
+  "./asterism/upright/kit/still-water/keeper-1.webp",
+  "./asterism/upright/kit/commons/small.webp",
+  "./asterism/upright/kit/commons/keeper-1.webp",
+  "./asterism/upright/kit/workshop/small.webp",
+  "./asterism/upright/kit/workshop/keeper-1.webp",
+  "./asterism/upright/kit/crossroads/small.webp",
+  "./asterism/upright/kit/crossroads/keeper-1.webp",
+  "./asterism/upright/kit/wildwood/small.webp",
+  "./asterism/upright/kit/wildwood/keeper-1.webp",
+  "./asterism/upright/kit/lookout/small.webp",
+  "./asterism/upright/kit/lookout/keeper-1.webp",
   "./assets/favicon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  // Self-hosted faces. Only the subsets the UI can actually render are
-  // precached: `latin` covers the English copy, `thai` covers th.js. The
-  // `latin-ext` files are declared in fonts.css but left out on purpose —
-  // unicode-range means the browser only fetches them for accented
-  // codepoints our own copy never contains, so precaching them would add
-  // ~415 KB to every install to cover user-typed names alone.
+  // Self-hosted faces: Fredoka and Nunito for Latin letters (the same files
+  // the painted places use) and Sarabun for Thai.
   "./assets/fonts/fonts.css",
-  "./assets/fonts/inter-latin.woff2",
-  "./assets/fonts/source-serif-4-latin.woff2",
-  "./assets/fonts/sarabun-thai-400.woff2",
+  "./asterism/shared/fonts/fredoka-latin.woff2",
+  "./asterism/shared/fonts/nunito-latin.woff2",
   "./assets/fonts/sarabun-thai-500.woff2",
   "./assets/fonts/sarabun-thai-600.woff2",
-  "./assets/fonts/sarabun-thai-700.woff2",
-  "./assets/fonts/maitree-thai-400.woff2",
-  "./assets/fonts/maitree-thai-600.woff2",
-  "./assets/fonts/maitree-thai-700.woff2",
-  // The redesign's wordmark face; every screen's header shows it.
-  "./assets/fonts/anton-latin.woff2"
+  "./assets/fonts/sarabun-thai-700.woff2"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
+    Promise.all([caches.open(CACHE_NAME), caches.open(ART_CACHE)])
       // Same reasoning as the fetch handler, and the same two layers to get
       // past. cache: "no-cache" keeps the browser's own stale HTTP entries out
       // of the new cache; versioned() keeps the CDN's out. A plain addAll would
@@ -185,13 +198,18 @@ self.addEventListener("install", (event) => {
       // All or nothing: a file that fails fails the install, so the previous
       // worker keeps serving its own whole copy and the browser tries again on
       // the next check. A half-filled cache would be served cache-first.
-      .then(cache => Promise.all(APP_SHELL.map(url =>
-        fetch(versioned(new URL(url, self.location).toString()), { cache: "no-cache" })
-          .then(res => {
-            if (!res.ok) throw new Error(`precache ${url}: HTTP ${res.status}`);
-            return cache.put(url, res);
-          })
-      )))
+      //
+      // The painted places' files go where the fetch handler looks for them,
+      // and one already there is not fetched again: that cache is named after
+      // what is in it.
+      .then(([shell, art]) => Promise.all(APP_SHELL.map(async url => {
+        const full = new URL(url, self.location).toString();
+        const isArt = cacheFor(full) === ART_CACHE;
+        if (isArt && await art.match(url)) return undefined;
+        const res = await fetch(versioned(full), { cache: "no-cache" });
+        if (!res.ok) throw new Error(`precache ${url}: HTTP ${res.status}`);
+        return (isArt ? art : shell).put(url, res);
+      })))
       .then(() => self.skipWaiting())
   );
 });

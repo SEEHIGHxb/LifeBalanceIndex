@@ -1,677 +1,148 @@
-/* css/journey.css - the journey as mission panels (redesign R2,
-   views/onboarding.js), the progress star in the header, and the stage
-   pieces shared with the Landing (views/stage.js: typed letters and the
-   burst). Ported from the approved prototype's .q, .ending and .progress
-   rules (docs/prototype/redesign/proto.css).
-
-   Every screen is a panel in its region's wash with the app's ink on it:
-   tests/journey.test.mjs measures both inks below against every wash. */
-
-.journey {
-  --journey-muted: #444444;
-  --journey-r: clamp(16px, 1.6vw, 40px);
-  --journey-w: min(1240px, calc(100% - 2 * var(--frame-gutter)));
-  position: relative;
-  background: #808080;
-  color: var(--frame-ink);
-  font-family: var(--font-sans);
-  overflow-x: clip;
-}
-
-/* ---------------------------------------------------------- the panel */
-.journey .survey-page {
-  position: relative;
-  min-height: calc(100vh - var(--frame-header-h));
-  min-height: calc(100svh - var(--frame-header-h));
-  padding: clamp(40px, 7vw, 120px) 0 clamp(56px, 7vw, 120px);
-  background: var(--chapter-wash, var(--frame-page));
-  border-radius: var(--journey-r);
-}
-.q-split {
-  width: var(--journey-w);
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(180px, 28%) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: start;
-}
-.q-side {
-  position: sticky;
-  top: calc(var(--frame-header-h) + 24px);
-  display: grid;
-  gap: 14px;
-  justify-items: start;
-}
-.journey .label {
-  margin: 0;
-  font-size: 15px; /* v187: one size with the stage pages' labels */
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.q-emblem {
-  display: block;
-  width: clamp(72px, 9vw, 140px);
-  height: auto;
-  border-radius: 18%;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-.q-emblem-star {
-  aspect-ratio: 1;
-  border-radius: 0;
-  box-shadow: none;
-}
-.q-count,
-.journey .onb-source {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--journey-muted);
-}
-.q-main { min-width: 0; max-width: 820px; }
-.q-title {
-  margin: 0 0 12px;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: clamp(24px, 2.6vw, 40px);
-  line-height: 1.3;
-}
-.q-title:focus { outline: none; }
-/* The questionnaire's official name, kept small under the plain title. */
-.journey .onb-source { margin: -4px 0 8px; font-size: 13px; }
-.journey .onb-why {
-  margin: 0 0 32px;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--journey-muted);
-}
-
-/* The typed letters (views/stage.js). Hidden, not removed, so a line keeps
-   its full width while it types and nothing below it moves. */
+/* Pages of questions: the first form (#/journey), the Weekly Review, the Re-assessment and the In-depth assessment. The
+   keeper of the area stands beside the questions and asks them; the answers are in the colour of the place. */
+.journey { --journey-muted: #5a4c3f; --journey-w: min(1140px, calc(100% - 2 * var(--side, 18px))); position: relative; overflow-x: clip; }
+.journey .survey-page { --chapter-hue: var(--key); position: relative; min-height: calc(100vh - var(--frame-header-h)); min-height: calc(100svh - var(--frame-header-h)); padding: 34px 0 64px; }
+.q-split { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 32px; width: var(--journey-w); margin-inline: auto; }
+.q-side { position: sticky; top: calc(var(--frame-header-h) + 24px); display: grid; border-radius: 24px; background: var(--deep); color: #fff; overflow: hidden; }
+.q-keeper { position: relative; height: 270px; overflow: hidden; }
+.q-keeper .scene { position: absolute; inset: 0; } .q-keeper .scene .cut { top: -38%; }
+.q-keeper .hill-far { background: url("../asterism/upright/kit/hill/sky-wide.webp") 50% 30% / cover; }
+.q-keeper .bust { position: absolute; z-index: 2; left: 40px; bottom: 0; height: 236px; }
+.journey .label { margin: 0; padding: 14px 20px; font: 600 1.375rem/1.3 var(--display); }
+html[lang="th"] .journey .label { font-weight: 700; }
+.q-count { margin: 0; }
+.q-main { min-width: 0; max-width: 780px; }
+/* The question, in the keeper's own bubble. */
+.q-title { width: fit-content; margin: 0 0 18px; padding: 15px 22px 16px; border-radius: 4px 22px 22px 22px; background: #fff; font: 600 1.625rem/1.35 var(--display); text-wrap: balance; }
+html[lang="th"] .q-title { font-weight: 700; line-height: 1.5; }
+.q-title:focus { outline: none; box-shadow: none; }
+.journey .onb-source { margin: 0 0 8px; font-size: var(--text-sm); color: var(--journey-muted); }
+.journey .onb-why { margin: 0 0 24px; line-height: 1.55; }
 .typed .tc.off { visibility: hidden; }
 
-/* ------------------------------------------------------------- items
-   The reveal rhythm: every answered question plus exactly one that is not.
-   DISPLAY, NOT OPACITY, for the pending ones: a faded question is still in
-   the tab order and still read aloud, so a keyboard or screen-reader user
-   would meet all of them at once while a sighted reader met one. */
 .journey .survey-page[data-instrument] fieldset.q-pending { display: none; }
-.journey fieldset.survey-question {
-  margin: 0 0 32px;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-.journey fieldset.survey-question legend {
-  margin: 0 0 14px;
-  padding: 0;
-  font-size: clamp(17px, 1.5vw, 21px);
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--frame-ink);
-}
-/* The answers read as a scale, lowest first (the owner, 2026-09-27): left to
-   right in one row here. On a phone they stack with the answer that scores
-   best on top (the owner, 2026-12-23; below). Every instrument lists its
-   options lowest first, so only the layout changes; the markup, tab order and
-   screen reader stay low to high (tests/answer-scale.test.mjs). */
-.journey .radio-group {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: auto;
-  gap: 6px;
-}
-/* Two lines to a step: the radio, then its words on one line (the owner,
-   2026-09-27: "one line separate from the tick circle ... not too dense and
-   too spacy"). `auto` columns give each step the width its words need and
-   share out what is left, so "Describes me completely" keeps one line next to
-   "Not at all"; words wrap only when the whole row cannot fit. The radio stays
-   a real, focusable control; only its drawing changes. */
-.journey .radio-option {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 6px;
-  min-width: 0;
-  min-height: 44px;
-  margin: 0;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 18px;
-  text-align: center;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: background-color 200ms linear, color 200ms linear, transform 120ms ease;
-}
-.journey .radio-option:hover { background: #efede9; }
-.journey .radio-option input[type="radio"] {
-  appearance: none;
-  flex: none;
-  display: grid;
-  place-content: center;
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  opacity: 1;
-}
-.journey .radio-option input[type="radio"]:checked::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
-}
-/* The chosen answer: a soft tint of the region with the page's ink, ringed in
-   the region's hue. It was near-black with white words, which the owner found
-   too dark to read (2026-09-27). The filled radio still marks it without
-   colour. */
-.journey .radio-option:has(input:checked) {
-  background: #d6d6d6;
-  background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 45%, #ffffff);
-  color: var(--frame-ink);
-  box-shadow: inset 0 0 0 2px var(--chapter-hue, #8a8a8a);
-}
-.journey .radio-option:has(input:focus-visible) {
-  outline: 2px solid var(--frame-ink);
-  outline-offset: 3px;
-}
-/* The same press whichever answer it is. */
-.journey .radio-option:active { transform: scale(0.96); }
+.journey fieldset.survey-question { margin: 0 0 30px; padding: 0; border: 0; }
+.journey fieldset.survey-question legend { margin: 0 0 12px; padding: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.45; }
+.journey .radio-group { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 6px; }
+.journey .radio-option { display: flex; text-wrap: balance; flex-direction: column; align-items: center; gap: 7px; min-width: 0; min-height: 48px; margin: 0; padding: 12px 6px; border-radius: 18px; background: #fff; font-size: 0.875rem; font-weight: 700; line-height: 1.35; text-align: center; cursor: pointer; transition: background-color 0.16s linear, transform 0.16s; }
+.journey .radio-option:hover { background: var(--offer); }
+.journey .radio-option input[type="radio"] { appearance: none; flex: none; display: grid; place-content: center; width: 20px; height: 20px; margin: 0; border: 2.5px solid currentColor; border-radius: 50%; background: #fff; }
+.journey .radio-option input[type="radio"]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.journey .radio-option:has(input:checked) { background: #d6d6d6; background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 45%, #ffffff); box-shadow: inset 0 0 0 2.5px var(--deep); }
+.journey .radio-option:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.journey .radio-option input:focus-visible { outline: none; box-shadow: none; }
+.journey .radio-option:active { transform: scale(0.97); }
+.journey fieldset.q-answered { padding-left: 16px; border-left: 4px solid var(--chapter-hue, var(--ink)); }
+.journey .survey-page:not([data-quiet]) fieldset.survey-question:not(.q-answered):not(.q-pending) .radio-option { animation: pill-rise 420ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+.journey .radio-option:nth-child(2) { animation-delay: 60ms; } .journey .radio-option:nth-child(3) { animation-delay: 120ms; } .journey .radio-option:nth-child(4) { animation-delay: 180ms; }
+.journey .radio-option:nth-child(5) { animation-delay: 240ms; } .journey .radio-option:nth-child(6) { animation-delay: 300ms; } .journey .radio-option:nth-child(7) { animation-delay: 360ms; }
+@keyframes pill-rise { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
 
-/* ANSWERED ITEMS KEEP FULL-STRENGTH INK. No opacity on the fieldset or its
-   text (tests/journey.test.mjs): the answer left unchosen loses its fill,
-   not its contrast. */
-.journey fieldset.q-answered {
-  padding-left: 14px;
-  border-left: 3px solid var(--chapter-hue, var(--frame-dark));
-}
-.journey fieldset.q-answered .radio-option:not(:has(input:checked)) {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
-}
+/* --- everyday answers (views/activity-fields.js) --------------------------- */
 
-/* The live question's answers rise in one after another, the same for every
-   option and outside the quiet regions only. `backwards`, not `both`: once
-   risen, the animation lets go, so the press above still works. */
-.journey .survey-page:not([data-quiet]) fieldset.survey-question:not(.q-answered):not(.q-pending) .radio-option {
-  animation: pill-rise 420ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
-}
-.journey .radio-option:nth-child(2) { animation-delay: 60ms; }
-.journey .radio-option:nth-child(3) { animation-delay: 120ms; }
-.journey .radio-option:nth-child(4) { animation-delay: 180ms; }
-.journey .radio-option:nth-child(5) { animation-delay: 240ms; }
-.journey .radio-option:nth-child(6) { animation-delay: 300ms; }
-.journey .radio-option:nth-child(7) { animation-delay: 360ms; }
-@keyframes pill-rise {
-  from { opacity: 0; transform: translateY(24px) scale(0.94); }
-  to { opacity: 1; transform: none; }
-}
-
-/* ------------------------------------------- learning and the painted week
-   views/activity-fields.js. The learning answers are ordinary answer steps
-   with their hours under the words. The week is three rows of seven days;
-   a painted day takes its row's shade of the region's hue, deeper for harder
-   exercise, and the row it sits in says which kind it is. */
-/* The everyday-answer questions (learning, giving, volunteering) have six
-   sentences, not two-word labels: in one row of six each sentence stacked
-   into four or five lines. Two rows of three, still read lowest first, left to
-   right then down, give each sentence the width for one line or two. */
-.journey .easy-field[data-easy="steps"] .radio-group {
-  grid-auto-flow: row;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.journey .step-hint {
-  display: block;
-  margin-top: 2px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--journey-muted);
-}
-.journey .wk-how {
-  margin: 0 0 16px;
-  font-size: 14px;
-  color: var(--journey-muted);
-}
-.journey .wk-grid {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) repeat(7, minmax(36px, 56px));
-  gap: 8px 6px;
-  /* A sideways drag paints; an up-and-down swipe scrolls the page (v174,
-     the owner: the grid used to trap the scroll). */
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.journey .wk-row {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-}
-.journey .wk-kind { margin: 0; font-size: 13px; line-height: 1.4; color: var(--journey-muted); }
-.journey .wk-kind b { display: block; font-size: 15px; color: var(--frame-ink); }
-.journey .wk-cell {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  min-height: 40px;
-  border-radius: 12px;
-  background: var(--frame-card);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 160ms linear;
-}
-/* The day is a real checkbox under the letter, for the keyboard and screen
-   readers; the pointer lands on the label, which does the painting. */
-.journey .wk-cell input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-.journey .wk-cell:has(input:focus-visible) {
-  outline: 2px solid var(--frame-ink);
-  outline-offset: 2px;
-}
-.journey .wk-row .wk-cell:has(input:checked) {
-  box-shadow: inset 0 0 0 2px var(--chapter-hue, #8a8a8a);
-}
-.journey .wk-row[data-kind="walk"] .wk-cell:has(input:checked) {
-  background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 30%, #ffffff);
-}
-.journey .wk-row[data-kind="mod"] .wk-cell:has(input:checked) {
-  background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 60%, #ffffff);
-}
-.journey .wk-row[data-kind="vig"] .wk-cell:has(input:checked) {
-  background: var(--chapter-hue, #8a8a8a);
-}
-.journey .wk-none {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  margin: 12px 0 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.journey .wk-none input { width: 18px; height: 18px; margin: 0; accent-color: var(--frame-ink); }
-.journey .wk-len { margin-top: 24px; }
-
-/* The plastic tally: things to count, not a scale, so a grid of cards in any
-   order, each with its count at the end (v175). Counted, a card takes the
-   same soft tint as a chosen answer. */
-.journey .tally-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 8px;
-}
-.journey .tally-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  margin: 0;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-}
-.journey .tally-item input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--frame-ink); }
+.journey .easy-field[data-easy="steps"] .radio-group { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.journey .step-hint { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--journey-muted); }
+.journey .wk-how { margin: 0 0 14px; }
+.journey .wk-grid { display: grid; grid-template-columns: minmax(170px, 1fr) repeat(7, minmax(36px, 56px)); gap: 8px 6px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.journey .wk-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.journey .wk-kind { margin: 0; font-size: var(--text-sm); font-weight: 600; line-height: 1.4; }
+.journey .wk-kind b { display: block; font-size: 1.0625rem; }
+.journey .wk-cell { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 40px; border-radius: 14px; background: #fff; font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: background-color 0.16s linear; }
+.journey .wk-cell input { position: absolute; inset: 0; margin: 0; opacity: 0; pointer-events: none; }
+.journey .wk-cell:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.journey .wk-row .wk-cell:has(input:checked) { box-shadow: inset 0 0 0 2.5px var(--deep); }
+.journey .wk-row[data-kind="walk"] .wk-cell:has(input:checked) { background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 30%, #ffffff); }
+.journey .wk-row[data-kind="mod"] .wk-cell:has(input:checked) { background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 60%, #ffffff); }
+.journey .wk-row[data-kind="vig"] .wk-cell:has(input:checked) { background: var(--chapter-hue, #8a8a8a); }
+.journey .wk-none { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 10px 0 6px; font-weight: 700; cursor: pointer; }
+.journey :is(.wk-none, .tally-item) input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.journey .wk-len { margin-top: 20px; }
+.journey .tally-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+.journey .tally-item { display: flex; align-items: center; gap: 10px; min-height: 52px; margin: 0; padding: 8px 14px; border-radius: 18px; background: #fff; font-weight: 700; line-height: 1.35; cursor: pointer; }
 .journey .tally-name { flex: 1 1 auto; min-width: 0; margin: 0; font: inherit; cursor: pointer; }
 .journey .tally-step { flex: none; display: inline-flex; align-items: center; gap: 2px; }
-.journey .tally-step button {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1.5px solid #c4c4c4;
-  border-radius: 50%;
-  background: #ffffff;
-  color: var(--frame-ink);
-  font: inherit;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-}
-.journey .tally-item.is-on .tally-step button { border-color: transparent; }
+.journey .tally-step button { width: 40px; height: 40px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1; }
 .journey .tally-item:not(.is-on) .tally-less { opacity: 0.45; }
-.journey .tally-step button:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 2px; }
-.journey .tally-step input {
-  width: 2.4em;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--frame-ink);
-  font: inherit;
-  font-size: 17px;
-  font-weight: 700;
-  text-align: center;
-}
+.journey .tally-step input { width: 2.4em; height: 40px; padding: 0; border: 0; background: transparent; font-size: 1.125rem; font-weight: 700; text-align: center; }
 .journey .tally-step input::placeholder { color: inherit; opacity: 0.45; }
-.journey .tally-item.is-on,
-.journey .tally-item:has(input:checked) {
-  background: #d6d6d6;
-  background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 45%, #ffffff);
-  box-shadow: inset 0 0 0 2px var(--chapter-hue, #8a8a8a);
-}
-.journey .tally-item:has(input:focus-visible) { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
-.journey .tally-count { min-height: 1.4em; margin: 0; font-size: 15px; font-weight: 600; color: var(--frame-ink); }
+.journey .tally-item.is-on, .journey .tally-item:has(input:checked) { background: #d6d6d6; background: color-mix(in srgb, var(--chapter-hue, #8a8a8a) 45%, #ffffff); box-shadow: inset 0 0 0 2.5px var(--deep); }
+.journey .tally-count { min-height: 1.4em; margin: 8px 0 0; font-weight: 700; }
 
-/* ------------------------------------------------------------ numbers */
-.journey .form-group label {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--frame-ink);
-}
-.journey .form-control {
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1.5px solid rgba(0, 0, 0, 0.3);
-  border-radius: 12px;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-  font-size: 16px;
-}
-.journey .form-control:focus-visible {
-  outline: 2px solid var(--frame-ink);
-  outline-offset: 2px;
-}
-/* The line to drag for a number (asterism/shared/number-line.css). */
-.journey .number-line, .review .number-line { --nl-ink: var(--frame-ink); --nl-paper: var(--frame-card); --nl-fill: var(--frame-ink); --nl-knob: var(--frame-card); --nl-track: rgba(0, 0, 0, 0.16); }
-.nl-row > .form-control { min-height: 44px; padding: 4px 10px; font-size: 19px; font-weight: 700; }
-.journey .number-line label, .review .number-line label { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
-/* Each number is a row of its own, with a thin rule between one and the next. */
+/* --- numbers --------------------------------------------------------------- */
+
+.journey .number-line, .review .number-line { --nl-ink: var(--ink); --nl-paper: #fff; --nl-fill: var(--deep); --nl-knob: var(--chapter-hue, var(--gold)); --nl-track: #e4d9c1; }
+.nl-row > .form-control { min-height: 44px; padding: 4px 10px; font-size: 1.1875rem; font-weight: 700; }
+.journey .number-line label, .review .number-line label { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
 .journey .grid-2:has(.number-line) { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .review .rv-fields > .form-group:has(> .number-line) { grid-column: 1 / -1; }
-:is(.journey, .review) .form-group:has(> .number-line) { margin: 0; padding: 16px 0 14px; }
-:is(.journey, .review) :is(.form-group:has(> .number-line), .grid-2:has(.number-line)) + .form-group:has(> .number-line) { border-top: 1px solid rgba(0, 0, 0, 0.22); }
-.journey .field-note { color: var(--journey-muted); }
+:is(.journey, .review) .form-group:has(> .number-line) { margin: 0 0 10px; padding: 16px 18px 14px; border-radius: 18px; background: #fff; }
 
-/* ------------------------------------------------------------ Next / Back */
-.journey .onb-nav { margin-top: 40px; }
-.journey .onb-nav .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  padding: 0 28px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-  box-shadow: none;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.journey .onb-nav .btn-primary {
-  background: var(--frame-dark);
-  color: #ffffff;
-}
-.journey .onb-nav .btn-primary::after {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.journey .onb-nav .btn-onb-prev {
-  padding: 0 12px;
-  background: none;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-.journey .onb-nav .btn:focus-visible {
-  outline: 2px solid var(--frame-ink);
-  outline-offset: 3px;
-}
+/* --- Back and Next ---------------------------------------------------------- */
 
-/* A draft picked up again, and the message when a screen is incomplete. The
-   message sticks to the bottom of the screen, since the panel above it can
-   be taller than the phone it is on. */
-.journey .onb-resume {
-  width: var(--journey-w);
-  margin: 16px auto;
-  background: var(--frame-card);
-  color: var(--frame-ink);
-}
-.onboarding-error {
-  position: sticky;
-  bottom: 16px;
-  z-index: 5;
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  margin: 0 auto;
-  padding: 12px 20px;
-  border-radius: 999px;
-  background: #8a1c1c;
-  color: #ffffff;
-  font-weight: 600;
-}
+.onb-nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 34px; }
+.onb-nav-right { display: flex; gap: 10px; margin-left: auto; }
+.journey .onb-nav .btn { min-height: 54px; padding: 0 28px; border-radius: 18px; font: 600 1.1875rem/1.2 var(--display); }
+html[lang="th"] .journey .onb-nav .btn { font-weight: 700; }
+.journey .onb-nav .btn-onb-prev { padding: 0 12px; border-color: transparent; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
+.onb-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; width: var(--journey-w); margin: 16px auto 0; padding: 12px 18px; border-radius: 18px; background: var(--offer); font-weight: 700; }
+.onboarding-error { position: sticky; z-index: 5; bottom: 16px; width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 12px 20px; border-radius: 18px; background: var(--bad); color: #fff; font-weight: 700; }
 
-/* --------------------------------------------------- the chapter ending
-   The region's photograph with only its emblem on it, then the words. The
-   curtain is the wipe: it covers the photograph and shrinks upward, so the
-   picture is revealed from the bottom up; at rest it is scaled to nothing. */
-.journey .survey-page-ending { padding-top: clamp(16px, 2vw, 32px); }
-.ending-photo {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--journey-w);
-  height: clamp(240px, 42vw, 560px);
-  margin: 0 auto clamp(32px, 5vw, 72px);
-  overflow: hidden;
-  border-radius: clamp(16px, 2.2vw, 55px);
-  background-color: var(--chapter-wash, var(--frame-page));
-  background-size: cover;
-  background-position: center;
-}
-.ending-curtain {
-  position: absolute;
-  inset: 0;
-  background: var(--chapter-wash, var(--frame-page));
-  transform: scaleY(0);
-  transform-origin: top;
-}
-.ending-emblem {
-  position: relative;
-  width: clamp(96px, 12vw, 180px);
-  height: auto;
-  border-radius: 18%;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-}
-.ending-region {
-  margin: 0 0 12px;
-  font-family: var(--frame-word);
-  font-weight: 400;
-  font-size: clamp(40px, 6.7vw, 110px);
-  line-height: 1;
-  text-transform: uppercase;
-}
-.ending-theme {
-  margin: 0 0 28px;
-  font-size: clamp(17px, 1.5vw, 22px);
-  font-weight: 600;
-  line-height: 1.5;
-}
-.journey .chapter-recap {
-  margin: 0 0 28px;
-  padding: 0;
-  list-style: none;
-}
-.journey .chapter-recap li {
-  padding: 14px 0;
-  border-bottom: 1px dashed #262626;
-  font-size: 17px;
-  line-height: 1.6;
-}
-.journey .chapter-fact {
-  padding: 22px 24px;
-  border-radius: 20px;
-  background: var(--frame-card);
-}
-.journey .chapter-fact-label {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--frame-muted);
-}
-.journey .chapter-fact-text { margin: 0; font-size: 16px; line-height: 1.6; }
-/* Folded, not hidden: the disclosure is always present and openable. */
-.journey .chapter-fact-source { margin-top: 12px; font-size: 13px; }
-.journey .chapter-fact-source summary {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--frame-muted);
-  cursor: pointer;
-}
-.journey .chapter-fact-source p { margin: 4px 0 0; line-height: 1.5; }
+/* --- the end of an area ------------------------------------------------------ */
 
-/* ------------------------------------------- shared stage: the burst
-   A positioned, pointer-less layer the particles fly in (views/stage.js). */
-.burst-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  overflow: visible;
-  pointer-events: none;
-}
-.spr {
-  --spr: clamp(40px, 4.7vw, 68px);
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--spr);
-  height: var(--spr);
-  margin: calc(var(--spr) / -2) 0 0 calc(var(--spr) / -2);
-  pointer-events: none;
-}
-.spr svg { display: block; width: 100%; height: 100%; overflow: visible; }
-/* v168: a region's asterism (a few gilt stars on fine lines) is sparser than
-   the gilt star, so it flies a size larger to weigh the same. */
-.spr--motif { --spr: clamp(54px, 6.4vw, 92px); }
-.spr--motif svg { fill: none; }
+.journey .survey-page-ending { padding-top: 24px; }
+.ending-photo { position: relative; width: var(--journey-w); height: clamp(230px, 40vw, 460px); margin: 0 auto 30px; border-radius: 26px; background: var(--deep); overflow: hidden; }
+.ending-photo .scene { position: absolute; inset: 0; }
+.ending-curtain { position: absolute; z-index: 2; inset: 0; background: var(--deep); transform: scaleY(0); transform-origin: top; }
+.ending-emblem { position: absolute; z-index: 3; top: 22px; left: 26px; width: clamp(84px, 11vw, 132px); }
+.ending-emblem img { display: block; width: 100%; }
+.survey-page-ending .q-split { grid-template-columns: minmax(0, 780px); }
+.survey-page-ending .q-side { display: none; }
+.ending-region { margin: 0 0 6px; font: 600 clamp(2.125rem, 4vw, 3.25rem)/1.25 var(--display); }
+html[lang="th"] .ending-region { font-weight: 700; }
+.ending-theme { margin: 0 0 20px; font-size: 1.1875rem; font-weight: 700; line-height: 1.5; }
+.journey .chapter-recap { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.journey .chapter-recap li, .journey .chapter-fact { padding: 14px 18px; border-radius: 18px; background: #fff; font-size: 1.0625rem; line-height: 1.6; }
+.journey .chapter-fact { background: var(--offer); }
+.journey .chapter-fact p { margin: 0; }
+.journey .chapter-fact-label { font-weight: 700; }
+.journey .chapter-fact-source { font-size: var(--text-base); }
+.journey .chapter-fact-source summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.burst-layer { position: absolute; inset: 0; z-index: 3; overflow: visible; pointer-events: none; }
+.spr { --spr: clamp(44px, 5vw, 72px); position: absolute; left: 0; top: 0; width: var(--spr); height: var(--spr); margin: calc(var(--spr) / -2) 0 0 calc(var(--spr) / -2); pointer-events: none; }
+.spr img { display: block; width: 100%; height: 100%; }
 
-/* ------------------------------- the progress star in the header pill
-   Shown on the journey only (app.js renderFirstRun); on a phone it takes
-   the nav pill's place, which is otherwise hidden there. */
+/* How far the first form has come, in the bar on top. */
 .journey-progress { gap: 10px; }
-.progress-star {
-  width: 28px;
-  height: 28px;
-  overflow: visible;
-}
-.progress-star .pt {
-  fill: #e9e5dc;
-  stroke: #A88752;
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-  transition: fill 400ms linear;
-}
-.progress-count {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
+.progress-star { width: 30px; height: 30px; overflow: visible; }
+.progress-star .pt { fill: #e4d9c1; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; transition: fill 400ms linear; }
+.progress-count { font-size: var(--text-sm); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* ------------------------------------------------------------- phones */
 @media (max-width: 900px) {
-  .journey-progress {
-    display: flex;
-    position: static;
-    transform: none;
-    margin-left: auto;
-    padding: 0 14px;
-  }
+  .journey-progress { display: flex; position: static; transform: none; margin-left: auto; padding: 0 14px; }
   .journey-progress + .header-actions { margin-left: 8px; }
-  .q-split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-  .q-side {
-    position: static;
-    grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-areas: "emblem label" "emblem count";
-    align-items: center;
-    column-gap: 14px;
-    row-gap: 4px;
-  }
-  .q-side .label { grid-area: label; }
-  .q-side .q-emblem { grid-area: emblem; width: 64px; }
-  .q-side .q-count { grid-area: count; }
-  .survey-page-ending .q-side {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "label" "count";
-  }
-  .journey .radio-group {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-  /* "Not at all" is the good answer to "I am just getting by": already first. */
+  .journey .survey-page { padding-top: 0; }
+  .q-split { grid-template-columns: minmax(0, 1fr); gap: 0; width: auto; }
+  /* The keeper across the top; the bubble hangs from the picture. */
+  .q-side { position: relative; top: 0; border-radius: 0; }
+  .q-keeper { height: 168px; } .q-keeper .scene .cut { top: -62%; }
+  .q-keeper .bust { left: 18px; height: 156px; }
+  .q-side > .label { position: absolute; z-index: 3; right: 16px; top: 14px; padding: 5px 14px 6px; border-radius: 16px; background: var(--deep); font-size: 1.0625rem; }
+  .q-main { padding: 0 18px; }
+  /* A form under its page's own top: the words of the top, then the keeper, with nothing between. */
+  .page-top.is-short { grid-template-rows: auto; }
+  .page-top.is-short .hero-scene { display: none; }
+  .page-top.is-short + .journey { margin-top: -38px; } /* .stage-page's gap */
+  .q-title { position: relative; z-index: 4; width: auto; margin: -20px 0 18px; border-radius: 4px 20px 20px 20px; font-size: 1.375rem; }
+  .journey .radio-group { display: flex; flex-direction: column-reverse; }
   .journey .radio-group[data-best="first"] { flex-direction: column; }
-  .journey .radio-option {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 10px;
-    width: 100%;
-    min-height: 48px;
-    padding: 10px 22px 10px 16px;
-    font-size: 15px;
-    border-radius: 999px;
-    text-align: left;
-  }
-  /* A session's length is a word or two: chips that wrap, lowest first as on
-     the desktop, not seven full-width rows (v158, the owner's cut list). */
-  .journey .wk-len .radio-group { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .journey .radio-option { flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%; padding: 11px 18px 11px 14px; font-size: 1rem; text-align: left; }
+  .journey .wk-len .radio-group { flex-direction: row; flex-wrap: wrap; }
   .journey .wk-len .radio-option { width: auto; padding: 10px 16px 10px 12px; }
-  /* The kind's name over its seven days. */
   .journey .wk-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 5px; }
   .journey .wk-kind { grid-column: 1 / -1; margin-top: 6px; }
+  .journey .survey-page-ending { padding-top: 0; }
+  .ending-photo { width: auto; margin-bottom: 22px; border-radius: 0; }
 }
-
-/* ------------------------------------------------------------- Thai
-   No tracking or uppercase for Thai, and the wordmark face has no Thai, so
-   the region's name falls back to Sarabun and takes its bold. */
-html[lang="th"] .journey .label,
-html[lang="th"] .journey .onb-nav .btn,
-html[lang="th"] .journey .chapter-fact-label,
-html[lang="th"] .progress-count {
-  letter-spacing: normal;
-}
-html[lang="th"] .ending-region {
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-/* ------------------------------------------------------ reduced motion
-   The device setting and the in-app switch both show the end state: the
-   answers are simply there and presses do not move. */
 @media (prefers-reduced-motion: reduce) {
   .journey .radio-option { animation: none; transition: none; }
   .journey .radio-option:active { transform: none; }

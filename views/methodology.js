@@ -8,7 +8,7 @@
 
 import { t, tp } from "../i18n.js";
 import { escapeHtml } from "./helpers.js";
-import { label, pageHead, textSection } from "./stage-page.js";
+import { label, topMarkup, textSection, renderStagePage } from "./stage-page.js";
 
 // Instrument provenance. `cite` labels are canonical English citations.
 const CITES = {
@@ -30,7 +30,7 @@ const CITES = {
 };
 
 function citeLinks(keys) {
-  return keys.map(k => `<a href="${CITES[k].url}" target="_blank" rel="noopener noreferrer">${escapeHtml(CITES[k].label)}</a>`).join(" · ");
+  return keys.map(k => `<a href="${CITES[k].url}" target="_blank" rel="noopener noreferrer">${escapeHtml(CITES[k].label)}</a>`).join(" ");
 }
 
 // Average absolute score shift per re-assessed aspect across the check-in
@@ -171,17 +171,17 @@ export function renderMethodology(containerId, state) {
 
   const stability = scoreStability(state);
 
-  container.innerHTML = `
+  renderStagePage(container, () => `
     <div class="stage-page textpage methodology">
-    ${pageHead(t("How scores are measured"), [
+    ${topMarkup({ aspect: "humanityFuture", word: t("How scores are measured"), body: [
       t("Each aspect score (0-100) combines published, validated questionnaires with facts you report about your life. This page shows every instrument, how it is scored, how the parts are weighted, and the known limitations — so no number is a black box."),
       t("This is a self-reflection tool, not a medical or psychological diagnosis. If a score worries you, treat it as a prompt to talk to a professional, not as a verdict.")
-    ])}
+    ].map(line => `<p>${escapeHtml(line)}</p>`).join("") })}
 
     ${textSection(t("What it does not measure"), `
       <p class="aspect-blurb methodology-nongoal">${t("One thing this app does not measure: your worth as a person. Every number here is built from behavior you reported and circumstances you were handed — what you earn, how you slept, who is near you, how much time you have — and all of those move. Read a low score as a description of a situation, never as a judgment on the person living in it.")}</p>`, "creed")}
 
-    <section class="panel statement textsec"><div class="wrap split">
+    <section class="part-of textsec">
       ${label(t("The eight aspects"))}
       <div>
       ${aspectSection(
@@ -233,9 +233,9 @@ export function renderMethodology(containerId, state) {
         ["cfc"]
       )}
       </div>
-    </div></section>
+    </section>
 
-    <section class="panel statement textsec"><div class="wrap split">
+    <section class="part-of textsec">
       ${label(t("Who you are actually compared with"))}
       <div>
       <p class="aspect-blurb">${t("A percentile is a claim about where you sit among a group of people — so the group matters as much as the number. A literature search in July 2026 found no representative Thai general-adult norm published for any of the questionnaires here. Every reference sample is therefore either foreign or non-representative, and this table says which is which instead of leaving you to assume the comparison is with Thai people your age.")}</p>
@@ -257,9 +257,9 @@ export function renderMethodology(containerId, state) {
       <p class="aspect-blurb">${t("That survey is also the clearest evidence that withholding the rank is right rather than merely cautious. It reports the loneliest band by age: 12% of 16-24s score 8 or 9, falling to 5% of 65-74s before ticking back up to 7% at 75 and over. Younger adults are the lonelier group across almost the whole range. So a norm built on 57-to-85-year-olds is not just the wrong sample for a working-age user — it leans the wrong way, and ranking against it would quietly flatter you.")}</p>
       <p class="aspect-blurb">${t("Where a comparison is foreign but the age range fits — the German WHO-5 sample, the 25-country self-efficacy norms — the rank is shown and the sample is named next to it, on the aspect page as well as here. Read those as indicative rather than as your standing among Thai adults.")}</p>
       </div>
-    </div></section>
+    </section>
 
-    <section class="panel statement textsec"><div class="wrap split">
+    <section class="part-of textsec">
       ${label(t("Guideline checks, and why they are separate"))}
       <div>
       <p class="aspect-blurb">${t("Because no representative Thai norm exists for these questionnaires, some aspects also carry a second kind of comparison that needs no sample at all: a published guideline. A norm describes what people do; a guideline states what a body needs. That difference is why a WHO recommendation can be applied to a Thai user without the cross-country problems above — and why these checks are readable side by side in a way eight percentiles against six different populations never were.")}</p>
@@ -282,9 +282,9 @@ export function renderMethodology(containerId, state) {
       <p class="aspect-blurb">${t("Finance, social contribution, environment and humanity's future have no guideline checks either, for a simpler reason: no institution publishes a per-person threshold for them. What counts as enough income or enough giving depends on where you live and what things cost, so those aspects stay compared with Thai figures rather than a global rule.")}</p>
       <p class="aspect-blurb">${t("One limitation worth naming: the fruit-and-vegetable guideline covers both, while the weekly review asks only about vegetables. The check is therefore stricter than WHO intends — if you also eat fruit, you are closer to the guideline than it shows.")}</p>
       </div>
-    </div></section>
+    </section>
 
-    <section class="panel statement textsec"><div class="wrap split">
+    <section class="part-of textsec">
       ${label(t("Confidence, benchmarks, and answer quality"))}
       <div>
       <p class="aspect-blurb">${t("Society percentiles are honest approximations against cited published statistics — each benchmark names its method and sources, and the band around it is an indicative range, not a statistical confidence interval.")}</p>
@@ -294,9 +294,9 @@ export function renderMethodology(containerId, state) {
       <p class="aspect-blurb">${t("Behavior-driven aspects are re-measured by the weekly review: the quantities you report replace last week's values inside the same formulas, so a score moves exactly as much as the measured change implies — never by flat per-log bonuses.")}</p>
       <p class="aspect-blurb">${t("Answer quality is checked: a questionnaire answered with the same option on every row (despite reverse-worded questions) is not counted as a confirmed measurement until re-answered.")}</p>
       </div>
-    </div></section>
+    </section>
 
-    <section class="panel statement textsec"><div class="wrap split">
+    <section class="part-of textsec">
       ${label(t("Grades and the Balance Index"))}
       <div>
       <p class="aspect-blurb">${t("No score in this app reaches 100 — not an aspect, not the Balance Index. The arithmetic is allowed to, and then the displayed figure stops at 99. That is a stance rather than a rounding rule: a perfect score would read as “nothing left to do” on an instrument whose whole purpose is to point at the next step.")}</p>
@@ -305,9 +305,9 @@ export function renderMethodology(containerId, state) {
       <p class="aspect-blurb">${t("Because the index is dominated by your weakest aspect, raising a below-average score moves it far more than raising an already-strong one. The dashed population-average star on Side by Side is the 50 mark: sit on it on every aspect and your index is 50. Treat it as a prompt about where attention is missing, not as a verdict on your life.")}</p>
       <p class="aspect-blurb">${t("Grades also steer suggestions: when you add a weekly pledge, the ones tied to your lowest-graded aspects are listed first, so the easiest win to act on is already at the top.")}</p>
       </div>
-    </div></section>
+    </section>
 
-    <section class="panel statement textsec"><div class="wrap split">
+    <section class="part-of textsec">
       ${label(t("Measurement stability"))}
       <div>
       <p class="aspect-blurb">${
@@ -316,7 +316,6 @@ export function renderMethodology(containerId, state) {
           : t("Complete a monthly re-assessment to start tracking how stable your scores are over time.")
       }</p>
       </div>
-    </div></section>
-    </div>
-  `;
+    </section>
+    </div>`);
 }

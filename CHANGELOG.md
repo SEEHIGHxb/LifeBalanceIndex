@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `195`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `196`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -15,6 +15,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
+
+## [2.117.0] - 2026-12-25 · v196
+
+### Added
+- The keepers talk with you. On a phone each one stands beside the question, blinks, leans, nods when you answer and says a few words now and then, never in the way of the next answer. When a place is finished its keeper sits down for a short goodbye: something about what you said, and a line to take with you.
+- The app's own pages have the places in them. Every area has its painted star, its scene and its keeper: at the top of its page, on Overview's rows, beside the journey's questions, on the Weekly Review, the Re-assessment and the in-depth assessment, and on the pledges.
+
+### Changed
+- Every page of the app is redrawn to match the places: a painted scene at the top, warm paper, rounded white cards, Fredoka for headings and Nunito for text (Sarabun for Thai, in both). What each page says, and the order it says it in, are the same.
+- Overview opens on the hill, with your scores as a star map and the Balance Index beside it. An aspect page shows all its parts at once, as cards, where a computer used to have tabs.
+- The character on an aspect page is drawn as its own star pattern, the same one the places draw, and the area's keeper gives the tip.
+- The share picture, your star's page, the menu, the privacy page and the 404 page follow the same look.
+- Reduced motion, the in-app motion switch and the pause button stop the scenes as well.
+- The offline worker keeps the painted stars, small scenes and keepers with the places' own pictures, and no longer the old art.
+
+### Removed
+- The photographs of the eight regions, the round emblems and the sprite sheet, with the code that drew the old night sky and mark (`views/night-sky.js`, `views/asterism-mark.js`, `views/sheets.js`), and the typefaces only they used: Anton, Inter, Source Serif 4 and Maitree.
 
 ## [2.116.0] - 2026-12-24 · v195
 

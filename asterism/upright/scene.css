@@ -1,0 +1,65 @@
+/* The painted scenes of the upright version, shared by the first page (phone.css) and the app's own pages: a place's tall
+   cut with its keeper, the same drawn in pieces (pieces.js), the Hill of Low Stars (hill.js), and a keeper's faces (bust.js). */
+.scene { position: relative; overflow: hidden; container-type: size; }
+/* Filled by the cut, moved up or down so the keeper's feet (--foot) stand clear of the panel. */
+.cut { --h: max(100cqh, 100cqw / var(--ratio, 0.6)); position: absolute; top: clamp(100cqh - var(--h), 93cqh - var(--foot, 0.8) * var(--h), 0px); left: 50%; height: var(--h); aspect-ratio: var(--ratio, 0.6); translate: -50% 0; }
+.cut > img.painting { position: absolute; height: 100%; width: auto; max-width: none; left: 50%; }
+/* Drawn as separate pieces (pieces.js): the layers a little larger than the frame, so none shows its edge as it slides. */
+.pieces { --ratio: 0.6667; opacity: 0; transition: opacity 0.4s; }
+.pieces.ready { opacity: 1; }
+.pieces > :is(canvas, .base) { position: absolute; left: -1.8%; top: -1.8%; width: 103.6%; }
+.keeper { position: absolute; translate: -50% -100%; }
+.keeper img { display: block; height: 100%; }
+.keeper::before { content: ""; position: absolute; left: 50%; bottom: -1.5%; width: 74%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #1a1420a0, #1a142000); }
+.keeper img { position: relative; }
+/* The first page: the Hill of Low Stars in layers (hill.js). */
+.hill { background: #ffd97c; height: 100%; }
+.hill > * { position: absolute; }
+.hill .sky-back, .hill .sky-back img { inset: 0; width: 100%; height: 100%; }
+.hill .far-stars { inset: 0; }
+.hill .far-stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: far 4.5s var(--d) ease-in-out infinite; }
+@keyframes far { 50% { opacity: 0.25; } }
+/* The land, painted wide: as wide as the scene, or as tall as its place in it needs. The crest runs on down in its own foot colour. */
+.hill .land { left: 50%; translate: -50% 0; }
+.hill .ridge { width: max(112%, 120cqh); top: 66%; }
+.hill .village { width: max(124%, 116cqh); top: 72.5%; }
+.hill .crest { width: max(136%, 150cqh); top: 76%; height: 40%; background: linear-gradient(#0000 24cqh, #2b6b67 24cqh); }
+.hill .crest img { display: block; width: 100%; }
+.hill .blade { transform-origin: 50% 100%; translate: -50% -100%; }
+.hill .blade img { display: block; height: 100%; width: auto; max-width: none; }
+.hill .blade .turned { transform: scaleX(-1); }
+.hill .bloom { transform-origin: 50% 260%; translate: -50% -50%; }   /* swings from the foot of its hidden stem */
+.hill .seed, .hill .moth { left: 0; top: 0; z-index: 2; pointer-events: none; }
+.hill .seed img { display: block; height: 100%; }
+.hill .moth { width: 7cqh; height: 5cqh; z-index: 5; }
+.hill .moth img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.hill .moth img + img, .hill .moth.shut img { opacity: 0; }
+.hill .moth.shut img + img { opacity: 1; }
+.hill .keeper { z-index: 3; }
+.hill .low-star { aspect-ratio: 1; translate: -50% -50%; z-index: 1; }
+.hill .low-star:is([data-n="0"], [data-n="5"]) { z-index: 3; }
+.hill .low-star > * { display: block; width: 100%; height: 100%; overflow: visible; }
+.hill .lumi { transform-origin: 50% 100%; }
+.hill .lumi img { opacity: 0; } .hill .lumi img + img { position: absolute; inset: 0; } .hill .lumi .now { opacity: 1; }
+
+/* A keeper's faces, breathing. */
+.bust { transform-origin: 50% 100%; animation: breathe calc(3.8s * var(--pace, 1)) ease-in-out infinite; }
+.bust img { display: block; height: 100%; opacity: 0; } .bust img + img { position: absolute; inset: 0; } .bust .now { opacity: 1; }
+@keyframes breathe { 50% { transform: scale(0.996, 1.013) rotate(0.5deg); } }
+.bust.nod { animation: nod calc(0.56s * var(--pace, 1)) ease-in-out, breathe calc(3.8s * var(--pace, 1)) calc(0.56s * var(--pace, 1)) ease-in-out infinite; }
+@keyframes nod { 28% { transform: translateY(2.6%) rotate(2.4deg); } 58% { transform: translateY(-0.6%) rotate(-0.5deg); } 78% { transform: translateY(1%) rotate(0.9deg); } }
+/* The star just lit (hill.js): it comes up to the middle of the sky, lights there and goes back among the others. */
+.low-star.lit::before { content: ""; position: absolute; inset: -42%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--key) 70%, #fff) 30%, #fff0); opacity: 0.6; }
+.hill .low-star.rising > * { position: absolute; inset: 0; }
+.low-star.rising { animation: rise 4.6s both; }
+.low-star.rising .glass { animation: lights 4.6s both; }
+.low-star.rising::before { animation: shines 4.6s both; }
+.low-star.rising::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--key); border-radius: 50%; animation: ring 4.6s both; }
+@keyframes rise { 0%, 5% { animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); z-index: 6; } 32%, 68% { left: 50%; top: 29%; height: 27%; z-index: 6; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); } }
+@keyframes lights { 0%, 36% { opacity: 0; scale: 1; } 40% { opacity: 1; scale: 1.16; } 47% { scale: 1; } }
+@keyframes shines { 0%, 36% { opacity: 0; } 42% { opacity: 1; } }
+@keyframes ring { 0%, 36% { scale: 0.9; opacity: 0; } 38% { opacity: 1; } 62%, 100% { scale: 2.6; opacity: 0; } }
+.hill .threads { inset: 0; width: 100%; height: 100%; }
+.threads line { stroke: #fff3c4; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.now .threads line { animation: far-in 0.5s calc(4.5s + var(--i) * 0.28s) both; }
+@keyframes far-in { from { opacity: 0; } }

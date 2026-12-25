@@ -21,9 +21,7 @@ import { stateManager } from "../state.js";
 import { seasonPace, nextBirthday, daysUntil, weeksBetween } from "../season.js";
 import { t, tp, dateLocale } from "../i18n.js";
 import { escapeHtml, birthdayFields } from "./helpers.js";
-import { SPRITES } from "./stage.js";
-import { heroMarkup, missionMarkup, label, renderStagePage } from "./stage-page.js";
-import { asterismMarkup, bindAsterismRedraw } from "./asterism-mark.js";
+import { topMarkup, label, renderStagePage } from "./stage-page.js";
 import { aspectName, chapterOf, motifThumb, starThumb, newsRow, dotDate, shiftSummary, biggestShift } from "./news.js";
 import { pledgesAndPoints } from "./review.js";
 
@@ -31,7 +29,6 @@ const FILED_ROWS = 12;
 const RECENT_ROWS = 5;
 const MINUS = "−";
 const signed = (d) => (d > 0 ? `+${d}` : d < 0 ? `${MINUS}${Math.abs(d)}` : "0");
-const STAR_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="${SPRITES}#star"/></svg>`;
 
 // The recorded snapshot closest to the season's start, on either side.
 //
@@ -60,7 +57,7 @@ function shortDate(value) {
 
 function birthdaySection(profile, known) {
   return `
-    <section class="panel statement year-turn"><div class="wrap split">
+    <section class="part-of year-turn">
       ${label(t("The day your year turns"))}
       <div>
         <p>${t("Your level is simply your age — a fact about you, not a score you earned. Tell the app which day your year turns and it can close each year and open the next one for you.")}</p>
@@ -71,12 +68,12 @@ function birthdaySection(profile, known) {
           <p id="year-birthday-error" class="year-error d-none" role="alert"></p>
         </form>
       </div>
-    </div></section>`;
+    </section>`;
 }
 
 function pointsSection(pace) {
   return `
-    <section class="panel statement year-points"><div class="wrap split">
+    <section class="part-of year-points">
       ${label(t("This year's points"))}
       <div>
         <p class="ypoints"><b>${escapeHtml(pace.earned)}</b> / ${escapeHtml(pace.possible)}</p>
@@ -88,16 +85,16 @@ function pointsSection(pace) {
               xp: escapeHtml(pace.earned), possible: escapeHtml(pace.possible)
             })}</p>
       </div>
-    </div></section>`;
+    </section>`;
 }
 
 // A news list: the label, an optional note, the rows.
 function newsSection(cls, labelText, note, rows) {
   return `
-    <section class="panel news ${cls}"><div class="wrap split">
-      <div class="news-side">${label(labelText)}${note ? `<p class="news-note">${note}</p>` : ""}</div>
-      <ul class="newslist">${rows}</ul>
-    </div></section>`;
+    <section class="part-of ${cls}">
+      ${label(labelText)}${note ? `<p class="news-note">${note}</p>` : ""}
+      <ul class="newslist is-two">${rows}</ul>
+    </section>`;
 }
 
 // What moved since the snapshot nearest the year's start, largest first.
@@ -113,9 +110,9 @@ function movementSection(state) {
     ? `<li class="newsrow-empty">${t("Your scores have held steady so far.")}</li>`
     : rows.map(({ key, delta }) => `
       <li class="newsrow">
-        <span class="newsrow-meta"><span class="newsrow-delta">${escapeHtml(signed(delta))}</span><span class="newsrow-kind">${escapeHtml(aspectName(key))}</span></span>
         ${motifThumb(key)}
-        <span class="newsrow-title">${escapeHtml(chapterOf(key)?.region || aspectName(key))}</span>
+        <span class="newsrow-title">${escapeHtml(chapterOf(key)?.region || aspectName(key))}<small>${escapeHtml(aspectName(key))}</small></span>
+        <span class="newsrow-delta">${escapeHtml(signed(delta))}</span>
       </li>`).join("");
   return newsSection("year-move", t("Movement this year"), note, list);
 }
@@ -146,7 +143,7 @@ function recentSection(state) {
   const list = rows.length
     ? rows.map(r => newsRow({
       date: dotDate(r.date), kind: r.kind,
-      thumb: r.aspect ? motifThumb(r.aspect) : starThumb(STAR_SVG), title: r.title, sub: r.sub
+      thumb: r.aspect ? motifThumb(r.aspect) : starThumb(), title: r.title, sub: r.sub
     })).join("")
     : `<li class="newsrow newsrow-empty">${escapeHtml(t("No weekly reviews yet — your first one opens the week after onboarding."))}</li>`;
   return newsSection("year-recent", t("Recent"), "", list);
@@ -163,9 +160,8 @@ function filedSection(levelYears) {
       const title = tp("Year {level}", { level: escapeHtml(year.level) });
       return `
       <li class="newsrow">
-        <span class="newsrow-meta"><span class="newsrow-kind">${title}</span></span>
-        ${starThumb(STAR_SVG)}
-        <span class="newsrow-title">${tp("{xp} / {possible} points", { xp: escapeHtml(year.xp), possible: escapeHtml(year.possible) })}
+        ${starThumb()}
+        <span class="newsrow-title">${title}<small>${tp("{xp} / {possible} points", { xp: escapeHtml(year.xp), possible: escapeHtml(year.possible) })}</small>
           <span class="meter" role="progressbar" aria-label="${title}" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><i style="width: ${percent}%;"></i></span>
         </span>
       </li>`;
@@ -188,14 +184,7 @@ export function yearMarkup(state, now = new Date()) {
   }
   return `
     <div class="stage-page year-page">
-      ${heroMarkup({
-        mark: asterismMarkup(),
-        word: t("Year").toUpperCase(),
-        inc: String(profile.level),
-        srTitle: title,
-        tapLabel: t("Play with the star")
-      })}
-      ${missionMarkup(t("Your year"), lines)}
+      ${topMarkup({ word: title, small: t("Your year"), body: lines.map(l => `<p>${escapeHtml(l)}</p>`).join("") })}
       ${profile.season ? pointsSection(seasonPace(profile.season)) : ""}
       ${known ? movementSection(state) : ""}
       ${recentSection(state)}
@@ -208,7 +197,6 @@ export function renderYearReview(containerId, state, onChange) {
   const container = document.getElementById(containerId);
   if (!container) return;
   renderStagePage(container, () => yearMarkup(state));
-  bindAsterismRedraw(container);
 
   const form = document.getElementById("year-birthday-form");
   if (!form) return;

@@ -129,7 +129,6 @@ export function openShareSheet(card, { showMentalNote = false } = {}) {
   const themeNames = { paper: t("Light"), navy: t("Dark") };
   // The words round the card on a laptop (v185, the owner's pick "A"): what
   // it shows, up its edge like a book's spine, and the shape it is drawn as.
-  const showingNames = { full: t("Balance Index"), character: t("Your constellation") };
 
   // Each view as its symbol (views/shape.js), its name the button's name.
   const shapeButton = (view, active) =>
@@ -150,7 +149,6 @@ export function openShareSheet(card, { showMentalNote = false } = {}) {
     <div class="share-sheet">
       <button type="button" class="share-x" id="share-close" aria-label="${t("Close")}" title="${t("Close")}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_CLOSE}</svg></button>
       <div class="share-stage">
-        <p class="share-spine" aria-hidden="true"><span>${t("Showing")}</span><b>${showingNames[prefs.detail]}</b></p>
         <div class="share-stack" data-detail="${prefs.detail}" tabindex="0" role="group" aria-label="${t("Card style")}" aria-describedby="share-flip-help">
           ${THEMES.map(stackCard).join("")}
         </div>
@@ -329,7 +327,6 @@ export function openShareSheet(card, { showMentalNote = false } = {}) {
   });
 
   // The shape and what each region shows, and the words that name them.
-  const spineWord = overlay.querySelector(".share-spine b");
   const drawnWord = overlay.querySelector(".share-drawn b");
   const pick = (group, value) => {
     prefs[group] = value;
@@ -346,7 +343,6 @@ export function openShareSheet(card, { showMentalNote = false } = {}) {
     if (detail === prefs.detail) return;
     pick("detail", detail);
     stack.dataset.detail = detail;
-    spineWord.textContent = showingNames[detail];
     if (isReduced()) return redraw();
     changes += 1;
     stopAssembly();

@@ -1439,7 +1439,6 @@ export const TH = {
   "Finance & Body": "การเงินและร่างกาย",
   // The Landing (views/landing.js, redesign R2). The copy is the approved
   // prototype's (docs/prototype/redesign/content.js), Thai included.
-  "Play with the star": "เล่นกับดาว",
   "Why": "ทำไม",
   // The places' welcome's own words (asterism/words/th.js), the same on a phone.
   // Not in the prototype: the same call when a draft of the journey is saved.
@@ -1489,7 +1488,6 @@ export const TH = {
   "{name} updated.": "อัปเดต {name} แล้ว",
   "{name} removed.": "ลบ {name} แล้ว",
   "Remove {name}? You can paste their code again any time.": "ลบ {name} ออกไหม วางรหัสของเขาอีกครั้งได้ทุกเมื่อ",
-  "Year": "ปีอายุ",
   "The day your year turns": "วันที่ปีของคุณเปลี่ยน",
   "What it does not measure": "สิ่งที่แอปไม่ได้วัด",
   "Lumi's tip": "เคล็ดลับจากลูมิ",
@@ -1614,7 +1612,6 @@ export const TH = {
   "Tap to flip": "แตะเพื่อพลิก",
   // v185, approved by the owner 2026-10-03: the words round the card on a
   // laptop, "Showing · Balance Index" up its edge and "Drawn as · Star".
-  "Showing": "กำลังแสดง",
   "Drawn as": "วาดเป็น",
   "This card shows your mental wellbeing alongside the other seven aspects. Choosing “Character” shows a character in place of each score where you have one.":
     "การ์ดนี้แสดงด้านจิตใจของคุณรวมอยู่กับอีกเจ็ดด้าน หากเลือก “ตัวละคร” การ์ดจะแสดงตัวละครแทนคะแนนในด้านที่คุณมีตัวละคร",
@@ -1966,5 +1963,16 @@ export const TH = {
   "Looking ahead, with the view just opening.": "มองไปข้างหน้า และทิวทัศน์เพิ่งเริ่มเปิด",
   "Start with one: a small savings pot, or a free online course.": "เริ่มจากหนึ่งอย่าง เงินออมก้อนเล็ก หรือคอร์สออนไลน์ฟรี",
   "A widely used guideline is an emergency fund covering 3 to 6 months of expenses.": "คำแนะนำที่ใช้กันทั่วไปคือมีเงินสำรองฉุกเฉินพอใช้ 3 ถึง 6 เดือน",
-  "Employers expect 44% of workers' core skills to change within five years (World Economic Forum, Future of Jobs Report, 2023).": "นายจ้างคาดว่าทักษะหลักของแรงงาน 44% จะเปลี่ยนไปภายในห้าปี (World Economic Forum, Future of Jobs Report, 2023)"
+  "Employers expect 44% of workers' core skills to change within five years (World Economic Forum, Future of Jobs Report, 2023).": "นายจ้างคาดว่าทักษะหลักของแรงงาน 44% จะเปลี่ยนไปภายในห้าปี (World Economic Forum, Future of Jobs Report, 2023)",
+  "Pause motion": "หยุดการเคลื่อนไหว",
+  "Play motion": "เล่นการเคลื่อนไหว",
+  "Review": "ทบทวน",
+  "Lumi": "ลูมิ",
+  "Kao": "ก้าว",
+  "Nim": "นิ่ม",
+  "Aun": "อุ่น",
+  "Fah": "ฟ้า",
+  "Pun": "ปั้น",
+  "Ton": "ต้น",
+  "Tawan": "ตะวัน"
 };

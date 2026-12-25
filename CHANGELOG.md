@@ -20,6 +20,7 @@ but not a minor version.
 
 ### Added
 - "This week": one page in place of Goals and the Weekly Review. Three mini apps live in their places: six slow breaths with Nim, a walk with Kao, a savings jar with Lumi. What you do there is counted for you, and each lights its star when its goal is reached.
+- The night sky: the 28 figures a constellation can be, with yours lit in your own eight colours, each star as large as its score. Drag to look around, touch a figure to bring it near, or use the arrows. It opens from your constellation on Overview and from the menu. Nobody else's data is in it.
 - Closing the week says your numbers instead of asking for them. You say yes or put them right, then keep each goal, or make it easier or a bit harder.
 
 ### Changed

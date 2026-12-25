@@ -618,6 +618,20 @@ try {
   if (JSON.stringify(jar) !== "[100]") problems.push(`flow2b: the jar holds ${JSON.stringify(jar)}, not one 100 note`);
   await page.click(".wk-back");
 
+  // The night sky: yours in front, the next one by its arrow, and home again to yours.
+  await goTo("sky");
+  await page.waitForSelector(".sky-page .sky-name", { timeout: 10000 });
+  const yours = await page.textContent(".sky-name");
+  await page.click('.sky-row [data-step="1"]');
+  const nextFigure = await page.textContent(".sky-page [aria-live]");
+  if (nextFigure.includes(yours) || !/Rises when/.test(nextFigure)) problems.push(`flow2b: the sky's arrow led nowhere (${nextFigure.replace(/\s+/g, " ")})`);
+  await page.click(".sky-mine");
+  if (await page.textContent(".sky-name") !== yours) problems.push("flow2b: the sky did not go back to the reader's own figure");
+  const skyRoom = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  if (skyRoom > 0) problems.push(`flow2b: the sky is ${skyRoom}px taller than the screen`);
+  await page.click(".sky-page .wk-back");
+  await page.waitForSelector(".home-top", { timeout: 10000 });
+
   // Profile: a cleared name is refused, not saved as "Guest".
   await goTo("profile");
   const nameBefore = (await readState()).profile.name;
@@ -991,4 +1005,4 @@ if (problems.length) {
   console.error("E2E FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log("e2e passed: the first page, onboarding, closing the week, the mini apps, TH persistence, the share card, the phone layout, the connected pre-fill, and the site menu all work");
+console.log("e2e passed: the first page, onboarding, closing the week, the mini apps, the night sky, TH persistence, the share card, the phone layout, the connected pre-fill, and the site menu all work");

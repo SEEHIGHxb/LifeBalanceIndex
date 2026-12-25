@@ -9,6 +9,17 @@
 export const TH = {
   // v171-v172, your constellation (the note awaits the owner's review).
   "Your constellation": "กลุ่มดาวของคุณ",
+  "The night sky": "ท้องฟ้ายามค่ำคืน",
+  "See it in the sky": "ดูบนท้องฟ้า",
+  "Drag the sky to look around": "ลากท้องฟ้าเพื่อมองไปรอบ ๆ",
+  "{n} constellations": "กลุ่มดาว {n} กลุ่ม",
+  "Your constellation: {a} and {b}": "กลุ่มดาวของคุณ: {a}กับ{b}",
+  "Rises when {a} and {b} lead": "ขึ้นเมื่อ{a}กับ{b}เด่นที่สุด",
+  "Yours": "ของคุณ",
+  "This is yours": "นี่คือของคุณ",
+  "Back to mine": "กลับไปที่ของฉัน",
+  "The figure before": "กลุ่มดาวก่อนหน้า",
+  "The next figure": "กลุ่มดาวถัดไป",
   "1 of 65,536 possible constellations": "1 ใน 65,536 กลุ่มดาวที่เป็นไปได้",
   "Your constellation appears once all eight regions have a character. {n} to go.": "กลุ่มดาวของคุณจะปรากฏเมื่อทั้งแปดดินแดนมีตัวละครครบ อีก {n} แห่ง",
   "One letter per region, from your character there, in Overview's order. Made up for fun, not a professional assessment.": "หนึ่งตัวอักษรต่อหนึ่งดินแดน มาจากตัวละครของคุณในดินแดนนั้น เรียงตามลำดับในหน้าภาพรวม แต่งขึ้นเพื่อความสนุก ไม่ใช่การประเมินทางวิชาชีพ",

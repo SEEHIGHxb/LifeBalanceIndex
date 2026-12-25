@@ -117,6 +117,7 @@ export function constellationBlock(c) {
       ${title}
       <p class="home-type-name">${escapeHtml(c.name.title)}</p>
       <p class="home-type-sub">${escapeHtml(c.name.subtitle)}</p>
+      <a class="pill home-type-sky" href="#/sky">${escapeHtml(t("See it in the sky"))}</a>
     </div>`;
 }
 
@@ -183,7 +184,7 @@ function bindNameLine() {
 function topSection(h) {
   return `
     <section class="page-top home-top" style="${colours(HILL_PLACE)}">
-      ${hillTop()}
+      ${hillTop('<a class="sky-hit" href="#/sky" tabindex="-1"></a>')}
       <div class="page-top-panel home-top-grid">
         <h2 class="sr-only">${escapeHtml(tp("Your star — Balance Index {n}", { n: h.index }))}</h2>
         <div class="home-star-col">

@@ -10,7 +10,7 @@
 body:has(.star-page) .site-footer { display: none; }
 /* The frame is at least a window tall below the header; here the stage is
    exactly the rest of the window, so that floor would add a scroll. */
-body:has(.star-page) .app-container { min-height: 0; }
+body:has(.star-page, .sky-page, .wk-play) .app-container { min-height: 0; }
 .stage-page.star-page { padding-bottom: 0; }
 
 .star-page .sp-stage {

@@ -48,7 +48,7 @@ export function constellationCode(indices) {
 // words follow the language switch.
 
 // Region letters in RADAR_KEYS order, for the family keys below.
-const REGION_LETTER = ["M", "H", "S", "C", "W", "X", "D", "L"];
+export const REGION_LETTER = ["M", "H", "S", "C", "W", "X", "D", "L"];
 
 // Each pair of strongest regions, letters in region order: [name, line].
 const buildFamilies = () => ({
@@ -82,6 +82,10 @@ const buildFamilies = () => ({
   DL: [t("Sirius"), t("The star that heralded the Nile's flood: reading what the land will need.")]
 });
 
+// A figure by its pair of letters: its [name, line], and the two regions that raise it.
+export const familyOf = (pair) => buildFamilies()[pair];
+export const familyRegions = (pair) => [...pair].map(letter => RADAR_KEYS[REGION_LETTER.indexOf(letter)]);
+
 // The gap between your highest and lowest region, read as a word: a gap below
 // GAP_BANDS[i] takes word i.
 export const GAP_BANDS = [15, 30, 45, 101];
@@ -107,18 +111,22 @@ const buildThings = () => ({
 
 const scoreOf = (v) => (Number.isFinite(v) ? Math.round(v) : 0);
 
+// The regions' places in the order, the strongest first. A tie goes to the region that comes first.
+export const strongestFirst = (scores) =>
+  RADAR_KEYS.map((_, i) => i).sort((a, b) => scoreOf(scores[b]) - scoreOf(scores[a]) || a - b);
+
 // The name for eight region scores and eight cast indices, both in region
-// order. A tie for strongest goes to the region that comes first.
+// order.
 export function constellationName(scores, indices) {
   const s = RADAR_KEYS.map((_, i) => scoreOf(scores[i]));
-  const [top, second] = s.map((_, i) => i).sort((a, b) => s[b] - s[a] || a - b);
+  const [top, second] = strongestFirst(scores);
   const pair = [top, second].sort((a, b) => a - b).map(i => REGION_LETTER[i]).join("");
   const [title, line] = buildFamilies()[pair];
   const gap = Math.max(...s) - Math.min(...s);
   const [word, wordWhy] = buildWords()[GAP_BANDS.findIndex(below => gap < below)];
   const [thing, thingWhy] = buildThings()[RADAR_KEYS[top]][indices[top]];
   return {
-    title,
+    pair, title,
     subtitle: tp("The {word} {thing}", { word, thing }),
     line, word, wordWhy, thing, thingWhy, gap,
     strongest: [RADAR_KEYS[top], RADAR_KEYS[second]],

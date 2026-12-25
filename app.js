@@ -40,6 +40,7 @@ const views = createViewLoader({
   methodology: () => import("./views/methodology.js"),
   year: () => import("./views/yearreview.js"),
   star: () => import("./views/star-page.js"),
+  sky: () => import("./views/sky-page.js"),
   profile: () => import("./views/profile.js"),
   week: () => import("./views/week.js"),
   play: () => import("./views/week-play.js"),
@@ -81,6 +82,10 @@ function routeFromHash() {
   // Your star on a page of its own, zoomed into from Home's (v135).
   if (path === "star") {
     return { type: "star" };
+  }
+  // The 28 figures a constellation can be, yours lit.
+  if (path === "sky") {
+    return { type: "sky" };
   }
   if (path === "year") {
     return { type: "year" };
@@ -372,6 +377,7 @@ function screenFor(route, activeTab, state) {
     case "methodology": return ["methodology", m => m.renderMethodology(main, state)];
     case "year": return ["year", m => m.renderYearReview(main, state, renderActiveTab)];
     case "star": return ["star", m => m.renderStarPage(main, state)];
+    case "sky": return ["sky", m => m.renderSky(main, state)];
     case "profile": return ["profile", m => {
       m.renderProfile(main, state, handleProfileSaved);
       // The Export/Import/Reset controls live on this page now, so bind them
@@ -407,6 +413,7 @@ function announceRoute(route) {
   else if (route.type === "methodology") label = t("Methodology");
   else if (route.type === "year") label = t("Your year");
   else if (route.type === "star") label = t("Your star");
+  else if (route.type === "sky") label = t("The night sky");
   else if (route.type === "profile") label = t("Profile");
   else if (route.type === "welcome") label = "Asterism";
   else label = t(pageNames[route.page] || tabNames[route.tab] || "Overview");

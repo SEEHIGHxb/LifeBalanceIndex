@@ -30,6 +30,8 @@ set in Sarabun.
   - Relationships: LSNS-6, UCLA Loneliness (3-item), RAS (couples only)
   - Personal Goals: GSE-6 self-efficacy, Grit-S, learning habits
   - Social Contribution, Environment (GEB), and Humanity's Future (long-term index)
+- **The night sky** (`#/sky`): the 28 figures a constellation can be, yours lit in
+  your own colours; the drawing is `asterism/sky/`, the page `views/sky-page.js`
 - **This week** (`#/week`): goals, mini apps and the weekly review as one loop.
   Breathe with Nim, walk with Kao or fill Lumi's jar, and the week's log keeps
   the count (`week.js`)

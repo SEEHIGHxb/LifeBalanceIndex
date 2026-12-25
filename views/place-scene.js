@@ -44,8 +44,8 @@ export const smallScene = (p, who = true) => `<div class="scene" aria-hidden="tr
 export const wideScene = (p) => `<div class="scene is-wide" aria-hidden="true" style="--foot:${WIDE[p.id][1]};--at:${WIDE[p.id][0]}"><div class="cut" style="--ratio:1.777">${img(`./assets/places/${p.id}.webp`, `data-living="${p.kit}" data-maps="./assets/places/${p.id}" data-scale="0.897" class="painting" loading="lazy" style="translate:-50% 0"`)}${keeperIn(p, WIDE[p.id])}</div></div>`;
 // The top of an area's page: in moving pieces on a phone, wide on a computer (css/look.css shows one; the other never loads).
 export const heroScene = (p) => `<div class="hero-scene">${wideScene(p)}<div class="scene is-tall" aria-hidden="true" style="--foot:${p.stand[1]}">${pieceScene(p.kit, keeperIn(p, p.stand))}</div></div>`;
-// The Hill of Low Stars, its eight stars joined.
-export const hillTop = () => `<div class="hero-scene" aria-hidden="true">${hillScene({ lit: TALL.map(() => true), keys: TALL.map((p) => p.key), joined: true })}</div>`;
+// The Hill of Low Stars, its eight stars joined. more: what a page lays over it.
+export const hillTop = (more = "") => `<div class="hero-scene" aria-hidden="true">${hillScene({ lit: TALL.map(() => true), keys: TALL.map((p) => p.key), joined: true })}${more}</div>`;
 
 export const meter = (score, average = null, cls = "") => `<span class="meter ${cls}" aria-hidden="true"><i style="width:${score}%"></i>${average === null ? "" : `<em style="left:${average}%"></em>`}</span>`;
 

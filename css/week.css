@@ -72,13 +72,13 @@ html[lang="th"] .wk-title { font-weight: 700; line-height: 1.4; }
 .wk-foot .wk-move { margin-left: auto; }
 
 @media (max-width: 900px) {
-  /* The whole screen is the app: its own way back, and no bar below. */
-  body:has(.wk-play) #navpill:not(.d-none) { display: none; }
-  body:has(.wk-play) #page { padding-bottom: 0; }
+  /* The whole screen is the mini app, or the night sky: its own way back, and no bar below. */
+  body:has(.wk-play, .sky-page) #navpill:not(.d-none) { display: none; }
+  body:has(#navpill):has(.wk-play, .sky-page) #page { padding-bottom: 0; }
   /* The mini apps are what the page is for: the sky above them is lower than on the other pages. */
   .week .page-top { grid-template-rows: clamp(190px, 29svh, 320px) auto; }
 }
-body:has(.wk-play) .site-footer { display: none; }
+body:has(.wk-play, .sky-page) .site-footer { display: none; }
 @media (max-width: 900px) and (max-height: 700px) {
   .wk-panel { padding: 12px 18px calc(4px + env(safe-area-inset-bottom, 0px)); }
   .wk-tally { margin-bottom: 2px; } .wk-tally b { font-size: 1.75rem; }
@@ -87,7 +87,7 @@ body:has(.wk-play) .site-footer { display: none; }
   .wk-go, .wk-notes button { min-height: 52px; }
   .wk-foot { min-height: 44px; margin-top: 0; }
 }
-html:has(.wk-play) { scrollbar-gutter: auto; }
+html:has(.wk-play, .sky-page) { scrollbar-gutter: auto; }
 
 @media (min-width: 901px) {
   .wk-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }

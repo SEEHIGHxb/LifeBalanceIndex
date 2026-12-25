@@ -341,7 +341,8 @@ try {
   if (home.particles || home.styled.length) problems.push(`home: your star did not come home (${home.particles} particles, ${home.styled.join(" | ")})`);
   // Leaving Home puts every moving piece back. The goals stand in This week's night, one card each.
   await goTo(page, "week");
-  if (!(await page.locator(".week .goals-mine .pledge img").count())) problems.push("week: the default goals are not shown");
+  // The page's own module loads the first time it is opened, which can take longer than the menu needs to close.
+  if (!(await page.waitForSelector(".week .goals-mine .pledge img", { state: "attached", timeout: 10000 }).catch(() => null))) problems.push("week: the default goals are not shown");
   await goTo(page, "dashboard");
   if ((await heroState(page)).styled.length) problems.push("home: a redraw kept your star's old pose");
 

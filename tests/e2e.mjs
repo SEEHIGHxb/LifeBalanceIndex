@@ -590,19 +590,6 @@ try {
   const goal = await page.evaluate((i) => document.getElementById(`cat-err-${i}`)?.textContent || "", id);
   if (!goal || (await readState()).goals.length !== pledgesBefore) problems.push(`flow2b: a blank pledge target was accepted (${goal})`);
 
-  // Side by Side: your own code is refused.
-  await goTo("leaderboard");
-  const mine = await page.inputValue("#my-comparison-code");
-  await page.fill("#friend-code", mine);
-  await page.press("#friend-code", "Enter");
-  const own = await page.evaluate(() => document.getElementById("friend-error")?.textContent || "");
-  if (!/your own code/i.test(own) || (await readState()).friends.length) problems.push(`flow2b: your own comparison code was accepted (${own})`);
-  // Nothing pasted says so, not "codes start with LQ1-".
-  await page.fill("#friend-code", "");
-  await page.press("#friend-code", "Enter");
-  const empty = await page.evaluate(() => document.getElementById("friend-error")?.textContent || "");
-  if (!/paste a friend's code first/i.test(empty)) problems.push(`flow2b: an empty friend code said "${empty}"`);
-
   // Profile: a cleared name is refused, not saved as "Guest".
   await goTo("profile");
   const nameBefore = (await readState()).profile.name;

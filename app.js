@@ -20,7 +20,7 @@ import { forgetChats } from "./places-progress.js";
 import { createMotionButton } from "./asterism/shared/motion-button.js";
 
 const TOAST_DURATION_MS = 1600;
-const TABS = ["dashboard", "review", "quests", "leaderboard"];
+const TABS = ["dashboard", "review", "quests"];
 const DEFAULT_TAB = "dashboard";
 // Lumi's tips are off for now (the owner, 2026-10-01); true brings them back.
 const LUMI_ON = false;
@@ -38,8 +38,7 @@ const views = createViewLoader({
   star: () => import("./views/star-page.js"),
   profile: () => import("./views/profile.js"),
   review: () => import("./views/review.js"),
-  quests: () => import("./views/quests.js"),
-  leaderboard: () => import("./views/leaderboard.js")
+  quests: () => import("./views/quests.js")
 }, {
   onError: (name, err) => {
     console.error(`The ${name} screen failed to load:`, err);
@@ -107,7 +106,6 @@ function applyChromeTranslations() {
   setText("navpill-review-short", t("Review"));
   motionButton?.show();
   setText("navpill-quests", t("Goals"));
-  setText("navpill-leaderboard", t("Side by Side"));
   setText("footer-privacy", t("Privacy & Data"));
   setText("footer-methodology", t("Methodology"));
   setText("footer-source", t("Source code & license"));
@@ -377,7 +375,6 @@ function screenFor(route, activeTab, state) {
   }
   if (activeTab === "review") return ["review", m => m.renderReview(main, state, handleReviewComplete)];
   if (activeTab === "quests") return ["quests", m => m.renderQuests(main, state)];
-  if (activeTab === "leaderboard") return ["leaderboard", m => m.renderLeaderboard(main, state, renderActiveTab)];
   return ["dashboard", m => m.renderDashboard(main, state)];
 }
 
@@ -392,7 +389,7 @@ function routePath(route) {
 function announceRoute(route) {
   const el = document.getElementById("route-announcer");
   if (!el) return;
-  const tabNames = { dashboard: "Overview", review: "Weekly Review", quests: "Goals", leaderboard: "Side by Side" };
+  const tabNames = { dashboard: "Overview", review: "Weekly Review", quests: "Goals" };
   let label;
   if (route.type === "aspect") label = t(ASPECT_META[route.key]?.label || route.key);
   else if (route.type === "checkin") label = t("Re-assessment");

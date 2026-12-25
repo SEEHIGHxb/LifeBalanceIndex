@@ -52,11 +52,6 @@ test("Weekly Review, Profile and Quests wire their errors to the field", () => {
   assert.match(read("views/quests.js"), /setAttribute\("aria-describedby", err\.id\)/);
 });
 
-test("the friend-code error is shown before it is written, so it is announced", () => {
-  const src = read("views/leaderboard.js");
-  assert.ok(src.indexOf('errorEl.classList.remove("d-none");') < src.indexOf("errorEl.textContent = err.message;"));
-});
-
 test("the language button's spoken name contains the word it shows", () => {
   const button = read("index.html").match(/<button id="btn-lang"[^>]*>.*?<\/button>/)[0];
   assert.doesNotMatch(button, /aria-label/);

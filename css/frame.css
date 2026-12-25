@@ -69,7 +69,7 @@ html[lang="th"] :is(.wordmark, .menu-top) { font-weight: 700; }
   .site-menu { padding-top: calc(var(--frame-header-h) + 16px); }
   .menu-cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .menu-top { margin-bottom: 2px; font-size: 1.625rem; }
-  #navpill:not(.d-none) { position: fixed; z-index: 40; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; height: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)); border-top: 2px solid var(--ink); background: #fff; }
+  #navpill:not(.d-none) { position: fixed; z-index: 40; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; height: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)); border-top: 2px solid var(--ink); background: #fff; }
   #navpill a { flex-direction: column; justify-content: center; gap: 2px; min-height: 0; padding: 0 2px; border-radius: 14px; font-size: var(--text-xs); text-align: center; white-space: normal; }
   .nav-long { display: none; } .nav-short { display: inline; }
   #navpill a:focus-visible { outline-offset: -3px; box-shadow: none; }

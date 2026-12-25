@@ -339,10 +339,9 @@ try {
   await advance(page, 2500);
   const home = await heroState(page);
   if (home.particles || home.styled.length) problems.push(`home: your star did not come home (${home.particles} particles, ${home.styled.join(" | ")})`);
-  // The pledges stand in the night, one card each.
-  if (!(await page.locator(".home .home-pledges .pledge-card img").count())) problems.push("home: the default pledges are not shown");
-  // Leaving Home puts every moving piece back.
+  // Leaving Home puts every moving piece back. The pledges stand in Goals' night, one card each.
   await goTo(page, "quests");
+  if (!(await page.locator(".goals .goals-mine .pledge img").count())) problems.push("goals: the default pledges are not shown");
   await goTo(page, "dashboard");
   if ((await heroState(page)).styled.length) problems.push("home: a redraw kept your star's old pose");
 
@@ -516,32 +515,6 @@ try {
   const { context, page } = await openJourney(browser);
   await finishJourney(page, { last: ["who5"] });
 
-  // Side by Side: the picked person's star slides into the new shape.
-  await page.evaluate(() => {
-    const s = JSON.parse(localStorage.getItem("lifequest_state"));
-    const at = (v) => Object.fromEntries(Object.keys(s.aspects).map(k => [k, v]));
-    s.friends = [{ id: "f1", name: "Nok", aspects: at(20) }, { id: "f2", name: "Ton", aspects: at(90) }, { id: "f3", name: "Mai", aspects: at(50) }];
-    localStorage.setItem("lifequest_state", JSON.stringify(s));
-  });
-  await page.reload({ waitUntil: "networkidle" });
-  await openHash(page, "#/leaderboard", ".compare .duo-fig .sh-them");
-  const shape = () => page.evaluate(() => [...document.querySelectorAll(".duo-fig .sh-them .sh-fill polygon")].map(p => p.getAttribute("points")).join(" | "));
-  const from = await shape();
-  await page.click('.people [data-pick="1"]');
-  await advance(page, 200);
-  const mid = await shape();
-  await advance(page, 1000);
-  const to = await shape();
-  await advance(page, 500);
-  if (mid === from || mid === to) problems.push("side by side: the picked star did not slide between shapes");
-  if (to === from || (await shape()) !== to) problems.push("side by side: the picked star did not settle on its new shape");
-
-  // Removing someone before the picked person keeps that person picked.
-  await page.click('[data-friend-id="f1"]');
-  await page.click('[data-confirm-remove="f1"]');
-  const picked = await page.evaluate(() => document.querySelector('.people [aria-checked="true"]')?.textContent);
-  if (picked !== "Ton") problems.push(`side by side: removing Nok moved the pick to ${picked}`);
-
   // Lumi is off for now (the owner, v157: app.js LUMI_ON): its star stays hidden.
   if (await page.isVisible("#btn-lumi")) problems.push("lumi: the header star shows while Lumi is off");
   await context.close();
@@ -596,4 +569,4 @@ if (problems.length) {
   console.error("MOMENTS E2E FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log("moments e2e passed: the first page moves until it is paused and stands still under reduced motion, the journey opens, every answer moves the same way, The Market wipes and bursts and lands, The Highlands types its name, The Still Water wipes and bursts too, Home's star warps into its own page and flies back (the care notice too), a region page bursts nothing and opens the next at its top, Goals' stickers stick on, the review wipes between regions and bursts at its end, Side by Side slides the picked star, Lumi stays off, and reduced motion moves nothing");
+console.log("moments e2e passed: the first page moves until it is paused and stands still under reduced motion, the journey opens, every answer moves the same way, The Market wipes and bursts and lands, The Highlands types its name, The Still Water wipes and bursts too, Home's star warps into its own page and flies back (the care notice too), a region page bursts nothing and opens the next at its top, Goals' stickers stick on, the review wipes between regions and bursts at its end, Lumi stays off, and reduced motion moves nothing");

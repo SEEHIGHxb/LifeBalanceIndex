@@ -4,6 +4,7 @@
 /* Filled by the cut, moved up or down so the keeper's feet (--foot) stand clear of the panel. */
 .cut { --h: max(100cqh, 100cqw / var(--ratio, 0.6)); position: absolute; top: clamp(100cqh - var(--h), 93cqh - var(--foot, 0.8) * var(--h), 0px); left: 50%; height: var(--h); aspect-ratio: var(--ratio, 0.6); translate: -50% 0; }
 .cut > img.painting { position: absolute; height: 100%; width: auto; max-width: none; left: 50%; }
+.cut > .living { position: absolute; inset: 0; width: 100%; height: 100%; }   /* the same painting, moving (wide.js) */
 /* Drawn as separate pieces (pieces.js): the layers a little larger than the frame, so none shows its edge as it slides. */
 .pieces { --ratio: 0.6667; opacity: 0; transition: opacity 0.4s; }
 .pieces.ready { opacity: 1; }
@@ -11,7 +12,8 @@
 .keeper { position: absolute; translate: -50% -100%; }
 .keeper img { display: block; height: 100%; }
 .keeper::before { content: ""; position: absolute; left: 50%; bottom: -1.5%; width: 74%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #1a1420a0, #1a142000); }
-.keeper img { position: relative; }
+.keeper img { position: relative; transform-origin: 50% 100%; animation: stand 4.4s ease-in-out infinite; }   /* standing, they breathe */
+@keyframes stand { 50% { transform: scale(0.995, 1.009); } }
 /* The first page: the Hill of Low Stars in layers (hill.js). */
 .hill { background: #ffd97c; height: 100%; }
 .hill > * { position: absolute; }
@@ -40,14 +42,17 @@
 .hill .low-star:is([data-n="0"], [data-n="5"]) { z-index: 3; }
 .hill .low-star > * { display: block; width: 100%; height: 100%; overflow: visible; }
 .hill .lumi { transform-origin: 50% 100%; }
-.hill .lumi img { opacity: 0; } .hill .lumi img + img { position: absolute; inset: 0; } .hill .lumi .now { opacity: 1; }
+.hill .lumi img { opacity: 0; animation: none; } .hill .lumi img + img { position: absolute; inset: 0; } .hill .lumi .now { opacity: 1; }
 
 /* A keeper's faces, breathing. */
 .bust { transform-origin: 50% 100%; animation: breathe calc(3.8s * var(--pace, 1)) ease-in-out infinite; }
-.bust img { display: block; height: 100%; opacity: 0; } .bust img + img { position: absolute; inset: 0; } .bust .now { opacity: 1; }
-@keyframes breathe { 50% { transform: scale(0.996, 1.013) rotate(0.5deg); } }
-.bust.nod { animation: nod calc(0.56s * var(--pace, 1)) ease-in-out, breathe calc(3.8s * var(--pace, 1)) calc(0.56s * var(--pace, 1)) ease-in-out infinite; }
-@keyframes nod { 28% { transform: translateY(2.6%) rotate(2.4deg); } 58% { transform: translateY(-0.6%) rotate(-0.5deg); } 78% { transform: translateY(1%) rotate(0.9deg); } }
+/* A new face comes up over the last one, which stays until it is there; lips open and shut at once. */
+.bust img { display: block; height: 100%; opacity: 0; transition: opacity 0s 0.18s; } .bust img + img { position: absolute; inset: 0; } .bust .now { opacity: 1; z-index: 1; transition: opacity 0.18s; }
+.bust.speaking img { transition: none; }
+@keyframes breathe { 50% { transform: scale(0.997, 1.01); } }
+/* One small dip, and the breath goes on under it. */
+.bust.nod { animation: breathe calc(3.8s * var(--pace, 1)) ease-in-out infinite, nod calc(0.6s * var(--pace, 1)) ease-in-out; }
+@keyframes nod { 40% { translate: 0 1.3%; } }
 /* The star just lit (hill.js): it comes up to the middle of the sky, lights there and goes back among the others. */
 .low-star.lit::before { content: ""; position: absolute; inset: -42%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--key) 70%, #fff) 30%, #fff0); opacity: 0.6; }
 .hill .low-star.rising > * { position: absolute; inset: 0; }

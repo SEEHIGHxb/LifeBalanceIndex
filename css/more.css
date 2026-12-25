@@ -1,56 +1,14 @@
-/* The other pages: Side by Side, Your year, Profile, Methodology, the in-depth questions, Privacy, and Lumi's tip. */
+/* The other pages: Your year, Profile, Methodology, the in-depth questions, Privacy, and Lumi's tip. */
 .linkbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 0.2em; }
 .pill-light { background: #fff; color: var(--ink); }
 .pill-light:hover { background: var(--offer); color: var(--ink); }
 .pill-danger { background: var(--bad); border-color: var(--bad); }
 .pill-danger:hover { background: #7f1d23; border-color: #7f1d23; }
-.code-error, .year-error, .profile-error { margin-top: 8px; color: var(--bad); font-weight: 700; }
+.year-error, .profile-error { margin-top: 8px; color: var(--bad); font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .textsec > div > p, .textsec li { max-width: 72ch; }
 .textsec > div > * + * { margin-top: 12px; }
 .textsec ul:not([class]), .textsec ol:not([class]) { display: grid; gap: 8px; padding-left: 1.3em; }
-
-/* --- Side by Side --------------------------------------------------------- */
-
-.code-field { max-width: 720px; margin-top: 18px; }
-.code-field label { display: block; margin-bottom: 6px; font-weight: 700; }
-.code-row { display: flex; gap: 10px; }
-.code-row .code-input { flex: 1; min-width: 0; }
-.codes-fold summary { display: flex; align-items: center; min-height: 48px; font: 600 1.25rem/1.4 var(--display); cursor: pointer; }
-html[lang="th"] .codes-fold summary { font-weight: 700; }
-.codes-fold summary::after { content: ""; width: 9px; height: 9px; margin: -5px 0 0 12px; border: solid currentColor; border-width: 0 3px 3px 0; border-radius: 1px; transform: rotate(45deg); }
-.codes-fold[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
-.duo-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; list-style: none; font-weight: 700; }
-.duo-legend li, .people-rm .linkbtn { min-width: 0; overflow-wrap: anywhere; }
-.duo-legend i { display: inline-block; width: 24px; height: 14px; margin-right: 8px; border: 2px solid var(--ink); border-radius: 8px; vertical-align: -1px; }
-.lg-you { background: #f0b93f; }
-.lg-them { background: #8fb8f2; }
-.duo-legend .lg-avg { border-style: dashed; }
-.people { display: flex; flex-wrap: wrap; gap: 8px; }
-.people .pill[aria-checked="true"] { background: var(--ink); color: #fff; }
-.people-rm { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 4px 0 14px; }
-.people-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex-basis: 100%; padding: 14px 18px; border-radius: 18px; background: var(--offer); }
-.people-ask p { flex-basis: 100%; font-weight: 700; }
-.duo-fig { width: min(100%, 460px); aspect-ratio: 1; margin-inline: auto; }
-.duo-fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.duo-switch { display: grid; justify-items: center; margin-top: 8px; }
-.sbs-scroll { overflow-x: auto; padding: 6px 18px; border-radius: 22px; background: #fff; }
-.sbs-table { width: 100%; border-collapse: collapse; }
-.sbs-table :is(th, td) { padding: 10px 8px; text-align: right; vertical-align: middle; }
-.sbs-table tr + tr :is(th, td) { border-top: 2px solid var(--cream); }
-.sbs-table thead th { font-size: var(--text-sm); font-weight: 700; line-height: 1.35; vertical-align: bottom; overflow-wrap: anywhere; }
-.sbs-table :is(tbody th, td):first-child { padding-left: 0; } .sbs-table :is(th, td):last-child { padding-right: 0; }
-.sbs-table tbody th { text-align: left; }
-.sbs-table tbody th a { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
-.sbs-table tbody th a:hover .sbs-name b { text-decoration: underline; text-underline-offset: 0.2em; }
-.sbs-emblem { flex: none; width: 46px; height: 46px; }
-.sbs-name { display: grid; font: 600 1.125rem/1.35 var(--display); }
-html[lang="th"] .sbs-name { font-weight: 700; }
-.sbs-name small { font: 600 var(--text-sm)/1.45 var(--font-sans); }
-.sbs-table td { white-space: nowrap; }
-.sbs-table td b { font: 600 1.625rem/1.1 var(--display); }
-.sbs-table .sbs-avg b { color: var(--soft); }
-.sbs-mark { display: inline-block; width: 1.3em; font-size: var(--text-sm); text-align: center; }
 
 /* --- Your year ------------------------------------------------------------ */
 
@@ -94,14 +52,8 @@ a.newsrow:hover { box-shadow: 0 0 0 3px var(--ink); }
 .lumi-panel :focus-visible { outline-color: #fff; box-shadow: none; }
 
 @container (max-width: 900px) {
-  .code-row { flex-wrap: wrap; } .code-row .code-input { flex-basis: 100%; }
-  .sbs-scroll { padding: 4px 14px; }
-  .sbs-emblem { display: none; }
-  .sbs-table :is(th, td) { padding-inline: 4px; }
-  .sbs-name { font-size: 1rem; }
   .newsrow { padding-right: 14px; }
 }
 @container (min-width: 901px) {
-  .duo-in { display: grid; grid-template-columns: minmax(0, 1fr) 460px; align-items: center; gap: 40px; }
   .newslist.is-two { grid-template-columns: 1fr 1fr; gap: 14px; }
 }

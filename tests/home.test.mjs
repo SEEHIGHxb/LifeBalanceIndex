@@ -12,7 +12,7 @@ let dom;
 beforeEach(() => { dom = installDom(); });
 
 installDom();
-const { renderDashboard, yourStarSvg, effortCounts } = await import("../views/dashboard.js");
+const { renderDashboard, yourStarSvg } = await import("../views/dashboard.js");
 const { yearMarkup } = await import("../views/yearreview.js");
 const { CHAPTERS } = await import("../views/journey.js");
 
@@ -75,24 +75,14 @@ test("your star never breaks on a missing or junk score", () => {
 
 // --- the page -------------------------------------------------------------------
 
-// v164 (the owner's Overview plan): the headline's regions as
-// chips, Where to start as a rail of whole tips, the pledges as cards on the
-// sky, and the notes folded at every width.
-test("v164: Overview's chips, rail and pledge cards, on a static page", async () => {
-  const goals = [
-    { id: "a", templateId: "sleep", target: 8, lastResult: { week: "2026-W39", value: 8, met: true } },
-    { id: "b", templateId: "water", target: 2 }
-  ];
+test("v197: Overview keeps to your star and the eight aspects, on a static page", async () => {
+  const goals = [{ id: "a", templateId: "sleep", target: 8, lastResult: { week: "2026-W39", value: 8, met: true } }];
   const html = render({ ...STATE, goals });
   // v172 (the owner): the region chips left with the headline.
   assert.doesNotMatch(html, /region-chip|home-regions/);
-  assert.match(html, /<ul class="start-rail">/);
-  assert.doesNotMatch(html, /class="newslist"/);
-  // The whole tip is in the card, not a one-line excerpt.
-  assert.match(html, /<span class="start-text">[^<]{40,}<\/span>/);
-  assert.equal((html.match(/class="pledge-card[ "]/g) || []).length, 2);
-  assert.equal((html.match(/class="pledge-card is-kept"/g) || []).length, 1);
-  assert.match(html, /Average at least 8 hours of sleep per night\./);
+  // The owner, 2026-12-25: only the whole and its eight parts. The rest is on Goals (tests/goals.test.mjs).
+  assert.doesNotMatch(html, /start-rail|Where to start|pledge|effort/);
+  assert.deepEqual([...html.matchAll(/<section class="([^"]+)"/g)].map(m => m[1]), ["page-top home-top", "part-of home-aspects", "part-of home-notes"]);
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../css/home.css", import.meta.url), "utf8");
   // v165 (the owner): Overview stays a static page, no stacked sheets.
@@ -158,37 +148,6 @@ test("Overview asks for a name until there is one, then shows it, escaped", () =
   assert.ok(!named("<b>x</b>").includes("<b>x</b>"));
 });
 
-test("Overview shows your effort, not chores: no To do, Recent or level (v157)", () => {
-  // The owner, 2026-10-01: the page rewards what you have done; what is due
-  // is a dot on the nav, the level and year are on Profile, Recent on Your year.
-  const html = render({ ...STATE, reviews: [{ date: new Date().toISOString(), goals: [], xp: 0, shifts: {} }] });
-  for (const gone of ["home-todo", "(To do)", "(Recent)", 'href="#/year"', "backup-nudge-export", "birthday-prompt-dismiss"]) {
-    assert.ok(!html.includes(gone), `Overview still renders ${gone}`);
-  }
-  assert.match(html, /class="part-of home-effort"/);
-  assert.ok(html.indexOf("home-top") < html.indexOf("home-effort"), "the effort row follows your star");
-  assert.ok(html.indexOf("home-effort") < html.indexOf("home-aspects"), "and comes before the aspects");
-});
-
-test("the effort row counts regions, questions, reviews and pledges kept", () => {
-  const state = {
-    ...STATE,
-    baseline: { ...STATE.baseline, answered: { cfpb: true, who5: true, jss: false } },
-    checkins: [{ date: "2026-09-01T00:00:00.000Z", sums: { who5: 14, st5: 4, ras: null }, shifts: {} }],
-    reviews: [
-      { date: "2026-09-08T00:00:00.000Z", goals: [{ met: true }, { met: false }], xp: 10, shifts: {} },
-      { date: "2026-09-15T00:00:00.000Z", goals: [{ met: true }, { met: true }], xp: 10, shifts: {} }
-    ]
-  };
-  const e = effortCounts(state, []);
-  // cfpb 5 + who5 5 at the journey; who5 5 + st5 5 at the re-assessment; ras skipped.
-  assert.deepEqual(e, { regions: 8, questions: 20, reviews: 2, kept: 3 });
-  assert.equal(effortCounts(state, ["finance", "mental"]).regions, 6, "an estimated region is not explored");
-  assert.deepEqual(effortCounts({ ...STATE, baseline: null, reviews: [], checkins: [] }, []), { regions: 0, questions: 0, reviews: 0, kept: 0 });
-  const html = render(state);
-  assert.match(html, /data-count="20">20<\/b>/, "the figure is printed whole, for a still page");
-});
-
 test("a hostile name and pledge id are escaped or dropped", () => {
   const html = render({
     ...STATE,
@@ -210,29 +169,6 @@ test("Your year's Recent list is newest first, at most five, escaped, and skips 
   const hostile = yearMarkup({ ...STATE, reviews: [{ date: "2026-09-01T00:00:00.000Z", goals: [], xp: 5, shifts: { "<b>": 3 } }] });
   assert.match(hostile, /&lt;b&gt; \+3/, "an unknown shift key must print escaped");
   assert.doesNotMatch(hostile, /<b> \+3/);
-});
-
-test("the pledges' night appears only with pledges, and says in words what it shows", () => {
-  assert.doesNotMatch(render(STATE), /home-pledges/);
-  const html = render({ ...STATE, goals: [{ id: "g", templateId: "sleep", target: 7 }] });
-  assert.match(html, /<section class="home-pledges">/);
-  assert.match(html, /1 active this week/);
-  // Never reviewed: nothing lit, and no claim about keeping anything.
-  assert.doesNotMatch(html, /is-kept/);
-  assert.doesNotMatch(html, /kept at your last review/);
-});
-
-// A kept pledge has its area's painted star; the rest have the unlit one (v196).
-test("each pledge kept has its area's star lit, and the count says so in words", () => {
-  const goals = [
-    { id: "a", templateId: "sleep", target: 7, lastResult: { week: "2026-W39", value: 8, met: true } },
-    { id: "b", templateId: "water", target: 2, lastResult: { week: "2026-W39", value: 1, met: false } },
-    { id: "c", templateId: "exerciseDays", target: 3, lastResult: { week: "2026-W39", value: 4, met: true } }
-  ];
-  const html = render({ ...STATE, goals });
-  const stars = [...html.matchAll(/class="pc-star" aria-hidden="true"><img src="[^"]*\/(star[^"]*)\.webp"/g)].map(m => m[1]);
-  assert.deepEqual(stars, ["star-2", "star", "star-2"], "sleep and exercise are The Highlands', the second star");
-  assert.match(html, /2 kept at your last review/);
 });
 
 test("the care notice leads the page, before your star", () => {
@@ -269,15 +205,6 @@ test("on a phone the buttons shorten, but keep their full words as their names",
   assert.match(html, /<span class="pill-long">Start in-depth assessment<\/span><span class="pill-short" aria-hidden="true">Start<\/span>/);
   assert.match(html, /id="btn-share-radar"[^>]*><svg class="share-ico"[^>]*aria-hidden="true"/);
   assert.match(html, /<span class="share-text">Share your star<\/span>/);
-});
-
-// A probe once showed "0 pledges kept" and it was the probe's own data: the
-// count is every pledge met at every review, not the active pledges.
-test("your effort counts every pledge kept at every review", () => {
-  const reviews = [{ goals: [{ met: true }, { met: false }, { met: true }] }, { goals: [{ met: true }] }, { goals: [] }];
-  const counts = effortCounts({ reviews, goals: [] });
-  assert.equal(counts.reviews, 3);
-  assert.equal(counts.kept, 3);
 });
 
 // --- your constellation (v171) --------------------------------------------------

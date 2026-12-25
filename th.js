@@ -240,11 +240,6 @@ export const TH = {
   "Bags, straws, cups, cutlery, bottles: anything used once and thrown away.": "ถุง หลอด แก้ว ช้อนส้อม ขวด อะไรก็ตามที่ใช้ครั้งเดียวแล้วทิ้ง",
 
   // v148, approved by the owner 2026-09-29: Side by Side trimmed.
-  "{name} is above average in {aspects}, where you are not yet.": "{name} อยู่เหนือค่าเฉลี่ยในด้าน{aspects} ซึ่งคุณยังไปไม่ถึง",
-  "Send your code to someone, and paste theirs below.": "ส่งรหัสของคุณให้อีกฝ่าย แล้วนำรหัสของเขามาวางด้านล่าง",
-  "A code carries only a name and the eight aspect scores: no age, no points, nothing else. Paste a newer code any time to update someone.": "รหัสมีแค่ชื่อและคะแนนรายด้านทั้งแปด ไม่มีอายุ ไม่มีคะแนนสะสม ไม่มีอย่างอื่น วางรหัสใหม่ได้ทุกเมื่อเพื่ออัปเดตข้อมูลของแต่ละคน",
-  "Your code": "รหัสของคุณ",
-  "▲ marks a score at or above the population average, ▽ one below it.": "▲ คือคะแนนที่เท่ากับหรือสูงกว่าค่าเฉลี่ยของประชากร ▽ คือต่ำกว่า",
 
   // v146, approved by the owner 2026-09-29: the Goals page's sources.
   "The National Sleep Foundation recommends 7 to 9 hours a night for adults.": "มูลนิธิการนอนหลับแห่งชาติ (National Sleep Foundation) แนะนำให้ผู้ใหญ่นอนคืนละ 7 ถึง 9 ชั่วโมง",
@@ -349,9 +344,8 @@ export const TH = {
   // Age is collected but no benchmark norm uses it yet, so the label no
   // longer implies it does (review LOW finding).
   "Age": "อายุ",
-  // --- The population average (Side by Side's dashed star) ---
-  "Population average": "ค่าเฉลี่ยของประชากร",
-  "The dashed star on Side by Side is a derived population average: a reference person assembled from the same cited statistics (median income, typical activity levels, published questionnaire means) is scored through the exact formulas that score you.": "ดาวเส้นประในหน้าเทียบเคียงกันคือค่าเฉลี่ยของประชากรที่ประมาณขึ้น: บุคคลอ้างอิงที่ประกอบขึ้นจากสถิติที่มีการอ้างอิงชุดเดียวกัน (รายได้มัธยฐาน ระดับกิจกรรมทางกายทั่วไป ค่าเฉลี่ยของแบบสอบถามที่ตีพิมพ์) จะถูกคำนวณผ่านสูตรเดียวกับที่ใช้คำนวณคะแนนของคุณ",
+  // --- The population average (the tick on Overview's bars) ---
+  "The tick on each bar in Overview is a derived population average: a reference person assembled from the same cited statistics (median income, typical activity levels, published questionnaire means) is scored through the exact formulas that score you.": "ขีดบนแถบแต่ละด้านในหน้าภาพรวมคือค่าเฉลี่ยของประชากรที่ประมาณขึ้น: บุคคลอ้างอิงที่ประกอบขึ้นจากสถิติที่มีการอ้างอิงชุดเดียวกัน (รายได้มัธยฐาน ระดับกิจกรรมทางกายทั่วไป ค่าเฉลี่ยของแบบสอบถามที่ตีพิมพ์) จะถูกคำนวณผ่านสูตรเดียวกับที่ใช้คำนวณคะแนนของคุณ",
   "Behavior-driven aspects are re-measured by the weekly review: the quantities you report replace last week's values inside the same formulas, so a score moves exactly as much as the measured change implies — never by flat per-log bonuses.": "ด้านที่ขับเคลื่อนด้วยพฤติกรรมจะถูกวัดใหม่ผ่านการทบทวนรายสัปดาห์: ปริมาณที่คุณรายงานจะแทนที่ค่าของสัปดาห์ก่อนในสูตรเดียวกัน คะแนนจึงขยับเท่าที่การเปลี่ยนแปลงที่วัดได้บ่งชี้เท่านั้น — ไม่ใช่โบนัสคงที่ต่อการบันทึก",
   // --- Footer (privacy/source/version reachable from the app) ---
   "Privacy & Data": "ความเป็นส่วนตัวและข้อมูล",
@@ -752,8 +746,6 @@ export const TH = {
   // v110, approved by the owner.
   "The next re-assessment opens on {date}.": "การประเมินซ้ำครั้งถัดไปเปิดให้ทำในวันที่ {date}",
   "Enter a whole number.": "กรุณาใส่จำนวนเต็ม",
-  "That's your own code. Paste the code a friend sent you.": "นี่คือรหัสของคุณเอง กรุณาวางรหัสที่เพื่อนส่งมาให้",
-  "{name} is already on your list with these scores.": "{name} อยู่ในรายชื่อของคุณแล้วด้วยคะแนนชุดนี้",
   // v111, approved by the owner.
   "Paste a friend's code first.": "กรุณาวางรหัสของเพื่อนก่อน",
   "Enter a name.": "กรุณาใส่ชื่อ",
@@ -767,21 +759,9 @@ export const TH = {
   // --- Shared dialog actions ---
   "Cancel": "ยกเลิก",
 
-  // --- Side by Side / Comparison Codes ---
-  "Comparison Codes": "รหัสเปรียบเทียบ",
-  "Share or add a code": "แชร์หรือเพิ่มรหัส",
-  "Copy": "คัดลอก",
-  "Copied!": "คัดลอกแล้ว!",
-  "Add someone's code": "เพิ่มรหัสของคนอื่น",
+  // --- Goals, and the tables ---
   "Add": "เพิ่ม",
-  "Side by Side": "เทียบเคียงกัน",
-  // "Population average" is already defined once for the radar legend above —
-  // the Side by Side column header reuses that same key.
   "Aspect": "ด้าน",
-  "At or above the population average": "เท่ากับหรือสูงกว่าค่าเฉลี่ยของประชากร",
-  "Below the population average": "ต่ำกว่าค่าเฉลี่ยของประชากร",
-  "{name} (You)": "{name} (คุณ)",
-  "Remove {name}": "ลบ {name}",
   "Participant list is full (max {max}).": "รายชื่อผู้เข้าร่วมเต็มแล้ว (สูงสุด {max} คน)",
   // --- Weekly pledges (state.js) ---
   "Pledge list is full (max {max}).": "รายการคำมั่นเต็มแล้ว (สูงสุด {max} รายการ)",
@@ -807,7 +787,6 @@ export const TH = {
   "This week's review is already recorded — come back next week.": "บันทึกการทบทวนของสัปดาห์นี้ไปแล้ว — กลับมาใหม่สัปดาห์หน้า",
   "Complete your weekly review to keep your assessment current and track your progress.": "ทำการทบทวนรายสัปดาห์เพื่อให้การประเมินเป็นปัจจุบันและติดตามความคืบหน้าของคุณ",
   // --- Goals tab (weekly pledges) ---
-  "Weekly Pledges": "คำมั่นรายสัปดาห์",
   "Add a Pledge": "เพิ่มคำมั่นใหม่",
   "Remove": "ลบ",
   "Remove this pledge? Its streak will be lost.": "ลบคำมั่นนี้หรือไม่? สถิติต่อเนื่องจะหายไป",
@@ -1209,8 +1188,8 @@ export const TH = {
     "เกรด (A-F) มาจากเปอร์เซ็นไทล์เทียบประชากรของแต่ละด้าน มากกว่าจะมาจากคะแนน 0-100 โดยตรง: A คือ 10% แรก, B คือ 30% แรก, C คือช่วงกลางทั่วไป (30-69), D คือต่ำกว่าทั่วไป และ F คือ 10% ท้าย เปอร์เซ็นไทล์คือส่วนที่เทียบคุณกับข้อมูลที่มีการเผยแพร่ จึงเป็นส่วนที่ควรให้เกรดตามปกติ ด้านการเงินเป็นข้อยกเว้นเดียว เพราะเปอร์เซ็นไทล์ของด้านนี้คือระดับรายได้ของคุณเพียงอย่างเดียว การให้เกรดจากมันจึงเท่ากับให้เกรดจากรายได้ล้วน ๆ คนที่มีรายได้น้อยแต่ไม่มีหนี้และไม่มีความกังวลเรื่องเงินเคยได้รับเกรด F ด้านการเงินจึงให้เกรดจากคะแนนรวมทั้งหมด ซึ่งให้น้ำหนักกับคำถามความอยู่ดีมีสุขทางการเงินมากกว่ารายได้มาก เปอร์เซ็นไทล์รายได้ของคุณยังคงแสดงอยู่บนการ์ด ส่วนด้านที่คุณยังไม่ได้ทำแบบสอบถามจะแสดงว่า “ยังไม่ให้เกรด” ไม่ใช่ F เพราะการไม่มีข้อมูลไม่ใช่ผลลัพธ์ที่ล้มเหลว",
   "The Balance Index is this app's own summary figure, not a published or validated measure — unlike the eight aspect scores and their percentiles, no research proposes it and nothing outside this app uses it. Before they are combined, each aspect is rescaled against its population average so that being typical scores 50, whether that aspect's average sits at 32 or 70 — the same population comparison the grades use. That way an aspect the whole population scores low on (like social contribution) no longer anchors your balance down for being merely average. The index is then the harmonic mean of those eight relative standings, so your weakest one pulls it down hardest: eight standings of 50 give an index of 50, while seven near 57 with one collapsed give a far lower number, even though both average 50. That is deliberate — a single number that rewarded a high average would reward neglecting an aspect entirely, and this app is about balance.":
     "ดัชนีสมดุลเป็นตัวเลขสรุปที่แอปนี้สร้างขึ้นเอง ไม่ใช่มาตรวัดที่มีการเผยแพร่หรือผ่านการตรวจสอบความตรง ต่างจากคะแนนทั้งแปดด้านและเปอร์เซ็นไทล์ของมัน ไม่มีงานวิจัยใดเสนอค่านี้ และไม่มีที่ใดนอกแอปนี้ใช้มัน ก่อนนำมารวมกัน แต่ละด้านจะถูกปรับมาตราส่วนเทียบกับค่าเฉลี่ยประชากรของด้านนั้น เพื่อให้การอยู่ในระดับทั่วไปได้ 50 คะแนน ไม่ว่าค่าเฉลี่ยของด้านนั้นจะอยู่ที่ 32 หรือ 70 — เป็นการเทียบกับประชากรแบบเดียวกับที่เกรดใช้ ด้วยวิธีนี้ ด้านที่ประชากรทั้งหมดได้คะแนนต่ำ (เช่น การมีส่วนร่วมต่อสังคม) จะไม่ดึงสมดุลของคุณลงเพียงเพราะคุณอยู่ในระดับทั่วไป จากนั้นดัชนีคือค่าเฉลี่ยฮาร์มอนิกของทั้งแปดสถานะเชิงเปรียบเทียบนี้ ด้านที่อ่อนที่สุดจึงดึงค่านี้ลงแรงที่สุด: แปดสถานะที่ 50 ได้ดัชนี 50 ขณะที่เจ็ดด้านราว 57 กับอีกหนึ่งด้านที่พังลงได้ตัวเลขที่ต่ำกว่ามาก ทั้งที่ค่าเฉลี่ยเท่ากับ 50 เหมือนกัน นี่เป็นความตั้งใจ เพราะตัวเลขเดียวที่ให้รางวัลกับค่าเฉลี่ยสูง ย่อมให้รางวัลกับการละเลยบางด้านไปเลย และแอปนี้ว่าด้วยเรื่องสมดุล",
-  "Because the index is dominated by your weakest aspect, raising a below-average score moves it far more than raising an already-strong one. The dashed population-average star on Side by Side is the 50 mark: sit on it on every aspect and your index is 50. Treat it as a prompt about where attention is missing, not as a verdict on your life.":
-    "เพราะดัชนีนี้ถูกกำหนดโดยด้านที่อ่อนที่สุดของคุณเป็นหลัก การยกคะแนนที่ต่ำกว่าค่าเฉลี่ยจึงทำให้ดัชนีขยับมากกว่าการยกคะแนนที่แข็งแรงอยู่แล้วมาก ดาวเส้นประค่าเฉลี่ยประชากรในหน้าเทียบเคียงกันคือเส้น 50: หากคุณอยู่บนเส้นนั้นทุกด้าน ดัชนีของคุณจะเท่ากับ 50 ให้มองว่านี่เป็นสัญญาณว่าคุณกำลังละเลยด้านไหน ไม่ใช่คำตัดสินชีวิตของคุณ",
+  "Because the index is dominated by your weakest aspect, raising a below-average score moves it far more than raising an already-strong one. The tick on each bar in Overview is the 50 mark: sit on it on every aspect and your index is 50. Treat it as a prompt about where attention is missing, not as a verdict on your life.":
+    "เพราะดัชนีนี้ถูกกำหนดโดยด้านที่อ่อนที่สุดของคุณเป็นหลัก การยกคะแนนที่ต่ำกว่าค่าเฉลี่ยจึงทำให้ดัชนีขยับมากกว่าการยกคะแนนที่แข็งแรงอยู่แล้วมาก ขีดบนแถบแต่ละด้านในหน้าภาพรวมคือเส้น 50: หากคุณอยู่ตรงขีดนั้นทุกด้าน ดัชนีของคุณจะเท่ากับ 50 ให้มองว่านี่เป็นสัญญาณว่าคุณกำลังละเลยด้านไหน ไม่ใช่คำตัดสินชีวิตของคุณ",
   "Grades also steer suggestions: when you add a weekly pledge, the ones tied to your lowest-graded aspects are listed first, so the easiest win to act on is already at the top.":
     "เกรดยังชี้นำคำแนะนำด้วย: เมื่อคุณเพิ่มคำมั่นรายสัปดาห์ คำมั่นที่ผูกกับด้านที่คุณได้เกรดต่ำที่สุดจะแสดงก่อน เพื่อให้เป้าหมายที่ลงมือทำได้ง่ายที่สุดอยู่บนสุดแล้ว",
 
@@ -1469,25 +1448,13 @@ export const TH = {
   "How was {region} this week?": "สัปดาห์นี้{region}เป็นอย่างไรบ้าง",
   "Weekly Review · {i} / {n}": "ทบทวนรายสัปดาห์ · {i} / {n}",
   "And day to day: sleep, water, vegetables.": "และในแต่ละวัน: การนอน น้ำดื่ม และผัก",
-  "{n} active": "{n} รายการ",
   "Added": "เพิ่มแล้ว",
   "Removed": "ลบแล้ว",
-  // The rest of the map (views/leaderboard.js, yearreview.js, methodology.js,
+  // The rest of the map (yearreview.js, methodology.js,
   // lumi.js; redesign R5). The prototype's Thai where it had the line
   // (content-more.js cInc, cHead, cOver, cOverP, cPick, cAspects, cLearn,
   // cRemoved, cAdded, cUpdated, yWord, yTurn, xNot, lumi); the rest is new and
   // awaits the owner's review.
-  "You + {n}": "คุณ + {n}",
-  "Not a ranking.": "ไม่ใช่การจัดอันดับ",
-  "Where you differ, not who is ahead.": "ดูว่าต่างกันตรงไหน ไม่ใช่ใครนำใคร",
-  "Ray by ray": "ทีละแฉก",
-  "Whose star shares yours": "ดาวของใครที่จะอยู่คู่กับดาวของคุณ",
-  "Eight aspects, side by side": "แปดด้าน เทียบเคียงกัน",
-  "What they have cleared": "ด้านที่เขาทำได้ถึงแล้ว",
-  "{name} added.": "เพิ่ม {name} แล้ว",
-  "{name} updated.": "อัปเดต {name} แล้ว",
-  "{name} removed.": "ลบ {name} แล้ว",
-  "Remove {name}? You can paste their code again any time.": "ลบ {name} ออกไหม วางรหัสของเขาอีกครั้งได้ทุกเมื่อ",
   "The day your year turns": "วันที่ปีของคุณเปลี่ยน",
   "What it does not measure": "สิ่งที่แอปไม่ได้วัด",
   "Lumi's tip": "เคล็ดลับจากลูมิ",

@@ -28,7 +28,7 @@ beforeEach(() => installDom());
 
 test("Home shows your star, then your index, then your effort", async () => {
   // The scores are the point of the page: your star, the Balance Index beside
-  // it, then what you have done (v157; the name moved to Profile).
+  // it, then the eight aspects (v197; what you have done is on Goals).
   const { renderDashboard } = await import("../views/dashboard.js");
   const dom = installDom();
   renderDashboard(MAIN, STATE, () => {});
@@ -39,8 +39,7 @@ test("Home shows your star, then your index, then your effort", async () => {
     return i;
   };
   assert.ok(at("home-star") < at("balance-index"), "your star must lead the page");
-  assert.ok(at("balance-index") < at("home-effort"), "the Balance Index must precede the effort row");
-  assert.ok(at("home-star") < at("home-aspects"), "the star must come before the aspects");
+  assert.ok(at("balance-index") < at("home-aspects"), "the Balance Index must precede the aspects");
 });
 
 // --- The upsell sits below the scores ---------------------------------------

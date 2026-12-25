@@ -2,49 +2,42 @@
 // (R3, 2026-09-25); made compact on 2026-09-26 with the map the owner approved
 // then, because a page you open every week should read at a glance.
 //
-// Since v157 (the owner, 2026-10-01) the page's job is to show the effort you
-// have put in, so it feels like a reward, and then invite you to explore. What
-// is due is a dot on the Weekly Review link (app.js), your level and year are
-// on Profile, and your recent records are on Your year.
+// Since v197 (the owner, 2026-12-25) the page keeps to the whole and its eight
+// parts. Where to start, your pledges and your effort are on Goals (quests.js).
+// What is due is a dot on the Weekly Review link (app.js), your level and year
+// are on Profile, and your recent records are on Your year.
 //
 // Top to bottom:
 //   notice      the duty-of-care notice, only past the screening cutoff; still
 //   top         your star beside the Balance Index, the view switch and share
 //               under the star, your constellation (v171; v172 dropped the
 //               strongest and weakest headline)
-//   effort      what you have done: regions explored, questions answered,
-//               weekly reviews, pledges kept
 //   aspects     one row per region: score against the average, your
 //               character; each opens its aspect page; the in-depth offer
-//   start       the recommendations
-//   pledges     your active pledges over the night sky
+//   notes       the method and the sources
 //
 // Beside the care notice the page is calm: nothing types, counts or drifts
 // (the old ceremony's quiet rule), but your star still warps to its own page
 // and back (v140).
 
 import { AVERAGE_ASPECT_SCORES } from "../averages.js";
-import { INSTRUMENTS, deepAskIndices } from "../surveys.js";
-import { animate, easeStar } from "../motion.js";
 import { starOutline, starRay } from "../chart.js";
 import { getAllBenchmarks, collectSources } from "../benchmarks.js";
 import { ASPECT_KEYS, isAspectDeepVerified } from "../aspects.js";
-import { getTopSuggestions, getMentalHealthNotice } from "../suggestions.js";
+import { getMentalHealthNotice } from "../suggestions.js";
 import { characterFor } from "../characters.js";
 import { constellationFor } from "../constellation.js";
 import {
   balanceIndex, weakestAspect, gradeAllAspects, isBottomGrade
 } from "../grades.js";
-import { goalTemplate } from "../goals.js";
 import { openShareSheet } from "./share.js";
 import { shapeFigure, shapeDial, shapeSwitchMarkup, bindShapeSwitch, adoptShape, readShapeView } from "./shape.js";
 import { CHAPTERS } from "./journey.js";
-import { onAbort } from "./stage.js";
-import { chapterOf, aspectName } from "./news.js";
+import { aspectName } from "./news.js";
 import { label, renderStagePage } from "./stage-page.js";
-import { colours, hillTop, HILL_PLACE, keeperSays, meter, paintedStar, placeOf, smallScene, starImg } from "./place-scene.js";
+import { colours, hillTop, HILL_PLACE, meter, paintedStar, placeOf, smallScene, starImg } from "./place-scene.js";
 import { markZoom, takeZoom, zoomFrom } from "./star-zoom.js";
-import { writeMotionStyle, onRouteEnd } from "./motion-mount.js";
+import { onRouteEnd } from "./motion-mount.js";
 import { tightenLoneWords } from "./lone-words.js";
 import { stateManager } from "../state.js";
 import { t, tp } from "../i18n.js";
@@ -53,23 +46,12 @@ import {
   footnoteRef, footnoteList, bindFootnotes, sourceList, CHECKIN_ASPECTS
 } from "./helpers.js";
 
-// The effort row counts up once as the page opens, unless the page is calm.
-const COUNT_MS = 900;
 const STAR_R = 47;
 export const STAR_INK = { ground: "#FBF3E2", fill: "#E2B866", line: "#A88752" };
 const attr = (pts) => pts.map(p => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
 
 export const starOutlineAttr = () => attr(starOutline(50, 50, STAR_R));
 export const starRayAttr = (i, score, half = "both") => attr(starRay(i, score, 50, 50, STAR_R, half));
-
-// Each ray's fill level as an open chevron (valley, tip, valley): Side by
-// Side dashes the population average this way.
-export function starLevelPath(scores) {
-  return scores.map((s, i) => {
-    const [, a, tip, b] = starRay(i, s, 50, 50, STAR_R);
-    return `M${a.x.toFixed(2)} ${a.y.toFixed(2)}L${tip.x.toFixed(2)} ${tip.y.toFixed(2)}L${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
-  }).join("");
-}
 
 export function yourStarSvg(scores) {
   const outline = starOutlineAttr();
@@ -79,30 +61,6 @@ export function yourStarSvg(scores) {
     `<g class="star-rays" fill="${STAR_INK.fill}">${rays}</g>` +
     `<polygon points="${outline}" fill="none" stroke="${STAR_INK.line}" stroke-width="2.8" stroke-linejoin="round"/>` +
     `<circle cx="50" cy="50" r="6" fill="#FBF8F1" stroke="#6F7D64" stroke-width="2.4"/></svg>`;
-}
-
-// --- your effort ------------------------------------------------------------
-// What the reader has done, counted from what the app already keeps: regions
-// answered rather than left at defaults, every question asked of them (the
-// journey's questionnaires, each re-assessment, the in-depth items actually
-// asked), weekly reviews, and pledges kept at them.
-export function effortCounts(state, estimated = estimatedAspects(state)) {
-  const b = state.baseline || {};
-  const size = (key) => INSTRUMENTS[key]?.items.length || 0;
-  // An older save carries no coverage flags: its questionnaires were answered whole.
-  const answered = b.answered || Object.fromEntries(Object.keys(INSTRUMENTS).filter(k => Number.isFinite(b[k])).map(k => [k, true]));
-  const journey = Object.keys(INSTRUMENTS).filter(k => answered[k] === true).reduce((n, k) => n + size(k), 0);
-  const checkins = (state.checkins || []).reduce((n, c) =>
-    n + Object.entries(c.sums || {}).filter(([, v]) => v !== null && v !== undefined).reduce((m, [k]) => m + size(k), 0), 0);
-  const deep = Object.keys(b.deepAnswered || {}).filter(k => b.deepAnswered[k])
-    .reduce((n, k) => { try { return n + deepAskIndices(k, b).length; } catch { return n; } }, 0);
-  const reviews = state.reviews || [];
-  return {
-    regions: state.baseline ? Math.max(0, CHAPTERS.length - estimated.length) : 0,
-    questions: journey + checkins + deep,
-    reviews: reviews.length,
-    kept: reviews.reduce((n, r) => n + (r.goals || []).filter(g => g.met).length, 0)
-  };
 }
 
 // --- the reading ------------------------------------------------------------
@@ -126,11 +84,9 @@ export function readHome(state) {
     weakest: weakestAspect(state.aspects),
     // Scored from default answers so far: marked † and explained in the notes.
     estimated,
-    effort: effortCounts(state, estimated),
     scores: CHAPTERS.map(c => state.aspects[c.aspect]),
     // Star, radar or asterism (views/shape.js): the reader's last choice.
     view: readShapeView(),
-    suggestions: getTopSuggestions(state, 3),
     deepDone: ASPECT_KEYS.filter(k => isAspectDeepVerified(state, k)).length,
     // Your eight characters as one code and type (constellation.js, v171).
     constellation: constellationFor(state)
@@ -253,25 +209,6 @@ function topSection(h) {
     </section>`;
 }
 
-function effortSection(h) {
-  const e = h.effort;
-  const figure = (value, max, caption) => `
-    <li class="effort-item">
-      <span class="effort-value"><b data-count="${escapeHtml(value)}">${escapeHtml(value)}</b>${max ? `<small>/${escapeHtml(max)}</small>` : ""}</span>
-      <span class="effort-caption">${escapeHtml(caption)}</span>
-    </li>`;
-  return `
-    <section class="part-of home-effort">
-      ${label(t("Your effort so far"))}
-      <ul class="effort-list">
-        ${figure(e.regions, CHAPTERS.length, t("regions explored"))}
-        ${figure(e.questions, 0, t("questions answered"))}
-        ${figure(e.reviews, 0, t("weekly reviews"))}
-        ${figure(e.kept, 0, t("pledges kept"))}
-      </ul>
-    </section>`;
-}
-
 // A button's label, and the one word it shortens to on a phone, where the
 // button trails its row (css/home.css). The full label stays the accessible
 // name; the short word is hidden from it, and is its first word.
@@ -361,60 +298,12 @@ function notesSection(h) {
     </section>`;
 }
 
-// A suggestion, said by the keeper of the area it is for; one for the whole star is Lumi's.
-function startCard(s) {
-  const c = chapterOf(s.aspect);
-  return `<li>${keeperSays(c ? placeOf(c.aspect) : HILL_PLACE, `<span class="start-text">${escapeHtml(s.text)}</span>`, { title: s.title, href: c ? `#/aspect/${c.aspect}` : "" })}</li>`;
-}
-
-function newsSection(h) {
-  if (!h.suggestions.length) return "";
-  return `
-    <section class="part-of home-news">
-      ${label(t("Where to start"))}
-      <ul class="start-rail">${h.suggestions.map(startCard).join("")}</ul>
-    </section>`;
-}
-
-// Each pledge under the first page's night sky: a kept one has its area's star lit.
-function pledgeCard(goal) {
-  const tmpl = goalTemplate(goal.templateId);
-  const kept = goal.lastResult?.met === true;
-  return `
-    <li class="pledge-card${kept ? " is-kept" : ""}">
-      <span class="pc-star" aria-hidden="true">${starImg(kept ? tmpl.aspect : null)}</span>
-      <p><b>${escapeHtml(t(tmpl.title))}</b> ${tp(tmpl.desc, { target: escapeHtml(goal.target ?? tmpl.def) })}</p>
-    </li>`;
-}
-
-// The pledges on the night sky (v164: one dark sheet, where the count and
-// the sky used to be a strip and a band apart): the count, the pledges as
-// cards, and behind them a gilt star lit for each pledge kept and the rest
-// drawn dim. The sky is decoration; the count says what it shows in words.
-function wallSection(h) {
-  const goals = h.state.goals.filter(g => goalTemplate(g.templateId));
-  if (!goals.length) return "";
-  const reviewed = goals.some(g => g.lastResult);
-  const kept = goals.filter(g => g.lastResult?.met).length;
-  const keptLine = reviewed ? ` · ${escapeHtml(tp("{kept} kept at your last review", { kept }))}` : "";
-  return `
-    <section class="home-pledges"><div class="night-in">
-      ${label(t("Your pledges"))}
-      <p class="pledge-count">${escapeHtml(tp("{n} active this week", { n: goals.length }))}${keptLine}</p>
-      <a class="pill" href="#/quests">${escapeHtml(t("Goals"))}</a>
-      <ul class="pledge-cards">${goals.map(pledgeCard).join("")}</ul>
-    </div>    </section>`;
-}
-
 export function homeMarkup(h) {
   return `
     <div class="stage-page home">
       ${noticeSection(h)}
       ${topSection(h)}
-      ${effortSection(h)}
       ${aspectsSection(h)}
-      ${newsSection(h)}
-      ${wallSection(h)}
       ${notesSection(h)}
     </div>`;
 }
@@ -430,20 +319,6 @@ function mountStar(root, scope, from) {
   const figure = mark.querySelector("svg.shape") ?? mark;
   scope.listen(hit, "click", () => markZoom(figure));
   zoomFrom(mark, from, scope, [], figure);
-}
-
-// The effort figures count up from zero, once, as the page opens.
-function mountEffort(root, scope) {
-  const figures = [...root.querySelectorAll(".effort-value b[data-count]")];
-  const ends = figures.map(b => Number(b.dataset.count) || 0);
-  animate({
-    duration: COUNT_MS,
-    ease: easeStar,
-    signal: scope.signal,
-    reduced: "end",
-    update: (u) => figures.forEach((b, i) => { b.textContent = String(Math.round(ends[i] * u)); })
-  });
-  onAbort(scope.signal, () => figures.forEach((b, i) => { b.textContent = String(ends[i]); }));
 }
 
 // No lone last words (views/lone-words.js). Its resize listener outlives the
@@ -482,9 +357,6 @@ export function renderDashboard(containerId, state) {
   if (scope) {
     try {
       mountStar(container, scope, zoom);
-      if (!calm) {
-        mountEffort(container, scope);
-      }
     } catch (err) {
       console.error("Home motion failed:", err);
     }
@@ -523,6 +395,3 @@ export function regionLabels(state) {
     character: characterFor(state, c.aspect)?.name || null
   }]));
 }
-
-// The same card from another page (Side by Side), read the way Home reads it.
-export const openShareFor = (state) => shareStar(readHome(state));

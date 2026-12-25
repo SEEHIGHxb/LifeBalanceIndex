@@ -458,7 +458,7 @@ test("Goals opens on a short top with the review button, not a full-screen hero"
   renderQuests(MAIN, STATE);
   const out = html();
   assert.doesNotMatch(out, /class="hero"|goals-graded/);
-  assert.match(out, /<h2 class="page-top-word">Weekly Pledges <small>0 active<\/small><\/h2>/);
+  assert.match(out, /<h2 class="page-top-word">Goals<\/h2>/);
   assert.match(out, /class="page-top-actions"><a class="pill pill-gold" href="#\/review">/);
 });
 
@@ -475,15 +475,6 @@ test("removing a pledge asks on the page first", () => {
   renderQuests(MAIN, { ...STATE, goals }, { confirm: "g1" });
   assert.match(html(), /data-confirm-remove="g1"/);
   assert.match(html(), /data-cancel-remove="g1"/);
-});
-
-// v170 (the owner: "the Goals on mobile phone"): Overview's phone rule that
-// opens its pledge text into the header grid must not reach the Goals page,
-// where it pushed each pledge's title and Remove off the screen.
-test("Overview's pledge rules stay on Overview", () => {
-  const css = read("css/home.css");
-  assert.match(css, /\.pledge-card/);
-  assert.doesNotMatch(css, /\.pledge-(?:body|list|meta)|\.goals-/, "a rule here would reach the Goals page");
 });
 
 // v173, the owner: the weekly line left every aspect page, and Where to start

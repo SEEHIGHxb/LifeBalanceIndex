@@ -75,7 +75,8 @@ test("offline: the worker stores the places' files where it looks for them", () 
 
 test("the site is published with the wide paintings", () => {
   assert.match(read(".github/workflows/ci.yml"), /cp assets\/places\/\*\.webp _site\/assets\/places\//);
-  assert.equal(readdirSync(url("assets/places")).length, TALL.length);
+  // Each with the two maps that move it (asterism/upright/wide.js).
+  assert.equal(readdirSync(url("assets/places")).length, 3 * TALL.length);
 });
 
 test("the bursts fly the area's own painted star", () => {

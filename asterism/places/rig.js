@@ -39,16 +39,17 @@ export function windAt(x, seconds) {
 }
 
 // The springs of a rig's pieces. at(piece): the scene x its wind is read at. Gives { step(seconds), turn: degrees by
-// index }; the clock can stop and start again: a long gap is skipped, not caught up with.
-export function createSprings(pieces, at) {
+// index }; the clock can stop and start again: a long gap is skipped, not caught up with. force: how much harder this wind
+// blows (the upright places are seen small, upright/pieces.js).
+export function createSprings(pieces, at, force = 1) {
   const parts = pieces.map((p, i) => {
     const kind = KINDS[p.kind];
     if (!kind) return null;
     const heavy = Math.sqrt(Math.max(200, p.area) / MIDDLE);
     // Which way it turns: a spray to the right of its pivot dips as the wind lifts one to the left.
     const side = p.lean ?? (p.kind === "spray" || p.kind === "pad" ? 0.55 + 0.45 * hash(i + 3) : 1);
-    return { p, x: at(p), side, w: 2 * Math.PI * (kind.pace * (0.8 + 0.4 * hash(i))) / heavy ** 0.45, push: kind.push * (0.75 + 0.5 * hash(i + 50)) / heavy ** 0.35,
-      damp: kind.damp, flutter: kind.flutter, own: 5 + 4 * hash(i + 90), phase: 6.3 * hash(i + 20), a: 0, v: 0 };
+    return { p, x: at(p), side, w: 2 * Math.PI * (kind.pace * (0.8 + 0.4 * hash(i))) / heavy ** 0.45, push: force * kind.push * (0.75 + 0.5 * hash(i + 50)) / heavy ** 0.35,
+      damp: kind.damp, flutter: force * kind.flutter, own: 5 + 4 * hash(i + 90), phase: 6.3 * hash(i + 20), a: 0, v: 0 };
   });
   const turn = new Float32Array(pieces.length);
   let last = null;
@@ -85,9 +86,9 @@ export async function loadRig(base) {
 // (slope) and is pushed in and out, which seen from the front makes it shorter and longer. side: how far the view has
 // drifted (rig px): each piece slides by its own nearness (near). painters: how a kind is drawn that does not just turn
 // (upright/living.js), by its name.
-export function createRig(rig, { x = 0, scale = 1, only = () => true, painters = {} } = {}) {
+export function createRig(rig, { x = 0, scale = 1, only = () => true, painters = {}, force = 1 } = {}) {
   const { sheet, size: [W, H] } = rig, pieces = rig.pieces.filter(only);
-  const springs = createSprings(pieces, (p) => x + p.pivot[0] * scale);
+  const springs = createSprings(pieces, (p) => x + p.pivot[0] * scale, force);
   const holder = pieces.map((p) => (p.on ? pieces.findIndex((q) => q.name === p.on) : -1));
   const rad = Math.PI / 180;
   function about(ctx, i) {

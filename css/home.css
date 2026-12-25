@@ -1,4 +1,4 @@
-/* The Overview (views/dashboard.js): your star over the hill, your effort, the eight places, where to start, your pledges. */
+/* The Overview (views/dashboard.js): your star over the hill and the eight places. Also the effort figures and Where to start, on Goals. */
 .home-top-grid { display: grid; grid-template-columns: 158px minmax(0, 1fr); align-items: center; gap: 0 18px; }
 .home-star-col { display: grid; justify-items: center; }
 .home-star { position: relative; width: 158px; }
@@ -53,18 +53,6 @@ html[lang="th"] .ar-name b { font-weight: 700; }
 .start-rail::-webkit-scrollbar { display: none; }
 .start-rail > li { scroll-snap-align: start; }
 
-/* The pledges, under the same sky as the first page: a kept one has its star lit. */
-.home-pledges { background: var(--night) url("../asterism/upright/kit/hill/sky-wide.webp") 50% 0 / 100% 210%; color: #fff; }
-.night-in { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 30px var(--side) 34px; }
-.home-pledges .label { margin: 0; }
-.pledge-count { grid-row: 2; font-weight: 600; }
-.home-pledges .pill { grid-column: 2; grid-row: 1 / span 2; background: #fff; border-color: #fff; color: var(--ink); }
-.home-pledges .pill:hover { background: var(--gold); border-color: var(--gold); }
-.pledge-cards { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 16px; list-style: none; }
-.pledge-card { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; border-radius: 18px; background: #fff; color: var(--ink); font-size: var(--text-base); font-weight: 600; }
-.pc-star { flex: none; width: 52px; height: 52px; } .pc-star img { width: 100%; height: 100%; }
-.pledge-card b { display: block; font: 600 1.125rem/1.35 var(--display); }
-html[lang="th"] .pledge-card b { font-weight: 700; }
 .home-type-why { display: grid; gap: 6px; padding-left: 1.2em; }
 
 @container (max-width: 900px) {
@@ -93,8 +81,6 @@ html[lang="th"] .pledge-card b { font-weight: 700; }
   .ar-emblem { position: absolute; top: 158px; right: 12px; width: 50px; }
   .ar-name { align-self: start; padding-left: 16px; } .ar-score { align-self: end; padding-right: 16px; } .ar-meter { margin: 0 16px; }
   .start-rail { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; overflow: visible; }
-  .night-in { padding-block: 44px 48px; }
-  .pledge-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .deep-offer { width: fit-content; min-width: 420px; }
   .deep-offer .pill-long { display: inline; } .deep-offer .pill-short { display: none; }
 }

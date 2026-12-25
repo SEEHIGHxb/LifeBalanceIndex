@@ -13,18 +13,25 @@
 // not have yet. Removing a
 // pledge asks on the page, not in a browser pop-up. The page redraws itself
 // after a change, so focus can be put back where the reader was.
+//
+// Since v197 (the owner, 2026-12-25) this page also holds what was under the
+// scores on Overview: where to start, said by the keepers; your pledges under
+// the night sky, each lighting its area's star once a review finds it kept;
+// and your effort so far.
 
 import { stateManager } from "../state.js";
 import { t, tp } from "../i18n.js";
 import { GOAL_TEMPLATES, goalTemplate, PLEDGE_LIMIT, clampPledgeTarget } from "../goals.js";
 import { getAllBenchmarks } from "../benchmarks.js";
 import { gradeAllAspects } from "../grades.js";
-import { rankPledgesByGrade } from "../suggestions.js";
+import { getTopSuggestions, rankPledgesByGrade } from "../suggestions.js";
 import { SOURCES } from "../benchmarks.js";
 import { escapeHtml, noteBook, footnoteList, sourceList, bindFootnotes } from "./helpers.js";
 import { onAbort } from "./stage.js";
 import { topMarkup, label, renderStagePage } from "./stage-page.js";
-import { starImg } from "./place-scene.js";
+import { chapterOf } from "./news.js";
+import { effortSection, mountEffort } from "./effort.js";
+import { HILL_PLACE, keeperSays, placeOf, starImg } from "./place-scene.js";
 import { writeMotionStyle } from "./motion-mount.js";
 import { animate, spring } from "../motion.js";
 
@@ -32,7 +39,7 @@ import { animate, spring } from "../motion.js";
 const STICK = { scale: 1.35, turn: -30, stiffness: 420, damping: 16, fadeMs: 150, staggerMs: 90 };
 const STICK_THRESHOLD = 0.3;
 
-// The painted star of the area a pledge belongs to.
+// The painted star of the area a pledge belongs to; without one, the star that is not lit yet.
 const sticker = (aspect) => `<span class="pledge-sticker" aria-hidden="true"><i>${starImg(aspect)}</i></span>`;
 
 // Nothing until the first review has graded it (the owner, v145).
@@ -68,7 +75,7 @@ function pledgeCard(goal, confirming, book) {
     : `<button type="button" class="pill pill-light pledge-remove" data-pledge-id="${id}" aria-label="${escapeHtml(`${t("Remove")} · ${title}`)}">${t("Remove")}</button>`;
   return `
     <article class="pledge" data-pledge="${id}">
-      ${sticker(tmpl.aspect)}
+      ${sticker(goal.lastResult?.met ? tmpl.aspect : null)}
       <div class="pledge-body">
         <h3 class="card-title" tabindex="-1">${title}</h3>
         <p class="pledge-desc">${tp(tmpl.desc, { target: escapeHtml(goal.target) })}${noteRef(book, goal.templateId, tmpl)}</p>
@@ -115,6 +122,28 @@ function catalogRow(id, full, book) {
     </li>`;
 }
 
+// A suggestion, said by the keeper of the area it is for; one for the whole star is Lumi's.
+function startCard(s) {
+  const c = chapterOf(s.aspect);
+  return `<li>${keeperSays(c ? placeOf(c.aspect) : HILL_PLACE, `<span class="start-text">${escapeHtml(s.text)}</span>`, { title: s.title, href: c ? `#/aspect/${c.aspect}` : "" })}</li>`;
+}
+function startSection(state) {
+  const tips = state.profile ? getTopSuggestions(state, 3) : [];
+  return tips.length ? `
+      <section class="part-of goals-start">
+        ${label(t("Where to start"))}
+        <ul class="start-rail">${tips.map(startCard).join("")}</ul>
+      </section>` : "";
+}
+
+// How many pledges there are, and how many the last review found kept.
+function pledgeCount(pledges) {
+  if (!pledges.length) return "";
+  const kept = pledges.filter(g => g.lastResult?.met).length;
+  const line = pledges.some(g => g.lastResult) ? ` · ${escapeHtml(tp("{kept} kept at your last review", { kept }))}` : "";
+  return `<p class="pledge-count">${escapeHtml(tp("{n} active this week", { n: pledges.length }))}${line}</p>`;
+}
+
 export function goalsMarkup(state, { confirm = null } = {}) {
   const pledges = state.goals || [];
   // Order the catalog so pledges for the lowest-graded aspects lead. Grades
@@ -124,7 +153,6 @@ export function goalsMarkup(state, { confirm = null } = {}) {
   const taken = new Set(pledges.map(g => g.templateId));
   const ids = rankPledgesByGrade(Object.keys(GOAL_TEMPLATES), grades);
   const full = pledges.length >= PLEDGE_LIMIT;
-  const active = tp("{n} active", { n: pledges.length });
   const catalogNote = full ? tp("Pledge list is full (max {max}).", { max: PLEDGE_LIMIT }) : "";
   const due = stateManager.isWeeklyReviewDue();
   // A pledge you already have is under "Your pledges"; the catalog offers only
@@ -138,14 +166,15 @@ export function goalsMarkup(state, { confirm = null } = {}) {
     <div class="stage-page goals">
       ${topMarkup({
         aspect: "personalGoals",
-        word: t("Weekly Pledges"),
-        small: active,
+        word: t("Goals"),
         body: `
           <p class="goals-intro">${t("Your weekly review checks each pledge for you.")}</p>
           <p class="page-top-actions"><a class="pill pill-gold" href="#/review">${due ? t("Start Weekly Review") : t("Weekly Review")}</a></p>`
       })}
+      ${startSection(state)}
       <section class="part-of goals-mine">
         <h2 class="label" id="pledges-label" tabindex="-1">${escapeHtml(t("Your pledges"))}</h2>
+        ${pledgeCount(pledges)}
         <div class="pledge-list">
           ${mine || `<p class="goals-none">${t("No pledges yet.")}</p>`}
         </div>
@@ -157,6 +186,7 @@ export function goalsMarkup(state, { confirm = null } = {}) {
         ${catalogNote ? `<p class="goals-note">${catalogNote}</p>` : ""}
         <ul class="cat-list">${catalog}</ul>
       </section>` : ""}
+      ${state.profile ? effortSection(state) : ""}
       ${book.notes.length ? `
       <section class="part-of goals-notes">
         ${label(t("Notes and sources"))}
@@ -235,6 +265,7 @@ export function renderQuests(containerId, state, view = {}) {
   if (scope) {
     try {
       mountStickers(root, scope, fresh);
+      if (!redrawn) mountEffort(root, scope);
     } catch (err) {
       console.error("Goals motion failed:", err);
     }

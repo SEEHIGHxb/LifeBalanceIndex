@@ -10,6 +10,7 @@
 import { HILL, TALL } from "./places.js";
 import { hillScene, moveHill } from "./hill.js";
 import { movePieces, pieceScene } from "./pieces.js";
+import { movePaintings } from "./wide.js";
 import { ENDING, loadWords, phrases, sentence, translator } from "./words.js";
 import { answersOf, canChange, characterOf, firstOpen, isDone, keep, progressOf, questionsOf, recapOf } from "./answers.js";
 import { helplines, minePage } from "./mine.js";
@@ -56,9 +57,9 @@ function scene(p, tall = 46, { small = false, keeper = true } = {}) {
   const own = !isWide(), who = keeper ? own ? keeperAt(p, p.stand, small ? p.stand[2] * 1.15 : p.stand[2]) : keeperAt(p, p.foot, tall) : "";
   if (own && !small) return `<div class="scene" style="--foot:${p.stand[1]}">${pieceScene(p.kit, who)}</div>`;
   if (own) return `<div class="scene" style="--foot:${p.stand[1]}"><div class="cut" style="--ratio:0.6667"><img class="painting" loading="lazy" src="${ROOT}upright/kit/${p.kit}/small.webp" alt="" style="translate:-50% 0">${who}</div></div>`;
-  return `<div class="scene" style="--foot:${p.foot[1]}"><div class="cut"><img class="painting" src="${ROOT}upright/kit/${p.kit}/wide.webp" alt="" style="translate:-50% 0">${who}</div></div>`;
+  return `<div class="scene" style="--foot:${p.foot[1]}"><div class="cut"><img class="painting" data-living="${p.kit}" data-maps="${ROOT}upright/kit/${p.kit}/wide" data-scale="1.488" src="${ROOT}upright/kit/${p.kit}/wide.webp" alt="" style="translate:-50% 0">${who}</div></div>`;
 }
-const move = () => { moveHill(app, still); movePieces(app, still); };
+const move = () => { moveHill(app, still); movePieces(app, still); movePaintings(app, still); };
 const mine = (pair) => pair[state.lang === "th" ? 1 : 0], own = (pair) => phrases(mine(pair));
 let keeper = null;   // who asks now (bust.js)
 
@@ -98,8 +99,9 @@ const screens = {
       app.innerHTML = `<div class="row">${ALL.map((p, i) => `<section class="strip${i === state.at ? " open" : ""}" data-i="${i}" style="${colours(p)}" tabindex="${i === state.at ? -1 : 0}" aria-label="${t(p.name)}">
         ${scene(p, 34)}<div class="panel">${words(p)}</div><div class="name" aria-hidden="true">${star()}${t(p.name)}</div></section>`).join("")}</div>`;
       move();
-      const open = (el) => { if (el && !el.classList.contains("open")) { state.at = Number(el.dataset.i); app.querySelectorAll(".strip").forEach((s) => { s.classList.toggle("open", s === el); s.tabIndex = s === el ? -1 : 0; }); } };
+      const open = (el) => { if (el && !el.classList.contains("open")) { state.at = Number(el.dataset.i); app.querySelectorAll(".strip").forEach((s) => { s.classList.toggle("open", s === el); s.tabIndex = s === el ? -1 : 0; }); greet(); } };
       app.querySelectorAll(".strip").forEach((s) => { s.addEventListener("pointerenter", () => open(s)); s.addEventListener("focus", () => { open(s); s.querySelector(".go").focus(); }); s.addEventListener("click", () => open(s)); });
+      greet();
       return;
     }
     app.innerHTML = `<div class="reel">${ALL.map((p) => `<section class="place${isHill(p) ? " first" : ""}" style="${colours(p)}">${scene(p, 46)}
@@ -107,12 +109,14 @@ const screens = {
     const reel = app.firstElementChild;
     move();
     reel.scrollTop = state.at * reel.clientHeight;
+    greet();
     reel.addEventListener("scroll", () => {
       const at = Math.min(ALL.length - 1, Math.round(reel.scrollTop / reel.clientHeight));
       if (at === state.at) return;
       state.at = at;
       document.body.style = colours(place());
       history.replaceState(moment(), "");   // coming back lands on the same place
+      greet();
     }, { passive: true });
   },
   ask() {
@@ -159,16 +163,16 @@ const screens = {
     if (q.input) askNumber(q, words, given, (n) => { keeper.nod(); go(n); });
   },
   // The keeper in their own scene, the place done: what they heard, a thought to take along, and the visitor's reply, which
-  // lights the star. Nothing has to be waited for.
+  // lights the star: a button that shows the star waiting, and says so. Nothing has to be waited for.
   bye() {
     const p = place(), c = characterOf(p), { reply, call } = TALK[p.chat], lines = goodbye(p.chat, c);
     app.innerHTML = `<section class="place bye${isHill(p) ? " first" : ""}" style="${colours(p)}">${scene(p, 46)}
       <div class="panel"><h1 class="where" tabindex="-1" aria-describedby="chat">${star()}${t(p.keeper)}${isHill(p) ? "" : ` · ${t(p.name)}`}</h1>
       <div class="thread" id="chat">${lines.map((l, i) => `<p class="says" style="--i:${i}">${say(mine(l))}</p>`).join("")}</div>${helplines(c, t)}
-      ${button(reply ? mine(reply) : t("Thank you, {name}", { name: call ? mine(call) : t(p.keeper) }), "data-reply")}</div></section>`;
+      ${button(`${star(false)}<span>${reply ? mine(reply) : t("Thank you, {name}", { name: call ? mine(call) : t(p.keeper) })}<small>${t(reply ? "Choose your first place" : "Tap to light your star")}</small></span>`, `data-reply style="--after:${0.7 + 0.75 * lines.length}s"`, "go reply")}</div></section>`;
     app.querySelector(".where").focus({ preventScroll: true });
-    beat = 0;   // and a wave
     move();
+    wave(app.querySelector("[data-poses]"), 500);
   },
   star() {
     const p = isHill(place()) ? TALL[0] : place(), next = TALL.find((x) => !isLit(x)), whole = isWhole(), c = characterOf(p);
@@ -264,17 +268,25 @@ top.querySelector(".lang").addEventListener("click", async () => {
 });
 let wasWide = isWide();
 addEventListener("resize", () => { if (isWide() !== wasWide) { wasWide = isWide(); draw(); } });
-// The keepers wave now and then, in their painted poses.
-let beat = 0;
-if (!calm) setInterval(() => {
-  if (motion.paused()) return;
-  beat = (beat + 1) % (WAVE.length + 12);
-  const frame = WAVE[beat] ?? 1;
-  document.querySelectorAll("[data-poses]").forEach((img) => {   // only who can be seen: the poses are asked for as they are needed
-    const src = `${img.dataset.poses}${frame}.webp`, { top: y, bottom, width } = img.getBoundingClientRect();
-    if (img.src !== src && width && bottom > 0 && y < innerHeight) img.src = src;
-  });
-}, WAVE_MS);
+// A keeper waves once, as they are first met in this visit, and once as you part (bye); then they stand and breathe.
+const MET = "asterism-met", met = new Set((() => { try { return JSON.parse(sessionStorage.getItem(MET)) ?? []; } catch { return []; } })());
+async function wave(img, after) {
+  if (!img || calm || motion.paused()) return;
+  const src = (n) => `${img.dataset.poses}${n}.webp`, wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
+  await Promise.all([wait(after), ...new Set(WAVE)].map((n) => (n instanceof Promise ? n : new Promise((ok) => { const im = new Image(); im.onload = im.onerror = ok; im.src = src(n); }))));
+  for (const n of [...WAVE, 1]) {
+    if (!img.isConnected) return;
+    img.src = src(motion.paused() ? 1 : n);
+    await wait(WAVE_MS);
+  }
+}
+function greet() {
+  const p = place();
+  if (isHill(p) || met.has(p.id)) return;
+  met.add(p.id);
+  try { sessionStorage.setItem(MET, JSON.stringify([...met])); } catch { /* no storage: they may wave again after a reload */ }
+  wave(app.querySelector(isWide() ? ".strip.open [data-poses]" : `.place:nth-child(${state.at + 1}) [data-poses]`), 450);
+}
 
 if (!calm) top.querySelector(".lang").before(motion.el);
 // A page put away by the phone and opened again is where it was left.

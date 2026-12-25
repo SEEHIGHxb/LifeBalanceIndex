@@ -95,6 +95,12 @@ html[lang="th"] .assess-journey .instrument-title { font-weight: 700; }
 /* --- Goals ------------------------------------------------------------------------------ */
 
 .page-top-actions { margin-top: 16px; }
+/* Your pledges, under the first page's night sky: a kept one has its area's star lit. */
+.goals-mine { padding-block: 30px 34px; background: var(--night) url("../asterism/upright/kit/hill/sky-wide.webp") 50% 0 / 100% 210%; color: #fff; }
+.goals-mine .label { margin: 0; }
+.goals-mine :is(.pledge-count, .goals-none) { margin-bottom: 16px; font-weight: 600; }
+.goals-mine .pledge { color: var(--ink); }
+.goals-catalog, .goals-effort { padding-top: 30px; }
 .pledge-list { display: grid; gap: 12px; }
 .pledge, .cat { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px 18px 12px; border-radius: 22px; background: #fff; }
 .pledge-sticker, .pledge-sticker i { display: block; }

@@ -6,6 +6,7 @@
 import { TALL } from "../asterism/upright/places.js";
 import { hillScene, moveHill } from "../asterism/upright/hill.js";
 import { movePieces, pieceScene } from "../asterism/upright/pieces.js";
+import { movePaintings } from "../asterism/upright/wide.js";
 import { bustMarkup, wake } from "../asterism/upright/bust.js";
 import { TALK } from "../asterism/upright/talk.js";
 import { patternSvg } from "../asterism/shared/stars/patterns.js";
@@ -15,7 +16,7 @@ import { escapeHtml } from "./helpers.js";
 import { t } from "../i18n.js";
 
 const KIT = "./asterism/upright/kit/";
-const WAVE = [1, 2, 3, 4, 3, 4, 3, 5], WAVE_MS = 200, WAVE_EVERY = 5200;
+const WAVE = [1, 2, 3, 4, 3, 4, 3, 5, 1], WAVE_MS = 200, MET = "asterism-met";
 // Where the keeper stands in the wide painting: across, down (shares), and how tall (per cent).
 const WIDE = { market: [0.504, 0.8, 40], highlands: [0.286, 0.84, 40], "still-water": [0.694, 0.8, 40], commons: [0.6, 0.78, 40], workshop: [0.421, 0.82, 40], crossroads: [0.252, 0.86, 40], wildwood: [0.403, 0.8, 40], lookout: [0.666, 0.82, 40] };
 // Each character's star pattern, in the order characterFor() counts them (tests/place-scene.test.mjs holds the two lists together).
@@ -40,7 +41,7 @@ const keeperIn = (p, [x, y, tall]) => `<div class="keeper" style="left:${x * 100
 // A place seen small: its whole tall painting in one picture.
 export const smallScene = (p, who = true) => `<div class="scene" aria-hidden="true" style="--foot:${p.stand[1]}"><div class="cut" style="--ratio:0.6667">${img(`${KIT}${p.kit}/small.webp`, 'class="painting" loading="lazy" style="translate:-50% 0"')}${who ? keeperIn(p, p.stand) : ""}</div></div>`;
 // The same place, wide, for a computer.
-export const wideScene = (p) => `<div class="scene is-wide" aria-hidden="true" style="--foot:${WIDE[p.id][1]};--at:${WIDE[p.id][0]}"><div class="cut" style="--ratio:1.777">${img(`./assets/places/${p.id}.webp`, 'class="painting" loading="lazy" style="translate:-50% 0"')}${keeperIn(p, WIDE[p.id])}</div></div>`;
+export const wideScene = (p) => `<div class="scene is-wide" aria-hidden="true" style="--foot:${WIDE[p.id][1]};--at:${WIDE[p.id][0]}"><div class="cut" style="--ratio:1.777">${img(`./assets/places/${p.id}.webp`, `data-living="${p.kit}" data-maps="./assets/places/${p.id}" data-scale="0.897" class="painting" loading="lazy" style="translate:-50% 0"`)}${keeperIn(p, WIDE[p.id])}</div></div>`;
 // The top of an area's page: in moving pieces on a phone, wide on a computer (css/look.css shows one; the other never loads).
 export const heroScene = (p) => `<div class="hero-scene">${wideScene(p)}<div class="scene is-tall" aria-hidden="true" style="--foot:${p.stand[1]}">${pieceScene(p.kit, keeperIn(p, p.stand))}</div></div>`;
 // The Hill of Low Stars, its eight stars joined.
@@ -95,6 +96,7 @@ export const still = () => isReduced() || paused();
 export function wakeScenes(root, signal) {
   moveHill(root, still);
   movePieces(root, still);
+  movePaintings(root, still);
   const tips = [...root.querySelectorAll("[data-tip]")];
   if (tips.length && typeof IntersectionObserver === "function") {
     const eye = new IntersectionObserver((seen) => seen.filter((e) => e.isIntersecting).forEach((e) => {   // each says it once, as it comes into sight
@@ -105,16 +107,30 @@ export function wakeScenes(root, signal) {
     signal?.addEventListener("abort", () => eye.disconnect());
   }
   const keepers = [...root.querySelectorAll("[data-poses]")];
-  if (!keepers.length || isReduced()) return;
-  const timer = setInterval(() => {   // every keeper in sight waves now and then
-    if (!root.isConnected) return clearInterval(timer);
-    if (still() || document.hidden) return;
-    const pose = WAVE[Math.floor((performance.now() % WAVE_EVERY) / WAVE_MS)] ?? 1;
-    keepers.forEach((el) => {
-      if (!el.offsetParent) return;
-      const box = el.getBoundingClientRect(), src = `${el.dataset.poses}${pose}.webp`;
-      if (box.bottom > 0 && box.top < innerHeight && el.getAttribute("src") !== src) el.setAttribute("src", src);
-    });
-  }, WAVE_MS / 2);
-  signal?.addEventListener("abort", () => clearInterval(timer));
+  if (keepers.length && typeof IntersectionObserver === "function") {   // hidden ones (the other size's scene) never come into sight
+    const eye = new IntersectionObserver((seen) => seen.filter((e) => e.isIntersecting).forEach((e) => { eye.unobserve(e.target); greet(e.target); }), { threshold: 0.3 });
+    keepers.forEach((el) => eye.observe(el));
+    signal?.addEventListener("abort", () => eye.disconnect());
+  }
+}
+
+// A keeper waves once in a visit, as they are first met, here or on the first page (asterism/upright/phone.js keeps the
+// same list); after that they stand and breathe (the owner, 2026-12-25).
+function metAlready(id) {
+  try {
+    const met = JSON.parse(sessionStorage.getItem(MET)) ?? [];
+    if (met.includes(id)) return true;
+    sessionStorage.setItem(MET, JSON.stringify([...met, id]));
+  } catch { /* no storage: they wave once on each page */ }
+  return false;
+}
+async function greet(el) {
+  const src = (n) => `${el.dataset.poses}${n}.webp`, id = el.dataset.poses.split("/").at(-2);
+  if (still() || metAlready(id)) return;
+  await Promise.all([...new Set(WAVE)].map((n) => new Promise((ok) => { const im = new Image(); im.onload = im.onerror = ok; im.src = src(n); })));
+  for (const pose of WAVE) {
+    if (!el.isConnected) return;
+    el.setAttribute("src", src(still() ? 1 : pose));
+    await new Promise((ok) => { setTimeout(ok, WAVE_MS); });
+  }
 }

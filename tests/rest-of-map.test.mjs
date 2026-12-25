@@ -1,4 +1,4 @@
-// The rest of the map (redesign R5): Side by Side, Your year, the text pages,
+// The rest of the map (redesign R5): Your year, the text pages,
 // Lumi's panel and the share poster. Rendered into the DOM stub and read back
 // as HTML; the motion is covered by tests/moments-e2e.mjs.
 import { test, beforeEach } from "node:test";
@@ -15,7 +15,6 @@ let dom;
 beforeEach(() => { dom = installDom(); });
 
 installDom();
-const { renderLeaderboard } = await import("../views/leaderboard.js");
 const { yearMarkup } = await import("../views/yearreview.js");
 const { renderProfile } = await import("../views/profile.js");
 const { renderMethodology } = await import("../views/methodology.js");
@@ -37,75 +36,6 @@ const STATE = {
 };
 const html = () => dom.html[MAIN] || "";
 const person = (id, name, v) => ({ id, name, aspects: Object.fromEntries(Object.keys(ASPECTS).map(k => [k, v])) });
-
-// --- Side by Side -------------------------------------------------------------
-
-test("with no one added the page is the codes alone, and says so once", () => {
-  renderLeaderboard(MAIN, STATE, () => {});
-  const out = html();
-  assert.doesNotMatch(out, /part-of duo|compare-aspects|btn-share-radar/, "nothing to lay over your star, no second share button");
-  assert.match(out, /<h2 class="page-top-word">Side by Side<\/h2>\s*<p>Not a ranking\.<\/p>/, "no \"You + 0\"");
-  assert.match(out, /Send your code to someone, and paste theirs below\.<sup class="fn-ref"><a id="fnref-codes"/);
-  assert.match(out, /<label for="my-comparison-code">Your code<\/label>/);
-  assert.match(out, /<li id="fn-codes"[^>]*>[\s\S]*A code carries only a name and the eight aspect scores/);
-});
-
-test("the page's promise and the ▲ ▽ marks are one note on the table, not a lead line", () => {
-  renderLeaderboard(MAIN, { ...STATE, friends: [person("f1", "Ann", 90)] }, () => {});
-  const out = html();
-  assert.doesNotMatch(out, /page-top-lead|duo-note|Pick whose shape|btn-share-radar/);
-  assert.match(out, /<p>Not a ranking\. You \+ 1<\/p>/);
-  // One person: nothing to pick, so no picker; Remove stays.
-  assert.doesNotMatch(out, /role="radiogroup"/);
-  assert.match(out, /data-friend-id="f1"/);
-  assert.match(out, /Eight aspects, side by side<sup class="fn-ref"><a id="fnref-reading"/);
-  assert.match(out, /<li id="fn-reading"[^>]*>[\s\S]*Not a ranking\. Where you differ, not who is ahead\.[\s\S]*▲ marks a score/);
-  // Notes number in reading order: the table's comes before the folded codes'.
-  assert.ok(out.indexOf('id="fn-reading"') < out.indexOf('id="fn-codes"'));
-  assert.match(out, /Ann is above average in /);
-});
-
-test("everyone keeps the order they were added in, whatever their scores", () => {
-  const friends = [person("f1", "Ann", 20), person("f2", "Bo", 95), person("f3", "Cy", 50)];
-  renderLeaderboard(MAIN, { ...STATE, friends }, () => {});
-  const picks = [...html().matchAll(/data-pick="\d+"[^>]*>([^<]+)</g)].map(m => m[1]);
-  assert.deepEqual(picks, ["Ann", "Bo", "Cy"]);
-  // One table: the columns are the average, you, then the three; a row per
-  // aspect, each with a score in every column.
-  const head = [...html().matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(m => m[1]);
-  assert.deepEqual(head, ["Population average", "Fixture (You)", "Ann", "Bo", "Cy"]);
-  const rows = html().split("<tbody>")[1].split("</tbody>")[0].split("<tr>").slice(1);
-  assert.equal(rows.length, 8);
-  for (const row of rows) assert.equal((row.match(/<td/g) || []).length, 5);
-});
-
-test("the codes lead when no one is added, and fold away last once someone is", () => {
-  renderLeaderboard(MAIN, STATE, () => {});
-  const empty = html();
-  assert.ok(empty.indexOf("part-of codes") > -1 && empty.indexOf("part-of codes") < empty.indexOf("compare-notes"), "with no one added the codes come first");
-  assert.doesNotMatch(empty, /codes-fold/);
-  renderLeaderboard(MAIN, { ...STATE, friends: [person("f1", "Ann", 20)] }, () => {});
-  const some = html();
-  assert.ok(some.indexOf("codes-fold") > some.indexOf("compare-aspects"), "once someone is added the codes come last");
-  assert.match(some, /<summary>Share or add a code<\/summary>/);
-  assert.doesNotMatch(some, /class="hero"|class="panel mission"/);
-});
-
-test("the picked person is the one whose star lies over yours", () => {
-  const friends = [person("f1", "Ann", 20), person("f2", "Bo", 95)];
-  renderLeaderboard(MAIN, { ...STATE, friends }, () => {}, { pick: 1 });
-  assert.match(html(), /data-pick="1"[^>]*aria-checked="true"/);
-  assert.match(html(), /id="duo-them-name">Bo</);
-  assert.match(html(), /role="radiogroup"/);
-});
-
-test("removing someone asks on the page first", () => {
-  const friends = [person("f1", "Ann", 20)];
-  renderLeaderboard(MAIN, { ...STATE, friends }, () => {}, { confirm: "f1" });
-  assert.match(html(), /data-confirm-remove="f1"/);
-  assert.match(html(), /data-cancel-remove="f1"/);
-  assert.doesNotMatch(html(), /data-friend-id="f1"/, "the plain Remove is replaced by the question");
-});
 
 // --- Your year ----------------------------------------------------------------
 

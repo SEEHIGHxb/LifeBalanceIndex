@@ -40,7 +40,7 @@ const core = moduleGraph(entry);
 // for a Thai reader, so none of them is in what app.js imports.
 test("the first download leaves out every other screen and the Thai dictionary", () => {
   const screens = ["dashboard", "review", "aspect", "assessments", "methodology", "yearreview",
-    "quests", "leaderboard", "profile", "onboarding"];
+    "quests", "profile", "onboarding"];
   const leaked = [...core].filter(u => screens.some(s => u === `views/${s}.js`) || u === "th.js");
   assert.deepEqual(leaked, []);
   assert.doesNotMatch(read("app.js"), /from "\.\/ui\.js/, "the barrel of every screen is gone");

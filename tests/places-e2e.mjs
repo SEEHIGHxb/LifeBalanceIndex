@@ -338,7 +338,7 @@ try {
   await page.locator(".lights [data-results]").tap();
   await page.waitForURL(/#\/dashboard$/);
   await page.waitForSelector('#brand-home[href="#/welcome"]', { state: "attached" });
-  // The wordmark leads back to the hill, all lit, with one way on.
+  // The wordmark leads back to the lake, all lit, with one way on.
   await page.goto(`${BASE}/#/welcome`);
   await page.waitForURL(/\/asterism\/welcome\.html/);
   await page.waitForSelector(".first [data-results]");

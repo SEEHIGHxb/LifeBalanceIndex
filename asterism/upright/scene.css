@@ -1,5 +1,5 @@
 /* The painted scenes of the upright version, shared by the first page (phone.css) and the app's own pages: a place's tall
-   cut with its keeper, the same drawn in pieces (pieces.js), the Hill of Low Stars (hill.js), and a keeper's faces (bust.js). */
+   cut with its keeper, the same drawn in pieces (pieces.js), the Mirror Lake (lake.js), and a keeper's faces (bust.js). */
 .scene { position: relative; overflow: hidden; container-type: size; }
 /* Filled by the cut, moved up or down so the keeper's feet (--foot) stand clear of the panel. */
 .cut { --h: max(100cqh, 100cqw / var(--ratio, 0.6)); position: absolute; top: clamp(100cqh - var(--h), 93cqh - var(--foot, 0.8) * var(--h), 0px); left: 50%; height: var(--h); aspect-ratio: var(--ratio, 0.6); translate: -50% 0; }
@@ -14,35 +14,34 @@
 .keeper::before { content: ""; position: absolute; left: 50%; bottom: -1.5%; width: 74%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #1a1420a0, #1a142000); }
 .keeper img { position: relative; transform-origin: 50% 100%; animation: stand 4.4s ease-in-out infinite; }   /* standing, they breathe */
 @keyframes stand { 50% { transform: scale(0.995, 1.009); } }
-/* The first page: the Hill of Low Stars in layers (hill.js). */
-.hill { background: #ffd97c; height: 100%; }
-.hill > * { position: absolute; }
-.hill .sky-back, .hill .sky-back img { inset: 0; width: 100%; height: 100%; }
-.hill .far-stars { inset: 0; }
-.hill .far-stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: far 4.5s var(--d) ease-in-out infinite; }
-@keyframes far { 50% { opacity: 0.25; } }
-/* The land, painted wide: as wide as the scene, or as tall as its place in it needs. The crest runs on down in its own foot colour. */
-.hill .land { left: 50%; translate: -50% 0; }
-.hill .ridge { width: max(112%, 120cqh); top: 66%; }
-.hill .village { width: max(124%, 116cqh); top: 72.5%; }
-.hill .crest { width: max(136%, 150cqh); top: 76%; height: 40%; background: linear-gradient(#0000 24cqh, #2b6b67 24cqh); }
-.hill .crest img { display: block; width: 100%; }
-.hill .blade { transform-origin: 50% 100%; translate: -50% -100%; }
-.hill .blade img { display: block; height: 100%; width: auto; max-width: none; }
-.hill .blade .turned { transform: scaleX(-1); }
-.hill .bloom { transform-origin: 50% 260%; translate: -50% -50%; }   /* swings from the foot of its hidden stem */
-.hill .seed, .hill .moth { left: 0; top: 0; z-index: 2; pointer-events: none; }
-.hill .seed img { display: block; height: 100%; }
-.hill .moth { width: 7cqh; height: 5cqh; z-index: 5; }
-.hill .moth img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.hill .moth img + img, .hill .moth.shut img { opacity: 0; }
-.hill .moth.shut img + img { opacity: 1; }
-.hill .keeper { z-index: 3; }
-.hill .low-star { aspect-ratio: 1; translate: -50% -50%; z-index: 1; }
-.hill .low-star:is([data-n="0"], [data-n="5"]) { z-index: 3; }
-.hill .low-star > * { display: block; width: 100%; height: 100%; overflow: visible; }
-.hill .lumi { transform-origin: 50% 100%; }
-.hill .lumi img { opacity: 0; animation: none; } .hill .lumi img + img { position: absolute; inset: 0; } .hill .lumi .now { opacity: 1; }
+/* The first page: the Mirror Lake (lake.js). A canvas holds the night and the water; the stars, the jetty, Lumi and the
+   reeds stand before it. Sizes go by the scene's height, so the jetty and who stands on it keep together in any shape. */
+.lake { background: #0b2a6b; height: 100%; isolation: isolate; }   /* nothing of it comes before what a page lays over it */
+.lake > * { position: absolute; }
+.lake .night-lake { inset: 0; width: 100%; height: 100%; }
+.lake .low-star { aspect-ratio: 1; translate: -50% -50%; z-index: 1; }
+.lake .low-star > * { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Lit, a star shines into the night: a soft light and a thin cross. */
+.lake .low-star.lit::before { inset: -62%; opacity: 0.85; background:
+  linear-gradient(90deg, #fff0 12%, #fffa 50%, #fff0 88%) 50% 50% / 100% 1.6% no-repeat, linear-gradient(#fff0 6%, #fffa 50%, #fff0 94%) 50% 50% / 1.6% 100% no-repeat,
+  radial-gradient(closest-side, color-mix(in srgb, var(--key) 55%, #fff), color-mix(in srgb, var(--key) 62%, #0000) 22%, color-mix(in srgb, var(--key) 22%, #0000) 52%, #0000); }
+.lake .jetty { left: 50%; top: 0; width: 0; height: 100%; z-index: 2; }
+.lake .jetty > * { position: absolute; translate: -50% 0; max-width: none; }
+.lake .deck { width: 74cqh; left: 0; top: 71cqh; }
+.lake .post { height: 32cqh; left: -17cqh; top: 43.5cqh; }
+.lake .mooring { height: 11cqh; left: 17.5cqh; top: 64.5cqh; }
+.lake .lamp-light { width: 44cqh; height: 44cqh; left: -17cqh; top: 29cqh; border-radius: 50%; background: radial-gradient(closest-side, #ffd98a99, #ffb94a3d 45%, #ffb94a00); animation: lamp 5.2s ease-in-out infinite; }
+@keyframes lamp { 22% { opacity: 0.86; } 30% { opacity: 0.97; } 58% { opacity: 0.82; } 71% { opacity: 0.95; } }
+.lake .keeper { z-index: 3; }
+.lake .lumi { transform-origin: 50% 100%; }
+.lake .lumi img { position: absolute; inset: 0; opacity: 0; animation: none; } .lake .lumi img:first-child { position: relative; inset: auto; } .lake .lumi .now { opacity: 1; }
+.lake .blade { transform-origin: 50% 100%; translate: -50% -100%; z-index: 4; }
+.lake .blade img { display: block; height: 100%; width: auto; max-width: none; }
+.lake .blade .turned { transform: scaleX(-1); }
+.lake .moth { left: 0; top: 0; width: 5.4cqh; height: 4cqh; z-index: 5; pointer-events: none; }
+.lake .moth img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lake .moth img + img, .lake .moth.shut img { opacity: 0; }
+.lake .moth.shut img + img { opacity: 1; }
 
 /* A keeper's faces, breathing. */
 .bust { transform-origin: 50% 100%; animation: breathe calc(3.8s * var(--pace, 1)) ease-in-out infinite; }
@@ -53,9 +52,9 @@
 /* One small dip, and the breath goes on under it. */
 .bust.nod { animation: breathe calc(3.8s * var(--pace, 1)) ease-in-out infinite, nod calc(0.6s * var(--pace, 1)) ease-in-out; }
 @keyframes nod { 40% { translate: 0 1.3%; } }
-/* The star just lit (hill.js): it comes up to the middle of the sky, lights there and goes back among the others. */
+/* The star just lit (lake.js): it comes up to the middle of the sky, lights there and goes back among the others. */
 .low-star.lit::before { content: ""; position: absolute; inset: -42%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--key) 70%, #fff) 30%, #fff0); opacity: 0.6; }
-.hill .low-star.rising > * { position: absolute; inset: 0; }
+.lake .low-star.rising > * { position: absolute; inset: 0; }
 .low-star.rising { animation: rise 4.6s both; }
 .low-star.rising .glass { animation: lights 4.6s both; }
 .low-star.rising::before { animation: shines 4.6s both; }
@@ -64,7 +63,7 @@
 @keyframes lights { 0%, 36% { opacity: 0; scale: 1; } 40% { opacity: 1; scale: 1.16; } 47% { scale: 1; } }
 @keyframes shines { 0%, 36% { opacity: 0; } 42% { opacity: 1; } }
 @keyframes ring { 0%, 36% { scale: 0.9; opacity: 0; } 38% { opacity: 1; } 62%, 100% { scale: 2.6; opacity: 0; } }
-.hill .threads { inset: 0; width: 100%; height: 100%; }
+.lake .threads { inset: 0; width: 100%; height: 100%; }
 .threads line { stroke: #fff3c4; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
 .now .threads line { animation: far-in 0.5s calc(4.5s + var(--i) * 0.28s) both; }
 @keyframes far-in { from { opacity: 0; } }

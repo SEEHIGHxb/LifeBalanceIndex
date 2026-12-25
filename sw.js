@@ -29,7 +29,7 @@ const CACHE_NAME = "lifequest-v196";
 // checks the name, and says the new one when a picture changes), so a release
 // that leaves them alone does not make a reader fetch them again. Their code
 // is kept with the release, as it imports the app's own modules.
-const ART_CACHE = "asterism-art-1cf8d9083629";
+const ART_CACHE = "asterism-art-59bdb1680ed6";
 const ART_PATH = /\/asterism\/.+\.(webp|png|woff2)$/;
 
 const APP_SHELL = [
@@ -88,7 +88,7 @@ const APP_SHELL = [
   "./asterism/places/rig.js",
   "./asterism/upright/scene.css",
   "./asterism/upright/places.js",
-  "./asterism/upright/hill.js",
+  "./asterism/upright/lake.js",
   "./asterism/upright/pieces.js",
   "./asterism/upright/living.js",
   "./asterism/upright/life.js",
@@ -151,25 +151,45 @@ const APP_SHELL = [
   "./th.js",
   "./manifest.webmanifest",
   "./assets/lumi.png?v=196",
-  // The painted stars, the hill, and each place's small picture with its
-  // keeper: about 1.4 MB, so every page has its place and its star offline.
+  // The painted stars, the lake, and each place's small picture with its
+  // keeper: about 1.8 MB, so every page has its place and its star offline.
   // The wide paintings, the keepers' faces and the moving pieces (8 MB more)
   // are kept as they are first seen. All of it goes in ART_CACHE.
-  "./asterism/upright/kit/hill/star.webp",
-  "./asterism/upright/kit/hill/star-1.webp",
-  "./asterism/upright/kit/hill/star-2.webp",
-  "./asterism/upright/kit/hill/star-3.webp",
-  "./asterism/upright/kit/hill/star-4.webp",
-  "./asterism/upright/kit/hill/star-5.webp",
-  "./asterism/upright/kit/hill/star-6.webp",
-  "./asterism/upright/kit/hill/star-7.webp",
-  "./asterism/upright/kit/hill/star-8.webp",
-  "./asterism/upright/kit/hill/sky-wide.webp",
-  "./asterism/upright/kit/hill/sky-tall.webp",
-  "./asterism/upright/kit/hill/ridge.webp",
-  "./asterism/upright/kit/hill/crest.webp",
-  "./asterism/upright/kit/hill/village.webp",
-  "./asterism/upright/kit/hill/lumi-1.webp",
+  "./asterism/upright/kit/lake/star.webp",
+  "./asterism/upright/kit/lake/star-1.webp",
+  "./asterism/upright/kit/lake/star-2.webp",
+  "./asterism/upright/kit/lake/star-3.webp",
+  "./asterism/upright/kit/lake/star-4.webp",
+  "./asterism/upright/kit/lake/star-5.webp",
+  "./asterism/upright/kit/lake/star-6.webp",
+  "./asterism/upright/kit/lake/star-7.webp",
+  "./asterism/upright/kit/lake/star-8.webp",
+  "./asterism/upright/kit/lake/sky-wide.webp",
+  "./asterism/upright/kit/lake/sky-tall.webp",
+  "./asterism/upright/kit/lake/water-wide.webp",
+  "./asterism/upright/kit/lake/water-tall.webp",
+  "./asterism/upright/kit/lake/hills-far.webp",
+  "./asterism/upright/kit/lake/hills-near.webp",
+  "./asterism/upright/kit/lake/mist-1.webp",
+  "./asterism/upright/kit/lake/mist-2.webp",
+  "./asterism/upright/kit/lake/jetty.webp",
+  "./asterism/upright/kit/lake/post.webp",
+  "./asterism/upright/kit/lake/mooring.webp",
+  "./asterism/upright/kit/lake/reed-1.webp",
+  "./asterism/upright/kit/lake/reed-2.webp",
+  "./asterism/upright/kit/lake/reed-4.webp",
+  "./asterism/upright/kit/lake/reed-5.webp",
+  "./asterism/upright/kit/lake/lumi-1.webp",
+  "./asterism/upright/kit/lake/lumi-4.webp",
+  "./asterism/upright/kit/stars/star.webp",
+  "./asterism/upright/kit/stars/star-1.webp",
+  "./asterism/upright/kit/stars/star-2.webp",
+  "./asterism/upright/kit/stars/star-3.webp",
+  "./asterism/upright/kit/stars/star-4.webp",
+  "./asterism/upright/kit/stars/star-5.webp",
+  "./asterism/upright/kit/stars/star-6.webp",
+  "./asterism/upright/kit/stars/star-7.webp",
+  "./asterism/upright/kit/stars/star-8.webp",
   "./asterism/upright/kit/market/small.webp",
   "./asterism/upright/kit/market/keeper-1.webp",
   "./asterism/upright/kit/highlands/small.webp",

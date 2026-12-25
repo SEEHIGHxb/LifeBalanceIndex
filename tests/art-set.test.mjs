@@ -46,7 +46,7 @@ test("budget: every area's star, small scene, keeper and wide painting is there 
   };
   TALL.forEach((p, i) => {
     for (const [path, most] of [
-      [`${KIT}/hill/star-${i + 1}.webp`, 30], [`${KIT}/${p.kit}/small.webp`, 125],
+      [`${KIT}/lake/star-${i + 1}.webp`, 30], [`${KIT}/${p.kit}/small.webp`, 125],
       [`${KIT}/${p.kit}/keeper-1.webp`, 50], [`assets/places/${p.id}.webp`, 300]
     ]) {
       isWebp(path);
@@ -58,7 +58,7 @@ test("budget: every area's star, small scene, keeper and wide painting is there 
 test("offline: the worker keeps every star, small scene and keeper, and the whole kept set stays under 1.8 MB", () => {
   const sw = read("sw.js");
   TALL.forEach((p, i) => {
-    for (const path of [`${KIT}/hill/star-${i + 1}.webp`, `${KIT}/${p.kit}/small.webp`, `${KIT}/${p.kit}/keeper-1.webp`]) {
+    for (const path of [`${KIT}/lake/star-${i + 1}.webp`, `${KIT}/${p.kit}/small.webp`, `${KIT}/${p.kit}/keeper-1.webp`]) {
       assert.ok(sw.includes(`"./${path}"`), `${path} is not precached`);
     }
   });

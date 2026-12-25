@@ -3,8 +3,8 @@
 // the keeper stands (share of the cut's width and height); deep, the panel's colour (the region's own, dark enough for
 // white words); key, its star. who: the keeper's faces (kit/faces). kit: its own upright scene, in pieces (pieces.js; the others are to come), and stand, where
 // the keeper stands in it (share of its width and height) and how tall (per cent of its height). hook: the question that opens the place, English and Thai (| where its Thai may break).
-// The first page: Lumi among the low stars (hill.js), who asks the five opening questions. page: its wide place.
-export const HILL = { id: "hill", page: "star-dial", chat: "opening", name: "Lumi", keeper: "Lumi", who: "lumi-dial", deep: "#262c63", key: "#ffd86b",
+// The first page: Lumi at the Mirror Lake (lake.js), who asks the five opening questions. page: its wide place.
+export const LAKE = { id: "lake", page: "star-dial", chat: "opening", name: "Lumi", keeper: "Lumi", who: "lumi-lake", deep: "#142b66", key: "#ffd86b",
   hook: ["How is your life, really?", "จริง ๆ แล้ว|ชีวิตเป็นยังไงบ้าง"],
   line: ["Eight stars, one for each part of your life. Answer a few questions, and light them.", "ดาวแปดดวง|ดวงละด้านของชีวิต|ตอบคำถามสั้น ๆ|แล้วจุดให้สว่าง"] };
 
@@ -25,7 +25,7 @@ export const TALL = [
     kit: "workshop", stand: [0.66, 0.915, 35], at: 0.38, foot: [0.62, 0.82], deep: "#8a4310", key: "#ffa24d",
     hook: ["What have you learned this month?", "เดือนนี้|ได้เรียนรู้อะไรใหม่บ้าง"] },
   { id: "crossroads", chat: "socialContribution", name: "The Crossroads", area: "Social Contribution", keeper: "Pun", puppet: "socialContribution", who: "socialContribution",
-    kit: "crossroads", stand: [0.34, 0.9, 41], at: 0.32, foot: [0.3, 0.86], deep: "#55389a", key: "#b99cf5",
+    kit: "crossroads", stand: [0.6, 0.905, 37], at: 0.32, foot: [0.3, 0.86], deep: "#55389a", key: "#b99cf5",
     hook: ["Who was the last person you helped?", "คนล่าสุด|ที่คุณได้ช่วย คือใคร"] },
   { id: "wildwood", chat: "environment", name: "The Wildwood", area: "Environment", keeper: "Ton", puppet: "environment", who: "environment",
     kit: "wildwood", stand: [0.55, 0.905, 36], at: 0.335, foot: [0.7, 0.8], deep: "#17573a", key: "#62cf8f",

@@ -1,14 +1,14 @@
 // The upright version, playable (AGREEMENT.md sections 91 to 93): the first page is Lumi among the eight low stars; a
 // swipe up brings the places, one screen each. "Start here" on a phone asks that place's own questions, its keeper beside
-// them; then its star comes up and lights on the hill, among the others; the eighth joins them all. Answers are kept as
+// them; then its star comes up and lights over the lake, among the others; the eighth joins them all. Answers are kept as
 // they are given (answers.js), so a visitor comes back to the same question. Lumi's own are the five opening ones: they
 // light no star and lead to "Where first?". On a computer the nine stand side by side, and "Start here" goes to the
 // place's own wide scene with its questions already open (place.html?talk=1). A tablet or a small window, for
 // which the wide scenes are not drawn, asks here too. The keepers talk as they ask (talk.js, bust.js), and once a place is
 // done its keeper says goodbye in their own scene before the star rises.
-// ?lang=en|th, ?at=hill|<place>, ?screen=welcome|ask|bye|star|all|mine, ?q=<question number>, ?lit=<places shown as lit>
-import { HILL, TALL } from "./places.js";
-import { hillScene, moveHill } from "./hill.js";
+// ?lang=en|th, ?at=lake|<place>, ?screen=welcome|ask|bye|star|all|mine, ?q=<question number>, ?lit=<places shown as lit>
+import { LAKE, TALL } from "./places.js";
+import { lakeScene, moveLake } from "./lake.js";
 import { movePieces, pieceScene } from "./pieces.js";
 import { movePaintings } from "./wide.js";
 import { ENDING, loadWords, phrases, sentence, translator } from "./words.js";
@@ -29,7 +29,7 @@ const star = (lit = true) => `<svg viewBox="0 0 24 24" aria-hidden="true"${lit ?
 const WAVE = [1, 2, 3, 4, 3, 4, 3, 5], WAVE_MS = 200, NEXT_MS = 260, TAP = 44, LONG = 88;
 
 const app = document.getElementById("app"), top = document.querySelector(".top");
-const ALL = [HILL, ...TALL], isHill = (p) => p === HILL;
+const ALL = [LAKE, ...TALL], isLake = (p) => p === LAKE;
 const shown = new Set((query.get("lit") ?? "").split(","));   // for looking at a later moment
 // q: the question's id; fresh: the place whose star lights as the next screen opens.
 const state = { lang: startLang, at: Math.max(0, ALL.findIndex((p) => p.id === query.get("at"))), screen: "welcome", q: null, fresh: null };
@@ -49,31 +49,31 @@ const still = () => calm || motion.paused();
 const colours = (p) => `--deep:${p.deep};--key:${p.key}`;
 const button = (words, does, kind = "go") => `<button class="${kind}" type="button" ${does}>${words}</button>`;
 const keeperAt = (p, [x, y], tall) => `<div class="keeper" style="left:${x * 100}%;top:${y * 100}%;height:${tall}%"><img data-poses="${ROOT}upright/kit/${p.kit}/keeper-" loading="lazy" src="${ROOT}upright/kit/${p.kit}/keeper-1.webp" alt=""></div>`;
-const hill = (more = {}) => hillScene({ lit: TALL.map(isLit), keys: TALL.map((x) => x.key), joined: isWhole(), ...more });
+const lake = (more = {}) => lakeScene({ lit: TALL.map(isLit), keys: TALL.map((x) => x.key), joined: isWhole(), ...more });
 // A place's picture: its upright scene in pieces, or, side by side, the strip of its wide painting (tools/phone-cuts.py),
 // whose "Start here" opens that same wide place. small: a tile in the list.
 function scene(p, tall = 46, { small = false, keeper = true } = {}) {
-  if (isHill(p)) return hill({ lumi: keeper });
+  if (isLake(p)) return lake({ lumi: keeper });
   const own = !isWide(), who = keeper ? own ? keeperAt(p, p.stand, small ? p.stand[2] * 1.15 : p.stand[2]) : keeperAt(p, p.foot, tall) : "";
   if (own && !small) return `<div class="scene" style="--foot:${p.stand[1]}">${pieceScene(p.kit, who)}</div>`;
   if (own) return `<div class="scene" style="--foot:${p.stand[1]}"><div class="cut" style="--ratio:0.6667"><img class="painting" loading="lazy" src="${ROOT}upright/kit/${p.kit}/small.webp" alt="" style="translate:-50% 0">${who}</div></div>`;
   return `<div class="scene" style="--foot:${p.foot[1]}"><div class="cut"><img class="painting" data-living="${p.kit}" data-maps="${ROOT}upright/kit/${p.kit}/wide" data-scale="1.488" src="${ROOT}upright/kit/${p.kit}/wide.webp" alt="" style="translate:-50% 0">${who}</div></div>`;
 }
-const move = () => { moveHill(app, still); movePieces(app, still); movePaintings(app, still); };
+const move = () => { moveLake(app, still); movePieces(app, still); movePaintings(app, still); };
 const mine = (pair) => pair[state.lang === "th" ? 1 : 0], own = (pair) => phrases(mine(pair));
 let keeper = null;   // who asks now (bust.js)
 
 // The one button of a place's panel: start, carry on where it was left, look at its star, or go on to the next place.
 function onward(p) {
   const next = TALL.find((x) => !isLit(x));
-  if (isHill(p) && isWhole()) return isDone(HILL) ? openResults ? button(t("See your results"), "data-results") : button(t("See your eight stars"), "data-all") : button(t("Last: five about you"), 'data-start="hill"');
-  if (isHill(p) && isDone(p)) return button(t("Next: {name}", { name: t(next.name) }), `data-start="${next.id}"`);
+  if (isLake(p) && isWhole()) return isDone(LAKE) ? openResults ? button(t("See your results"), "data-results") : button(t("See your eight stars"), "data-all") : button(t("Last: five about you"), 'data-start="lake"');
+  if (isLake(p) && isDone(p)) return button(t("Next: {name}", { name: t(next.name) }), `data-start="${next.id}"`);
   if (isLit(p)) return button(t("See your star"), MOUSE.matches ? `data-start="${p.id}"` : `data-mine="${p.id}"`);
   return button(t(progressOf(p).answered ? "Carry on" : "Start here"), `data-start="${p.id}"`);
 }
 function words(p) {
-  const { hook, line } = isHill(p) && isWhole() ? ENDING : p, { answered, total } = progressOf(p), half = answered && !isDone(p);
-  return `${isHill(p) ? "" : `<p class="where">${star()}${t(p.name)} · ${half ? t("{n} of {m} answered", { n: answered, m: total }) : t(p.area)}</p>`}<h2 class="hook">${own(hook)}</h2>${line ? `<p class="line">${own(line)}</p>` : ""}${onward(p)}${isHill(p) && isWide() ? smallLinks(t) : ""}`;
+  const { hook, line } = isLake(p) && isWhole() ? ENDING : p, { answered, total } = progressOf(p), half = answered && !isDone(p);
+  return `${isLake(p) ? "" : `<p class="where">${star()}${t(p.name)} · ${half ? t("{n} of {m} answered", { n: answered, m: total }) : t(p.area)}</p>`}<h2 class="hook">${own(hook)}</h2>${line ? `<p class="line">${own(line)}</p>` : ""}${onward(p)}${isLake(p) && isWide() ? smallLinks(t) : ""}`;
 }
 
 function drawTop() {
@@ -90,7 +90,7 @@ function drawTop() {
   document.body.classList.toggle("wide", isWide());
   document.body.classList.toggle("asking", state.screen !== "welcome");
   document.body.classList.toggle("listing", state.screen === "all");
-  document.body.style = colours(state.screen === "star" ? HILL : place());
+  document.body.style = colours(state.screen === "star" ? LAKE : place());
 }
 
 const screens = {
@@ -104,8 +104,8 @@ const screens = {
       greet();
       return;
     }
-    app.innerHTML = `<div class="reel">${ALL.map((p) => `<section class="place${isHill(p) ? " first" : ""}" style="${colours(p)}">${scene(p, 46)}
-      <div class="panel">${words(p)}<div class="more"><span>${t(isHill(p) && !isDone(p) ? "No account needed" : "Swipe up for more")}</span><button type="button" data-all>${t("See all eight")}</button></div></div></section>`).join("")}</div>`;
+    app.innerHTML = `<div class="reel">${ALL.map((p) => `<section class="place${isLake(p) ? " first" : ""}" style="${colours(p)}">${scene(p, 46)}
+      <div class="panel">${words(p)}<div class="more"><span>${t(isLake(p) && !isDone(p) ? "No account needed" : "Swipe up for more")}</span><button type="button" data-all>${t("See all eight")}</button></div></div></section>`).join("")}</div>`;
     const reel = app.firstElementChild;
     move();
     reel.scrollTop = state.at * reel.clientHeight;
@@ -149,7 +149,7 @@ const screens = {
       const again = isDone(p), next = keep(p, q.id, value);
       if (next) return show("ask", { q: next });
       settleAnswers();   // in the app: all nine done hands the answers over
-      if (isHill(p)) return show(isWhole() ? "welcome" : again ? "all" : "bye");
+      if (isLake(p)) return show(isWhole() ? "welcome" : again ? "all" : "bye");
       return show(again ? "mine" : "bye");
     };
     let sent = false;   // two quick taps are one answer
@@ -166,8 +166,8 @@ const screens = {
   // lights the star: a button that shows the star waiting, and says so. Nothing has to be waited for.
   bye() {
     const p = place(), c = characterOf(p), { reply, call } = TALK[p.chat], lines = goodbye(p.chat, c);
-    app.innerHTML = `<section class="place bye${isHill(p) ? " first" : ""}" style="${colours(p)}">${scene(p, 46)}
-      <div class="panel"><h1 class="where" tabindex="-1" aria-describedby="chat">${star()}${t(p.keeper)}${isHill(p) ? "" : ` · ${t(p.name)}`}</h1>
+    app.innerHTML = `<section class="place bye${isLake(p) ? " first" : ""}" style="${colours(p)}">${isLake(p) ? lake({ parting: true }) : scene(p, 46)}
+      <div class="panel"><h1 class="where" tabindex="-1" aria-describedby="chat">${star()}${t(p.keeper)}${isLake(p) ? "" : ` · ${t(p.name)}`}</h1>
       <div class="thread" id="chat">${lines.map((l, i) => `<p class="says" style="--i:${i}">${say(mine(l))}</p>`).join("")}</div>${helplines(c, t)}
       ${button(`${star(false)}<span>${reply ? mine(reply) : t("Thank you, {name}", { name: call ? mine(call) : t(p.keeper) })}<small>${t(reply ? "Choose your first place" : "Tap to light your star")}</small></span>`, `data-reply style="--after:${0.7 + 0.75 * lines.length}s"`, "go reply")}</div></section>`;
     app.querySelector(".where").focus({ preventScroll: true });
@@ -175,12 +175,12 @@ const screens = {
     wave(app.querySelector("[data-poses]"), 500);
   },
   star() {
-    const p = isHill(place()) ? TALL[0] : place(), next = TALL.find((x) => !isLit(x)), whole = isWhole(), c = characterOf(p);
+    const p = isLake(place()) ? TALL[0] : place(), next = TALL.find((x) => !isLit(x)), whole = isWhole(), c = characterOf(p);
     const rising = state.fresh === p.id && !still() ? TALL.indexOf(p) : -1;
     state.fresh = null;
-    app.innerHTML = `<section class="place first lights${rising < 0 ? "" : " now"}" style="${colours(HILL)}">${hill({ rising })}
+    app.innerHTML = `<section class="place first lights${rising < 0 ? "" : " now"}" style="${colours(LAKE)}">${lake({ rising })}
       <div class="panel"><p class="where">${star()}${t("{n} of 8 stars", { n: litCount() })}</p><h1 class="hook" tabindex="-1">${whole ? own(ENDING.hook) : phrases(t("{name} is lit", { name: t(p.name) }))}</h1>
-      ${helplines(c, t)}${whole ? `<p class="line">${own(ENDING.line)}</p>${onward(HILL)}` : button(t("Next: {name}", { name: t(next.name) }), `data-start="${next.id}"`)}
+      ${helplines(c, t)}${whole ? `<p class="line">${own(ENDING.line)}</p>${onward(LAKE)}` : button(t("Next: {name}", { name: t(next.name) }), `data-start="${next.id}"`)}
       <div class="more"><button type="button" data-mine="${p.id}">${t("See your star")}</button>${whole && !openResults ? "" : `<button type="button" data-all>${t("See all eight")}</button>`}</div></div></section>`;
     app.querySelector(".hook").focus({ preventScroll: true });
     move();
@@ -242,12 +242,12 @@ app.addEventListener("click", (e) => {
   if (to("start")) start(to("start"));
   else if (to("again")) start(to("again"), true);
   else if (to("mine")) show("mine", { at: at(to("mine")) });
-  else if (to("reply") !== undefined) { if (isHill(place())) show("all"); else show("star", { fresh: place().id }); }
+  else if (to("reply") !== undefined) { if (isLake(place())) show("all"); else show("star", { fresh: place().id }); }
   else if (to("all") !== undefined) show("all");
   else if (to("results") !== undefined) openResults();
-  else if (e.target.closest(".hill") && !e.target.closest(".ask")) tapStar(e);
+  else if (e.target.closest(".lake") && !e.target.closest(".ask")) tapStar(e);
 });
-// A tap on the hill goes to the nearest star's place: a lit one opens your star there. (The same places are in the list.)
+// A tap on the lake's sky goes to the nearest star's place: a lit one opens your star there. (The same places are in the list.)
 function tapStar(e) {
   if (isWide()) return;
   const near = [...app.querySelectorAll(".low-star")].map((el) => { const r = el.getBoundingClientRect(); return { n: Number(el.dataset.n), off: Math.hypot((r.left + r.right) / 2 - e.clientX, (r.top + r.bottom) / 2 - e.clientY) - r.width / 2 }; })
@@ -282,7 +282,7 @@ async function wave(img, after) {
 }
 function greet() {
   const p = place();
-  if (isHill(p) || met.has(p.id)) return;
+  if (isLake(p) || met.has(p.id)) return;
   met.add(p.id);
   try { sessionStorage.setItem(MET, JSON.stringify([...met])); } catch { /* no storage: they may wave again after a reload */ }
   wave(app.querySelector(isWide() ? ".strip.open [data-poses]" : `.place:nth-child(${state.at + 1}) [data-poses]`), 450);

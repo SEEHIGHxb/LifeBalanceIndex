@@ -7,7 +7,7 @@ import { installDom } from "./dom-stub.mjs";
 
 installDom();
 const {
-  PATTERN, HILL_PLACE, placeOf, starImg, character, smallScene, wideScene, heroScene, hillTop, meter
+  PATTERN, LAKE_PLACE, placeOf, starImg, character, smallScene, wideScene, heroScene, lakeTop, meter
 } = await import("../views/place-scene.js");
 const { ASPECT_KEYS } = await import("../aspects.js");
 const { TALL } = await import("../asterism/upright/places.js");
@@ -48,11 +48,11 @@ test("every area has its place, in the app's order, with a keeper and two colour
     assert.ok(p.keeper);
     for (const colour of [p.deep, p.key]) assert.match(colour, /^#[0-9a-f]{6}$/);
   }
-  assert.equal(HILL_PLACE.keeper, "Lumi");
+  assert.equal(LAKE_PLACE.keeper, "Lumi");
 });
 
 test("every picture the pages ask for is there", () => {
-  const html = [hillTop(), starImg(null), ...ASPECT_KEYS.flatMap(key => {
+  const html = [lakeTop(), starImg(null), ...ASPECT_KEYS.flatMap(key => {
     const p = placeOf(key);
     return [starImg(key), smallScene(p), wideScene(p), heroScene(p)];
   })].join("");
@@ -62,7 +62,7 @@ test("every picture the pages ask for is there", () => {
 });
 
 test("the scenes are decoration: hidden from a screen reader, every picture with an empty alt", () => {
-  for (const html of [smallScene(placeOf("finance")), wideScene(placeOf("finance")), heroScene(placeOf("finance")), hillTop()]) {
+  for (const html of [smallScene(placeOf("finance")), wideScene(placeOf("finance")), heroScene(placeOf("finance")), lakeTop()]) {
     assert.match(html, /aria-hidden="true"/);
     for (const [img] of html.matchAll(/<img [^>]*>/g)) assert.match(img, /alt=""/);
   }

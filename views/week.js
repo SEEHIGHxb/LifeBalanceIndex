@@ -17,7 +17,7 @@ import { escapeHtml, noteBook, footnoteList, bindFootnotes } from "./helpers.js"
 import { topMarkup, label, renderStagePage } from "./stage-page.js";
 import { chapterOf, dotDate, shiftSummary, motifThumb, biggestShift } from "./news.js";
 import { effortSection, mountEffort } from "./effort.js";
-import { colours, HILL_PLACE, keeperSays, placeOf, starImg } from "./place-scene.js";
+import { colours, LAKE_PLACE, keeperSays, placeOf, starImg } from "./place-scene.js";
 import { bindGoals, goalsMarkup } from "./week-goals.js";
 import { mountStickers } from "./stickers.js";
 
@@ -98,7 +98,7 @@ function startSection(state) {
   const tips = state.profile ? getTopSuggestions(state, 3) : [];
   const card = (s) => {
     const c = chapterOf(s.aspect);
-    return `<li>${keeperSays(c ? placeOf(c.aspect) : HILL_PLACE, `<span class="start-text">${escapeHtml(s.text)}</span>`, { title: s.title, href: c ? `#/aspect/${c.aspect}` : "" })}</li>`;
+    return `<li>${keeperSays(c ? placeOf(c.aspect) : LAKE_PLACE, `<span class="start-text">${escapeHtml(s.text)}</span>`, { title: s.title, href: c ? `#/aspect/${c.aspect}` : "" })}</li>`;
   };
   return tips.length ? `
       <section class="part-of goals-start">

@@ -51,7 +51,7 @@
 
 .tip { position: relative; display: grid; grid-template-rows: 190px 1fr; height: 100%; border-radius: 22px; background: var(--deep); text-decoration: none; overflow: hidden; }
 .tip .scene .cut { top: -34%; }
-.tip .hill-far { background: url("../asterism/upright/kit/hill/sky-wide.webp") 50% 30% / cover; }
+.tip .lake-far { background: url("../asterism/upright/kit/lake/sky-wide.webp") 50% 30% / cover; }
 .tip .bust { position: absolute; z-index: 2; left: 14px; top: 16px; height: 176px; }
 .says { position: relative; z-index: 3; align-self: start; margin: 12px 14px 16px; padding: 13px 17px 14px; border-radius: 4px 18px 18px 18px; background: #fff; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.5; }
 .says b { display: block; margin-bottom: 4px; font: 600 1.1875rem/1.4 var(--display); }
@@ -97,7 +97,7 @@ html[lang="th"] .says { line-height: 1.6; } html[lang="th"] .says b { font-weigh
 
 html[lang="th"] .stage-page .label, html[lang="th"] .page-top-word { font-weight: 700; }
 html[lang="th"] .notes-fold > summary { font-weight: 700; }
-/* A page with no scripts: the hill's sky, standing still. */
-.still-sky { background: url("../asterism/upright/kit/hill/sky-wide.webp") 50% 30% / cover; }
+/* A page with no scripts: the lake's sky, standing still. */
+.still-sky { background: url("../asterism/upright/kit/lake/sky-wide.webp") 50% 30% / cover; }
 /* A page brought to its top stops under the header, which stays. */
 #main-view, #onboarding-mount { scroll-margin-top: var(--frame-header-h); }

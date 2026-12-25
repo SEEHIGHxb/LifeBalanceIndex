@@ -47,7 +47,7 @@ import { CHAPTERS, allScreens } from "./journey.js";
 import { progressMarkup, paintProgress } from "./journey-progress.js";
 import { mountMotion, writeMotionStyle } from "./motion-mount.js";
 import { typedMarkup, typeIn, burst, onAbort, isQuietChapter } from "./stage.js";
-import { askSide, bindNods, colours, HILL_PLACE, keeperAsks, placeOf, starImg, wideScene } from "./place-scene.js";
+import { askSide, bindNods, colours, LAKE_PLACE, keeperAsks, placeOf, starImg, wideScene } from "./place-scene.js";
 import { animate, easeStar, isReduced } from "../motion.js";
 import { SOURCES } from "../benchmarks.js";
 import { INSTRUMENTS } from "../surveys.js";
@@ -148,7 +148,7 @@ export function renderOnboarding(containerId, onComplete) {
       </div>`;
 
     const chapter = screen.chapter >= 0 ? CHAPTERS[screen.chapter] : null;
-    const themed = ` style="${colours(chapter ? placeOf(chapter.aspect) : HILL_PLACE)}"`;
+    const themed = ` style="${colours(chapter ? placeOf(chapter.aspect) : LAKE_PLACE)}"`;
     const quiet = chapter && isQuietChapter(chapter) ? " data-quiet" : "";
 
     if (screen.kind === "ending") {

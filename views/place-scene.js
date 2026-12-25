@@ -4,7 +4,7 @@
 // needed to read a page: a picture that does not come leaves the words and the solid colour behind it.
 
 import { TALL } from "../asterism/upright/places.js";
-import { hillScene, moveHill } from "../asterism/upright/hill.js";
+import { lakeScene, moveLake } from "../asterism/upright/lake.js";
 import { movePieces, pieceScene } from "../asterism/upright/pieces.js";
 import { movePaintings } from "../asterism/upright/wide.js";
 import { bustMarkup, wake } from "../asterism/upright/bust.js";
@@ -27,13 +27,13 @@ export const PATTERN = {
 };
 
 const PLACES = Object.fromEntries(TALL.map((p, i) => [p.chat, { ...p, star: i + 1 }]));
-// The hill's keeper and colours, for a page that belongs to no single area.
-export const HILL_PLACE = { id: "hill", keeper: "Lumi", who: "lumi-dial", chat: "opening", deep: "#262c63", key: "#ffd86b" };
+// The lake's keeper and colours, for a page that belongs to no single area.
+export const LAKE_PLACE = { id: "lake", keeper: "Lumi", who: "lumi-lake", chat: "opening", deep: "#142b66", key: "#ffd86b" };
 export const placeOf = (aspect) => PLACES[aspect];
 export const colours = (p) => `--deep:${p.deep};--key:${p.key}`;
 
 const img = (src, more = "") => `<img src="${src}" alt="" ${more}>`;
-export const starImg = (aspect, more = 'loading="lazy"') => img(`${KIT}hill/${aspect ? `star-${PLACES[aspect].star}` : "star"}.webp`, more);
+export const starImg = (aspect, more = 'loading="lazy"') => img(`${KIT}lake/${aspect ? `star-${PLACES[aspect].star}` : "star"}.webp`, more);
 export const character = (aspect, index) => patternSvg(PATTERN[aspect][index]);
 
 const keeperIn = (p, [x, y, tall]) => `<div class="keeper" style="left:${x * 100}%;top:${y * 100}%;height:${tall}%">${img(`${KIT}${p.kit}/keeper-1.webp`, `data-poses="${KIT}${p.kit}/keeper-" loading="lazy"`)}</div>`;
@@ -44,34 +44,34 @@ export const smallScene = (p, who = true) => `<div class="scene" aria-hidden="tr
 export const wideScene = (p) => `<div class="scene is-wide" aria-hidden="true" style="--foot:${WIDE[p.id][1]};--at:${WIDE[p.id][0]}"><div class="cut" style="--ratio:1.777">${img(`./assets/places/${p.id}.webp`, `data-living="${p.kit}" data-maps="./assets/places/${p.id}" data-scale="0.897" class="painting" loading="lazy" style="translate:-50% 0"`)}${keeperIn(p, WIDE[p.id])}</div></div>`;
 // The top of an area's page: in moving pieces on a phone, wide on a computer (css/look.css shows one; the other never loads).
 export const heroScene = (p) => `<div class="hero-scene">${wideScene(p)}<div class="scene is-tall" aria-hidden="true" style="--foot:${p.stand[1]}">${pieceScene(p.kit, keeperIn(p, p.stand))}</div></div>`;
-// The Hill of Low Stars, its eight stars joined. more: what a page lays over it.
-export const hillTop = (more = "") => `<div class="hero-scene" aria-hidden="true">${hillScene({ lit: TALL.map(() => true), keys: TALL.map((p) => p.key), joined: true })}${more}</div>`;
+// The Mirror Lake, its eight stars joined. more: what a page lays over it.
+export const lakeTop = (more = "") => `<div class="hero-scene" aria-hidden="true">${lakeScene({ lit: TALL.map(() => true), keys: TALL.map((p) => p.key), joined: true })}${more}</div>`;
 
 export const meter = (score, average = null, cls = "") => `<span class="meter ${cls}" aria-hidden="true"><i style="width:${score}%"></i>${average === null ? "" : `<em style="left:${average}%"></em>`}</span>`;
 
-// Your star, from the eight painted ones: each area gives the ray that points its way, as long as its score, over the unlit star.
+// Your star, from eight painted ones whose rays are all as long as each other (kit/stars): each area gives the ray that points its way, as long as its score, over the unlit star.
 const wedge = (i) => `polygon(50% 50%, ${[-22.5, 0, 22.5].map((d) => {
   const a = ((i * 45 + d) * Math.PI) / 180;
   return `${(50 + 75 * Math.sin(a)).toFixed(1)}% ${(50 - 75 * Math.cos(a)).toFixed(1)}%`;
 }).join(", ")})`;
-export const paintedStar = (scores) => `<div class="your-star" aria-hidden="true">${starImg(null, "")}${ASPECT_KEYS.map((key, i) =>
-  img(`${KIT}hill/star-${PLACES[key].star}.webp`, `class="ray" style="--full:${Math.max(0, Math.min(100, scores[key] || 0)) / 100};--i:${i};clip-path:${wedge(i)}"`)).join("")}</div>`;
+export const paintedStar = (scores) => `<div class="your-star" aria-hidden="true">${img(`${KIT}stars/star.webp`)}${ASPECT_KEYS.map((key, i) =>
+  img(`${KIT}stars/star-${PLACES[key].star}.webp`, `class="ray" style="--full:${Math.max(0, Math.min(100, scores[key] || 0)) / 100};--i:${i};clip-path:${wedge(i)}"`)).join("")}</div>`;
 
 // What a keeper says, beside them. say: ready-made markup; title: plain text.
 export const keeperSays = (p, say, { title = "", scene = true, href = "" } = {}) => {
   const tag = href ? "a" : "div";
-  return `<${tag} class="tip${scene ? "" : " is-plain"}" ${href ? `href="${href}"` : ""} style="${colours(p)}" data-tip>${scene ? (p.kit ? smallScene(p, false) : `<div class="scene hill-far" aria-hidden="true"></div>`) : ""}${
+  return `<${tag} class="tip${scene ? "" : " is-plain"}" ${href ? `href="${href}"` : ""} style="${colours(p)}" data-tip>${scene ? (p.kit ? smallScene(p, false) : `<div class="scene lake-far" aria-hidden="true"></div>`) : ""}${
     bustMarkup(KIT, p.who, t(p.keeper), TALK[p.chat].pace)}<div class="says">${title ? `<b>${escapeHtml(title)}</b>` : ""}${say}</div></${tag}>`;
 };
 
 // Beside a page of questions: the place, its keeper, its name, and what the page adds (its list of screens). No area: the
-// hill. The pictures load once that page of the form is open.
+// lake. The pictures load once that page of the form is open.
 export function askSide(aspect, name, more = "") {
-  const p = aspect ? placeOf(aspect) : HILL_PLACE;
+  const p = aspect ? placeOf(aspect) : LAKE_PLACE;
   const bust = bustMarkup(KIT, p.who, t(p.keeper), TALK[p.chat].pace).replaceAll("<img ", '<img loading="lazy" ');
   return `
         <div class="q-side">
-          <div class="q-keeper">${p.kit ? smallScene(p, false) : `<div class="scene hill-far" aria-hidden="true"></div>`}${bust}</div>
+          <div class="q-keeper">${p.kit ? smallScene(p, false) : `<div class="scene lake-far" aria-hidden="true"></div>`}${bust}</div>
           <p class="label">${escapeHtml(name)}</p>
           ${more}
         </div>`;
@@ -94,7 +94,7 @@ export const still = () => isReduced() || paused();
 
 // Sets a drawn page's scenes going; they stop by themselves once the page is gone.
 export function wakeScenes(root, signal) {
-  moveHill(root, still);
+  moveLake(root, still);
   movePieces(root, still);
   movePaintings(root, still);
   const tips = [...root.querySelectorAll("[data-tip]")];

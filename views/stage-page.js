@@ -5,17 +5,17 @@
 import { mountMotion } from "./motion-mount.js";
 import { isReduced } from "../motion.js";
 import { escapeHtml } from "./helpers.js";
-import { colours, heroScene, hillTop, HILL_PLACE, placeOf, wakeScenes } from "./place-scene.js";
+import { colours, heroScene, lakeTop, LAKE_PLACE, placeOf, wakeScenes } from "./place-scene.js";
 
 export const label = (text) => `<h2 class="label">${escapeHtml(text)}</h2>`;
 
-// The top of a page. aspect: the area whose place it stands in; without one it is the Hill of Low Stars. word is the
+// The top of a page. aspect: the area whose place it stands in; without one it is the Mirror Lake. word is the
 // page's name and small what goes under it (plain text); before and body are ready-made markup.
 export function topMarkup({ aspect = "", word, small = "", body = "", before = "", cls = "" }) {
-  const place = aspect ? placeOf(aspect) : HILL_PLACE;
+  const place = aspect ? placeOf(aspect) : LAKE_PLACE;
   return `
     <section class="page-top${cls ? ` ${cls}` : ""}" style="${colours(place)}">
-      ${aspect ? heroScene(place) : hillTop()}
+      ${aspect ? heroScene(place) : lakeTop()}
       <div class="page-top-panel">
         ${before}
         <h2 class="page-top-word">${escapeHtml(word)}${small ? ` <small>${escapeHtml(small)}</small>` : ""}</h2>

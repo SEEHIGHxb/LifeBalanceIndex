@@ -35,7 +35,7 @@ import { shapeFigure, shapeDial, shapeSwitchMarkup, bindShapeSwitch, adoptShape,
 import { CHAPTERS } from "./journey.js";
 import { aspectName } from "./news.js";
 import { label, renderStagePage } from "./stage-page.js";
-import { colours, hillTop, HILL_PLACE, meter, paintedStar, placeOf, smallScene, starImg } from "./place-scene.js";
+import { colours, lakeTop, LAKE_PLACE, meter, paintedStar, placeOf, smallScene, starImg } from "./place-scene.js";
 import { markZoom, takeZoom, zoomFrom } from "./star-zoom.js";
 import { onRouteEnd } from "./motion-mount.js";
 import { tightenLoneWords } from "./lone-words.js";
@@ -183,8 +183,8 @@ function bindNameLine() {
 
 function topSection(h) {
   return `
-    <section class="page-top home-top" style="${colours(HILL_PLACE)}">
-      ${hillTop('<a class="sky-hit" href="#/sky" tabindex="-1"></a>')}
+    <section class="page-top home-top" style="${colours(LAKE_PLACE)}">
+      ${lakeTop('<a class="sky-hit" href="#/sky" tabindex="-1"></a>')}
       <div class="page-top-panel home-top-grid">
         <h2 class="sr-only">${escapeHtml(tp("Your star — Balance Index {n}", { n: h.index }))}</h2>
         <div class="home-star-col">

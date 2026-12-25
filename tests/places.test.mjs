@@ -314,22 +314,29 @@ test("the first page is one page for everyone, and nobody meets it by surprise",
 
 // --- the first page ----------------------------------------------------------
 
-const { HILL, TALL } = await import("../asterism/upright/places.js");
+const { LAKE, TALL } = await import("../asterism/upright/places.js");
 
 test("the first page has the app's eight areas, in the places' own order", () => {
-  assert.deepEqual([HILL, ...TALL].map((p) => p.chat), PLACES.map((p) => p.chat));
+  assert.deepEqual([LAKE, ...TALL].map((p) => p.chat), PLACES.map((p) => p.chat));
   for (const p of TALL) {
     const place = PLACES.find((x) => x.id === p.id);
     assert.deepEqual([p.name, p.area, p.keeper], [place.name, place.area, place.keeper]);
   }
 });
 
+test("every picture the lake and the night sky name is there, the wave at the end of the opening too", () => {
+  const named = ["asterism/upright/lake.js", "asterism/sky/night.js"].flatMap((file) => [...read(file).matchAll(/"((?:sky|water|hills|mist|lily|pad|rush|reed|star|wave|lumi|moth)-[a-z0-9]+|star|boat|jetty|post|mooring)"/g)].map((m) => m[1]));
+  const counted = ["lumi", "wave"].flatMap((name) => [1, 2, 3, 4, 5].map((n) => `${name}-${n}`)).concat(TALL.map((_, i) => `star-${i + 1}`));
+  assert.ok(named.length > 40, `only ${named.length} names found`);
+  for (const name of new Set([...named, ...counted])) assert.ok(existsSync(new URL(`asterism/upright/kit/lake/${name}.webp`, ROOT)), `${name}.webp is missing`);
+});
+
 test("the first page is light: a phone asks for no more than 2 MB before it stands", () => {
   const size = (dir, wanted = () => true) => readdirSync(new URL(`${dir}/`, ROOT)).filter(wanted).reduce((n, f) => n + statSync(new URL(`${dir}/${f}`, ROOT)).size, 0);
   const kit = "asterism/upright/kit";
-  // The hill, and the next place, which shows at its foot. The computer's strips and the list's tiles are not asked for there.
+  // The lake, and the next place, which shows at its foot. The computer's strips and the list's tiles are not asked for there.
   const upright = (f) => !/^(wide|small)\./.test(f);
-  assert.ok(size(`${kit}/hill`) + size(`${kit}/market`, upright) < 2e6);
+  assert.ok(size(`${kit}/lake`) + size(`${kit}/market`, upright) < 2e6);
   for (const { kit: name } of TALL) assert.ok(size(`${kit}/${name}`, upright) < 1.1e6, `${name} is heavy for a phone`);
   // Side by side on a computer: the eight strips.
   assert.ok(TALL.reduce((n, p) => n + statSync(new URL(`${kit}/${p.kit}/wide.webp`, ROOT)).size, 0) < 2e6);

@@ -12,9 +12,9 @@ import { COUNT, indexOf, night, pairAt } from "../asterism/sky/night.js";
 import { escapeHtml } from "./helpers.js";
 import { mountMotion, writeMotionStyle } from "./motion-mount.js";
 import { onAbort } from "./stage.js";
-import { HILL_PLACE, colours, placeOf, still } from "./place-scene.js";
+import { LAKE_PLACE, colours, placeOf, still } from "./place-scene.js";
 
-const HILL = "./asterism/upright/kit/hill/";
+const LAKE = "./asterism/upright/kit/lake/";
 const WIDE = "(min-width: 901px)";
 const nameAt = (i) => familyOf(pairAt(i))[0];
 
@@ -35,7 +35,7 @@ export function skyWords(i, mine, left = 0) {
 export function skyMarkup(mine, left) {
   const { whose, title, line } = skyWords(mine, mine, left);
   return `
-    <div class="sky-page" style="${colours(HILL_PLACE)}">
+    <div class="sky-page" style="${colours(LAKE_PLACE)}">
       <canvas class="sky-night" aria-hidden="true"></canvas>
       <a class="wk-back" href="#/dashboard"><span aria-hidden="true">‹</span> ${t("Overview")}</a>
       <p class="sky-hint" aria-hidden="true">${t("Drag the sky to look around")}</p>
@@ -85,7 +85,7 @@ export function renderSky(containerId, state) {
     yours: () => t("Yours"),
     scores: byLetter(key => share(state.aspects?.[key])),
     colours: byLetter(key => placeOf(key).key),
-    pictures: { stars: byLetter(key => `${HILL}star-${placeOf(key).star}.webp`), plain: `${HILL}star.webp`, lumi: "./asterism/sky/lumi-back.webp" },
+    pictures: { stars: byLetter(key => `${LAKE}star-${placeOf(key).star}.webp`), plain: `${LAKE}star.webp`, lake: LAKE },
     room: () => ({ wide: !!wide?.matches, base: wide?.matches ? canvas.clientHeight : canvas.clientHeight - panel.offsetHeight }),
     changed() {
       writeMotionStyle($(".sky-hint"), { opacity: 0 });

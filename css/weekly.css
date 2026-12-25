@@ -46,7 +46,7 @@
 
 /* --- the end of a form ---------------------------------------------------------- */
 
-.rv-ending { position: relative; display: grid; place-items: center; min-height: calc(100vh - var(--frame-header-h)); min-height: calc(100svh - var(--frame-header-h)); padding: 48px 20px; background: url("../asterism/upright/kit/hill/sky-wide.webp") 50% 20% / cover var(--night); color: #fff; overflow: hidden; }
+.rv-ending { position: relative; display: grid; place-items: center; min-height: calc(100vh - var(--frame-header-h)); min-height: calc(100svh - var(--frame-header-h)); padding: 48px 20px; background: url("../asterism/upright/kit/lake/sky-wide.webp") 50% 20% / cover var(--night); color: #fff; overflow: hidden; }
 .rv-ending-curtain { position: absolute; z-index: 2; inset: 0; background: var(--gold); transform: scaleY(0); transform-origin: top; }
 .rv-ending-in { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; width: min(560px, 100%); padding: 30px 26px 32px; border-radius: 26px; background: var(--night); text-align: center; }
 .rv-ending-star { display: block; width: 150px; height: 150px; }
@@ -96,7 +96,7 @@ html[lang="th"] .assess-journey .instrument-title { font-weight: 700; }
 
 .page-top-actions { margin-top: 16px; }
 /* Yours, under the first page's night sky: a kept one has its area's star lit. */
-.goals-mine { padding-block: 30px 34px; background: var(--night) url("../asterism/upright/kit/hill/sky-wide.webp") 50% 0 / 100% 210%; color: #fff; }
+.goals-mine { padding-block: 30px 34px; background: var(--night) url("../asterism/upright/kit/lake/sky-wide.webp") 50% 0 / 100% 210%; color: #fff; }
 .goals-mine .label { margin: 0; }
 .goals-mine .pledge-count { margin-bottom: 16px; font-weight: 600; }
 .goals-mine .pledge { color: var(--ink); }

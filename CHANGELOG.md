@@ -24,6 +24,9 @@ but not a minor version.
 - Closing the week says your numbers instead of asking for them. You say yes or put them right, then keep each goal, or make it easier or a bit harder.
 
 ### Changed
+- A new opening: Lumi waits on a jetty at the Mirror Lake, in clothes made for it, under eight cut-glass stars that show in the water. Overview and the night sky stand at the same lake.
+- The Crossroads on a phone is a real crossroads now: four roads that meet at a signpost. The Highlands have steps up to the hut, and the flowers at the front of the Commons stand in pots.
+- The three mini apps are painted: Nim's lantern and lotuses, Kao's walk with an arrival, Lumi's jar and rolls of notes.
 - Pledges are called goals, and are moved on a line on the page. The old addresses still work.
 - New readers start with a goal of 150 minutes of movement a week in place of three days of exercise. Goals you already have stay as they are.
 

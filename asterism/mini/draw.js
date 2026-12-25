@@ -1,12 +1,21 @@
-// What the three mini apps share for drawing: the painted poses we already own, soft light, and a canvas laid over the scene.
-const P = new URL("../places/puppets/", import.meta.url).href;
-// name: [folder, how many, foot x, foot y, top of the head], measured in each folder's pose.json.
-const SETS = { "kao-back": ["physical/poses/back", 3, 149, 672, 16], "kao-act": ["physical/poses/act", 4, 189, 776, 88], "kao-front": ["physical/poses/front", 3, 153.5, 672, 16], "nim-act": ["nim/poses/act", 4, 177, 692, 19], "lumi-act": ["lumi/poses/act", 4, 178, 692, 16], "lumi-front": ["lumi/poses/front", 3, 160.5, 637, 16] };
+// What the three mini apps share for drawing: their painted pieces and poses (brief 62, tools/mini-cut.py), the places' own poses,
+// soft light, and a canvas laid over the scene.
+import { PIECES } from "./art/pieces.js";
+const P = new URL("../places/puppets/", import.meta.url).href, ART = new URL("art/", import.meta.url).href;
+// The places' poses. name: [folder, how many, foot x, foot y, top of the head], measured in each folder's pose.json.
+const SETS = { "kao-front": ["physical/poses/front", 3, 153.5, 672, 16], "nim-act": ["nim/poses/act", 4, 177, 692, 19], "lumi-front": ["lumi/poses/front", 3, 160.5, 637, 16] };
 const kept = new Map();
 export const picture = (src) => { if (!kept.has(src)) { const im = new Image(); im.src = src; im.decode?.().catch(() => {}); kept.set(src, im); } return kept.get(src); };
 export const ready = (im) => im.complete && im.naturalWidth > 0;
-const poseOf = (key) => { const [set, n] = key.split("/"), [folder, , fx, fy, top] = SETS[set]; return { im: picture(`${P}${folder}/${n}.webp`), fx, fy, top }; };
-export const load = (...sets) => sets.forEach((set) => { for (let n = 1; n <= SETS[set][1]; n++) poseOf(`${set}/${n}`); });
+export const piece = (name) => picture(`${ART}${name}.webp`);
+const poseOf = (key) => {
+  const [set, n] = key.split("/"), own = PIECES[set];
+  if (own) { const im = piece(`${set}-${n}`), h = im.naturalHeight; return { im, fx: im.naturalWidth / 2, fy: own.foot[n - 1] * h, top: own.top * h }; }
+  const [folder, , fx, fy, top] = SETS[set]; return { im: picture(`${P}${folder}/${n}.webp`), fx, fy, top };
+};
+export const load = (...sets) => sets.forEach((set) => { for (let n = 1; n <= (PIECES[set]?.n ?? SETS[set][1]); n++) poseOf(`${set}/${n}`); });
+// A piece drawn wide units across, its middle at x and its foot at y.
+export const put = (c, im, x, y, wide, more = 1) => { if (!ready(im)) return 0; const tall = (wide * im.naturalHeight) / im.naturalWidth; if (more > 0) { const a = c.globalAlpha; c.globalAlpha = a * Math.min(1, more); c.drawImage(im, x - wide / 2, y - tall, wide, tall); c.globalAlpha = a; } return tall; };
 
 export const glow = (c, x, y, r, col, a) => { if (a <= 0) return; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); };
 

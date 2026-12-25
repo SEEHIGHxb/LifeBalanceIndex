@@ -168,8 +168,8 @@ const browser = await chromium.launch();
 
 // --- 0. the first page and its motion controls ----------------------------------------
 try {
-  // Where every blade, star and cloud of the hill stands, and which of Lumi's poses shows.
-  const pose = (page) => page.evaluate(() => [...document.querySelectorAll(".hill .blade, .hill .low-star, .hill .bank, .hill .lumi, .hill .seed")]
+  // Where every blade, star and cloud of the lake stands, and which of Lumi's poses shows.
+  const pose = (page) => page.evaluate(() => [...document.querySelectorAll(".lake .blade, .lake .low-star, .lake .lamp-light, .lake .lumi, .lake .moth")]
     .map((el) => el.style.transform).join() + document.querySelector(".lumi .now")?.src);
   const moves = async (page) => {
     const before = await pose(page);
@@ -183,13 +183,13 @@ try {
     await page.goto(BASE);
     await page.waitForSelector(".first .lumi .now", { timeout: 10000 });
     await page.waitForTimeout(600);
-    if ((await moves(page)) === reduced) problems.push(`first page: the hill ${reduced ? "moved under reduced motion" : "did not move"}`);
+    if ((await moves(page)) === reduced) problems.push(`first page: the lake ${reduced ? "moved under reduced motion" : "did not move"}`);
     if (reduced) {
       if (await page.locator("#motion").count()) problems.push("first page: a pause button with nothing to pause");
       if (!(await page.getAttribute(".lumi .now", "src")).endsWith("lumi-4.webp")) problems.push("first page: under reduced motion Lumi is not holding out a hand");
     } else {
       await page.tap("#motion");
-      if (await moves(page)) problems.push("first page: the pause button did not stop the hill");
+      if (await moves(page)) problems.push("first page: the pause button did not stop the lake");
       await page.reload();
       await page.waitForSelector(".first .lumi .now");
       if (await moves(page)) problems.push("first page: the pause was forgotten on the next visit");

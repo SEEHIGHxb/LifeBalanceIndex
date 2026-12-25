@@ -22,7 +22,7 @@
 
 /* --- the menu ------------------------------------------------------------ */
 
-.site-menu { position: fixed; inset: 0; z-index: 250; visibility: hidden; opacity: 0; overflow: auto; padding: calc(var(--frame-header-h) + 34px) var(--side) 60px; background: var(--night) url("../asterism/upright/kit/hill/sky-wide.webp") 50% 0 / max(100vw, 290vh) auto no-repeat; color: #fff; transition: opacity 0.25s, visibility 0s 0.25s; }
+.site-menu { position: fixed; inset: 0; z-index: 250; visibility: hidden; opacity: 0; overflow: auto; padding: calc(var(--frame-header-h) + 34px) var(--side) 60px; background: var(--night) url("../asterism/upright/kit/lake/sky-wide.webp") 50% 0 / max(100vw, 290vh) auto no-repeat; color: #fff; transition: opacity 0.25s, visibility 0s 0.25s; }
 body.menu-open { overflow: hidden; }
 body.menu-open .site-menu { visibility: visible; opacity: 1; transition-delay: 0s; }
 body.menu-open > .site-header { background: none; }
@@ -44,7 +44,7 @@ body.menu-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(
 /* Each line is written letter by letter, a small star going ahead of it (views/menu.js). */
 .ch { position: relative; display: inline-block; white-space: pre; }
 .ch.hid { color: transparent; }
-.ch.hid::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.7em; height: 0.7em; translate: -50% -50%; background: url("../asterism/upright/kit/hill/star.webp") center / contain no-repeat; }
+.ch.hid::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.7em; height: 0.7em; translate: -50% -50%; background: url("../asterism/upright/kit/lake/star.webp") center / contain no-repeat; }
 
 /* --- the footer and the short messages ----------------------------------- */
 

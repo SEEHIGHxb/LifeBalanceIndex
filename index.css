@@ -3,7 +3,7 @@
    the page tops and each page's own parts are in css/. */
 :root {
   --cream: #fbf5e6; --ink: #2e241b; --card: #ffffff; --soft: #64533f; --line: #e8dcc2; --gold: #ffd86b; --offer: #ffe9ac;
-  --deep: #262c63; --key: #ffd86b;      /* the Hill of Low Stars'; each area's page and row sets its own */
+  --deep: #142b66; --key: #ffd86b;      /* the Mirror Lake's; each area's page and row sets its own */
   --night: #14183f; --bad: #a3282f; --good: #17573a;
   --bg-primary: var(--cream); --color-navy: #2e241b; --color-text-secondary: #64533f; --color-crimson: #a3282f;
   /* Sarabun carries the Thai of both; a Thai heading stands out by its weight (below). */

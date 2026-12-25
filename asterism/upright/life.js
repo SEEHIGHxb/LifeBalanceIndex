@@ -15,7 +15,7 @@ const LIFE = {
   "still-water": { float: { ...SEEDS, rows: [560, 1150], count: 3 }, rings: 5, lights: 14, glow: /^lantern/ },
   commons: { fall: { pieces: names("bract", 1, 2, 3), from: [0, 160, 1000, 380], ground: [1130, 1490], size: [38, 56], count: 10 }, glow: /^lantern/ },
   workshop: { fall: { pieces: names("maple", 1, 2, 3, 4, 5), from: [600, 60, 1024, 340], ground: [1080, 1480], size: [42, 64], count: 8 }, glow: /^lantern/, fire: [437, 922] },
-  crossroads: { fall: { pieces: names("violet", 1, 2, 3, 4, 5), from: [0, 120, 640, 400], ground: [1080, 1480], size: [38, 56], count: 9 }, glow: /^lantern/ },
+  crossroads: { fall: { pieces: names("violet", 1, 2, 3, 4, 5), from: [0, 460, 300, 680], ground: [900, 1480], size: [38, 56], count: 9 }, glow: /^lantern/ },
   wildwood: { fall: { pieces: names("leaf", 1, 2, 3, 4, 5), from: [40, 80, 1000, 330], ground: [1130, 1480], size: [40, 60], count: 8 }, rings: 3, lights: 6 },
   lookout: { float: { ...SEEDS, rows: [600, 1200], count: 3 }, shoot: { from: [260, 90, 760, 300], every: 8 } }
 };

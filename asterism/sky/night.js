@@ -1,7 +1,8 @@
 // The sky over the Mirror Lake (AGREEMENT.md sections 99 and 102): the night that holds the 28 figures a constellation can
 // be. Yours is lit in your own colours, a star as large as its score. Drag to look around, touch a figure to bring it near.
 // The app's page (views/sky-page.js) and this mock-up's (sky.js) both draw with it; the words are theirs.
-// Codex's figures (brief 61) will go behind the lines, the lake's pieces and cut-glass stars (brief 60) in place of these.
+// The lake is the first page's own (upright/lake.js): its painted sky, shore, water, jetty, reeds and cut-glass stars (brief 60).
+// A figure painted by Codex (brief 61) lies behind its lines; the page says which there are.
 import { FIGURES } from "./figures.js";
 
 export const COUNT = FIGURES.length;
@@ -9,7 +10,7 @@ export const indexOf = (pair) => FIGURES.findIndex((f) => f.pair === pair);
 export const pairAt = (i) => FIGURES[i].pair;
 
 // The sky is a band that closes on itself: two rows of figures, COLS wide. Positions are in cells.
-const COLS = 14, FULL = 2 * Math.PI, GLASS = [64, 128, 256, 420], PLAIN = "plain";
+const COLS = 14, FULL = 2 * Math.PI, GLASS = [64, 128, 256, 420], FIT = 0.76, PLAIN = "plain";
 const hash = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 const wrap = (v) => ((v % COLS) + COLS) % COLS;
 const near = (d) => { const w = wrap(d); return w > COLS / 2 ? w - COLS : w; };
@@ -17,28 +18,33 @@ const HOME = FIGURES.map((_, i) => ({ x: (i * 5) % COLS + (i < COLS ? 0 : 0.5) +
 const ORDER = FIGURES.map((_, i) => i).sort((a, b) => HOME[a].x - HOME[b].x);   // left to right, for the arrows
 const sheet = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.max(1, Math.ceil(w)), height: Math.max(1, Math.ceil(h)) });
 const circle = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, FULL); g.fill(); };
+const LAKE = ["sky-wide", "water-wide", "hills-far", "hills-near", "mist-1", "mist-2", "jetty", "post", "mooring", "lumi-1", "reed-1", "reed-2", "reed-4", "reed-5"];
+// What grows in the two near corners: piece, from which side, how far in, how far below the foot, height (shares of Lumi's).
+const REEDS = [["reed-2", 0, 0.1, 0.03, 0.62], ["reed-1", 0, 0.32, 0.08, 0.7], ["reed-5", 0, 0.62, 0.1, 0.4], ["reed-2", 1, 0.08, 0.03, 0.6], ["reed-1", 1, 0.3, 0.1, 0.72], ["reed-4", 1, 0.6, 0.12, 0.42]];
 const picture = (src) => Object.assign(new Image(), { src });
 const ready = (im) => im.complete && im.naturalWidth > 0;
 
 // canvas: fills its box. mine: which figure is yours (null: none yet). order: your aspects' letters, the strongest first.
 // colours, scores: by letter. pictures: { stars: by letter, plain, lumi }. still(): no movement now. name(i), yours(): the
 // words under a figure. room(): { base, wide }, how far down the panel leaves the picture free. changed(): the figure in
-// front is another one, or it was let go.
+// front is another one, or it was let go. In pictures: lake, the folder of the lake's pieces; figures: paintings by "art".
 export function night(canvas, { mine, order, colours, scores, pictures, still, name, yours, room, changed }) {
   const c = canvas.getContext("2d", { alpha: false });
-  let W = 0, H = 0, D = 1, BASE = 0, WIDE = false, SKY = 0, CELL = 0, band, shore, mirror;
+  let W = 0, H = 0, D = 1, BASE = 0, WIDE = false, SKY = 0, CELL = 0, band, shore, mirror, turned;
   let view = mine === null ? 0 : HOME[mine].x, speed = 0, chosen = mine, target = mine === null ? null : view, zoom = 0, joinAt = 0, clock = 0, last = 0;
   let drag = null, touched = false, dirty = true, frame = 0, odd = false;
 
   // One painted star with its own light round it, drawn once in each of a few sizes and reused: `wide` is how many of the
   // screen's own dots it will cover, so no large picture is shrunk again in every frame.
-  const lumi = picture(pictures.lumi), glass = new Map();
+  const glass = new Map(), art = Object.fromEntries(LAKE.map((n) => [n, picture(`${pictures.lake}${n}.webp`)]));
+  const figures = Object.fromEntries(Object.entries(pictures.figures ?? {}).map(([k, src]) => [k, picture(src)]));
   const paints = { [PLAIN]: picture(pictures.plain), ...Object.fromEntries(Object.entries(pictures.stars).map(([k, src]) => [k, picture(src)])) };
-  for (const im of [lumi, ...Object.values(paints)]) im.addEventListener("load", () => { dirty = true; });
+  for (const im of [...Object.values(paints), ...Object.values(figures)]) im.addEventListener("load", () => { dirty = true; });
+  for (const im of Object.values(art)) im.addEventListener("load", () => { W = 0; dirty = true; });   // the sky and the shore are put together again
   const star = (key, wide) => {
     const S = GLASS.find((n) => n >= wide) ?? GLASS.at(-1), id = key + S, kept = glass.get(id);
     if (kept?.painted || (kept && !ready(paints[key]))) return kept.sheet;
-    const half = 0.27 * S, o = sheet(S, S), g = o.getContext("2d"), m = S / 2, col = colours[key] ?? "#a9c4ff", light = g.createRadialGradient(m, m, 0, m, m, m);
+    const half = 0.3 * S, o = sheet(S, S), g = o.getContext("2d"), m = S / 2, col = colours[key] ?? "#a9c4ff", light = g.createRadialGradient(m, m, 0, m, m, m);
     light.addColorStop(0, col); light.addColorStop(0.45, `${col}55`); light.addColorStop(1, `${col}00`);
     g.globalAlpha = key === PLAIN ? 0.4 : 0.9; g.fillStyle = light; g.fillRect(0, 0, S, S); g.globalAlpha = 1;
     if (ready(paints[key])) { g.imageSmoothingQuality = "high"; g.drawImage(paints[key], m - half, m - half, 2 * half, 2 * half); }
@@ -50,21 +56,21 @@ export function night(canvas, { mine, order, colours, scores, pictures, still, n
   function build() {
     ({ base: BASE, wide: WIDE } = room()); W = canvas.clientWidth; H = canvas.clientHeight; D = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * D); canvas.height = Math.round(H * D);
-    SKY = BASE * (WIDE ? 0.74 : 0.8); CELL = Math.max(60, Math.min(W / 1.75, SKY / 2.1, 330)); mirror = sheet(W / 2, SKY / 2);
+    SKY = BASE * (WIDE ? 0.74 : 0.8); CELL = Math.max(60, Math.min(W / 1.75, SKY / 2.1, 330)); mirror = sheet(W / 2, SKY / 2); turned = sheet(W * D, (H - SKY) * D);
     const BW = Math.round(COLS * CELL);
     band = sheet(BW, SKY); let g = band.getContext("2d", { alpha: false }); const fall = g.createLinearGradient(0, 0, 0, SKY);
-    for (const [o, s] of [[0, "#0a1238"], [0.5, "#152767"], [0.85, "#2f5796"], [1, "#7fb4cf"]]) fall.addColorStop(o, s);
+    for (const [o, s] of [[0, "#04174f"], [0.5, "#0b3a86"], [1, "#4a9ddd"]]) fall.addColorStop(o, s);
     g.fillStyle = fall; g.fillRect(0, 0, BW, SKY);
-    const soft = (x, y, r, col) => { for (const dx of [-BW, 0, BW]) { const k = g.createRadialGradient(x + dx, y, 0, x + dx, y, r); k.addColorStop(0, `${col}20`); k.addColorStop(1, `${col}00`); g.fillStyle = k; g.fillRect(x + dx - r, y - r, 2 * r, 2 * r); } };
-    for (let i = 0; i < 150; i++) soft((i / 150) * BW, SKY * (0.42 + 0.26 * Math.sin((i / 150) * FULL * 2)) + 40 * (hash(i) - 0.5), SKY * (0.16 + 0.1 * hash(i + 3)), ["#6f8dff", "#8f6fe0", "#4fb4d8"][i % 3]);
+    tiled(g, art["sky-wide"], BW, 0, SKY, SKY * 3);   // drawn out wide, so the Milky Way rises and falls slowly
     for (let i = 0; i < BW * 0.55; i++) { g.fillStyle = `rgba(${hash(i) > 0.7 ? "255,236,200" : "220,232,255"},${0.25 + 0.6 * hash(i + 70)})`; circle(g, BW * hash(i + 1), SKY * hash(i + 500) ** 1.15 * 0.96, 0.5 + 1.6 * hash(i + 900) ** 5); }
     shore = sheet(BW, 90); g = shore.getContext("2d");
-    for (const [a, k, col, lift] of [[58, 3, "#31568f", 0], [34, 5, "#1d3870", 1]]) {
-      g.fillStyle = col; g.beginPath(); g.moveTo(0, 90);
-      const hill = (x) => { const t = (x / BW) * FULL; g.lineTo(x, 88 - a * (0.45 + 0.35 * Math.sin(t * k + lift) * Math.sin(t * 2) + 0.2 * Math.sin(t * k * 3 + 2))); };
-      for (let x = 0; x < BW; x += 6) hill(x);
-      hill(BW); g.lineTo(BW, 90); g.fill();   // ends as high as it began: the band closes on itself
-    }
+    tiled(g, art["hills-far"], BW, 28, 58, 1300); tiled(g, art["hills-near"], BW, 10, 80, 1040);
+  }
+  // A painted strip laid side by side round the whole sky, every second one turned round: the ends always meet.
+  function tiled(g, im, wide, y, tall, each) {
+    if (!ready(im)) return;
+    const n = 2 * Math.max(1, Math.round(wide / each / 2)), w = wide / n;
+    for (let i = 0; i < n; i++) { g.save(); g.translate(i * w + (i % 2 ? w : 0), y); g.scale(i % 2 ? -1 : 1, 1); g.drawImage(im, -0.5, 0, w + 1, tall); g.restore(); }
   }
   const resized = () => { const now = room(); return canvas.clientWidth !== W || canvas.clientHeight !== H || now.base !== BASE || now.wide !== WIDE; };
   const across = (img, y, h) => { const off = (((view * CELL) % img.width) + img.width) % img.width; for (let x = W / 2 - off - img.width; x < W; x += img.width) if (x > -img.width) c.drawImage(img, x, y, img.width, h); };
@@ -74,7 +80,7 @@ export function night(canvas, { mine, order, colours, scores, pictures, still, n
   const faintOf = (i) => 1 - 0.75 * (chosen !== null && i !== chosen ? zoom : 0);
   // Lumi on the jetty: where their feet are, and how tall. The figure in front keeps clear of their head.
   const standing = () => { const foot = WIDE ? H - 26 : BASE + 6; return { foot, tall: Math.min(WIDE ? 210 : 150, (foot - SKY) * 1.35 + 34) }; };
-  const front = () => { const { foot, tall } = standing(), head = foot - tall * 1.08, size = Math.min(W * 0.82, SKY * 0.68, (head - 50) * 1.1); return { size, y: Math.min(SKY * 0.53, head - size * 0.46) }; };
+  const front = () => { const { foot, tall } = standing(), head = foot - tall, size = Math.min(W * 0.82, SKY * 0.68, (head - 50) * 1.1); return { size, y: Math.min(SKY * 0.53, head - size * 0.46) }; };
   const at = (i) => {
     const h = HOME[i], pick = pickOf(i), x = W / 2 + near(h.x - view) * CELL, y = SKY * (h.row ? 0.68 : 0.27) + h.y * SKY, size = CELL * (i === mine ? 0.86 : 0.7);
     if (!pick) return { x, y, size };
@@ -87,6 +93,10 @@ export function night(canvas, { mine, order, colours, scores, pictures, still, n
     if (outside(spot)) return;
     const put = ([u, v]) => [x + (u - 0.5) * size, y + (v - 0.5) * size];
     const grow = i === chosen && !still() ? Math.min(1, (clock - joinAt) / 1.6) : 1;
+    const painting = figures[f.art];
+    if (painting && ready(painting)) {   // made of light: it only adds to the sky
+      const s = size / FIT; c.globalCompositeOperation = "lighter"; c.globalAlpha = faint * grow * (own ? 0.72 : 0.42) * (1 + 0.38 * pick); c.drawImage(painting, x - s / 2, y - s / 2, s, s); c.globalCompositeOperation = "source-over";
+    }
     c.globalAlpha = faint * (own ? 0.95 : 0.35 + 0.5 * pick); c.strokeStyle = own ? "#ffeebc" : "#bcd0ff"; c.lineWidth = (own ? 1.8 : 1.1) + pick; c.lineCap = "round";
     f.lines.forEach(([a, b], k) => {
       const m = Math.max(0, Math.min(1, grow * f.lines.length - k)), p = put(f.stars[a]), r = put(f.stars[b]);
@@ -113,21 +123,34 @@ export function night(canvas, { mine, order, colours, scores, pictures, still, n
     const x = W * (0.15 + 0.6 * hash(n)) + t * 260, y = SKY * (0.08 + 0.3 * hash(n + 9)) + t * 110, g = c.createLinearGradient(x - 90, y - 38, x, y);
     g.addColorStop(0, "#fff0"); g.addColorStop(1, `rgba(255,255,255,${Math.sin((t / 0.9) * Math.PI)})`); c.strokeStyle = g; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 90, y - 38); c.lineTo(x, y); c.stroke();
   }
-  // The lake: the sky turned over, darker, in strips that sway.
+  // The lake: the sky turned over in rows that sway, over the painted water's own dark.
   function lake() {
+    const deep = H - SKY, o = turned.getContext("2d"), ROW = 3;
+    c.fillStyle = "#04174f"; c.fillRect(0, SKY, W, deep);
+    if (ready(art["water-wide"])) c.drawImage(art["water-wide"], 0, SKY, W, Math.max(deep, W * 0.3));
     mirror.getContext("2d").drawImage(canvas, 0, 0, W * D, SKY * D, 0, 0, mirror.width, mirror.height);
-    const deep = H - SKY; c.fillStyle = "#0a1646"; c.fillRect(0, SKY, W, deep);
-    for (let y = 0; y < deep; y += 3) {
-      const d = y / deep, from = SKY - 2 - y * 1.5; if (from < 0) break;
-      c.globalAlpha = 0.72 - 0.34 * d; c.drawImage(mirror, 0, from / 2, mirror.width, 1.5, (still() ? 0 : (1 + 7 * d) * Math.sin(y * 0.16 + clock * 1.3)) - 8, SKY + y, W + 16, 3);
+    o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = "source-over"; o.clearRect(0, 0, turned.width, turned.height);
+    for (let y = 0; y < deep; y += ROW) {
+      const d = y / deep, from = SKY - 2 - y * 1.25 - ROW; if (from < 0) break;
+      o.setTransform(D, 0, 0, -D, 0, (2 * y + ROW) * D);
+      o.drawImage(mirror, 0, from / 2, mirror.width, ROW / 2, (still() ? 0 : (0.6 + 5 * d) * Math.sin(y * 0.11 - clock * 1.05)) - 8, y, W + 16, ROW);
     }
-    c.globalAlpha = 1; c.fillStyle = "#cfe6ff55"; c.fillRect(0, SKY - 1, W, 1.5);
+    const fades = o.createLinearGradient(0, 0, 0, turned.height); fades.addColorStop(0, "#000000cc"); fades.addColorStop(1, "#0000004d");
+    o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = "destination-in"; o.fillStyle = fades; o.fillRect(0, 0, turned.width, turned.height);
+    c.drawImage(turned, 0, SKY, W, deep);
+    const line = c.createLinearGradient(0, SKY - 5, 0, SKY + 6); line.addColorStop(0, "#cfe4ff00"); line.addColorStop(0.45, "#cfe4ff66"); line.addColorStop(1, "#cfe4ff00"); c.fillStyle = line; c.fillRect(0, SKY - 5, W, 11);
   }
-  // The end of the jetty, and Lumi on it, looking up.
+  // The end of the jetty with its lantern, and Lumi on it, looking up; reeds in the corners.
   function jetty() {
-    const { foot, tall } = standing(), m = W / 2;
-    c.fillStyle = "#3b355f"; c.strokeStyle = "#141a48"; c.lineWidth = 2; c.beginPath(); c.moveTo(m - tall * 0.42, foot - tall * 0.2); c.lineTo(m + tall * 0.42, foot - tall * 0.2); c.lineTo(m + tall * 0.62, foot + 34); c.lineTo(m - tall * 0.62, foot + 34); c.closePath(); c.fill(); c.stroke();
-    if (ready(lumi)) { const w = (tall * lumi.naturalWidth) / lumi.naturalHeight; c.drawImage(lumi, m - w / 2, foot - tall * 1.08, w, tall); }
+    const { foot, tall } = standing(), m = W / 2, wide = tall * 1.48;
+    const put = (name, x, y, h, turn = 0, flip = 1) => { const im = art[name]; if (!ready(im)) return; const w = (h * im.naturalWidth) / im.naturalHeight; c.save(); c.translate(x, y); c.rotate(turn); c.scale(flip, 1); c.drawImage(im, -w / 2, -h, w, h); c.restore(); };
+    const lamp = [m - tall * 0.34, foot - tall * 0.86], flicker = still() ? 1 : 0.9 + 0.06 * Math.sin(clock * 2.3) + 0.04 * Math.sin(clock * 5.9), light = c.createRadialGradient(...lamp, 0, ...lamp, tall * 0.46);
+    light.addColorStop(0, "#ffd98a99"); light.addColorStop(0.45, "#ffb94a38"); light.addColorStop(1, "#ffb94a00");
+    c.globalAlpha = flicker; c.fillStyle = light; c.fillRect(lamp[0] - tall / 2, lamp[1] - tall / 2, tall, tall); c.globalAlpha = 1;
+    put("post", m - tall * 0.34, foot - tall * 0.38, tall * 0.62); put("mooring", m + tall * 0.35, foot - tall * 0.36, tall * 0.21);
+    if (ready(art.jetty)) c.drawImage(art.jetty, m - wide / 2, foot - tall * 0.45, wide, (wide * art.jetty.naturalHeight) / art.jetty.naturalWidth);
+    put("lumi-1", m, foot, tall);
+    REEDS.forEach(([name, side, x, y, h], i) => { const sway = still() ? 0 : 0.035 * Math.sin(clock * (0.8 + 0.07 * i) + i * 1.3) + 0.02 * Math.sin(clock * 0.31 + i); put(name, side ? W - x * tall : x * tall, foot + (0.12 + y) * tall, h * tall, sway, side ? -1 : 1); });
   }
   function draw() {
     if (!canvas.clientWidth || !canvas.clientHeight) return;   // not on the page yet

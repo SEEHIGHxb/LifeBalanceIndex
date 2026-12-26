@@ -57,6 +57,17 @@ async function pressLang(p) {
 // The app is navigated through the burger menu (redesign R1, which replaced the
 // tab bar): open it, follow the route's link, and wait for it to close, which
 // it does as the link is followed.
+// Waits until `look` comes back true, asking from here each time. Playwright's
+// waitForFunction must not be used: the CSP (no 'unsafe-eval') blocks it
+// whenever the page is not ready at its first look.
+async function until(look, what, arg) {
+  for (let i = 0; i < 100; i++) {
+    if (await page.evaluate(look, arg)) return;
+    await page.waitForTimeout(50);
+  }
+  throw new Error(`waited 5 s for ${what}`);
+}
+
 async function goTo(route) {
   await page.click("#btn-menu");
   await page.click(`#site-menu a[href="#/${route}"]`);
@@ -97,10 +108,10 @@ async function walkReview(fill = {}) {
     }
   }
   await page.click('#weekly-review-form button[type="submit"]');
-  await page.waitForFunction(() => {
+  await until(() => {
     const s = JSON.parse(localStorage.getItem("lifequest_state") || "{}");
     return s.reviews && s.reviews.length > 0;
-  }, { timeout: 5000 });
+  }, "the closed week to be saved");
   await page.waitForSelector("#rv-ending:not(.d-none) .rv-continue", { timeout: 5000 });
   await page.click("#rv-ending .rv-continue");
   await page.click("#wk-next-week .wk-next-go");
@@ -717,15 +728,15 @@ try {
   });
   if (bytes < 5000) problems.push(`flow4: exported PNG is only ${bytes} bytes — likely blank`);
 
-  // Each control must visibly change the image. waitForFunction doubles as the
+  // Each control must visibly change the image. until() doubles as the
   // wait and the assertion, so a control that silently does nothing times out.
   const beforeDetail = await dataUrl();
   // What the card shows changes by turning it over (v184: the switch went).
   await page.focus(".share-stack");
   await page.keyboard.press("Enter");
-  await page.waitForFunction(
+  await until(
     prev => document.getElementById("share-preview").toDataURL("image/png") !== prev,
-    beforeDetail, { timeout: 5000 }
+    "the turned card to be redrawn", beforeDetail
   );
 
   // The dark card waits behind the light one (v182): a tap on its showing

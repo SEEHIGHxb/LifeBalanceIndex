@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `197`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `198`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -17,6 +17,14 @@ They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
 
 ## [Unreleased]
+
+## [2.119.0] - 2026-12-26 · v198
+
+### Added
+- All 28 figures of the night sky are painted: animals, people and things in pale starlight, each behind its own eight stars. A painting loads when its figure first comes into view, so the page opens as fast as before.
+
+### Changed
+- The stars of a figure stand on the parts of its painting they belong to: a horn, a paw, the tip of a wing. Your own figure keeps its name, its colours and its order of stars.
 
 ## [2.118.0] - 2026-12-26 · v197
 

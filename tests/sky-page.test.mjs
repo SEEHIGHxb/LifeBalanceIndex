@@ -1,6 +1,7 @@
 // The night sky (#/sky, views/sky-page.js): the 28 figures a constellation can be, and which one is yours.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, statSync } from "node:fs";
 import { DEFAULT_STATE } from "../defaults.js";
 import { installDom } from "./dom-stub.mjs";
 
@@ -27,6 +28,13 @@ test("there is one figure for every pair of regions, each with eight stars and j
     assert.ok(stars.flat().every(v => v >= 0 && v <= 1), pair);
     assert.ok(lines.flat().every(n => n >= 0 && n < 8), pair);
   }
+});
+
+test("every figure has its painting, and all of them together stay light", () => {
+  const folder = new URL("../asterism/sky/figures/", import.meta.url);
+  assert.deepEqual(readdirSync(folder).sort(), FIGURES.map(f => `${f.art}.webp`).sort());
+  const total = readdirSync(folder).reduce((sum, file) => sum + statSync(new URL(file, folder)).size, 0);
+  assert.ok(total < 400 * 1024, `the paintings are ${Math.round(total / 1024)} KB`);
 });
 
 test("your figure is the one your constellation is named after, its largest star your strongest region", () => {

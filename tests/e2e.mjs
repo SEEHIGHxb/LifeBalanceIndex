@@ -619,9 +619,15 @@ try {
   await page.click(".wk-back");
 
   // The night sky: yours in front, the next one by its arrow, and home again to yours.
+  const paintings = new Set();
+  page.on("request", r => { if (r.url().includes("/sky/figures/")) paintings.add(r.url()); });
   await goTo("sky");
   await page.waitForSelector(".sky-page .sky-name", { timeout: 10000 });
   const yours = await page.textContent(".sky-name");
+  // Only the figures in view have fetched their paintings.
+  for (let i = 0; i < 40 && !paintings.size; i++) await page.waitForTimeout(100);
+  const inView = paintings.size;
+  if (inView < 1 || inView > 20) problems.push(`flow2b: ${inView} of the 28 figures fetched their paintings on arrival`);
   await page.click('.sky-row [data-step="1"]');
   const nextFigure = await page.textContent(".sky-page [aria-live]");
   if (nextFigure.includes(yours) || !/Rises when/.test(nextFigure)) problems.push(`flow2b: the sky's arrow led nowhere (${nextFigure.replace(/\s+/g, " ")})`);

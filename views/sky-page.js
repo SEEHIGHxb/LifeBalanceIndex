@@ -15,6 +15,7 @@ import { onAbort } from "./stage.js";
 import { LAKE_PLACE, colours, placeOf, still } from "./place-scene.js";
 
 const LAKE = "./asterism/upright/kit/lake/";
+const FIGURES = "./asterism/sky/figures/";
 const WIDE = "(min-width: 901px)";
 const nameAt = (i) => familyOf(pairAt(i))[0];
 
@@ -85,7 +86,7 @@ export function renderSky(containerId, state) {
     yours: () => t("Yours"),
     scores: byLetter(key => share(state.aspects?.[key])),
     colours: byLetter(key => placeOf(key).key),
-    pictures: { stars: byLetter(key => `${LAKE}star-${placeOf(key).star}.webp`), plain: `${LAKE}star.webp`, lake: LAKE },
+    pictures: { stars: byLetter(key => `${LAKE}star-${placeOf(key).star}.webp`), plain: `${LAKE}star.webp`, lake: LAKE, figures: FIGURES },
     room: () => ({ wide: !!wide?.matches, base: wide?.matches ? canvas.clientHeight : canvas.clientHeight - panel.offsetHeight }),
     changed() {
       writeMotionStyle($(".sky-hint"), { opacity: 0 });

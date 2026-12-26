@@ -27,7 +27,7 @@ const ready = (im) => im.complete && im.naturalWidth > 0;
 // canvas: fills its box. mine: which figure is yours (null: none yet). order: your aspects' letters, the strongest first.
 // colours, scores: by letter. pictures: { stars: by letter, plain, lumi }. still(): no movement now. name(i), yours(): the
 // words under a figure. room(): { base, wide }, how far down the panel leaves the picture free. changed(): the figure in
-// front is another one, or it was let go. In pictures: lake, the folder of the lake's pieces; figures: paintings by "art".
+// front is another one, or it was let go. In pictures: lake, the folder of the lake's pieces; figures, the folder of their paintings.
 export function night(canvas, { mine, order, colours, scores, pictures, still, name, yours, room, changed }) {
   const c = canvas.getContext("2d", { alpha: false });
   let W = 0, H = 0, D = 1, BASE = 0, WIDE = false, SKY = 0, CELL = 0, band, shore, mirror, turned;
@@ -37,9 +37,16 @@ export function night(canvas, { mine, order, colours, scores, pictures, still, n
   // One painted star with its own light round it, drawn once in each of a few sizes and reused: `wide` is how many of the
   // screen's own dots it will cover, so no large picture is shrunk again in every frame.
   const glass = new Map(), art = Object.fromEntries(LAKE.map((n) => [n, picture(`${pictures.lake}${n}.webp`)]));
-  const figures = Object.fromEntries(Object.entries(pictures.figures ?? {}).map(([k, src]) => [k, picture(src)]));
+  // A figure's painting is fetched when the figure first comes into view: together they weigh more than the rest of the page.
+  const paintings = new Map();
+  const paintingOf = (name) => {
+    if (pictures.figures && !paintings.has(name)) {
+      const im = picture(`${pictures.figures}${name}.webp`); im.addEventListener("load", () => { im.since = clock; dirty = true; }); paintings.set(name, im);
+    }
+    return paintings.get(name);
+  };
   const paints = { [PLAIN]: picture(pictures.plain), ...Object.fromEntries(Object.entries(pictures.stars).map(([k, src]) => [k, picture(src)])) };
-  for (const im of [...Object.values(paints), ...Object.values(figures)]) im.addEventListener("load", () => { dirty = true; });
+  for (const im of Object.values(paints)) im.addEventListener("load", () => { dirty = true; });
   for (const im of Object.values(art)) im.addEventListener("load", () => { W = 0; dirty = true; });   // the sky and the shore are put together again
   const star = (key, wide) => {
     const S = GLASS.find((n) => n >= wide) ?? GLASS.at(-1), id = key + S, kept = glass.get(id);
@@ -93,9 +100,10 @@ export function night(canvas, { mine, order, colours, scores, pictures, still, n
     if (outside(spot)) return;
     const put = ([u, v]) => [x + (u - 0.5) * size, y + (v - 0.5) * size];
     const grow = i === chosen && !still() ? Math.min(1, (clock - joinAt) / 1.6) : 1;
-    const painting = figures[f.art];
+    const painting = paintingOf(f.art);
     if (painting && ready(painting)) {   // made of light: it only adds to the sky
-      const s = size / FIT; c.globalCompositeOperation = "lighter"; c.globalAlpha = faint * grow * (own ? 0.72 : 0.42) * (1 + 0.38 * pick); c.drawImage(painting, x - s / 2, y - s / 2, s, s); c.globalCompositeOperation = "source-over";
+      const s = size / FIT, come = still() ? 1 : Math.min(1, (clock - (painting.since ?? clock)) / 0.6);
+      c.globalCompositeOperation = "lighter"; c.globalAlpha = faint * grow * come * (own ? 0.72 : 0.42) * (1 + 0.38 * pick); c.drawImage(painting, x - s / 2, y - s / 2, s, s); c.globalCompositeOperation = "source-over";
     }
     c.globalAlpha = faint * (own ? 0.95 : 0.35 + 0.5 * pick); c.strokeStyle = own ? "#ffeebc" : "#bcd0ff"; c.lineWidth = (own ? 1.8 : 1.1) + pick; c.lineCap = "round";
     f.lines.forEach(([a, b], k) => {

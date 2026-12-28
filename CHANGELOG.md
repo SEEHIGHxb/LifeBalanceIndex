@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `198`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `199`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -17,6 +17,22 @@ They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
 
 ## [Unreleased]
+
+## [2.120.0] - 2026-12-28 · v199
+
+### Added
+- The menu names the aspect beside each place, and an import offers a backup of your data first.
+- Each aspect page has one "Where to start", said by the place's keeper, and its trend is a line of up to eight weeks.
+
+### Changed
+- Methodology folds each aspect, and In-depth is a list that opens one section at a time: both pages are far shorter.
+- In the week's days, today is the filled one. "Change goal" and "Remove" say what they do. Some pages open with a shorter scene on phones.
+
+### Removed
+- The grade letter on aspect pages, "Your effort so far", and the version history inside Methodology and the ranking notes.
+
+### Fixed
+- The ring's hint no longer covers "Your constellation", the phone bar has no gap, and the footer no longer jumps while a page loads.
 
 ## [2.119.0] - 2026-12-26 · v198
 

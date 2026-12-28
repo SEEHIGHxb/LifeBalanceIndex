@@ -21,7 +21,7 @@
 // while the version is unchanged.
 const IS_DEV = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 
-const CACHE_NAME = "lifequest-v198";
+const CACHE_NAME = "lifequest-v199";
 
 // The painted places (asterism/) are 94 MB of pictures, so they are not in the
 // shell: each one is kept as it is first visited. Their pictures and fonts go
@@ -149,7 +149,7 @@ const APP_SHELL = [
   "./i18n.js",
   "./th.js",
   "./manifest.webmanifest",
-  "./assets/lumi.png?v=198",
+  "./assets/lumi.png?v=199",
   // The painted stars, the lake, and each place's small picture with its
   // keeper: about 1.8 MB, so every page has its place and its star offline.
   // The wide paintings, the keepers' faces and the moving pieces (8 MB more)

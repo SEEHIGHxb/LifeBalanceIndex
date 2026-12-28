@@ -16,9 +16,9 @@ import {
 import { escapeHtml, scrollIntoViewGently, noteBook, footnoteList, bindFootnotes } from "./helpers.js";
 import { applyDraft, saveDraft, clearDraft } from "../draft.js";
 import { isCarrying, carriedStep } from "./lang-carry.js";
-import { renderStagePage, topMarkup, textSection } from "./stage-page.js";
+import { foldRow, renderStagePage, topMarkup, textSection } from "./stage-page.js";
 import { chapterOf, aspectName, dotDate, shiftSummary, motifThumb, biggestShift } from "./news.js";
-import { askSide, bindNods, colours, keeperAsks, placeOf } from "./place-scene.js";
+import { askSide, bindNods, colours, keeperAsks, placeOf, starImg } from "./place-scene.js";
 import { stepperMarkup } from "./stepper.js";
 import { endingMarkup, playEnding } from "./ending.js";
 import { mountMotion } from "./motion-mount.js";
@@ -341,7 +341,7 @@ export function renderCheckin(containerId, state, onComplete) {
 
 // 2d. RENDER THE OPTIONAL IN-DEPTH ASSESSMENT (#/deep)
 //
-// One card per aspect section, each saved independently so a user can progress
+// One row per aspect section, opened one at a time (2026-12-28: all eight open made one very long page), each saved independently so a user can progress
 // through the long-form instruments a section at a time. Completing a section
 // upgrades that aspect to the "verified" confidence tier and tightens its band.
 //
@@ -365,17 +365,18 @@ export function renderDeepAssessment(containerId, state, onComplete) {
     const done = isAspectDeepVerified(state, section.aspect);
     const keys = deepSectionInstruments(section, isCoupled);
     const ref = book.ref(`deep-${section.aspect}`, `<p>${escapeHtml(t(section.blurb))}</p>`);
-    const doneMark = done ? `<p class="assess-done">${t("Done")}</p>` : "";
-    return assessPanel(section.aspect, `
-      <h3 class="q-title">${escapeHtml(aspectName(section.aspect))}</h3>
+    const count = keys.reduce((n, k) => n + deepAskIndices(k, state.baseline).length, 0);
+    const after = done
+      ? `<span class="assess-done">${t("Done")}</span>`
+      : `<span class="fold-note">${escapeHtml(tp("{n} questions", { n: count }))}</span>`;
+    return foldRow(aspectName(section.aspect), assessPanel(section.aspect, `
       <form class="deep-form" data-aspect="${section.aspect}" data-keys="${keys.join(",")}">
         ${keys.map((k, i) => deepInstrumentBlock(k, deepAskIndices(k, state.baseline), i ? "" : ref)).join("")}
         <p class="onboarding-error deep-form-error d-none" role="alert"></p>
         <div class="assess-submit">
           <button type="submit" class="pill">${done ? t("Update") : t("Save")}</button>
         </div>
-      </form>`,
-    { id: `deep-section-${section.aspect}`, sideExtra: doneMark });
+      </form>`), { id: `deep-section-${section.aspect}`, group: "deep", lead: starImg(section.aspect, ""), after });
   };
 
   const sections = DEEP_SECTIONS.map(sectionCard).join("");
@@ -389,6 +390,11 @@ export function renderDeepAssessment(containerId, state, onComplete) {
       ${textSection(t("Notes and sources"), footnoteList(book.notes), "deep-notes")}
     </div>`);
   bindFootnotes(container);
+
+  // Opening one closes another above it, so the opened row is brought back under the bar.
+  container.querySelectorAll(".deep-view .fold-row").forEach(row => {
+    row.addEventListener("toggle", () => { if (row.open) scrollIntoViewGently(row, { block: "start" }); });
+  });
 
   container.querySelectorAll(".deep-form").forEach(form => {
     // One draft per aspect section, because each is submitted independently:

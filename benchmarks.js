@@ -1304,7 +1304,7 @@ function environmentBenchmark(profile, baseline) {
   }
   return {
     percentile: null,
-    unranked: t("The only published Thai figure here is an average — about three single-use plastic pieces per person per day. An average can say which side of it you are on; it cannot say what share of people you are ahead of, because no per-person distribution of plastic use is published. Until v77 this aspect turned that one number into a percentile anyway. Your plastic count and your green-habit score are real measurements; the population ranking was the part that was not."),
+    unranked: t("The only published Thai figure here is an average — about three single-use plastic pieces per person per day. An average can say which side of it you are on; it cannot say what share of people you are ahead of, because no per-person distribution of plastic use is published."),
     method: "estimate",
     population: null,
     summary: t("Single-use plastics and green habits — measured, not ranked"),
@@ -1379,7 +1379,7 @@ function humanityFutureBenchmark(profile, baseline) {
   }
   return {
     percentile: null,
-    unranked: t("No published Thai norm exists for purpose, legacy or generativity, so this app will not rank you on it. Until v64 this aspect was ranked on whether you hold a retirement product, which ranked your income rather than your contribution. Your score and the items behind it are real measurements; the population comparison was the part that was not."),
+    unranked: t("No published Thai norm exists for purpose, legacy or generativity, so this app will not rank you on it."),
     method: "estimate",
     population: null,
     summary: t("Future orientation and legacy — measured, not ranked"),

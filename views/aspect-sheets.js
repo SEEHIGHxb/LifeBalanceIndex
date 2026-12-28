@@ -80,7 +80,7 @@ function holdScroll() {
 const MORPH = [
   ["lbi-sheet", ":scope", ".page-top"],
   ["lbi-plate", ".next-plate", ".hero-scene"],
-  ["lbi-emblem", ".next-mark img", ".grade img"],
+  ["lbi-emblem", ".next-mark img", ".aspect-star img"],
   ["lbi-name", ".next-name", ".page-top-word"]
 ];
 

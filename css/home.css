@@ -1,4 +1,4 @@
-/* The Overview (views/dashboard.js): your star over the lake and the eight places. Also the effort figures and Where to start, on Goals. */
+/* The Overview (views/dashboard.js): your star over the lake and the eight places. Also Where to start, on This week. */
 .home-top-grid { display: grid; grid-template-columns: 158px minmax(0, 1fr); align-items: center; gap: 0 18px; }
 .home-star-col { display: grid; justify-items: center; }
 .home-star { position: relative; width: 158px; }
@@ -28,12 +28,6 @@ html[lang="th"] .home-type-name { font-weight: 700; line-height: 1.45; }
 .share-ico { width: 24px; height: 24px; }
 .share-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.effort-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; }
-.effort-item { display: grid; padding: 14px 16px; border-radius: 18px; background: #fff; }
-.effort-value { font: 600 2.125rem/1.15 var(--display); }
-.effort-value b { font-weight: 600; }
-.effort-value small { font-size: 1.125rem; }
-.effort-caption { font-size: var(--text-base); font-weight: 600; line-height: 1.45; }
 
 /* One place: its star, its name, its score and a bar in its own colour. On a computer its scene stands on top. */
 .aspect-rows { display: grid; gap: 10px; list-style: none; }
@@ -72,7 +66,6 @@ html[lang="th"] .ar-name b { font-weight: 700; }
   .balance-index-value { font-size: 5rem; }
   .home-type { padding-right: 40px; }
   .share-btn { right: 28px; bottom: 28px; }
-  .effort-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .aspect-rows { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .aspect-row, .aspect-row:visited { grid-template: 190px 1fr auto / minmax(0, 1fr) auto;
     grid-template-areas:

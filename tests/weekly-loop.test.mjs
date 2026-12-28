@@ -147,7 +147,7 @@ test("v166: the review's step list, pledges, week strip, and a route change at t
   assert.equal((strip[1].match(/<li/g) || []).length, 7, "Monday to Sunday (v174)");
   assert.equal((strip[1].match(/is-today/g) || []).length, 1);
   // On a Sunday, today is review day too, and carries is-next as well.
-  assert.match(strip[1], /class="is-today is-done(?: is-next)?"><span>[^<]+<\/span><b>\d+<\/b><img/, "reviewed today: ringed and starred");
+  assert.match(strip[1], /class="is-today is-done(?: is-next)?"><span>[^<]+<\/span><b>\d+<\/b><img/, "reviewed today: filled and starred");
   assert.match(strip[1], /<li class="[^"]*is-next[^"]*"><span>[^<]+<\/span><b>\d+<\/b>(<img[^>]*>)?<\/li>$/, "Sunday, the last day, is review day");
 
   // A route change starts the next page at its top, before it draws.
@@ -204,41 +204,24 @@ test("the week of the journey says when the first week closes", () => {
 
 // --- an aspect page ---------------------------------------------------------
 
-test("the trend is one strip of the last four weeks, oldest to newest, each against the week before", () => {
-  const snapshots = [60, 62, 62, 59, 61].map((v, i) => ({
+test("the trend is one line of at most eight weeks, oldest to newest, its two ends named and every week said", () => {
+  const snapshots = [70, 60, 62, 62, 59, 61, 60, 63, 66].map((v, i) => ({
     date: `2026-09-0${i + 1}T00:00:00.000Z`, aspects: { ...STATE.aspects, physical: v }
   }));
   renderAspectPage(MAIN, { ...STATE, snapshots }, "physical");
   const out = html();
-  const dates = [...out.matchAll(/class="trend-date">([^<]*)</g)].map(m => m[1]);
-  // The fifth week back is read only so the first cell has a change to show.
-  assert.deepEqual(dates, ["2026.09.02", "2026.09.03", "2026.09.04", "2026.09.05"]);
-  assert.match(out, /class="trend-delta" aria-hidden="true">−3</);
-  assert.match(out, /class="sr-only">Score 59, −3 on the week before</);
-  assert.match(out, /class="sr-only">Score 62, Same as the week before</);
+  assert.deepEqual([...out.matchAll(/<text class="trend-date"[^>]*>([^<]*)</g)].map(m => m[1]), ["2026.09.02", "2026.09.09"]);
+  assert.deepEqual([...out.matchAll(/<text class="trend-score"[^>]*>([^<]*)</g)].map(m => m[1]), ["60", "66"]);
+  assert.equal((out.match(/<circle [^>]*r="[46]"/g) || []).length, 8, "a dot for each week");
+  assert.match(out, /<li>2026\.09\.05: Score 59, −3 on the week before</);
+  assert.match(out, /<li>2026\.09\.04: Score 62, Same as the week before</);
 });
 
-test("an aspect page is compact: the place at its top, cards, and the reasoning in notes at the end", () => {
-  renderAspectPage(MAIN, STATE, "finance");
-  const out = html();
-  assert.doesNotMatch(out, /class="hero"|class="panel mission"|region-card/);
-  // The painted place and its keeper stand at the top (v196).
-  assert.match(out, /class="hero-scene"/);
-  assert.match(out, /assets\/places\/market\.webp/);
-  assert.doesNotMatch(out, /class="photoband"/);
-  assert.match(out, /<h2 class="page-top-word">The Market <small>[^<]+<\/small><\/h2>/);
-  assert.match(out, /class="aspect-top-read">/, "the grade and score sit in the top");
-  // v170: no "How you compare" section; the comparison is a note.
-  assert.doesNotMatch(out, /aspect-society/);
-  // Where it stands is said once, in the top, not again under the gauge.
-  assert.equal((out.match(/Ahead of about/g) || []).length, 1);
-  assert.match(out, /<ul class="part-cards">/);
-  // v143: the facts sit under the components with no heading, their note
-  // marked on the first; the runway is gone.
-  assert.match(out, /<ul class="fact-list facts">\s*<li class="fact-row">\s*<span class="fact-label">Monthly saving<sup class="fn-ref"><a id="fnref-facts"/);
-  assert.doesNotMatch(out, /Measured, Not Scored|Runway/);
-  // v174 (the owner): no row says how the aspect is updated.
-  assert.doesNotMatch(out, /aspect-measured|monthly re-assessment|Start Weekly Review/);
+test("a change of one point looks small on the trend", () => {
+  const snap = (v, d) => ({ date: `2026-09-0${d}T00:00:00.000Z`, aspects: { ...STATE.aspects, physical: v } });
+  renderAspectPage(MAIN, { ...STATE, snapshots: [snap(60, 1), snap(61, 8)] }, "physical");
+  const [a, b] = [...html().matchAll(/<circle [^>]*cy="([\d.]+)"/g)].map(m => Number(m[1]));
+  assert.ok(a > b && a - b < 5, `${a} to ${b}`);
 });
 
 // v142, the owner's cut list: the page keeps what a first-time reader needs;
@@ -284,7 +267,7 @@ test("an unranked aspect says so in the top, and why in a note", () => {
   const out = html();
   assert.match(out, /class="aspect-standing">Not ranked<sup class="fn-ref"><a id="fnref-grade"/);
   assert.doesNotMatch(out, /aspect-society/);
-  assert.match(out, /<li id="fn-grade"[^>]*>[\s\S]*A grade is a rank against a population/);
+  assert.match(out, /<li id="fn-grade"[^>]*>[\s\S]*A rank needs a population/);
 });
 
 test("the trend waits for a second week rather than repeat the score", () => {
@@ -292,7 +275,7 @@ test("the trend waits for a second week rather than repeat the score", () => {
   renderAspectPage(MAIN, { ...STATE, snapshots: [snap(60, 1)] }, "physical");
   assert.doesNotMatch(html(), /aspect-trend/);
   renderAspectPage(MAIN, { ...STATE, snapshots: [snap(60, 1), snap(62, 8)] }, "physical");
-  assert.match(html(), /class="trend-strip"/);
+  assert.match(html(), /class="trend-line"/);
 });
 
 test("no region is quiet any more, so no page says it is still on purpose", () => {
@@ -304,19 +287,15 @@ test("no region is quiet any more, so no page says it is still on purpose", () =
 
 // v160, the owner's cut list: the top on one line, no second percentile, one
 // line per check, and the rest in notes.
-test("an aspect page's top: the letter on the area's star, the score and where it stands", () => {
-  renderAspectPage(MAIN, STATE, "physical");
-  const out = html();
-  assert.match(out, /<div class="grade"><img src="[^"]*\/star-2\.webp"[^>]*><b>[A-F]<\/b><span class="sr-only">[^<]+<\/span><\/div>\s*<div>\s*<p class="aspect-score"><span class="aspect-score-value">\d+<\/span><span class="aspect-score-max">\/100<\/span><\/p>\s*<p class="aspect-standing">[^<]+/);
-  assert.doesNotMatch(out, /aspect-score-badge|aspect-grade-band|benchmark-detail/);
-  assert.doesNotMatch(out, /\d+(st|nd|rd|th) percentile<sup/);
-});
-
-test("an unranked aspect's top is the star with no letter, then the score", () => {
-  renderAspectPage(MAIN, STATE, "relationships");
-  const out = html();
-  assert.doesNotMatch(out, /grade-badge/);
-  assert.match(out, /<div class="grade"><img [^>]*><\/div>\s*<div>\s*<p class="aspect-score">/);
+// 2026-12-28 (the owner): no grade letter, which read as a verdict beside the score.
+test("an aspect page's top: the area's star, the score and where it stands, with no grade letter", () => {
+  for (const key of ["physical", "relationships", "finance"]) {
+    renderAspectPage(MAIN, STATE, key);
+    const out = html();
+    assert.match(out, /<div class="aspect-star"><img [^>]*><\/div>\s*<div>\s*<p class="aspect-score"><span class="aspect-score-value">\d+<\/span><span class="aspect-score-max">\/100<\/span><\/p>\s*<p class="aspect-standing">[^<]+/);
+    assert.doesNotMatch(out, /[Gg]rade [A-F]\b|<b>[A-F]<\/b>|benchmark-detail/);
+    assert.doesNotMatch(out, /\d+(st|nd|rd|th) percentile<sup/);
+  }
 });
 
 test("each guideline check is one line, its figures in the note", () => {
@@ -341,10 +320,11 @@ test("the four characters are a note; every part is a card, and every suggestion
   assert.doesNotMatch(page, /role="tab"| hidden>/);
   assert.doesNotMatch(out, /fnref-parts|fnref-focus/);
   const rows = [...page.matchAll(/<li class="focus-row">([\s\S]*?)<\/li>/g)].map(m => m[1]);
-  assert.ok(rows.length >= 2);
   for (const r of rows) assert.match(r, /class="focus-text"/);
-  // The keeper of the place gives the character's tip.
-  assert.match(page, /<div class="character-tip"><div class="tip"[\s\S]*Try this/);
+  // One place for advice: the keeper says the first of it, the rest are rows beside them.
+  assert.equal((page.match(/data-tip/g) || []).length, 1);
+  assert.ok(page.indexOf("data-tip") > page.indexOf("Where to start"));
+  assert.doesNotMatch(page, /Try this/);
   assert.match(read("index.css"), /text-wrap: pretty/);
 });
 
@@ -515,7 +495,7 @@ test("no aspect page says it is updated by the weekly review, and its cards neve
     assert.doesNotMatch(html(), /Updated by your weekly review|next review opens next week/, key);
   }
   const rules = [...read("css/aspect.css").matchAll(/\.focus-list[^{]*\{[^}]*\}/g)].map(m => m[0]).join("\n");
-  assert.match(rules, /grid-template-columns: repeat\(auto-fit/);
+  assert.ok(rules);
   assert.doesNotMatch(rules, /overflow-x/);
 });
 

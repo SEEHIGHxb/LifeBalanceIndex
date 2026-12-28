@@ -24,16 +24,16 @@ import { starImg } from "./place-scene.js";
 const REVEAL_DELAY_MS = 480;
 const REVEAL_SPAN_MS = 560;
 
-// The eight regions in journey order, keyed by the aspect each one measures.
+// The eight regions in journey order, keyed by the aspect each one measures, with its plain name.
 const REGIONS = [
-  ["finance", "The Market"],
-  ["physical", "The Highlands"],
-  ["mental", "The Still Water"],
-  ["relationships", "The Commons"],
-  ["personalGoals", "The Workshop"],
-  ["socialContribution", "The Crossroads"],
-  ["environment", "The Wildwood"],
-  ["humanityFuture", "The Lookout"]
+  ["finance", "The Market", "Finance"],
+  ["physical", "The Highlands", "Physical"],
+  ["mental", "The Still Water", "Mental"],
+  ["relationships", "The Commons", "Relationships"],
+  ["personalGoals", "The Workshop", "Personal Goals"],
+  ["socialContribution", "The Crossroads", "Social Contribution"],
+  ["environment", "The Wildwood", "Environment"],
+  ["humanityFuture", "The Lookout", "Humanity's Future"]
 ];
 
 let revealTimers = [];
@@ -52,8 +52,9 @@ function lineHtml(text) {
   return `<span class="sr-only">${escapeHtml(text)}</span><span class="menu-line" aria-hidden="true">${cells}</span>`;
 }
 
-const link = (href, text, cls = "", star = "") =>
-  `<a class="${cls}" href="${href}">${star}${lineHtml(text)}</a>`;
+// small: a plainer name after the line, as the area a place stands for.
+const link = (href, text, cls = "", star = "", small = "") =>
+  `<a class="${cls}" href="${href}">${star}${lineHtml(text)}${small ? ` <small>${escapeHtml(small)}</small>` : ""}</a>`;
 
 const group = (top, subs = []) => `
   <div class="menu-group">
@@ -83,7 +84,7 @@ function menuHtml(onboarded) {
     link("#/sky", t("The night sky"))
   ]);
   const regions = group(`<h2 class="menu-top">${lineHtml(t("Aspects"))}</h2>`,
-    REGIONS.map(([key, region]) => link(`#/aspect/${key}`, t(region), "", starImg(key))));
+    REGIONS.map(([key, region, area]) => link(`#/aspect/${key}`, t(region), "", starImg(key), t(area))));
   const you = group(`<h2 class="menu-top">${lineHtml(t("You"))}</h2>`, [
     link("#/profile", t("Profile")),
     link("#/year", t("Your year")),

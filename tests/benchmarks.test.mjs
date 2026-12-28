@@ -397,7 +397,8 @@ test("humanity future is not ranked, and a pension cannot move it", () => {
   assert.equal(not.percentile, null, "no percentile");
   assert.equal(invested.population, null, "no population is claimed");
   assert.deepEqual(invested.notes, not.notes, "the pension must not change a single word shown");
-  assert.match(invested.unranked, /income/i, "the reason names what the old rank actually measured");
+  assert.match(invested.unranked, /No published Thai norm exists/, "the reason says what is missing");
+  assert.doesNotMatch(invested.unranked, /\bv\d+/, "and tells no version history (2026-12-28)");
   assert.equal(gradeForBenchmark(invested), null, "and therefore no letter grade");
 });
 

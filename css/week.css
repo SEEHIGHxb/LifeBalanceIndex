@@ -75,8 +75,8 @@ html[lang="th"] .wk-title { font-weight: 700; line-height: 1.4; }
   /* The whole screen is the mini app, or the night sky: its own way back, and no bar below. */
   body:has(.wk-play, .sky-page) #navpill:not(.d-none) { display: none; }
   body:has(#navpill):has(.wk-play, .sky-page) #page { padding-bottom: 0; }
-  /* The mini apps are what the page is for: the sky above them is lower than on the other pages. */
-  .week .page-top { grid-template-rows: clamp(190px, 29svh, 320px) auto; }
+  /* These pages are for doing something: the scene above it is lower than on a place's own page. */
+  :is(.week, .textpage:not(.methodology), .year-page) .page-top { grid-template-rows: clamp(190px, 29svh, 320px) auto; }
 }
 body:has(.wk-play, .sky-page) .site-footer { display: none; }
 @media (max-width: 900px) and (max-height: 700px) {

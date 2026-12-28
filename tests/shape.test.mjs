@@ -113,7 +113,7 @@ test("the switch offers the three views and marks the current one", () => {
   assert.match(html, /data-shape="asterism" aria-pressed="true"/);
   assert.match(html, /data-shape="star" aria-pressed="false"/);
   assert.match(html, /class="shape-dots" role="group"/);
-  assert.match(html, /class="dial-hint" hidden>/, "the hint waits for the first ring");
+  assert.match(html, /<\/div><span class="dial-hint" hidden>/, "the hint waits for the first ring, on a line of its own under the dots");
 });
 
 test("the chosen view is remembered, and anything else reads as the star", () => {

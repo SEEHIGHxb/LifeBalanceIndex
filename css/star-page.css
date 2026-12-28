@@ -151,9 +151,10 @@ body:has(.star-page, .sky-page, .wk-play) .app-container { min-height: 0; }
 .star-page .sp-value { display: block; color: var(--sp-muted); }
 
 /* The three switches on one line, each with a small name above it. */
-.star-page .sp-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px 20px; min-width: 0; }
+.star-page .sp-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px 20px; min-width: 0; }
 @media (max-width: 1180px) { .star-page .sp-controls { column-gap: 12px; } }
 .star-page .sp-control { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.star-page .sp-control-shape { align-items: center; }
 .star-page .sp-control-label { font-size: var(--text-sm); font-weight: 700; color: var(--sp-ink); }
 .star-page .sp-group { display: flex; flex-wrap: nowrap; gap: 2px; padding: 4px; border-radius: 24px; background: #fff; }
 .star-page .sp-opt { min-height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: none; color: var(--ink); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color 0.16s; }

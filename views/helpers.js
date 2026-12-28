@@ -280,7 +280,7 @@ export function criteriaNote(criteria) {
   const sources = criteria
     .map(c => c.source)
     .filter(src => src && !seen.has(src.url) && seen.add(src.url));
-  return `<p>${t("These compare you with published health guidelines, not with a population. A guideline states what a body needs, so it applies regardless of country — which is why these checks exist for aspects where no representative Thai norm does. They do not affect your score, grade or Balance Index.")}</p>
+  return `<p>${t("These compare you with published health guidelines, not with a population. A guideline states what a body needs, so it applies regardless of country — which is why these checks exist for aspects where no representative Thai norm does. They do not affect your score, standing or Balance Index.")}</p>
     <ul class="fn-points">${criteria.map(c => `<li><strong>${escapeHtml(c.summary)}</strong> · ${escapeHtml(c.detail)}</li>`).join("")}</ul>
     ${sourceList(sources)}`;
 }

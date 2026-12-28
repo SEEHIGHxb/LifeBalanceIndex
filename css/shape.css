@@ -105,7 +105,8 @@
 .shape-dial.is-turning .dial-hit { cursor: grabbing; }
 
 /* Under it, a dot per view. */
-.shape-dots { position: relative; display: inline-flex; }
+.shape-switch { display: grid; justify-items: center; }
+.shape-dots { display: inline-flex; }
 .shape-dot {
   display: inline-grid;
   place-items: center;
@@ -124,18 +125,15 @@
 .page-top .shape-dot, .page-top .dial-hint { color: #fff; }
 .page-top .shape-dot:focus-visible { outline-color: #fff; box-shadow: none; }
 .dial-hint {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  width: max-content;
-  max-width: min(80vw, 320px);
-  transform: translateX(-50%);
+  padding-bottom: 6px;
+  text-wrap: balance;
   font-size: 13px;
   line-height: 1.4;
   text-align: center;
   color: var(--soft);
 }
 .dial-hint[hidden] { display: none; }
+.dial-hint.is-done { visibility: hidden; }
 
 html[data-reduce-motion] .shape *,
 html[data-reduce-motion] :is(.sp-opt, .shape-dot i) { transition: none; }

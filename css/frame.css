@@ -38,6 +38,7 @@ body.menu-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(
 .menu-sub { list-style: none; }
 .menu-sub a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; font-weight: 700; text-decoration: none; }
 .menu-sub img { width: 28px; height: 28px; }
+.menu-sub small { font-size: var(--text-base); font-weight: 500; }
 .site-menu a:hover .menu-line, .site-menu a[aria-current="page"] .menu-line { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .site-menu a:focus-visible, body.menu-open .site-header :focus-visible { outline-color: #fff; box-shadow: none; }
 .menu-line { white-space: nowrap; }
@@ -48,6 +49,8 @@ body.menu-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(
 
 /* --- the footer and the short messages ----------------------------------- */
 
+/* Until a page is drawn the footer waits under the fold, so it is never pushed down in sight. */
+#main-view:not(:has(*)) { min-height: 100vh; }
 .site-footer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 32px; margin-top: auto; padding: 22px var(--side) 26px; }
 .footer-mark { display: flex; align-items: center; gap: 8px; font: 600 1.125rem/1 var(--display); }
 .footer-mark img { width: 34px; height: 34px; }

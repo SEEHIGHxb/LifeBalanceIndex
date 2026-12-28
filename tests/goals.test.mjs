@@ -1,4 +1,4 @@
-// This week (views/week.js): the mini apps, your other goals, where to start, the weeks before and your effort so far.
+// This week (views/week.js): the mini apps, your other goals, where to start and the weeks before.
 // The goals' own rules on the page are in weekly-loop.test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +9,6 @@ import { installDom } from "./dom-stub.mjs";
 installDom();
 const { weekPage } = await import("../views/week.js");
 const { mondayOf, dayKey } = await import("../week.js");
-const { effortCounts } = await import("../views/effort.js");
 
 const STATE = {
   ...DEFAULT_STATE,
@@ -34,10 +33,11 @@ const STATE = {
   goals: []
 };
 
-test("the page goes from the mini apps to your other goals, where to start, the weeks before, and your effort", () => {
+test("the page goes from the mini apps to your other goals, where to start and the weeks before, with no tally of what you did", () => {
   const html = weekPage({ ...STATE, reviews: [{ date: "2026-09-08T00:00:00.000Z", goals: [], xp: 50, shifts: {} }] });
-  const order = ["wk-apps", "goals-mine", "goals-start", "rv-past", "goals-effort", "goals-notes"].map(c => html.indexOf(`class="part-of ${c}"`));
+  const order = ["wk-apps", "goals-mine", "goals-start", "rv-past", "goals-notes"].map(c => html.indexOf(`class="part-of ${c}"`));
   assert.ok(order.every((at, i) => at > (i ? order[i - 1] : 0)), order.join(" "));
+  assert.doesNotMatch(html, /effort|questions answered/);
   assert.equal((html.match(/<ul class="start-rail">/g) || []).length, 1);
   // The whole tip is in the card, not a one-line excerpt.
   assert.match(html, /<span class="start-text">[^<]{40,}<\/span>/);
@@ -74,32 +74,4 @@ test("each goal kept has its area's star lit; one never graded claims nothing", 
   const mine = html.slice(html.indexOf("goals-mine"), html.indexOf("goals-offers"));
   assert.deepEqual([...mine.matchAll(/<img src="[^"]*\/(star[^"]*)\.webp"/g)].map(m => m[1]), ["star-2", "star", "star"]);
   assert.equal((mine.match(/pledge-result/g) || []).length, 2);
-});
-
-test("the effort row counts regions, questions, reviews and pledges kept", () => {
-  const state = {
-    ...STATE,
-    baseline: { ...STATE.baseline, answered: { cfpb: true, who5: true, jss: false } },
-    checkins: [{ date: "2026-09-01T00:00:00.000Z", sums: { who5: 14, st5: 4, ras: null }, shifts: {} }],
-    reviews: [
-      { date: "2026-09-08T00:00:00.000Z", goals: [{ met: true }, { met: false }], xp: 10, shifts: {} },
-      { date: "2026-09-15T00:00:00.000Z", goals: [{ met: true }, { met: true }], xp: 10, shifts: {} }
-    ]
-  };
-  const e = effortCounts(state, []);
-  // cfpb 5 + who5 5 at the journey; who5 5 + st5 5 at the re-assessment; ras skipped.
-  assert.deepEqual(e, { regions: 8, questions: 20, reviews: 2, kept: 3 });
-  assert.equal(effortCounts(state, ["finance", "mental"]).regions, 6, "an estimated region is not explored");
-  assert.deepEqual(effortCounts({ ...STATE, baseline: null, reviews: [], checkins: [] }, []), { regions: 0, questions: 0, reviews: 0, kept: 0 });
-  const html = weekPage(state);
-  assert.match(html, /data-count="20">20<\/b>/, "the figure is printed whole, for a still page");
-});
-
-// A probe once showed "0 pledges kept" and it was the probe's own data: the
-// count is every pledge met at every review, not the active pledges.
-test("your effort counts every pledge kept at every review", () => {
-  const reviews = [{ goals: [{ met: true }, { met: false }, { met: true }] }, { goals: [{ met: true }] }, { goals: [] }];
-  const counts = effortCounts({ reviews, goals: [] });
-  assert.equal(counts.reviews, 3);
-  assert.equal(counts.kept, 3);
 });

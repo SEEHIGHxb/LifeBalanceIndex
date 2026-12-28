@@ -37,20 +37,20 @@ function actions(goal, tmpl, { open, confirm }) {
   const id = escapeHtml(goal.id);
   const title = t(tmpl.title);
   if (confirm === goal.id) {
-    const ask = t(goal.streak >= 2 ? "Take this goal away? Its streak will be lost." : "Take this goal away?");
+    const ask = t(goal.streak >= 2 ? "Remove this goal? Its streak will be lost." : "Remove this goal?");
     return `<div class="pledge-ask" role="group" aria-label="${escapeHtml(ask)}">
         <p>${ask}</p>
-        <button type="button" class="pill" data-confirm-remove="${id}">${t("Take it away")}</button>
+        <button type="button" class="pill" data-confirm-remove="${id}">${t("Remove")}</button>
         <button type="button" class="pill pill-light" data-cancel-remove="${id}">${t("Keep it")}</button>
       </div>`;
   }
   if (open !== goal.id) {
-    return `<button type="button" class="pill pill-light pledge-move" data-move="${id}" aria-label="${escapeHtml(`${t("Move the goal")} · ${title}`)}">${t("Move the goal")}</button>`;
+    return `<button type="button" class="pill pill-light pledge-move" data-move="${id}" aria-label="${escapeHtml(`${t("Change goal")} · ${title}`)}">${t("Change goal")}</button>`;
   }
   return `<div class="pledge-aim">
         <input type="range" data-aim="${id}" min="${tmpl.min}" max="${tmpl.max}" step="${tmpl.step}" value="${escapeHtml(goal.target)}" aria-label="${escapeHtml(`${title} · ${t(tmpl.label)}`)}" aria-valuetext="${escapeHtml(`${goal.target} ${t(tmpl.unit)}`)}">
         <button type="button" class="pill" data-close="${id}">${t("Done")}</button>
-        <button type="button" class="linkbtn pledge-remove" data-remove="${id}" aria-label="${escapeHtml(`${t("Take it away")} · ${title}`)}">${t("Take it away")}</button>
+        <button type="button" class="linkbtn pledge-remove" data-remove="${id}" aria-label="${escapeHtml(`${t("Remove")} · ${title}`)}">${t("Remove")}</button>
       </div>`;
 }
 

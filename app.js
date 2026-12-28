@@ -500,14 +500,38 @@ function setupBackupControls() {
   if (importBtn && fileInput) {
     const newImportBtn = importBtn.cloneNode(true);
     importBtn.parentNode.replaceChild(newImportBtn, importBtn);
-    newImportBtn.addEventListener("click", () => {
-      if (confirm(t("Importing a backup replaces ALL current data. Continue?"))) {
-        fileInput.value = "";
-        fileInput.click();
-      }
-    });
+    newImportBtn.addEventListener("click", confirmImport);
     bindFileImport(fileInput);
   }
+}
+
+// Importing replaces everything here, so it offers the same backup first as Reset does.
+function confirmImport() {
+  const { overlay, close } = openDialog({
+    label: t("Import a backup"),
+    html: `
+    <div class="popup-card">
+      <h2 class="popup-title" style="font-family: var(--font-serif); font-weight: bold;">${t("Replace all data?")}</h2>
+      <p style="font-size: var(--text-md); margin-bottom: 20px;">${t("The backup you choose replaces everything in this browser.")}</p>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button class="btn btn-primary btn-import-export">${t("Download a backup, then import")}</button>
+        <button class="btn btn-danger btn-import-confirm">${t("Import without a backup")}</button>
+        <button class="btn btn-import-cancel">${t("Cancel")}</button>
+      </div>
+    </div>
+  `
+  });
+  // Looked up at the press: downloading draws the page again, with a new file field.
+  const choose = () => {
+    close();
+    const input = document.getElementById("import-file-input");
+    if (!input) return;
+    input.value = "";
+    input.click();
+  };
+  overlay.querySelector(".btn-import-export").addEventListener("click", () => { downloadBackup(); choose(); });
+  overlay.querySelector(".btn-import-confirm").addEventListener("click", choose);
+  overlay.querySelector(".btn-import-cancel").addEventListener("click", close);
 }
 
 // Reads the backup picked in `fileInput` and, when it is good, starts the app

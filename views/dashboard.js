@@ -3,7 +3,7 @@
 // then, because a page you open every week should read at a glance.
 //
 // Since v197 (the owner, 2026-12-25) the page keeps to the whole and its eight
-// parts. Where to start, your goals and your effort are on This week (week.js).
+// parts. Where to start and your goals are on This week (week.js).
 // What is due is a dot on the Weekly Review link (app.js), your level and year
 // are on Profile, and your recent records are on Your year.
 //

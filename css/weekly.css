@@ -64,9 +64,9 @@
 .rv-days { display: flex; gap: 4px; width: 100%; max-width: 420px; margin: 14px 0; padding: 0; list-style: none; }
 .rv-days li { position: relative; display: grid; justify-items: center; gap: 1px; flex: 1 1 0; min-width: 0; padding: 8px 0; border-radius: 14px; font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
 .rv-days b { font-size: 1.1875rem; }
-.rv-days .is-today { box-shadow: inset 0 0 0 2.5px #fff; }
+.rv-days .is-next { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55); }
 .rv-days img { position: absolute; top: -12px; right: -4px; width: 28px; height: 28px; }
-.rv-days .is-next { background: #fff; color: var(--ink); }
+.rv-days .is-today { background: #fff; color: var(--ink); box-shadow: none; }
 .rv-done-links { margin-top: 12px; }
 .ck-month { display: block; width: min(100%, 420px); height: 16px; margin-top: 12px; border: 2.5px solid #fff; border-radius: 8px; overflow: hidden; }
 .ck-month i { display: block; height: 100%; background: var(--key); }
@@ -90,7 +90,6 @@
 .assess-journey .instrument-block + .instrument-block { margin-top: 30px; }
 .assess-journey .instrument-title { margin: 0 0 14px; font: 600 1.375rem/1.4 var(--display); }
 html[lang="th"] .assess-journey .instrument-title { font-weight: 700; }
-.q-side .assess-done { position: absolute; z-index: 3; top: 14px; right: 14px; }
 
 /* --- your goals ------------------------------------------------------------------------------ */
 
@@ -100,7 +99,6 @@ html[lang="th"] .assess-journey .instrument-title { font-weight: 700; }
 .goals-mine .label { margin: 0; }
 .goals-mine .pledge-count { margin-bottom: 16px; font-weight: 600; }
 .goals-mine .pledge { color: var(--ink); }
-.goals-effort { padding-top: 30px; }
 .pledge-list { display: grid; gap: 12px; }
 .pledge, .cat { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px 18px 12px; border-radius: 22px; background: #fff; }
 .pledge-sticker, .pledge-sticker i { display: block; }

@@ -4,7 +4,7 @@
 // and choose next week's goals.
 //
 // From the top: the week so far and what is due; the three mini apps (views/week-play.js); your other goals
-// (views/week-goals.js); where to start; the weeks before; and your effort so far.
+// (views/week-goals.js); where to start; and the weeks before.
 
 import { stateManager } from "../state.js";
 import { t, tp, dateLocale } from "../i18n.js";
@@ -16,7 +16,6 @@ import { getTopSuggestions } from "../suggestions.js";
 import { escapeHtml, noteBook, footnoteList, bindFootnotes } from "./helpers.js";
 import { topMarkup, label, renderStagePage } from "./stage-page.js";
 import { chapterOf, dotDate, shiftSummary, motifThumb, biggestShift } from "./news.js";
-import { effortSection, mountEffort } from "./effort.js";
 import { colours, LAKE_PLACE, keeperSays, placeOf, starImg } from "./place-scene.js";
 import { bindGoals, goalsMarkup } from "./week-goals.js";
 import { mountStickers } from "./stickers.js";
@@ -59,7 +58,7 @@ export function nextReviewDate(now = new Date()) {
   return next.toLocaleDateString(dateLocale(), { day: "numeric", month: "short" });
 }
 
-// Monday to Sunday: the days gone are faint, today is ringed, the day a week was closed is starred. The line under it
+// Monday to Sunday: the days gone are faint, today is filled, the Sunday it closes on is ringed, the day a week was closed is starred. The line under it
 // says the date in words, so the strip is not read out.
 export function weekStrip(reviews, now = new Date()) {
   const monday = mondayOf(now);
@@ -139,7 +138,6 @@ export function weekPage(state, view = {}, now = new Date()) {
       ${goals}
       ${startSection(state)}
       ${past ? `<section class="part-of rv-past">${label(t("Weeks before"))}<ul class="rv-weeks">${past}</ul></section>` : ""}
-      ${state.profile ? effortSection(state) : ""}
       ${book.notes.length ? `
       <section class="part-of goals-notes">
         ${label(t("Notes and sources"))}
@@ -161,7 +159,6 @@ export function renderWeek(containerId, state, view = {}) {
   if (scope) {
     try {
       mountStickers(root, scope, { redrawn, fresh: view.fresh });
-      if (!redrawn) mountEffort(root, scope);
     } catch (err) {
       console.error("This week's motion failed:", err);
     }

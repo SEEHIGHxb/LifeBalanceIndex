@@ -64,8 +64,9 @@ import {
   CHECKIN_ASPECTS
 } from "./helpers.js";
 
-// Four weeks fit across a phone; the trend is the direction, not the archive.
-const TREND_CELLS = 4;
+// The trend is the direction, not the archive: at most the last eight weeks.
+const TREND_WEEKS = 8;
+const TREND_SPAN = 20;
 const MINUS = "−";
 const signed = (d) => (d > 0 ? `+${d}` : d < 0 ? `${MINUS}${Math.abs(d)}` : "0");
 
@@ -105,7 +106,7 @@ const ranked = (b) => !!b && Number.isFinite(b.percentile);
 function standingLine(a) {
   if (ranked(a.b)) return percentilePhrase(a.b.percentile, a.b.population);
   if (a.b) return t("Not ranked");
-  return t("Not graded yet.");
+  return t("Not compared yet.");
 }
 
 // --- notes ------------------------------------------------------------------
@@ -116,24 +117,24 @@ function gradeNote(a) {
   const reassess = a.canReassess ? ` <a href="#/checkin">${t("Start Re-assessment")}</a>` : "";
   if (grade && grade.basis === "score") {
     return {
-      line: `<p><strong>${tp("Grade {letter}", { letter: grade.grade })}</strong> · ${tp("{band} for this aspect, from your score of {score}.", { band: t(grade.label), score: grade.score })}</p>`,
-      why: `<p>${t("This grade comes from the aspect score, not from the percentile below. The percentile here ranks your income alone, and grading on it would grade your income rather than your financial life — someone on a small income with no debt and no money worry was being shown an F. The letters describe where this score sits against a typical one, not what share of people you are ahead of.")}</p>`
+      line: `<p>${tp("{band} for this aspect, from your score of {score}.", { band: t(grade.label), score: grade.score })}</p>`,
+      why: `<p>${t("This comes from the aspect score, not from the percentile below. The percentile here ranks your income alone, so using it would judge your income rather than your financial life. It says where this score sits against a typical one, not what share of people you are ahead of.")}</p>`
     };
   }
   if (grade) {
     return {
-      line: `<p><strong>${tp("Grade {letter}", { letter: grade.grade })}</strong> · ${tp("{band} of {population}, from the population comparison below.", { band: t(grade.label), population: b.population || t("people like you") })}</p>`,
-      why: `<p>${t("Grades come from the cited percentile, not from the 0-100 score — the score is this app's own composite, while the percentile is the part that compares you with real published data.")}</p>`
+      line: `<p>${tp("{band} of {population}, from the population comparison below.", { band: t(grade.label), population: b.population || t("people like you") })}</p>`,
+      why: `<p>${t("This comes from the cited percentile, not from the 0-100 score: the score is this app's own composite, while the percentile is the part that compares you with real published data.")}</p>`
     };
   }
   if (unranked) {
     return {
       line: `<p><strong>${t("Not ranked")}</strong> · ${escapeHtml(unranked)}</p>`,
-      why: `<p>${t("A grade is a rank against a population. Where there is no population this app can honestly rank you against — because the published norms describe the wrong people, or because the source publishes a single average rather than a distribution — it shows your measurements and withholds the rank rather than printing one it cannot stand behind.")}</p>`
+      why: `<p>${t("A rank needs a population. Where there is no population this app can honestly rank you against — because the published norms describe the wrong people, or because the source publishes a single average rather than a distribution — it shows your measurements and withholds the rank rather than printing one it cannot stand behind.")}</p>`
     };
   }
   return {
-    line: `<p><strong>${t("Not graded yet.")}</strong> ${t("This aspect is graded from its population comparison, which needs its questionnaires answered first.")}${reassess}</p>`,
+    line: `<p><strong>${t("Not compared yet.")}</strong> ${t("This aspect is placed by its population comparison, which needs its questionnaires answered first.")}${reassess}</p>`,
     why: ""
   };
 }
@@ -185,7 +186,7 @@ function noticeSection(a) {
 // says in as many words) and is set larger than the 0-100 figure, this app's
 // own composite. The band ("Below typical") is in the note and said to a
 // screen reader. With no letter the line starts at the score: "Not ranked" or
-// "Not graded yet." is already its last part.
+// "Not compared yet." is already its last part.
 //
 // The reasoning is the note marked at the line's end, for a letter grade and
 // an unranked aspect alike (the owner, v143: the page says why no further up
@@ -200,10 +201,9 @@ function topBody(a, book) {
     const note = gradeNote(a);
     ref = book.ref("grade", `${blurb(a)}${note.line}${note.why}${comparisonNote(a.b)}`);
   }
-  const letter = grade ? `<b>${escapeHtml(grade.grade)}</b><span class="sr-only">${t(grade.label)}</span>` : "";
   return `
     <div class="aspect-top-read">
-      <div class="grade">${starImg(a.key, "")}${letter}</div>
+      <div class="aspect-star">${starImg(a.key, "")}</div>
       <div>
         <p class="aspect-score"><span class="aspect-score-value">${detail.score}</span><span class="aspect-score-max">/100</span></p>
         <p class="aspect-standing">${escapeHtml(standingLine(a))}${ref}</p>
@@ -228,7 +228,6 @@ function characterSection(a, book) {
           ${c.sides.map(s => `<li><span>${escapeHtml(s.label)}</span> <b>${escapeHtml(s.value)}</b></li>`).join("")}
         </ul>
       </div>
-      <div class="character-tip">${keeperSays(placeOf(a.key), `<span>${escapeHtml(c.tip)}</span>`, { title: t("Try this:").replace(/:$/, "") })}</div>
     </section>`;
 }
 
@@ -320,57 +319,67 @@ function partsSection(a, book) {
     </section>`;
 }
 
-// The last few weekly snapshots as one strip, oldest to newest, each with its
-// change on the week before. The change reads as a sign and a number; a screen
-// reader hears the whole sentence.
-function trendCell(s, prev, key) {
-  const d = prev ? s.value - prev.value : null;
-  const said = d === null ? "" : d === 0
-    ? t("Same as the week before")
-    : tp("{d} on the week before", { d: signed(d) });
-  const dir = d === null || d === 0 ? "flat" : d > 0 ? "up" : "down";
+// The last weekly snapshots as one line, oldest to newest. The first and last scores are written on it and every week
+// is in the list a screen reader hears. The scale spans at least TREND_SPAN points, so a change of one or two looks
+// as small as it is.
+function trendLine(series) {
+  const values = series.map(s => Math.max(0, Math.min(100, s.value)));
+  const low = Math.min(...values), high = Math.max(...values);
+  const span = Math.max(TREND_SPAN, high - low), base = (low + high - span) / 2;
+  const x = (i) => 26 + (i * 268) / (series.length - 1);
+  const y = (v) => 112 - ((v - base) / span) * 76;
+  const at = values.map((v, i) => [x(i).toFixed(1), y(v).toFixed(1)]);
+  const ends = [0, series.length - 1];
+  const dots = at.map(([cx, cy], i) => `<circle cx="${cx}" cy="${cy}" r="${ends.includes(i) ? 6 : 4}"><title>${escapeHtml(`${dotDate(series[i].date)} · ${series[i].value}`)}</title></circle>`).join("");
+  const words = ends.map(i => `<text class="trend-score" x="${at[i][0]}" y="${(at[i][1] - 14).toFixed(1)}">${escapeHtml(series[i].value)}</text>
+        <text class="trend-date" x="${at[i][0]}" y="142" text-anchor="${i ? "end" : "start"}" dx="${i ? 20 : -20}">${escapeHtml(dotDate(series[i].date))}</text>`).join("");
   return `
-    <li class="trend-cell trend-${dir}">
-      <span class="trend-star" style="--size: ${(0.45 + 0.55 * Math.max(0, Math.min(100, s.value)) / 100).toFixed(2)};">${starImg(key)}</span>
-      <b class="trend-score" aria-hidden="true">${escapeHtml(s.value)}</b>
-      <span class="trend-date">${escapeHtml(dotDate(s.date))}</span>
-      <small class="trend-delta" aria-hidden="true">${d === null ? "" : escapeHtml(signed(d))}</small>
-      <span class="sr-only">${escapeHtml(tp("Score {n}", { n: s.value }))}${said ? `, ${escapeHtml(said)}` : ""}</span>
-    </li>`;
+      <svg class="trend-line" viewBox="0 0 320 150" aria-hidden="true">
+        <polyline points="${at.map(p => p.join(",")).join(" ")}"/>${dots}
+        ${words}
+      </svg>`;
+}
+
+// One week as a screen reader hears it.
+function trendWords(s, prev) {
+  const d = prev ? s.value - prev.value : null;
+  const said = d === null ? "" : d === 0 ? t("Same as the week before") : tp("{d} on the week before", { d: signed(d) });
+  return `<li>${escapeHtml(dotDate(s.date))}: ${escapeHtml(tp("Score {n}", { n: s.value }))}${said ? `, ${escapeHtml(said)}` : ""}</li>`;
 }
 
 // Not until there are two weeks: one would only repeat the score at the top.
 function trendSection(a) {
-  // One snapshot more than is shown, so the first cell has a week before it.
-  const series = a.detail.trend.slice(-(TREND_CELLS + 1));
+  const series = a.detail.trend.slice(-TREND_WEEKS);
   if (series.length < 2) return "";
-  const offset = series.length > TREND_CELLS ? 1 : 0;
   return `
     <section class="aspect-trend">
       ${label(t("Trend"))}
-      <ol class="trend-strip">${series.slice(offset).map((s, k) => trendCell(s, series[k + offset - 1], a.key)).join("")}</ol>
+      <div class="trend-card">${trendLine(series)}
+        <ol class="sr-only">${series.map((s, i) => trendWords(s, series[i - 1])).join("")}</ol>
+      </div>
     </section>`;
 }
 
-// The suggestions as a sideways rail of cards (v161, the owner's layout
-// rules: a rail, as YouTube Music does, rather than a column to read down).
-function focusCard(s) {
-  return `
+// The page's one piece of advice, said by the keeper: what would lift the weakest part, then the other weak parts in
+// rows. With nothing weak it is the tip for your character, so the keeper always has something to say.
+function focusSection(a) {
+  const [first, ...rest] = a.suggestions;
+  if (!first && !a.character) return "";
+  const said = first
+    ? keeperSays(placeOf(a.key), `<span>${escapeHtml(first.text)}</span>`, { title: first.title })
+    : keeperSays(placeOf(a.key), `<span>${escapeHtml(a.character.tip)}</span>`);
+  const row = (s) => `
         <li class="focus-row">
           <h3 class="focus-title">${escapeHtml(s.title)}</h3>
           <p class="focus-text">${escapeHtml(s.text)}</p>
         </li>`;
-}
-
-// No row says how the aspect is updated, and none offers the review or the
-// re-assessment (v173-v174, the owner: unnecessary here; the menu and
-// Overview carry both). With no suggestions there is no section.
-function focusSection(a) {
-  if (!a.suggestions.length) return "";
   return `
     <section class="part-of aspect-focus">
       ${label(t("Where to start"))}
-      <ul class="focus-list">${a.suggestions.map(focusCard).join("")}</ul>
+      <div class="focus-grid">
+        ${said}
+        ${rest.length ? `<ul class="focus-list">${rest.map(row).join("")}</ul>` : ""}
+      </div>
     </section>`;
 }
 

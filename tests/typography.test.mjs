@@ -183,13 +183,11 @@ test("every page that shows the app's own composite marks it as the app's own", 
   assert.match(read("views/aspect.js"), /the score is this app's own composite/);
 });
 
-test("the cited grade leads the uncited score on the aspect header", () => {
-  // The letter is read off the cited percentile; it comes first, on the
-  // area's star, a badge taller than the score beside it.
+test("the area's star leads the score on the aspect header, and is taller", () => {
   const top = read("views/aspect.js");
-  assert.ok(top.indexOf('class="grade">') < top.indexOf('class="aspect-score">'));
+  assert.ok(top.indexOf('class="aspect-star">') < top.indexOf('class="aspect-score">'));
   const css = read("css/aspect.css");
-  const star = Number(css.match(/\.grade \{[^}]*width: (\d+)px/)[1]);
+  const star = Number(css.match(/\.aspect-star \{[^}]*width: (\d+)px/)[1]);
   const score = Number(css.match(/\.aspect-score-value \{ font-size: ([\d.]+)rem/)[1]) * 16;
   assert.ok(star > score, `the star is ${star}px and the score ${score}px`);
 });

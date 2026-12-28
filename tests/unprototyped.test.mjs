@@ -101,7 +101,7 @@ test("a finished section is marked Done beside its region", () => {
   renderDeepAssessment(MAIN, done, () => {});
   const out = html();
   const mental = between(out, "deep-section-mental", "deep-section-relationships");
-  assert.match(mental, /<p class="assess-done">Done<\/p>/);
+  assert.match(mental, /<summary>[\s\S]*<span class="assess-done">Done<\/span><\/summary>/);
   assert.match(mental, /<button type="submit" class="pill">Update<\/button>/);
   assert.equal((out.match(/class="assess-done"/g) || []).length, 1, "only the finished section is marked");
 });
@@ -111,7 +111,9 @@ test("the in-depth assessment shows plain names and keeps its explanations in no
   renderDeepAssessment(MAIN, STATE, () => {});
   const out = html();
   assert.match(out, /Optional\. Save each section on its own\./);
-  assert.match(out, /<h3 class="q-title">Finance<\/h3>/);
+  assert.match(out, /<summary><img [^>]*><h3>Finance<\/h3><span class="fold-note">\d+ questions<\/span><\/summary>/);
+  // 2026-12-28: closed rows that open one at a time, not eight questionnaires down one page.
+  assert.equal((out.match(/<details class="fold-row"[^>]* name="deep">/g) || []).length, DEEP_SECTIONS.length);
   assert.match(out, /Questionnaire: CFPB Financial Well-Being Scale \(full 10-item\)/);
   assert.match(out, /<button type="submit" class="pill">Save<\/button>/);
   for (const gone of [/in depth/, /carry over from your baseline/, /Reward:/, /Optional •/, /Save this section/]) {

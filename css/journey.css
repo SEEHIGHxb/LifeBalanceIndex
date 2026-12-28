@@ -32,7 +32,6 @@ html[lang="th"] .q-title { font-weight: 700; line-height: 1.5; }
 .journey .radio-option:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 .journey .radio-option input:focus-visible { outline: none; box-shadow: none; }
 .journey .radio-option:active { transform: scale(0.97); }
-.journey fieldset.q-answered { padding-left: 16px; border-left: 4px solid var(--chapter-hue, var(--ink)); }
 .journey .survey-page:not([data-quiet]) fieldset.survey-question:not(.q-answered):not(.q-pending) .radio-option { animation: pill-rise 420ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
 .journey .radio-option:nth-child(2) { animation-delay: 60ms; } .journey .radio-option:nth-child(3) { animation-delay: 120ms; } .journey .radio-option:nth-child(4) { animation-delay: 180ms; }
 .journey .radio-option:nth-child(5) { animation-delay: 240ms; } .journey .radio-option:nth-child(6) { animation-delay: 300ms; } .journey .radio-option:nth-child(7) { animation-delay: 360ms; }
@@ -118,8 +117,8 @@ html[lang="th"] .ending-region { font-weight: 700; }
 .progress-count { font-size: var(--text-sm); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 @media (max-width: 900px) {
-  .journey-progress { display: flex; position: static; transform: none; margin-left: auto; padding: 0 14px; }
-  .journey-progress + .header-actions { margin-left: 8px; }
+  .journey-progress:not(.d-none) { display: flex; position: static; transform: none; margin-left: auto; padding: 0 14px; }
+  .journey-progress:not(.d-none) + .header-actions { margin-left: 8px; }
   .journey .survey-page { padding-top: 0; }
   .q-split { grid-template-columns: minmax(0, 1fr); gap: 0; width: auto; }
   /* The keeper across the top; the bubble hangs from the picture. */

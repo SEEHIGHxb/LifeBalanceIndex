@@ -31,6 +31,14 @@ export const textSection = (labelText, inner, cls = "") => `
       <div>${inner}</div>
     </section>`;
 
+// A row that opens in place. title is plain text; inner, lead (before it) and after (at its end) are ready-made markup.
+// Rows that share a group open one at a time.
+export const foldRow = (title, inner, { id = "", group = "", lead = "", after = "", cls = "" } = {}) => `
+    <details class="fold-row${cls ? ` ${cls}` : ""}"${id ? ` id="${id}"` : ""}${group ? ` name="${group}"` : ""}>
+      <summary>${lead}<h3>${escapeHtml(title)}</h3>${after}</summary>
+      <div class="fold-body">${inner}</div>
+    </details>`;
+
 // Draws a page. markup() gives its HTML; calm: the same page drawn again (another language, a changed answer), so
 // nothing plays its entrance twice. Returns the page's motion scope, or null when nothing may move.
 export function renderStagePage(container, markup, { still = false, calm = false } = {}) {

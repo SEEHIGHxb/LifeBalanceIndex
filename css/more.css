@@ -31,8 +31,27 @@ a.newsrow:hover { box-shadow: 0 0 0 3px var(--ink); }
 .profile-who { font-weight: 700; }
 .profile-field-head { display: block; margin-bottom: 6px; font-weight: 700; }
 .profile-view .textsec > div { max-width: 820px; }
-.component-row + .component-row { margin-top: 10px; }
-.component-detail { margin-top: 6px; }
+
+/* --- a row that opens in place ---------------------------------------------- */
+
+.fold-row { border-radius: 18px; background: #fff; scroll-margin-top: calc(var(--frame-header-h) + 10px); }
+.fold-row > summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 20px; border-radius: 18px; cursor: pointer; list-style: none; }
+.fold-row > summary::-webkit-details-marker { display: none; }
+.fold-row > summary:hover { box-shadow: 0 0 0 3px var(--ink); }
+.fold-row > summary h3 { flex: 1; min-width: 0; font-size: 1.125rem; line-height: 1.4; }
+.fold-row > summary img { width: 36px; height: 36px; }
+.fold-row > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 2px; border: solid var(--ink); border-width: 0 3px 3px 0; border-radius: 1px; transform: rotate(45deg); }
+.fold-row[open] > summary::after { margin-top: 5px; transform: rotate(-135deg); }
+.fold-note { font-size: var(--text-base); font-weight: 600; color: var(--soft); white-space: nowrap; }
+.fold-body { padding: 4px 20px 20px; }
+.fold-body > * + * { margin-top: 12px; }
+.fold-body > p { max-width: 72ch; }
+.deep-view .journey { display: grid; gap: 10px; padding-inline: var(--side); }
+.deep-view .fold-body { padding: 14px 0 24px; }
+.deep-view .fold-row { background: none; } .deep-view .fold-row > summary { background: #fff; }
+.deep-view .q-keeper, .deep-view .q-side { border-radius: 18px; }
+.deep-view .q-main { padding-top: 14px; }
+.deep-view .survey-page { padding: 0; } .deep-view .q-split { width: auto; }
 
 /* --- the in-depth questions ------------------------------------------------ */
 

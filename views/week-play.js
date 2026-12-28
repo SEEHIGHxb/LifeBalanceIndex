@@ -1,7 +1,7 @@
 // views/week-play.js - the three mini apps of This week, one page each: breathe with Nim at the Still Water
 // (#/week/breathe), walk with Kao in the Highlands (#/week/walk), fill the jar with Lumi in the Market (#/week/save).
 // The moving pictures are asterism/mini (copied from the mock-ups); this file is their pages: the words, the buttons,
-// what is kept (state.js logWeek) and "Move the goal". Every picture stands still when the reader asks for no motion,
+// what is kept (state.js logWeek) and "Change goal". Every picture stands still when the reader asks for no motion,
 // and everything drawn on the canvas is also said in words beside it.
 
 import { stateManager } from "../state.js";
@@ -43,7 +43,7 @@ function frame(goalId, { title = false, aside = "", doing, foot = "" }) {
         <div class="wk-doing">${doing}</div>
         <label class="wk-aim" hidden><span></span>
           <input type="range" min="${tmpl.min}" max="${tmpl.max}" step="${tmpl.step}" value="${escapeHtml(stateManager.appGoal(goalId).target)}"></label>
-        <div class="wk-foot">${foot}<button type="button" class="linkbtn wk-move" aria-expanded="false">${t("Move the goal")}</button></div>
+        <div class="wk-foot">${foot}<button type="button" class="linkbtn wk-move" aria-expanded="false">${t("Change goal")}</button></div>
       </div>
     </div>`;
 }
@@ -70,7 +70,7 @@ function bindAim(root, goalId, moved) {
     box.hidden = !box.hidden;
     doing.hidden = !box.hidden;
     open.setAttribute("aria-expanded", String(!box.hidden));
-    open.textContent = t(box.hidden ? "Move the goal" : "Done");
+    open.textContent = t(box.hidden ? "Change goal" : "Done");
     if (!box.hidden) range.focus();
   });
   show();

@@ -106,7 +106,7 @@ function connectionDate(date) {
 // practice: there is no attacker-controlled text on this page to escape,
 // because none was ever carried across.
 function connectionStatusText(status, read) {
-  if (status === "off") return t("Off — this app isn't reading anything from it.");
+  if (status === "off") return "";   // the empty box beside it says so
   if (status === "waiting") {
     return t("Nothing shared yet. Open the app on this device and turn its sharing on.");
   }

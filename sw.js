@@ -129,7 +129,6 @@ const APP_SHELL = [
   "./asterism/mini/save.js",
   "./asterism/sky/night.js",
   "./asterism/sky/figures.js",
-  "./views/effort.js",
   "./views/profile.js",
   "./views/share.js",
   "./chart.js",

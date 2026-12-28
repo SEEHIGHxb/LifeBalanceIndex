@@ -263,10 +263,9 @@ function drawTurn(svg, turn) {
 // a screen reader use, and the line the first sight of a ring shows.
 export function shapeSwitchMarkup(view = readShapeView()) {
   const names = { star: t("Star"), radar: t("Radar"), asterism: t("Asterism") };
-  return `<div class="shape-dots" role="group" aria-label="${escapeHtml(t("Show your eight aspects as"))}">` +
+  return `<div class="shape-switch"><div class="shape-dots" role="group" aria-label="${escapeHtml(t("Show your eight aspects as"))}">` +
     SHAPE_VIEWS.map(v => `<button type="button" class="shape-dot" data-shape="${v}" aria-pressed="${v === view}" aria-label="${escapeHtml(names[v])}" title="${escapeHtml(names[v])}"><i aria-hidden="true"></i></button>`).join("") +
-    `<span class="dial-hint" hidden>${escapeHtml(t("Turn the ring to change the view"))}</span>` +
-    `</div>`;
+    `</div><span class="dial-hint" hidden>${escapeHtml(t("Turn the ring to change the view"))}</span></div>`;
 }
 
 const tick = () => {
@@ -396,7 +395,7 @@ export function bindShapeSwitch(root, scope) {
       });
   };
   const hideHint = () => {
-    if (hint) hint.hidden = true;
+    hint?.classList.add("is-done");   // its line stays, so nothing under it moves
   };
   const dialer = { turn: () => turn, paint, settle, stop, hideHint };
 

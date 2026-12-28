@@ -378,7 +378,7 @@ test("the Finance grade card does not contradict the percentile beside it", asyn
   const html = render(() => renderAspectPage(MAIN, state, "finance"));
   const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
-  assert.match(text, /Grade B/, "the grade still renders");
+  assert.match(text, /Above typical for this aspect/, "where it stands still renders");
   assert.match(text, /from your score of 73/, "and says where it came from");
   assert.doesNotMatch(text, /Top 30% of/,
     "a score-based grade must not claim a share of the population");

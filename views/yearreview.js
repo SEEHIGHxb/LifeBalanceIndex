@@ -71,20 +71,20 @@ function birthdaySection(profile, known) {
     </section>`;
 }
 
+// Until there are points to earn there is only the sentence: 0 / 0 and an empty bar say nothing.
 function pointsSection(pace) {
+  const figures = pace.ratio === null
+    ? `<p>${t("This year has only just opened — there is nothing to measure yet.")}</p>`
+    : `<p class="ypoints"><b>${escapeHtml(pace.earned)}</b> / ${escapeHtml(pace.possible)}</p>
+        <div class="meter ymeter" role="progressbar" aria-label="${t("This year's points")}"
+          aria-valuenow="${pace.percent}" aria-valuemin="0" aria-valuemax="100"><i style="width: ${pace.percent}%;"></i></div>
+        <p>${tp("{xp} points earned of the {possible} your goals have offered so far.", {
+          xp: escapeHtml(pace.earned), possible: escapeHtml(pace.possible)
+        })}</p>`;
   return `
     <section class="part-of year-points">
       ${label(t("This year's points"))}
-      <div>
-        <p class="ypoints"><b>${escapeHtml(pace.earned)}</b> / ${escapeHtml(pace.possible)}</p>
-        <div class="meter ymeter" role="progressbar" aria-label="${t("This year's points")}"
-          aria-valuenow="${pace.percent}" aria-valuemin="0" aria-valuemax="100"><i style="width: ${pace.percent}%;"></i></div>
-        <p>${pace.ratio === null
-          ? t("This year has only just opened — there is nothing to measure yet.")
-          : tp("{xp} points earned of the {possible} your goals have offered so far.", {
-              xp: escapeHtml(pace.earned), possible: escapeHtml(pace.possible)
-            })}</p>
-      </div>
+      <div>${figures}</div>
     </section>`;
 }
 

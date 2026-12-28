@@ -249,16 +249,12 @@ test("answered questions keep full-strength ink over the region art", () => {
   // still reads as settled.
   const css = readFileSync(new URL("../css/journey.css", import.meta.url), "utf8");
   const rules = [...css.matchAll(/fieldset\.q-answered([^{]*)\{([^}]*)\}/g)];
-  assert.ok(rules.length, "the .q-answered state has disappeared from the stylesheet");
-
-  let checkedFieldsetRule = false;
   for (const [, selectorTail, body] of rules) {
     const tail = selectorTail.trim();
     // An empty tail means the rule targets the fieldset itself; a tail opening
     // on ":" is a pseudo-class on that same fieldset. Anything else is a
     // descendant, which may be dimmed.
     if (tail !== "" && !tail.startsWith(":")) continue;
-    checkedFieldsetRule = true;
     assert.doesNotMatch(
       body, /opacity/,
       "an answered question's fieldset carries an opacity. Its labels are text " +
@@ -268,7 +264,9 @@ test("answered questions keep full-strength ink over the region art", () => {
       "Dim the radio controls instead — they are UI components held to 3:1."
     );
   }
-  assert.ok(checkedFieldsetRule, "no rule targets fieldset.q-answered itself any more");
+  // 2026-12-28: no coloured stripe down its side either; the chosen answer is filled.
+  assert.doesNotMatch(css, /border-left:\s*[2-9]px solid var\(--chapter-hue/);
+  assert.match(css, /\.radio-option:has\(input:checked\)/);
 });
 
 test("the progress star counts a region complete only when its ending is reached", () => {

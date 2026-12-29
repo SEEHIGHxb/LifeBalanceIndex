@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `199`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `200`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -17,6 +17,8 @@ They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
 
 ## [Unreleased]
+
+## [2.121.0] - 2026-12-29 · v200
 
 ### Added
 - The long table, a fourth mini app on This week: Aun sets one bowl for each person you spent time with. It keeps only who they are to you (family, friend, work or school, someone else), never a name, and no score reads it. Closing the week asks whether the bowls are right.

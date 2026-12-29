@@ -628,6 +628,13 @@ try {
   const jar = (await readState()).weekLog.filter(e => e.type === "jar").map(e => e.n);
   if (JSON.stringify(jar) !== "[100]") problems.push(`flow2b: the jar holds ${JSON.stringify(jar)}, not one 100 note`);
   await page.click(".wk-back");
+  await page.click('.wk-tile[href="#/week/table"]');
+  await page.click('.wk-play[data-play="table"] [data-who="friend"]');
+  await page.click('.wk-play [data-who="other"]');
+  await page.click(".wk-undo");
+  const bowls = (await readState()).weekLog.filter(e => e.type === "bowl").map(e => e.who);
+  if (JSON.stringify(bowls) !== '["friend"]') problems.push(`flow2b: the table holds ${JSON.stringify(bowls)}, not one friend's bowl`);
+  await page.click(".wk-back");
 
   // The night sky: yours in front, the next one by its arrow, and home again to yours.
   const paintings = new Set();

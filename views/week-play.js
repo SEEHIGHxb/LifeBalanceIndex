@@ -1,5 +1,6 @@
-// views/week-play.js - the three mini apps of This week, one page each: breathe with Nim at the Still Water
-// (#/week/breathe), walk with Kao in the Highlands (#/week/walk), fill the jar with Lumi in the Market (#/week/save).
+// views/week-play.js - the four mini apps of This week, one page each: breathe with Nim at the Still Water
+// (#/week/breathe), walk with Kao in the Highlands (#/week/walk), fill the jar with Lumi in the Market (#/week/save),
+// and set a bowl with Aun in the Commons for everyone you spent time with (#/week/table).
 // The moving pictures are asterism/mini (copied from the mock-ups); this file is their pages: the words, the buttons,
 // what is kept (state.js logWeek) and "Change goal". Every picture stands still when the reader asks for no motion,
 // and everything drawn on the canvas is also said in words beside it.
@@ -11,6 +12,7 @@ import { dayKey, daysFrom, mondayOf, weekTotals } from "../week.js";
 import { breathe, BREATHS } from "../asterism/mini/breathe.js";
 import { nearest, walk } from "../asterism/mini/walk.js";
 import { NOTES, save } from "../asterism/mini/save.js";
+import { KINDS, table } from "../asterism/mini/table.js";
 import { pieceScene } from "../asterism/upright/pieces.js";
 import { escapeHtml } from "./helpers.js";
 import { mountMotion, writeMotionStyle } from "./motion-mount.js";
@@ -27,13 +29,13 @@ const today = () => daysFrom(mondayOf(new Date())).indexOf(dayKey(new Date()));
 
 // --- the frame: the place, and a panel in its colour ------------------------------------------------------------------
 
-function frame(goalId, { title = false, aside = "", doing, foot = "" }) {
+function frame(goalId, { title = false, aside = "", doing, foot = "", stand = 0, whole = false }) {
   const tmpl = goalTemplate(goalId);
   const place = placeOf(tmpl.aspect);
   const name = t(tmpl.title);
   return `
     <div class="wk-play" style="${colours(place)}" data-play="${tmpl.app}">
-      <div class="scene" style="--foot:${place.stand[1]}">${pieceScene(place.kit, '<canvas class="wk-canvas" aria-hidden="true"></canvas>')}</div>
+      <div class="scene" style="--foot:${stand || place.stand[1]}">${pieceScene(place.kit, `<canvas class="wk-canvas${whole ? " whole" : ""}" aria-hidden="true"></canvas>`)}</div>
       <a class="wk-back" href="#/week"><span aria-hidden="true">‹</span> ${t("This week")}</a>
       <div class="wk-panel">
         <div class="wk-where"><span>${t(chapterOf(tmpl.aspect).region)}</span>${aside}</div>
@@ -237,7 +239,60 @@ const savePage = {
   }
 };
 
-export const PLAYS = Object.freeze({ breathe: breathePage, walk: walkPage, save: savePage });
+// --- The Commons: the long table ---------------------------------------------------------------------------------------
+
+// Who a bowl is for, and what Aun says as it is set.
+const WHO = {
+  family: ["Family", "Family. I'll keep theirs warm."],
+  friend: ["Friend", "A friend! A big spoon for them, then."],
+  work: ["Work or school", "Good company makes a long day shorter."],
+  other: ["Someone else", "There's always room for one more."]
+};
+
+const tablePage = {
+  goal: "table",
+  markup: () => frame("table", {
+    whole: true,
+    stand: 0.925,   // the table's near leg stands lower than the keeper does
+    aside: `<small>${t("A long call counts too")}</small>`,
+    doing: `<div class="wk-who">${KINDS.map(who =>
+      `<button type="button" data-who="${who}"><img src="./asterism/mini/art/bowl-${who}.webp" alt="" width="180" height="114">${t(WHO[who][0])}</button>`).join("")}</div>`,
+    foot: `<button type="button" class="linkbtn wk-undo">${t("Take one back")}</button>`
+  }),
+  start(root) {
+    const $ = (s) => root.querySelector(s);
+    const undo = $(".wk-undo");
+    let goal = stateManager.appGoal("table").target, week = totals();
+    const game = table($(".wk-canvas"), still, { get bowls() { return week.bowls; }, goal: { get table() { return goal; } } });
+    const words = (who = null) => {
+      const n = week.bowls.length;
+      tally(root, "table", n, goal);
+      undo.hidden = !n;
+      $(".wk-say").textContent = said("relationships", n >= goal && (!who || n === goal) ? t("The table is full. Come and eat with me.")
+        : who ? t(WHO[who][1]) : t("Who did you spend time with today? I'll set them a bowl."));
+    };
+    $(".wk-who").addEventListener("click", (e) => {
+      const who = e.target.closest("[data-who]")?.dataset.who;
+      if (!who) return;
+      stateManager.logWeek({ type: "bowl", who });
+      week = totals();
+      game.add(who);
+      words(who);
+    });
+    undo.addEventListener("click", () => {
+      stateManager.undoWeek("bowl");
+      week = totals();
+      game.undo();
+      words();
+      if (undo.hidden) $("[data-who]").focus({ preventScroll: true });
+    });
+    bindAim(root, "table", (n) => { goal = n; words(); });
+    words();
+    return game.stop;
+  }
+};
+
+export const PLAYS = Object.freeze({ breathe: breathePage, walk: walkPage, save: savePage, table: tablePage });
 
 export function renderPlay(containerId, _state, which) {
   const container = document.getElementById(containerId);

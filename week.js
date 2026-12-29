@@ -1,11 +1,13 @@
 // week.js - what was done in the week's mini apps (#/week), one dated entry at a time: a day of slow breaths, minutes
-// moved and how hard, a note in the jar. The dates let a week be closed late and still count its own Monday to Sunday.
+// moved and how hard, a note in the jar, a bowl for someone you spent time with (their kind, never a name). The dates let a week be closed late and still count its own Monday to Sunday.
 // Pure: no DOM, no storage, no words. Every function returns a new log and leaves the one it was given alone.
 
 export const MOVE_KINDS = Object.freeze(["walk", "mod", "vig"]);
+export const BOWL_KINDS = Object.freeze(["family", "friend", "work", "other"]);
+export const MOST_BOWLS = 30;   // in one week, when it is put right at its closing
 const FIELD_OF = { vig: "weeklyVigorous", mod: "weeklyModerate", walk: "weeklyWalking" };
 // The largest one entry may hold: a day's minutes, and the largest Thai note.
-const MOST = { breathe: 1, move: 600, jar: 1000 };
+const MOST = { breathe: 1, move: 600, jar: 1000, bowl: 1 };
 const KEEP_DAYS = 42;
 export const WEEK_LOG_LIMIT = 800;
 const DAYS = 7;
@@ -32,6 +34,7 @@ function entryOf(raw) {
   if (!raw || typeof raw !== "object" || !isDay(raw.on) || typeof raw.type !== "string" || !Object.hasOwn(MOST, raw.type)) return null;
   const { on, type } = raw;
   if (type === "breathe") return { on, type, n: 1 };
+  if (type === "bowl") return BOWL_KINDS.includes(raw.who) ? { on, type, n: 1, who: raw.who } : null;
   const n = Math.round(Number(raw.n));
   if (!(n > 0 && n <= MOST[type])) return null;
   if (type === "jar") return { on, type, n };
@@ -61,6 +64,14 @@ export function breathed(log, on, yes) {
   return entry ? [...rest, entry] : rest;
 }
 
+// The week's bowls, put right when it is closed: the latest go first, and one more is for someone else, on its Sunday.
+export function bowlsSet(log, n, monday) {
+  const want = Math.max(0, Math.min(MOST_BOWLS, Math.round(Number(n)) || 0));
+  const have = weekTotals(log, monday).bowls.length;
+  if (want >= have) return [...log, ...Array.from({ length: want - have }, () => ({ on: daysFrom(monday).at(-1), type: "bowl", n: 1, who: "other" }))];
+  return Array.from({ length: have - want }).reduce((rest) => withoutLast(rest, "bowl", monday), log);
+}
+
 const sum = (entries) => entries.reduce((n, e) => n + e.n, 0);
 
 export function weekTotals(log, monday) {
@@ -79,7 +90,8 @@ export function weekTotals(log, monday) {
       return [how, { on, days: on.filter(Boolean).length, total: sum(some) }];
     })),
     jar: sum(of("jar")),
-    notes: of("jar").map(e => e.n)
+    notes: of("jar").map(e => e.n),
+    bowls: of("bowl").map(e => e.who)
   };
 }
 

@@ -3,7 +3,7 @@
 A formal, static self-assessment dashboard. Complete a scientifically-grounded baseline
 assessment, then check in ONCE A WEEK with rough measured quantities to track eight life
 aspects, see A–F grades and a single Balance Index, level up each birthday, and keep
-a few weekly goals. Three small mini apps count for you if you like; nothing has to be
+a few weekly goals. Four small mini apps count for you if you like; nothing has to be
 logged day to day. Pure static HTML/JS/CSS — no build step, no backend; all data lives in
 your browser's localStorage.
 
@@ -56,7 +56,7 @@ set in Sarabun.
   components and adapts the advice to your profile — region (Bangkok transit vs
   upcountry), employment status, and relationship status — on the Overview
   (top 3) and on every aspect page
-- **Weekly goals**: the three mini apps' own, and up to 6 more chosen from 10
+- **Weekly goals**: the four mini apps' own, and up to 6 more chosen from 10
   measurable templates ("average ≥2 L water/day", "≤2 plastics/day", "≥600 MET-min");
   every goal is graded as the week closes, streaks tracked, fixed per-template
   points; then each is kept, made easier or a bit harder for the next week

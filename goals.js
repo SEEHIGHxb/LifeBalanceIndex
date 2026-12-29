@@ -90,8 +90,8 @@ export const GOAL_TEMPLATES = {
     title: "Volunteering", label: "Hours a month",
     desc: "Volunteer at least {target} hours this month."
   },
-  // The three below have a mini app (#/week/<app>) that keeps the count, and are graded from that week (week.js), not
-  // from the profile. Breathing and the jar give points and light a star, but no score reads them (the owner, 2026-12-25).
+  // The four below have a mini app (#/week/<app>) that keeps the count, and are graded from that week (week.js), not
+  // from the profile. Breathing, the jar and the table give points and light a star, but no score reads them (the owner, 2026-12-25).
   breathing: {
     field: "@breathing", cmp: "gte", unit: "days/week", app: "breathe",
     def: 4, min: 1, max: 7, step: 1, aspect: "mental", xp: 25,
@@ -111,6 +111,12 @@ export const GOAL_TEMPLATES = {
     def: 500, min: 100, max: 10000, step: 100, aspect: "finance", xp: 25,
     title: "The savings jar", label: "Baht a week",
     desc: "Put at least {target} THB in the jar this week."
+  },
+  table: {
+    field: "@table", cmp: "gte", unit: "bowls/week", app: "table",
+    def: 5, min: 1, max: 9, step: 1, aspect: "relationships", xp: 25,
+    title: "The long table", label: "Bowls a week",
+    desc: "Set at least {target} bowls this week, one each time you spend time with someone."
   }
 };
 
@@ -120,12 +126,13 @@ export const DERIVED_METRICS = {
   "@metMinutes": p => Math.round(metMinutes(p)),
   "@breathing": (_, week) => week.breathing || 0,
   "@moving": (p, week) => week.moving ?? movedMinutes(p),
-  "@jar": (_, week) => week.jar || 0
+  "@jar": (_, week) => week.jar || 0,
+  "@table": (_, week) => week.table || 0
 };
 const movedMinutes = p => ["Vigorous", "Moderate", "Walking"]
   .reduce((n, kind) => n + (Number(p[`weekly${kind}Days`]) || 0) * (Number(p[`weekly${kind}Mins`]) || 0), 0);
 
-// Goals with no mini app: each is asked when the week is closed, so there are only so many. The three mini apps' come on top.
+// Goals with no mini app: each is asked when the week is closed, so there are only so many. The mini apps' come on top.
 export const PLEDGE_LIMIT = 6;
 
 // The profile fields the weekly review form asks for and writes back. The
@@ -151,7 +158,7 @@ export function goalTemplate(templateId) {
 export const isAppGoal = (templateId) => Boolean(goalTemplate(templateId)?.app);
 
 // The measured value a pledge template reads from the current profile, or from
-// the week's own counts ({ breathing, moving, jar }), rounded to one decimal
+// the week's own counts ({ breathing, moving, jar, table }), rounded to one decimal
 // for display and grading alike.
 export function pledgeMetricValue(templateId, profile, week = {}) {
   const tmpl = goalTemplate(templateId);

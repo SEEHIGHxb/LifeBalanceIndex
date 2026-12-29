@@ -21,9 +21,9 @@ import { createMotionButton } from "./asterism/shared/motion-button.js";
 
 const TOAST_DURATION_MS = 1600;
 const TABS = ["dashboard", "week"];
-// This week's own pages: closing it, and the three mini apps. The addresses of
+// This week's own pages: closing it, and the four mini apps. The addresses of
 // the two pages it replaced (v196: Weekly Review, Goals) still lead to it.
-const WEEK_PAGES = ["close", "breathe", "walk", "save"];
+const WEEK_PAGES = ["close", "breathe", "walk", "save", "table"];
 const MOVED = { review: "week/close", quests: "week", goals: "week" };
 const DEFAULT_TAB = "dashboard";
 // Lumi's tips are off for now (the owner, 2026-10-01); true brings them back.
@@ -405,7 +405,7 @@ function announceRoute(route) {
   const el = document.getElementById("route-announcer");
   if (!el) return;
   const tabNames = { dashboard: "Overview", week: "This week" };
-  const pageNames = { close: "Close the week", breathe: "Six slow breaths", walk: "Walk with Kao", save: "The savings jar" };
+  const pageNames = { close: "Close the week", breathe: "Six slow breaths", walk: "Walk with Kao", save: "The savings jar", table: "The long table" };
   let label;
   if (route.type === "aspect") label = t(ASPECT_META[route.key]?.label || route.key);
   else if (route.type === "checkin") label = t("Re-assessment");

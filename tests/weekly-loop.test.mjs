@@ -457,14 +457,14 @@ test("taking a goal away asks on the page first; moving one opens its line", () 
 });
 
 // Closing a week is saying yes to what it already knows (the owner, 2026-12-25).
-test("the mini apps' count fills the closing: the keeper says it, the boxes hold it, and breathing gets a screen", () => {
+test("the mini apps' count fills the closing: the keeper says it, the boxes hold it, and breathing and the table get a screen", () => {
   stateManager.state.onboarded = true;
   stateManager.state.baseline = { date: "2020-01-01T00:00:00.000Z" };
   stateManager.state.reviews = [];
   const on = daysFrom(closingMonday(new Date()));
   const weekLog = [
     { on: on[0], type: "move", n: 40, how: "walk" }, { on: on[2], type: "move", n: 20, how: "walk" }, { on: on[2], type: "move", n: 35, how: "vig" },
-    { on: on[1], type: "breathe", n: 1 }, { on: on[1], type: "jar", n: 100 }
+    { on: on[1], type: "breathe", n: 1 }, { on: on[1], type: "jar", n: 100 }, { on: on[3], type: "bowl", n: 1, who: "friend" }, { on: on[4], type: "bowl", n: 1, who: "family" }
   ];
   renderReview(MAIN, { ...STATE, weekLog }, () => {});
   const out = html();
@@ -472,7 +472,9 @@ test("the mini apps' count fills the closing: the keeper says it, the boxes hold
   assert.match(out, /id="rev-weeklyWalkingDays"[^>]*value="2"/);
   assert.match(out, /id="rev-weeklyVigorousDays"[^>]*value="1"/);
   assert.match(out, /฿100 went in the jar this week\./);
-  assert.equal((out.match(/<section class="survey-page rv-step/g) || []).length, REVIEW_STEPS.length + 1);
+  assert.equal((out.match(/<section class="survey-page rv-step/g) || []).length, REVIEW_STEPS.length + 2);
+  assert.match(out, /We set 2 bowls this week\. Is that everyone\?/);
+  assert.match(out, /value="2" data-bowls/);
   assert.deepEqual([...out.matchAll(/data-breathed="([^"]+)"[^>]*checked/g)].map(m => m[1]), [on[1]]);
 });
 

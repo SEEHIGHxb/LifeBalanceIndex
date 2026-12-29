@@ -3,7 +3,7 @@
 // week, and on Sunday you close the week (views/review.js): the keepers say your numbers, you say yes or put them right,
 // and choose next week's goals.
 //
-// From the top: the week so far and what is due; the three mini apps (views/week-play.js); your other goals
+// From the top: the week so far and what is due; the four mini apps (views/week-play.js); your other goals
 // (views/week-goals.js); where to start; and the weeks before.
 
 import { stateManager } from "../state.js";
@@ -23,11 +23,12 @@ import { mountStickers } from "./stickers.js";
 const PAST_ROWS = 8;
 export const num = (n) => Number(n).toLocaleString(dateLocale());
 
-// The three mini apps: the goal each counts for, and how that count and the goal are said.
+// The four mini apps: the goal each counts for, and how that count and the goal are said.
 export const APPS = Object.freeze({
   breathing: { now: w => w.breathing, words: "{n} of {goal} days", aim: "This week I aim for {n} days" },
   moving: { now: w => w.moving, words: "{n} of {goal} minutes", aim: "This week I aim for {n} minutes" },
-  jar: { now: w => w.jar, words: "฿{n} of ฿{goal}", aim: "This week I aim for ฿{n}" }
+  jar: { now: w => w.jar, words: "฿{n} of ฿{goal}", aim: "This week I aim for ฿{n}" },
+  table: { now: w => w.bowls.length, words: "{n} of {goal} bowls", aim: "This week I aim for {n} bowls" }
 });
 
 export const dayDots = (days) => `<span class="wk-dots" aria-hidden="true">${days.map(on => `<i${on ? ' class="on"' : ""}></i>`).join("")}</span>`;

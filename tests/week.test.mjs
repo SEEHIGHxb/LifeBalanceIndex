@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  activityFrom, breathed, closingMonday, dayKey, jarMonth, logged, mondayOf, sanitizeWeekLog, weekTotals, withoutLast
+  activityFrom, bowlsSet, breathed, closingMonday, dayKey, jarMonth, logged, mondayOf, sanitizeWeekLog, weekTotals, withoutLast
 } from "../week.js";
 import { createDefaultPledges, gradeGoal, GOAL_TEMPLATES, isAppGoal } from "../goals.js";
 
@@ -66,6 +66,21 @@ test("the six activity answers come from the days and minutes of each kind", () 
   assert.equal(activityFrom(weekTotals([], mondayOf(FRI))), null, "nothing logged answers nothing: not zero days");
 });
 
+test("a bowl keeps who it was for and nothing else, and the week's bowls can be put right", () => {
+  const monday = mondayOf(FRI);
+  assert.deepEqual(sanitizeWeekLog([{ on: "2026-12-22", type: "bowl", n: 9, who: "friend", name: "Mai" }, { on: "2026-12-22", type: "bowl", who: "Mai" }, { on: "2026-12-22", type: "bowl" }]),
+    [{ on: "2026-12-22", type: "bowl", n: 1, who: "friend" }]);
+  const log = ["family", "friend", "work"].reduce((all, who) => logged(all, { type: "bowl", who }, FRI), [move("2026-12-22", 20)]);
+  const bowls = (all) => weekTotals(all, monday).bowls;
+  assert.deepEqual(bowls(log), ["family", "friend", "work"]);
+  assert.deepEqual(bowls(bowlsSet(log, 1, monday)), ["family"], "the latest go first");
+  assert.deepEqual(bowls(bowlsSet(log, 5, monday)), ["family", "friend", "work", "other", "other"]);
+  assert.deepEqual(bowlsSet(log, 3, monday), log);
+  assert.equal(bowls(bowlsSet(log, 999, monday)).length, 30);
+  assert.equal(weekTotals(bowlsSet(log, 0, monday), monday).moving, 20, "nothing else is touched");
+  assert.deepEqual(sanitizeWeekLog(bowlsSet(log, 5, monday)), bowlsSet(log, 5, monday), "what it adds passes the gate");
+});
+
 test("a month's savings are read from four weeks of jars, and never from fewer", () => {
   const week = (value) => ({ goals: [{ templateId: "jar", value }] });
   assert.equal(jarMonth([week(500), week(500)], 500), null);
@@ -95,7 +110,7 @@ test("the three goals of the mini apps are graded from the week, the others from
 });
 
 test("three goals belong to a mini app, and a new start has one of them", () => {
-  assert.deepEqual(Object.keys(GOAL_TEMPLATES).filter(isAppGoal), ["breathing", "moving", "jar"]);
+  assert.deepEqual(Object.keys(GOAL_TEMPLATES).filter(isAppGoal), ["breathing", "moving", "jar", "table"]);
   assert.deepEqual(createDefaultPledges().map(g => g.templateId), ["water", "moving", "sleep"]);
 });
 
@@ -129,13 +144,13 @@ test("the jar starts at a quarter of a usual month's savings", () => {
   assert.equal(none.appGoal("jar").target, 500);
 });
 
-test("six asked goals leave room for the three mini apps, and all nine survive a reload", () => {
+test("six asked goals leave room for the four mini apps, and all ten survive a reload", () => {
   const m = fresh();
   for (const id of ["water", "sleep", "veg", "learning", "plastics", "donations"]) assert.ok(m.addPledge(id).ok);
   assert.equal(m.addPledge("volunteering").ok, false);
-  for (const id of ["breathing", "moving", "jar"]) assert.ok(m.setAppGoal(id, 5));
+  for (const id of ["breathing", "moving", "jar", "table"]) assert.ok(m.setAppGoal(id, 5));
   assert.equal(m.saveState(), true);
-  assert.equal(new GameStateManager().state.goals.length, 9);
+  assert.equal(new GameStateManager().state.goals.length, 10);
 });
 
 test("closing the week grades the mini apps from its counts, and they change no score", () => {

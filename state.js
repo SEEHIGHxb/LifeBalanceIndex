@@ -29,7 +29,7 @@ import {
   calculateHumanityFutureScore, deepAspectScore, weeklyAspectShifts,
   ageBandShifts, profileEditShifts, clampScore, savingsAmountFrom
 } from "./scoring.js";
-import { breathed, logged, mondayOf, sanitizeWeekLog, withoutLast } from "./week.js";
+import { bowlsSet, breathed, logged, mondayOf, sanitizeWeekLog, withoutLast } from "./week.js";
 import { INSTRUMENTS, DEEP_INSTRUMENTS, DEEP_CARRY, deepAskIndices } from "./surveys.js";
 import { isStraightLined } from "./validation.js";
 
@@ -45,7 +45,7 @@ const SNAPSHOT_LIMIT = 260; // ~5 years of weekly snapshots
 // daily action logging. Base XP for showing up; met pledges add their own.
 const WEEKLY_REVIEW_XP = 60;
 // Which goal each kind of entry in the week's log counts for.
-const GOAL_OF = { breathe: "breathing", move: "moving", jar: "jar" };
+const GOAL_OF = { breathe: "breathing", move: "moving", jar: "jar", bowl: "table" };
 const APP_GOALS = Object.keys(GOAL_OF).length;
 const REVIEW_LIMIT = 260; // ~5 years of weekly reviews
 
@@ -734,6 +734,11 @@ export class GameStateManager {
 
   setBreathed(on, yes) {
     this.state.weekLog = breathed(this.state.weekLog, on, yes);
+    return this.saveState();
+  }
+
+  setBowls(n, monday) {
+    this.state.weekLog = bowlsSet(this.state.weekLog, n, monday);
     return this.saveState();
   }
 

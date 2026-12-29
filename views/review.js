@@ -9,7 +9,7 @@
 // One region per screen, in the journey's mission panel: The Market, The
 // Highlands (moving, then day to day: the owner split it on 2026-09-25 because
 // nine boxes are long on a phone), The Workshop, The Crossroads, The Wildwood,
-// and The Still Water when you breathed there this week. Moving forward into a
+// and The Still Water and The Commons when you breathed or set a bowl there this week. Moving forward into a
 // new region, its photograph wipes up over the screen and away. Submitting ends
 // on one screen where every region bursts, the same whatever the numbers were:
 // motion never rewards or scolds an answer. The screens are all in one form.
@@ -29,7 +29,7 @@ import { t, tp, dateLocale } from "../i18n.js";
 import { numberField, markField, FIELD_HINTS } from "./instrument-forms.js";
 import { escapeHtml } from "./helpers.js";
 import { savingsAmountFrom, savingsRateFrom } from "../scoring.js";
-import { activityFrom, closingMonday, daysFrom, jarMonth, MOVE_KINDS, weekTotals } from "../week.js";
+import { activityFrom, closingMonday, daysFrom, jarMonth, MOST_BOWLS, MOVE_KINDS, weekTotals } from "../week.js";
 import {
   CONNECTION_SOURCES, SOURCE_NAMES, readConnection, readConnectionPrefs,
   connectionStatus, connectionPrefills, incomeDrifted
@@ -98,9 +98,14 @@ export const REVIEW_STEPS = Object.freeze([
 // box of the profile's, and no score reads it.
 const BREATHED = "@breathed";
 const BREATH_STEP = Object.freeze({ aspect: "mental", fields: [BREATHED] });
-const boxesOf = (step) => step.fields.filter(f => f !== BREATHED);
-export const stepsFor = (state, totals) =>
-  totals.breathing || (state.goals || []).some(g => g.templateId === "breathing") ? [...REVIEW_STEPS, BREATH_STEP] : REVIEW_STEPS;
+// The same for Aun's table: how many bowls it was.
+const BOWLS = "@bowls";
+const BOWL_STEP = Object.freeze({ aspect: "relationships", fields: [BOWLS] });
+const boxesOf = (step) => step.fields.filter(f => f !== BREATHED && f !== BOWLS);
+export const stepsFor = (state, totals) => {
+  const has = (id) => (state.goals || []).some(g => g.templateId === id);
+  return [...REVIEW_STEPS, ...(totals.breathing || has("breathing") ? [BREATH_STEP] : []), ...(totals.bowls.length || has("table") ? [BOWL_STEP] : [])];
+};
 export const REVIEW_FIELDS = Object.freeze(Object.keys(FIELD_IDS));
 
 // The onboarding label strings are reused verbatim so the review form needs no
@@ -265,7 +270,7 @@ function focusField(id) {
 // The box a goal is graded from, where that is not the goal's own field: the
 // savings rate is worked out from the baht box, and the activity goals from the
 // painted week, which stands at the first exercise box.
-const PLEDGE_BOX = { savingsRate: "monthlySavings", "@exerciseDays": "weeklyVigorousDays", "@metMinutes": "weeklyVigorousDays", "@moving": "weeklyVigorousDays", "@jar": "monthlySavings", "@breathing": BREATHED };
+const PLEDGE_BOX = { savingsRate: "monthlySavings", "@exerciseDays": "weeklyVigorousDays", "@metMinutes": "weeklyVigorousDays", "@moving": "weeklyVigorousDays", "@jar": "monthlySavings", "@breathing": BREATHED, "@table": BOWLS };
 
 // v166: the goals this screen's answers will grade, each starred if it was met
 // last week. No goal here, nothing shown.
@@ -299,6 +304,10 @@ function weekValues(totals, reviews) {
 function titleOf(step, totals, region) {
   const n = (value) => Number(value).toLocaleString(dateLocale());
   if (step.fields[0] === BREATHED) return t("Which days did we breathe together?");
+  if (step.fields[0] === BOWLS) {
+    const bowls = totals.bowls.length;
+    return bowls === 0 ? t("No bowls this week. Did we forget anyone?") : bowls === 1 ? t("We set 1 bowl this week. Is that everyone?") : tp("We set {n} bowls this week. Is that everyone?", { n: bowls });
+  }
   if (step.fields[0] === "weeklyVigorousDays" && totals.moving) return tp("You moved {n} minutes this week. Is that right?", { n: n(totals.moving) });
   if (step.fields[0] === "monthlySavings" && totals.jar) return tp("฿{n} went in the jar this week. How much do you save in a usual month?", { n: n(totals.jar) });
   return step.title ? t(step.title) : tp("How was {region} this week?", { region });
@@ -312,6 +321,14 @@ function breathedMarkup(totals, monday) {
       <label><input type="checkbox" name="breathed-${on}" data-breathed="${on}" value="1" aria-label="${escapeHtml(name("long", on))}"${totals.days[i] ? " checked" : ""}>
         <span aria-hidden="true">${escapeHtml(name("narrow", on))}</span></label>`).join("")}
     </div>`;
+}
+
+// How many bowls were set, to put right along a line. Not part of the draft: like the days above, it goes straight into the log.
+const bowlWords = (n) => n === 1 ? t("1 bowl") : tp("{n} bowls", { n });
+function bowlsMarkup({ bowls }) {
+  return `
+    <label class="wk-bowls"><span>${escapeHtml(bowlWords(bowls.length))}</span>
+      <input type="range" min="0" max="${MOST_BOWLS}" step="1" value="${bowls.length}" data-bowls aria-label="${escapeHtml(t("Bowls you set this week"))}" aria-valuetext="${escapeHtml(bowlWords(bowls.length))}"></label>`;
 }
 
 function stepMarkup(step, i, { steps, box, intro, goals, totals }) {
@@ -350,7 +367,7 @@ function formMarkup(state, steps, totals, monday) {
   // connection fills, plus the status needed to explain an empty-handed one.
   const conn = readConnections(new Date());
   const known = weekValues(totals, state.reviews);
-  const box = field => field === BREATHED ? breathedMarkup(totals, monday) : reviewField(field, state.profile, conn.prefills, known, totals);
+  const box = field => field === BREATHED ? breathedMarkup(totals, monday) : field === BOWLS ? bowlsMarkup(totals) : reviewField(field, state.profile, conn.prefills, known, totals);
   const intro = `
     <p class="onb-why">${t("Your numbers are filled in. Change only what's different.")}</p>
     ${connectionBanner(conn, state.profile)}`;
@@ -517,6 +534,13 @@ export function renderReview(containerId, state, onComplete) {
   // Straight into the week's log, which This week shows too.
   form.addEventListener("change", (e) => {
     if (e.target.dataset.breathed) stateManager.setBreathed(e.target.dataset.breathed, e.target.checked);
+    if (e.target.matches("[data-bowls]")) stateManager.setBowls(Number(e.target.value), monday);
+  });
+  form.addEventListener("input", (e) => {
+    if (!e.target.matches("[data-bowls]")) return;
+    const words = bowlWords(Number(e.target.value));
+    e.target.previousElementSibling.textContent = words;
+    e.target.setAttribute("aria-valuetext", words);
   });
   form.addEventListener("input", save);
   form.addEventListener("change", save);
@@ -634,7 +658,7 @@ export function renderReview(containerId, state, onComplete) {
     const now = weekTotals(stateManager.state.weekLog, monday);
     const logged = activityFrom(now);
     const asLogged = logged && Object.entries(logged).every(([f, v]) => Number(inputs[f]) === v);
-    const counts = { breathing: now.breathing, jar: now.jar, ...(asLogged ? { moving: now.moving } : {}) };
+    const counts = { breathing: now.breathing, jar: now.jar, table: now.bowls.length, ...(asLogged ? { moving: now.moving } : {}) };
     const record = stateManager.submitWeeklyReview(inputs, counts);
     // Recorded, or refused because this week already was: either way the
     // draft is spent. A save the storage rejected keeps it for another try.

@@ -18,6 +18,14 @@ but not a minor version.
 
 ## [Unreleased]
 
+### Added
+- The long table, a fourth mini app on This week: Aun sets one bowl for each person you spent time with. It keeps only who they are to you (family, friend, work or school, someone else), never a name, and no score reads it. Closing the week asks whether the bowls are right.
+- The 1,000-baht roll in the savings jar has its own painting.
+
+### Fixed
+- The swing in the Commons is whole: a strip of its seat stayed still while it moved.
+- The mini apps' measures are kept for use offline with their code.
+
 ## [2.120.0] - 2026-12-28 · v199
 
 ### Added

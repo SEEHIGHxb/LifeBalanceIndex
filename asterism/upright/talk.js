@@ -86,7 +86,7 @@ export const TALK = {
   },
   socialContribution: {
     pace: 0.9,
-    hello: ["Hello, hello! I'm Pun. At this well, we share everything.", "สวัสดีค่ะ! ปั้นเองค่ะ ที่บ่อนี้เราแบ่งกันทุกอย่างเลย"],
+    hello: ["Hello, hello! I'm Pun. At this well, we share everything.", "สวัสดีค่ะ! ปันเองค่ะ ที่บ่อนี้เราแบ่งกันทุกอย่างเลย"],
     between: { giving: ["Thank you! Two numbers, and we're done.", "ขอบคุณค่ะ! เหลือตัวเลขอีกสองข้อก็เสร็จแล้ว"] },
     heard: [
       ["You give, and your heart comes with it.", "คุณให้ แล้วก็ให้ด้วยใจเลยนะคะ"],

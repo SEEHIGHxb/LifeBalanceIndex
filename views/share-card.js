@@ -1,8 +1,9 @@
 // views/share-card.js - the card a reader shares: their own constellation over the Mirror Lake, 1080 x 1920.
 //
 // The owner, 2026-12-29: every person has a star of their own, so the card shows that "instead of radar or graph". The
-// first of its kind had only the name, "too plain to share": now a panel under the figure tells its story, how the sky
-// is lit, and the reader's two strongest areas, each with its character's own star pattern. No people are on it (the
+// first of its kind had only the name, "too plain to share": now a ticket under the figure tells its story and how the sky
+// is lit, and below its tear line the reader's two strongest areas, each with its character's own star pattern. The name
+// stays up with its figure, and the question to whoever sees the card stands on the water. No people are on it (the
 // owner's wish), and no score, name or date. The figure is the one those two areas raise; each of its eight stars wears
 // its area's colour and grows with its score.
 //
@@ -16,19 +17,20 @@ import { ASPECT_LABELS } from "../chart.js";
 import { t } from "../i18n.js";
 import { yourFigure, byLetter, share, LAKE, FIGURE_ART } from "./sky-page.js";
 import { PATTERN, placeOf } from "./place-scene.js";
-import { fitted, say, wrap } from "./card-words.js";
+import { fitted, fontOf, say, wrap } from "./card-words.js";
 
 export const CARD_W = 1080, CARD_H = 1920, SAFE = 250;
 const MID = CARD_W / 2, FULL = 2 * Math.PI;
-const SKY = { top: 366, wide: 780, fit: 0.76, largest: 900 }; // the figure's part of the sky; its painting is drawn round its stars
+const SKY = { top: 345, wide: 780, fit: 0.76, largest: 900 }; // the figure's part of the sky; its painting is drawn round its stars
 const PROBE = 64, LIT = 60;                                 // how small a figure is measured, and how bright counts as painted
-const PANEL = { x: 36, wide: CARD_W - 72, foot: 1708, round: 48 };
-const SHORE = 42;                                           // the lake begins this far under the panel's head
-const ROLE = { x: 144, r: 76, reach: 58, words: 252, wide: 746 }; // a strongest area: its star pattern (the window, and how far the stars reach in it), and its words beside it
-const INK = "#2b2118", SOFT = "#5a4b3b", CREAM = "#fbf5e6", GOLD = "#ffd86b";
-const HEADING = "'Fredoka', 'Sarabun', sans-serif";
+const TICKET = { x: 36, wide: CARD_W - 72, foot: 1520, round: 44, notch: 26 }; // the question and the address stand under its foot
+const SHORE = 42;                                           // the lake begins this far under the ticket's head
+const HALF = 252;                                           // the middle of each half of the ticket, from the card's own
+const ROLE = { r: 76, reach: 58, wide: 432 };               // a strongest area: its star pattern (the window, and how far the stars reach in it), and its words under it
+const INK = "#2b2118", SOFT = "#5a4b3b", CREAM = "#fbf5e6", GOLD = "#ffd86b", TEAR = "#c9b68c";
+// Mitr is the round Thai face beside Fredoka, here in one weight.
+const HEADING = "'Fredoka', 'Mitr', 'Sarabun', sans-serif";
 const WORDS = "'Nunito', 'Sarabun', sans-serif";
-const THAI_HEADING = "'Sarabun', sans-serif";
 const THAI = /[\u0E00-\u0E7F]/;
 const JPEG_QUALITY = 0.92;   // the painted sky is near 3 MB as a PNG, a tenth of that here, and looks the same
 
@@ -60,7 +62,7 @@ const hash = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return 
 
 const roleOf = (state, key) => {
   const { index, name, line } = characterFor(state, key);
-  return { area: t(ASPECT_LABELS[key]), name, line: kinder()[key]?.[index] ?? line, pattern: PATTERN[key][index], colour: placeOf(key).key };
+  return { area: t(ASPECT_LABELS[key]), name, line: kinder()[key]?.[index] ?? line, pattern: PATTERN[key][index], colour: placeOf(key).key, deep: placeOf(key).deep };
 };
 
 // What the card says and draws, or null until all eight regions have a character.
@@ -77,6 +79,10 @@ export function cardData(state) {
     stars: byLetter(key => `star-${placeOf(key).star}`)
   };
 }
+
+// A heading: Mitr stands taller than Fredoka and is a weight lighter.
+const heading = (c, words, size, colour, wide) =>
+  fitted(c, words, THAI.test(words) ? { size: Math.round(size * 0.86), weight: 500, face: HEADING, colour, wide } : { size, weight: 600, face: HEADING, colour, wide });
 
 const figureOf = (pair) => FIGURES.find(f => f.pair === pair);
 
@@ -125,7 +131,7 @@ export function placeFigure(figure, span, bottom) {
 }
 
 // A canvas does not ask for a face by itself: without this the first card of a visit is set in a fallback.
-const loadFaces = (words) => Promise.all([`600 98px ${HEADING}`, `600 27px ${WORDS}`, `700 42px ${WORDS}`, `400 34px ${WORDS}`, `700 84px ${THAI_HEADING}`]
+const loadFaces = (words) => Promise.all([`600 98px ${HEADING}`, `500 84px ${HEADING}`, `600 34px ${WORDS}`, `700 41px ${WORDS}`]
   .map(face => document.fonts?.load(face, `Asterism${words}`)));
 
 // Draws the whole card on `canvas` and gives it back as a picture file's contents.
@@ -139,20 +145,21 @@ export async function paintCard(canvas, data) {
 
 export function drawCard(c, data, art) {
   c.imageSmoothingQuality = "high";
-  const panel = panelWords(c, data), head = PANEL.foot - panel.tall, shore = head + SHORE, thai = THAI.test(data.title);
-  const name = fitted(c, data.title, thai ? { size: 88, weight: 700, face: THAI_HEADING, colour: GOLD, wide: 920 } : { size: 104, weight: 600, face: HEADING, colour: GOLD, wide: 920 });
-  const nameY = head - (thai ? 138 : 120);
+  const ticket = ticketWords(c, data), head = TICKET.foot - ticket.tall, shore = head + SHORE, thai = THAI.test(data.title);
+  const name = heading(c, data.title, 104, GOLD, 920), nameY = head - (thai ? 126 : 116), ask = t("Which constellation are you?");
   drawSky(c, art.lake, shore);
-  drawFigure(c, data, art, placeFigure(figureOf(data.pair), art.span, nameY - name.size - (thai ? 34 : 14)));
+  drawFigure(c, data, art, placeFigure(figureOf(data.pair), art.span, nameY - name.size - (thai ? 30 : 14)));
   drawLake(c, art.lake, shore);
   c.shadowColor = "#04174fcc";
   c.shadowBlur = 18;
-  say(c, "Asterism", MID, 306, { size: 50, weight: 600, face: HEADING, colour: "#ffffff" });
+  say(c, "Asterism", MID, 300, heading(c, "Asterism", 46, "#ffffff", 900));
   say(c, data.title, MID, nameY, name);
-  say(c, data.subtitle, MID, head - 50, fitted(c, data.subtitle, { size: 44, weight: 700, face: WORDS, colour: "#ffffff", wide: 900 }));
+  say(c, data.subtitle, MID, head - 46, heading(c, data.subtitle, 48, "#ffffff", 900));
+  say(c, ask, MID, TICKET.foot + 88, heading(c, ask, 56, GOLD, 940));
+  say(c, "asterism.plainpoint.net", MID, TICKET.foot + 142, { size: 34, weight: 600, face: WORDS, colour: "#ffffff" });
   c.shadowColor = "transparent";
   c.shadowBlur = 0;
-  drawPanel(c, panel, head);
+  drawTicket(c, ticket, head);
 }
 
 function drawSky(c, lake, shore) {
@@ -217,39 +224,54 @@ function drawLake(c, lake, shore) {
   }
 }
 
-// The panel's words and star patterns, measured from its head, and how tall they make it.
-function panelWords(c, { story, sky, strongest }) {
-  const lines = [], roles = [];
-  const put = (words, x, y, style) => lines.push({ words, x, y, style });
+// The ticket's words and star patterns, measured from its head: where its tear line falls, and how tall it is. The story
+// is above the line; below it the two strongest areas stand side by side, each in its own half.
+function ticketWords(c, { story, sky, strongest }) {
+  const lines = [], put = (words, x, y, style) => lines.push({ words, x, y, style });
   const lay = (words, x, y, wide, style) => {
-    c.font = `${style.weight} ${style.size}px ${style.face}`;
-    const step = style.size * (THAI.test(words) ? 1.5 : 1.36), rows = wrap(c, words, wide);
+    c.font = fontOf(style);
+    const step = style.size * (THAI.test(words) ? 1.45 : 1.36), rows = wrap(c, words, wide);
     rows.forEach((row, i) => put(row, x, y + i * step, style));
     return y + (rows.length - 1) * step;
   };
-  const body = { size: 35, weight: 600, face: WORDS, colour: SOFT };
-  let y = lay(story, MID, 82, 900, { size: 41, weight: 700, face: WORDS, colour: INK });
-  y = lay(sky, MID, y + 62, 880, body) + 112;
-  for (const role of strongest) {
-    const head = `${role.area} · ${role.name}`;
-    put(head, ROLE.words, y - 8, fitted(c, head, { size: 41, weight: 700, face: WORDS, colour: INK, align: "left", wide: ROLE.wide }));
-    const end = lay(role.line, ROLE.words, y + 46, ROLE.wide, { ...body, align: "left" });
-    roles.push({ ...role, y: (y - 40 + end + 10) / 2 });
-    y = end + 130;
-  }
-  const ask = t("Which constellation are you?");
-  put(ask, MID, y, fitted(c, ask, { size: 47, weight: 700, face: WORDS, colour: INK, wide: 900 }));
-  put("asterism.plainpoint.net", MID, y + 54, { ...body, size: 34 });
-  return { lines, roles, tall: y + 54 + 44 };
+  const body = { size: 34, weight: 600, face: WORDS, colour: SOFT };
+  const told = lay(story, MID, 80, 890, { size: 41, weight: 700, face: WORDS, colour: INK });
+  const tear = lay(sky, MID, told + 58, 890, body) + 46;
+  const roles = strongest.map((role, i) => ({ ...role, x: MID + (i ? HALF : -HALF), y: tear + 104 }));
+  const ends = roles.map(({ x, area, name, line, deep }) => {
+    put(area, x, tear + 230, fitted(c, area, { size: 31, weight: 700, face: WORDS, colour: deep, wide: ROLE.wide }));
+    put(name, x, tear + 286, heading(c, name, 52, INK, ROLE.wide));
+    return lay(line, x, tear + 342, ROLE.wide, body);
+  });
+  return { lines, roles, tear, tall: Math.max(...ends) + 46 };
 }
 
-function drawPanel(c, { lines, roles, tall }, head) {
+// The ticket's paper: a notch in each side where the tear line meets it.
+function drawTicket(c, { lines, roles, tear, tall }, head) {
+  const { x, wide, round, notch } = TICKET, right = x + wide, foot = head + tall, y = head + tear;
   c.fillStyle = CREAM;
   c.beginPath();
-  c.roundRect(PANEL.x, head, PANEL.wide, tall, PANEL.round);
+  c.moveTo(x + round, head);
+  c.arcTo(right, head, right, foot, round);
+  c.arc(right, y, notch, -FULL / 4, FULL / 4, true);
+  c.arcTo(right, foot, x, foot, round);
+  c.arcTo(x, foot, x, head, round);
+  c.arc(x, y, notch, FULL / 4, -FULL / 4, true);
+  c.arcTo(x, head, right, head, round);
   c.fill();
-  for (const role of roles) drawPattern(c, role, ROLE.x, head + role.y);
-  for (const { words, x, y, style } of lines) say(c, words, x, head + y, style);
+  c.strokeStyle = TEAR;
+  c.lineWidth = 4;
+  c.lineCap = "round";
+  c.setLineDash([4, 16]);
+  c.beginPath();
+  c.moveTo(x + 48, y);
+  c.lineTo(right - 48, y);
+  c.moveTo(MID, y + 44);
+  c.lineTo(MID, foot - 40);
+  c.stroke();
+  c.setLineDash([]);
+  for (const role of roles) drawPattern(c, role, role.x, head + role.y);
+  for (const { words, x: at, y: down, style } of lines) say(c, words, at, head + down, style);
 }
 
 // A character's own star pattern, the one on its area's page, in a round window of night.

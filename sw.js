@@ -213,13 +213,15 @@ const APP_SHELL = [
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   // Self-hosted faces: Fredoka and Nunito for Latin letters (the same files
-  // the painted places use) and Sarabun for Thai.
+  // the painted places use), Sarabun for Thai, and Mitr for the share card's
+  // Thai headings.
   "./assets/fonts/fonts.css",
   "./asterism/shared/fonts/fredoka-latin.woff2",
   "./asterism/shared/fonts/nunito-latin.woff2",
   "./assets/fonts/sarabun-thai-500.woff2",
   "./assets/fonts/sarabun-thai-600.woff2",
-  "./assets/fonts/sarabun-thai-700.woff2"
+  "./assets/fonts/sarabun-thai-700.woff2",
+  "./assets/fonts/mitr-thai-500.woff2"
 ];
 
 self.addEventListener("install", (event) => {

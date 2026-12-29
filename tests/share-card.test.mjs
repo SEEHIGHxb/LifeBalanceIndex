@@ -54,7 +54,7 @@ function recorder() {
     get(kept, key) {
       if (key === "canvas") return image("card");
       if (key === "measureText") return (words) => ({ width: words.length * Number(/(\d+)px/.exec(kept.font)[1]) * 0.55 });
-      if (key === "fillText") return (words, x, y) => said.push({ words, x, y, font: kept.font, size: Number(/(\d+)px/.exec(kept.font)[1]) });
+      if (key === "fillText") return (words, x, y) => said.push({ words, x, y, align: kept.textAlign, font: kept.font, size: Number(/(\d+)px/.exec(kept.font)[1]) });
       if (key === "drawImage") return (im, ...at) => drawn.push({ name: im.name, at });
       if (/Gradient$/.test(String(key))) return () => ({ addColorStop() {} });
       return kept[key] ?? (() => {});
@@ -90,7 +90,7 @@ test("it tells the constellation, its sky and the two strongest areas, and nothi
   const { c, said } = recorder(), data = cardData(STATE);
   drawCard(c, data, ART);
   const words = said.map(s => s.words).join(" ");
-  for (const part of ["Asterism", data.title, data.subtitle, data.story, data.sky, "Mental · Poet", "Personal Goals · Artisan", "Which constellation are you?", "asterism.plainpoint.net"]) {
+  for (const part of ["Asterism", data.title, data.subtitle, data.story, data.sky, "Mental", "Poet", "Personal Goals", "Artisan", "Which constellation are you?", "asterism.plainpoint.net"]) {
     assert.ok(words.includes(part), `"${part}" is not on the card`);
   }
   assert.doesNotMatch(words, /\d/, "no score, no date");
@@ -104,13 +104,18 @@ test("every word stays clear of the edges, of Instagram's buttons and of its nei
       const { c, said } = recorder(), data = cardData(reader(index, pair, rest));
       assert.equal(data.pair, pair);
       drawCard(c, data, ART);
-      for (const { words, x, y, size, font } of said) {
-        const wide = words.length * size * 0.55, left = x === CARD_W / 2 ? x - wide / 2 : x;
+      const boxes = said.map(({ words, x, y, size, align, font }) => {
+        assert.equal(align, "center");
+        const wide = words.length * size * 0.55, left = x - wide / 2;
         assert.ok(left >= 60 && left + wide <= CARD_W - 60, `${lang}: "${words}" (${font}) is wider than the card allows`);
+        assert.ok(x === CARD_W / 2 || (x < CARD_W / 2 ? left + wide < CARD_W / 2 - 10 : left > CARD_W / 2 + 10), `${lang}: "${words}" crosses into the other half of the ticket`);
         assert.ok(y - size >= SAFE - 1 && y <= CARD_H - SAFE, `${lang}: "${words}" is under Instagram's buttons`);
-      }
-      const rows = said.map(s => s.y);
-      rows.slice(1).forEach((y, i) => assert.ok(y - rows[i] >= said[i + 1].size, `"${said[i + 1].words}" runs into the line above it`));
+        return { words, left, right: left + wide, top: y - size, foot: y };
+      });
+      boxes.forEach((a, i) => boxes.slice(i + 1).forEach(b => {
+        const apart = a.right <= b.left || b.right <= a.left || a.foot <= b.top + 0.01 || b.foot <= a.top + 0.01;
+        assert.ok(apart, `${lang}: "${a.words}" runs into "${b.words}"`);
+      }));
     }
   }
 });
@@ -134,10 +139,20 @@ test("the sky's sentence follows the gap between the highest and lowest area", (
   assert.equal(new Set([80, 60, 45, 10].map(rest => cardData(reader(0, "MH", rest)).sky)).size, 4);
 });
 
-test("a Thai name is set in the Thai face", () => {
+test("a Thai heading is set in Mitr at the one weight it has, so it is never thickened by the browser", () => {
+  setLang("th");
   const { c, said } = recorder();
-  drawCard(c, { ...cardData(STATE), title: "กลุ่มดาวพิณ" }, ART);
-  assert.match(said[1].font, /^700 88px 'Sarabun'/);
+  drawCard(c, cardData(STATE), ART);
+  for (const { words, font } of said.filter(s => /Mitr/.test(s.font) && /[\u0E00-\u0E7F]/.test(s.words))) assert.match(font, /^500 /, words);
+  assert.match(said.find(s => s.words === "กลุ่มดาวพิณ").font, /^500 89px 'Fredoka', 'Mitr'/);
+});
+
+test("the name stands with its figure above the ticket, and the question under it", () => {
+  const { c, said } = recorder(), data = cardData(STATE);
+  drawCard(c, data, ART);
+  const at = (words) => said.find(s => s.words === words).y;
+  assert.ok(at(data.title) < at(data.subtitle) && at(data.subtitle) < Math.min(...said.filter(s => data.story.includes(s.words)).map(s => s.y)));
+  assert.ok(at("Which constellation are you?") > Math.max(...data.strongest.map(({ name }) => at(name))));
 });
 
 test("long words break into even lines, Thai at a phrase", () => {
@@ -176,7 +191,7 @@ test("every figure fills its part of the sky and stays inside it, wherever its p
     const { size, x, y } = placeFigure(figure, span, 800), side = size / 0.76;
     const ys = [...span.slice(2).map(v => y + (v - 0.5) * side), ...figure.stars.map(([, v]) => y + (v - 0.5) * size)];
     const xs = [...span.slice(0, 2).map(v => x + (v - 0.5) * side), ...figure.stars.map(([u]) => x + (u - 0.5) * size)];
-    assert.ok(Math.min(...ys) >= 365.9 && Math.max(...ys) <= 800.1, `${figure.art} leaves its sky`);
+    assert.ok(Math.min(...ys) >= 344.9 && Math.max(...ys) <= 800.1, `${figure.art} leaves its sky`);
     assert.ok(Math.min(...xs) >= 149.9 && Math.max(...xs) <= CARD_W - 149.9, `${figure.art} is too wide`);
   }
 });

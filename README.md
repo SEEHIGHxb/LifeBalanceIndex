@@ -164,7 +164,7 @@ The app's pages share the look of the painted places in `asterism/`: warm paper
 (`#fbf5e6`), white rounded cards, dark brown ink, and each area's own deep and
 key colours taken from its place. A page opens on a painted scene with its
 keeper, then plain sections. Headings are set in **Fredoka**, text in
-**Nunito**, and Thai in **Sarabun** for both, with headings in bold. The scenes,
+**Nunito**, and Thai in **Sarabun** for both, with headings in bold (the share card sets its Thai headings in **Mitr**). The scenes,
 stars and keepers come from `views/place-scene.js`; the page frame from
 `css/stage-page.css` and `views/stage-page.js`.
 

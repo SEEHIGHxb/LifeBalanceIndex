@@ -1,4 +1,5 @@
-/* The app's letters: Fredoka for headings and numbers, Nunito for text, Sarabun for the Thai of both. Fredoka and Nunito
+/* The app's letters: Fredoka for headings and numbers, Nunito for text, Sarabun for the Thai of both. Mitr sets the
+   share card's Thai headings. Fredoka and Nunito
    are the places' own files, so a visitor who comes from the opening questions already has them. All are served from
    here: no visitor's address goes to a font service. SIL Open Font License 1.1. */
 /* Letters beyond the common ones, for names such as Łucja: fetched only when one is on the page. */
@@ -56,5 +57,13 @@
   font-weight: 700;
   font-display: swap;
   src: url("./sarabun-thai-700.woff2") format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Mitr';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./mitr-thai-500.woff2") format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }

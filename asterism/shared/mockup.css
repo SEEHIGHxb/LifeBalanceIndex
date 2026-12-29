@@ -46,6 +46,8 @@ body { margin: 0; background: #e9dcc2; }
   transform-origin: 50% 100%;
   animation: lumi-breathe 4.2s ease-in-out infinite;
 }
+/* The seven keepers were painted looking left; the words are on the right of them, so they turn round. Lumi's already look right. */
+.lumi-portrait[src*="/k-"], .onward-face[src*="/k-"] { scale: -1 1; }
 .lumi-chat.is-reduced .lumi-portrait { animation: none; }
 @keyframes lumi-breathe { 50% { transform: translateY(-4px) scale(1.006); } }
 
@@ -103,7 +105,7 @@ body { margin: 0; background: #e9dcc2; }
   bottom: calc(var(--gap) + var(--box-h) + 14px);
   display: flex; flex-direction: column; gap: 8px; min-width: 300px;
 }
-.lumi-choices:focus { outline: none; }
+.lumi-choices:focus { outline: none; box-shadow: none; }   /* the list is given the keys; the ring belongs to an answer */
 .lumi-choice {
   display: flex; align-items: center; gap: 12px; text-align: left;
   font: inherit; font-size: 19px; font-weight: 700; color: var(--ink);

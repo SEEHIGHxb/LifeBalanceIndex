@@ -47,6 +47,8 @@
 .bust { transform-origin: 50% 100%; animation: breathe calc(3.8s * var(--pace, 1)) ease-in-out infinite; }
 /* A new face comes up over the last one, which stays until it is there; lips open and shut at once. */
 .bust img { display: block; height: 100%; opacity: 0; transition: opacity 0s 0.18s; } .bust img + img { position: absolute; inset: 0; } .bust .now { opacity: 1; z-index: 1; transition: opacity 0.18s; }
+/* Painted looking left, except Lumi: turned towards the words beside them. */
+.bust img:not([src*="faces/lumi"]) { scale: -1 1; }
 .bust.speaking img { transition: none; }
 @keyframes breathe { 50% { transform: scale(0.997, 1.01); } }
 /* One small dip, and the breath goes on under it. */

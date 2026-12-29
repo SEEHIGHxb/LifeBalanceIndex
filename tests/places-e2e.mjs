@@ -204,6 +204,9 @@ try {
   await arrive(page, "wildwood");
   if (await stored(page, "lifequest_state")) problems.push("B: the app was handed the answers with a chat still open");
   await talkUntil(page, ".lumi-choices");
+  // The list of answers is given the keys, but no frame of its own round them all (the owner, 2026-12-29).
+  const frame = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return `${document.activeElement.className} ${s.boxShadow} ${s.outlineStyle}`; });
+  if (frame !== "lumi-choices none none") problems.push(`B: a frame round the answers: ${frame}`);
   await answerAll(page);
   await page.keyboard.press("Escape");
   await until(page, "the answers to reach the app", () => JSON.parse(localStorage.getItem("lifequest_state"))?.onboarded === true);

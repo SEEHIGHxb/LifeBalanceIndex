@@ -2033,5 +2033,26 @@ export const TH = {
   "Bowls a week": "ชามต่อสัปดาห์",
   "bowls/week": "ชาม/สัปดาห์",
   "Set at least {target} bowls this week, one each time you spend time with someone.": "ตั้งอย่างน้อย {target} ชามในสัปดาห์นี้ ได้ใช้เวลากับใครก็ตั้งหนึ่งชาม",
-  "This week I aim for {n} bowls": "สัปดาห์นี้ตั้งเป้า {n} ชาม"
+  "This week I aim for {n} bowls": "สัปดาห์นี้ตั้งเป้า {n} ชาม",
+
+  // The share card (views/share-card.js)
+  "Eight stars, all of nearly the same light.": "ดาวทั้งแปดดวงสว่างใกล้เคียงกัน",
+  "One or two stars are climbing above the rest.": "มีดาวหนึ่งหรือสองดวงกำลังลอยสูงกว่าดวงอื่น",
+  "The strongest stars shine clearly above the others.": "ดาวดวงเด่นส่องสว่างเหนือดวงอื่นอย่างชัดเจน",
+  "A sky lit by a few very bright stars.": "ท้องฟ้าที่สว่างด้วยดาวเด่นไม่กี่ดวง",
+  "Which constellation are you?": "แล้วคุณล่ะ เป็นกลุ่มดาวไหน",
+  "Good at trade, and always on the move.": "ค้าขายเก่ง และไม่เคยหยุดอยู่กับที่",
+  "All energy, aimed at the summit.": "พลังเต็มเปี่ยม มุ่งสู่ยอดเขา",
+  "Rows hard, and feels good doing it.": "พายอย่างเต็มแรง และมีความสุขกับมัน",
+  "Still water, and patience for the tide.": "น้ำนิ่ง และรอจังหวะน้ำขึ้นได้เสมอ",
+  "Walks on, with a light in hand.": "เดินต่อไป พร้อมแสงไฟในมือ",
+  "Brings everyone to the same table.": "พาทุกคนมานั่งโต๊ะเดียวกัน",
+  "At the door, ready to meet new people.": "อยู่ตรงประตู พร้อมพบผู้คนใหม่ ๆ",
+  "Always starting something new.": "เริ่มต้นเรื่องใหม่ ๆ อยู่เสมอ",
+  "A bench full of ideas.": "โต๊ะทำงานที่เต็มไปด้วยไอเดีย",
+  "A heart that wants to help.": "มีใจอยากช่วยคนอื่นเสมอ",
+  "Walks a road of their own.": "เดินบนเส้นทางของตัวเอง",
+  "Cares a lot, even in the middle of the city.": "ใส่ใจธรรมชาติ แม้อยู่กลางเมือง",
+  "Treads lightly, without even trying.": "ใช้ชีวิตแบบรบกวนโลกน้อย โดยไม่ต้องพยายาม",
+  "At the edge of the woods, ready to explore.": "อยู่ที่ชายป่า พร้อมออกสำรวจ"
 };

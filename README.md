@@ -187,5 +187,5 @@ stars and keepers come from `views/place-scene.js`; the page frame from
 | `places-*.js` | The places joined to the app: who gets them, one set of answers with the journey, the hand-over |
 | `release.js` | The offline worker's registration and the check for a newer release |
 | `chart.js` | The aspects' labels, their order, and the `radarPoints` geometry your star is drawn from |
-| `views/share-card.js` | Canvas renderer for the 1080×1920 card you share |
+| `views/share-card.js` | Canvas renderer for the 1080×1920 card you share (`views/card-words.js` sets its words) |
 | `tests/` | Node test suite for assessment/scoring logic |

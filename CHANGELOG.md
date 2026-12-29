@@ -22,7 +22,7 @@ but not a minor version.
 - A link to Asterism now shows a picture in chat apps and on social pages: a constellation over the Mirror Lake, with Lumi on the jetty.
 
 ### Changed
-- The card you share is your own constellation over the lake, in one design. It took the place of the light and dark cards with three shapes and scores or characters. It carries no score, name or date, and is offered once all eight regions have a character.
+- The card you share is your own constellation over the lake, in one design. A panel under it tells the constellation's story, how your sky is lit, and your two strongest areas with their characters, each beside its own star pattern. It took the place of the light and dark cards with three shapes and scores or characters. It carries no score, name or date, and is offered once all eight regions have a character. A character whose line names a weakness has a kinder one on the card.
 - Survey figures brought up to date: the average wage (Labour Force Survey, third quarter of 2026: 15,947 baht a month), BMI of 25 or more (National Health Examination Survey 7, 2024-25: 45.0%), physical activity (2023 surveillance, adults: 70% meet the guideline; NHES 7 says 57%, and the page says so), and loneliness in England (Community and Engagement Survey 2025/26).
 - On your star's page, the light and dark choice is called Background.
 

@@ -1,18 +1,23 @@
-// The card a reader shares (views/share-card.js): their constellation over the lake. The drawing talks only to a 2D
+// The card a reader shares (views/share-card.js): their constellation over the lake, and a panel of words. The drawing talks only to a 2D
 // context, so a stand-in that writes down what it is told is enough to test it without a browser.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { DEFAULT_STATE } from "../defaults.js";
-import { setLang } from "../i18n.js";
+import { loadLang, setLang } from "../i18n.js";
 import { installDom } from "./dom-stub.mjs";
 
 installDom();
-const { cardData, drawCard, figureY, LAKE_PIECES, CARD_W, CARD_H, SAFE } = await import("../views/share-card.js");
+const { cardData, drawCard, placeFigure, LAKE_PIECES, CARD_W, CARD_H, SAFE } = await import("../views/share-card.js");
 const { openShareSheet } = await import("../views/share.js");
 const { LAKE, FIGURE_ART } = await import("../views/sky-page.js");
 const { FIGURES } = await import("../asterism/sky/figures.js");
 const { REGION_LETTER } = await import("../constellation.js");
+const { PATTERNS } = await import("../asterism/shared/stars/patterns.js");
+const { RADAR_KEYS } = await import("../chart.js");
+const { characterFor } = await import("../characters.js");
+const { wrap } = await import("../views/card-words.js");
+await loadLang("th");
 
 const STATE = {
   ...DEFAULT_STATE,
@@ -26,7 +31,21 @@ const ART = {
   lake: Object.fromEntries(LAKE_PIECES.map(name => [name, image(name)])),
   stars: Object.fromEntries(REGION_LETTER.map(letter => [letter, image(`star ${letter}`)])),
   figure: image("figure"),
-  span: [0.1, 0.9]
+  span: [0.1, 0.9, 0.1, 0.9]
+};
+
+// A reader who is the same one of the four characters in every region, with two regions leading.
+const reader = (index, pair, rest = 40) => {
+  const first = index < 2, second = index % 2 === 0;
+  return {
+    ...STATE,
+    profile: {
+      ...STATE.profile, income: first ? 90000 : 4000, sleepHours: second ? 8 : 5, weeklyVigorousDays: first ? 4 : 0, weeklyVigorousMins: 60, weeklyModerateDays: 0, weeklyWalkingDays: 0,
+      weeklyLearningHours: second ? 5 : 0, savingsRate: first ? 20 : 0, monthlyDonations: first ? 3000 : 0, volunteeringHours: 0, singleUsePlastics: second ? 1 : 9
+    },
+    baseline: { cfpb: second ? 16 : 2, who5: first ? 20 : 5, st5: second ? 1 : 9, lsns: first ? 22 : 6, ucla: second ? 3 : 9, citacc: first ? 14 : 5, citlearn: second ? 15 : 3, ptm: second ? 22 : 3, geb: first ? 20 : 4 },
+    aspects: Object.fromEntries(RADAR_KEYS.map((key, i) => [key, pair.includes(REGION_LETTER[i]) ? 85 : rest]))
+  };
 };
 
 function recorder() {
@@ -67,38 +86,76 @@ test("there is no card, and no sheet, until every region has a character", () =>
   assert.equal(openShareSheet({ ...STATE, baseline: null }), null);
 });
 
-test("it says the app, its address and the constellation, and nothing of the reader's answers", () => {
+test("it tells the constellation, its sky and the two strongest areas, and nothing of the reader's answers", () => {
   const { c, said } = recorder(), data = cardData(STATE);
   drawCard(c, data, ART);
-  assert.deepEqual(said.map(s => s.words), ["Asterism", "asterism.plainpoint.net", data.title, data.subtitle]);
+  const words = said.map(s => s.words).join(" ");
+  for (const part of ["Asterism", data.title, data.subtitle, data.story, data.sky, "Mental · Poet", "Personal Goals · Artisan", "Which constellation are you?", "asterism.plainpoint.net"]) {
+    assert.ok(words.includes(part), `"${part}" is not on the card`);
+  }
+  assert.doesNotMatch(words, /\d/, "no score, no date");
+  assert.doesNotMatch(words, /Fixture/, "no name");
 });
 
-test("every word stays inside the card and clear of Instagram's own buttons, in both languages", () => {
+test("every word stays clear of the edges, of Instagram's buttons and of its neighbours, for all 28 figures and 32 characters", () => {
   for (const lang of ["en", "th"]) {
     setLang(lang);
-    for (const { pair } of FIGURES) {
-      const { c, said } = recorder();
-      drawCard(c, { ...cardData(STATE), pair, title: lang === "th" ? "กลุ่มดาวมงกุฎเหนือกลุ่มดาวมงกุฎเหนือ" : "Corona Borealis Australis" }, ART);
-      for (const { words, y, size } of said) {
-        assert.ok(words.length * size * 0.55 <= CARD_W - 120, `"${words}" is wider than the card allows`);
-        assert.ok(y - size >= SAFE && y <= CARD_H - SAFE, `"${words}" is under Instagram's buttons`);
+    for (const { pair } of FIGURES) for (const index of [0, 1, 2, 3]) for (const rest of [40, 60, 75, 20]) {
+      const { c, said } = recorder(), data = cardData(reader(index, pair, rest));
+      assert.equal(data.pair, pair);
+      drawCard(c, data, ART);
+      for (const { words, x, y, size, font } of said) {
+        const wide = words.length * size * 0.55, left = x === CARD_W / 2 ? x - wide / 2 : x;
+        assert.ok(left >= 60 && left + wide <= CARD_W - 60, `${lang}: "${words}" (${font}) is wider than the card allows`);
+        assert.ok(y - size >= SAFE - 1 && y <= CARD_H - SAFE, `${lang}: "${words}" is under Instagram's buttons`);
       }
+      const rows = said.map(s => s.y);
+      rows.slice(1).forEach((y, i) => assert.ok(y - rows[i] >= said[i + 1].size, `"${said[i + 1].words}" runs into the line above it`));
     }
   }
+});
+
+test("a line that names a weakness is kinder on the card, and every other character keeps its own", () => {
+  const pinches = /hasn't|never quite|faded|fewer|short nights|not |plastic|lot right now/;
+  for (const index of [0, 1, 2, 3]) for (const { pair } of FIGURES) {
+    const state = reader(index, pair);
+    for (const { name, line } of cardData(state).strongest) assert.doesNotMatch(line, pinches, name);
+  }
+  const [poet] = cardData(STATE).strongest;
+  assert.equal(poet.line, characterFor(STATE, "mental").line);
+});
+
+test("each strongest area wears its own character's star pattern", () => {
+  assert.deepEqual(cardData(STATE).strongest.map(s => s.pattern), ["quill", "hammer"]);
+  for (const index of [0, 1, 2, 3]) for (const { pair } of FIGURES) for (const { pattern } of cardData(reader(index, pair)).strongest) assert.ok(PATTERNS[pattern], pattern);
+});
+
+test("the sky's sentence follows the gap between the highest and lowest area", () => {
+  assert.equal(new Set([80, 60, 45, 10].map(rest => cardData(reader(0, "MH", rest)).sky)).size, 4);
 });
 
 test("a Thai name is set in the Thai face", () => {
   const { c, said } = recorder();
   drawCard(c, { ...cardData(STATE), title: "กลุ่มดาวพิณ" }, ART);
-  assert.match(said[2].font, /^700 84px 'Sarabun'/);
+  assert.match(said[1].font, /^700 88px 'Sarabun'/);
 });
 
-test("all eight stars stand on the figure, and the lake and Lumi are drawn", () => {
+test("long words break into even lines, Thai at a phrase", () => {
+  const c = { measureText: (s) => ({ width: s.length * 10 }) };
+  const lines = wrap(c, "The weaver and the cowherd: love, and the work of your hands.", 400);
+  assert.equal(lines.length, 2);
+  assert.ok(Math.abs(lines[0].length - lines[1].length) < 10, lines.join(" / "));
+  assert.deepEqual(wrap(c, "หญิงทอผ้ากับหนุ่มเลี้ยงวัว ความรัก และงานจากสองมือของคุณ", 400), ["หญิงทอผ้ากับหนุ่มเลี้ยงวัว", "ความรัก และงานจากสองมือของคุณ"]);
+  assert.deepEqual(wrap(c, "Short.", 400), ["Short."]);
+});
+
+test("all eight stars stand on the figure, and the lake is drawn, with nobody on it", () => {
   const { c, drawn } = recorder();
   drawCard(c, cardData(STATE), ART);
   const names = drawn.map(d => d.name);
   for (const letter of REGION_LETTER) assert.equal(names.filter(n => n === `star ${letter}`).length, 1);
   for (const piece of LAKE_PIECES) assert.ok(names.includes(piece), `${piece} was not drawn`);
+  assert.ok(!names.some(n => /lumi|keeper/.test(n)));
 });
 
 test("a stronger area has a larger star", () => {
@@ -114,8 +171,12 @@ test("every picture the card can ask for is in the app", () => {
   for (const { art } of FIGURES) assert.ok(existsSync(new URL(`../${FIGURE_ART}${art}.webp`, import.meta.url)), art);
 });
 
-test("a figure painted low in its square is lifted clear of the name", () => {
-  const bull = FIGURES.find(f => f.pair === "MH");
-  const foot = (y, span) => y + (span[1] - 0.5) * 1000;
-  assert.ok(foot(figureY(bull, [0.3, 0.94]), [0.3, 0.94]) < 1145);
+test("every figure fills its part of the sky and stays inside it, wherever its painting sits in its square", () => {
+  for (const figure of FIGURES) for (const span of [[0.1, 0.9, 0.3, 0.94], [0.2, 0.7, 0, 0.5]]) {
+    const { size, x, y } = placeFigure(figure, span, 800), side = size / 0.76;
+    const ys = [...span.slice(2).map(v => y + (v - 0.5) * side), ...figure.stars.map(([, v]) => y + (v - 0.5) * size)];
+    const xs = [...span.slice(0, 2).map(v => x + (v - 0.5) * side), ...figure.stars.map(([u]) => x + (u - 0.5) * size)];
+    assert.ok(Math.min(...ys) >= 365.9 && Math.max(...ys) <= 800.1, `${figure.art} leaves its sky`);
+    assert.ok(Math.min(...xs) >= 149.9 && Math.max(...xs) <= CARD_W - 149.9, `${figure.art} is too wide`);
+  }
 });

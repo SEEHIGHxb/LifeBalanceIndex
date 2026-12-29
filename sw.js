@@ -135,6 +135,7 @@ const APP_SHELL = [
   "./views/profile.js",
   "./views/share.js",
   "./views/share-card.js",
+  "./views/card-words.js",
   "./chart.js",
   "./surveys.js",
   "./benchmarks.js",

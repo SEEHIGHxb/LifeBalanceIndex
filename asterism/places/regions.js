@@ -136,7 +136,7 @@ const CROSSROADS = {
     things: [
       // draws a bucket at the well; her tag beside her head, off the bucket and its rope
       { id: "well", at: [610, 690], face: "back", tagBy: [-104, 40] },
-      // a carrot for the donkey; the keeper's tag to the left, off its ears
+      // a hand held out to the donkey; the keeper's tag to the left, off its ears
       { id: "donkey", at: [1080, 606], face: "back", reaction: "donkey", tagBy: [-92, 52] }
     ]
   },

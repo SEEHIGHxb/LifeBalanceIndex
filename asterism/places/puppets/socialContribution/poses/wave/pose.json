@@ -1,15 +1,15 @@
 {
- "sheet": "socialContribution-wave-3.png",
+ "sheet": "wave-2.png",
  "size": [
-  369,
-  755
+  371,
+  674
  ],
  "foot": [
-  184.5,
-  742
+  185.5,
+  661
  ],
- "top": 16,
- "headWidth": 242,
+ "top": 18,
+ "headWidth": 249,
  "frames": [
   "1.webp",
   "2.webp",
@@ -63,43 +63,43 @@
    ],
    "still": 0.0,
    "head": 0.0,
-   "height": 727
+   "height": 644
   },
   {
    "shift": [
-    2,
+    -5,
     0
    ],
-   "still": 10.3,
-   "head": 17.9,
-   "height": 725
+   "still": 15.6,
+   "head": 12.1,
+   "height": 643
   },
   {
    "shift": [
-    3,
+    -6,
     0
    ],
-   "still": 8.5,
-   "head": 49.6,
-   "height": 724
+   "still": 16.1,
+   "head": 51.5,
+   "height": 645
   },
   {
    "shift": [
-    3,
+    -5,
     0
    ],
-   "still": 8.6,
-   "head": 50.1,
-   "height": 724
+   "still": 17.0,
+   "head": 36.7,
+   "height": 646
   },
   {
    "shift": [
-    2,
+    -5,
     0
    ],
-   "still": 9.8,
-   "head": 26.6,
-   "height": 725
+   "still": 16.5,
+   "head": 12.6,
+   "height": 645
   }
  ]
 }

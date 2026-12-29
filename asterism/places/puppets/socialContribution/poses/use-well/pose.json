@@ -1,15 +1,15 @@
 {
- "sheet": "crossroads-well-2.png",
+ "sheet": "well-2.png",
  "size": [
-  364,
-  704
+  384,
+  518
  ],
  "foot": [
-  182.0,
-  691
+  175.0,
+  505
  ],
- "top": 18,
- "headWidth": 203,
+ "top": 17,
+ "headWidth": 174,
  "frames": [
   "1.webp",
   "2.webp",
@@ -38,58 +38,58 @@
  "lineup": [
   {
    "shift": [
-    -14,
-    0
+    13,
+    1
    ],
-   "feet": 12.2,
-   "still": 11.9,
-   "head": 16.5,
-   "height": 676,
-   "reach": 676
+   "feet": 13.5,
+   "still": 16.3,
+   "head": 16.0,
+   "height": 489,
+   "reach": 488
   },
   {
    "shift": [
-    -14,
-    0
+    49,
+    2
    ],
-   "feet": 11.7,
-   "still": 12.4,
+   "feet": 48.8,
+   "still": 39.0,
    "head": 36.3,
-   "height": 675,
-   "reach": 675
+   "height": 489,
+   "reach": 487
   },
   {
    "shift": [
-    -14,
-    0
+    49,
+    1
    ],
-   "feet": 13.2,
-   "still": 14.2,
-   "head": 33.5,
-   "height": 671,
-   "reach": 671
+   "feet": 47.7,
+   "still": 37.9,
+   "head": 24.1,
+   "height": 488,
+   "reach": 487
   },
   {
    "shift": [
-    -14,
-    -1
+    52,
+    2
    ],
-   "feet": 14.0,
-   "still": 17.9,
-   "head": 35.6,
-   "height": 651,
-   "reach": 652
+   "feet": 55.9,
+   "still": 47.0,
+   "head": 39.3,
+   "height": 487,
+   "reach": 485
   },
   {
    "shift": [
-    -13,
-    0
+    13,
+    2
    ],
-   "feet": 11.4,
-   "still": 13.2,
-   "head": 13.5,
-   "height": 675,
-   "reach": 675
+   "feet": 18.6,
+   "still": 22.9,
+   "head": 37.4,
+   "height": 488,
+   "reach": 486
   }
  ]
 }

@@ -46,8 +46,8 @@ body { margin: 0; background: #e9dcc2; }
   transform-origin: 50% 100%;
   animation: lumi-breathe 4.2s ease-in-out infinite;
 }
-/* The seven keepers were painted looking left; the words are on the right of them, so they turn round. Lumi's already look right. */
-.lumi-portrait[src*="/k-"], .onward-face[src*="/k-"] { scale: -1 1; }
+/* Six keepers were painted looking left; the words are on the right of them, so they turn round. Lumi and Pun already look right. */
+:is(.lumi-portrait, .onward-face)[src*="/k-"]:not([src*="/k-socialContribution"]) { scale: -1 1; }
 .lumi-chat.is-reduced .lumi-portrait { animation: none; }
 @keyframes lumi-breathe { 50% { transform: translateY(-4px) scale(1.006); } }
 

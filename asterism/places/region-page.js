@@ -617,7 +617,7 @@ async function loadLife() {
 const GLASS_FEET = 0.25;   // of the star glass's height, at its foot
 // Kept clear at an animal's sides and in front of its resting box, in keeper heights at its feet (round 66):
 // a keeper passing just in front crossed its legs (the Star Dial's rabbit) or its lowered head (the Highlands'
-// grazing alpaca). An animal a thing's spot is beside (within BESIDE keeper heights: Pun's carrot for the
+// grazing alpaca). An animal a thing's spot is beside (within BESIDE keeper heights: Pun's hand to the
 // donkey, Kao's pat for the white alpaca) keeps only its own box, or the room would push that spot off.
 const ANIMAL_ROOM = 0.08, BESIDE = 0.3;
 // ?floor=old: a place re-measured in round 49 (AGREEMENT.md section 62) walks on its earlier ground

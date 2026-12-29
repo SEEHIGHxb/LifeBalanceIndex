@@ -1,15 +1,15 @@
 {
- "sheet": "pun-act-1.png",
+ "sheet": "act-2.png",
  "size": [
-  455,
-  756
+  401,
+  674
  ],
  "foot": [
-  227.5,
-  743
+  200.5,
+  661
  ],
- "top": 17,
- "headWidth": 242,
+ "top": 18,
+ "headWidth": 249,
  "frames": [
   "1.webp",
   "2.webp",
@@ -38,53 +38,58 @@
  "lineup": [
   {
    "shift": [
-    -1,
-    0
+    -2,
+    2
    ],
-   "still": 5.8,
-   "head": 9.2,
-   "height": 727,
-   "reach": 727
+   "feet": 16.0,
+   "still": 16.0,
+   "head": 36.7,
+   "height": 644,
+   "reach": 642
   },
   {
    "shift": [
-    0,
-    0
+    -7,
+    2
    ],
-   "still": 19.7,
-   "head": 41.3,
-   "height": 728,
-   "reach": 728
+   "feet": 22.4,
+   "still": 22.4,
+   "head": 49.2,
+   "height": 645,
+   "reach": 643
   },
   {
    "shift": [
-    2,
-    0
+    -9,
+    2
    ],
-   "still": 12.9,
-   "head": 43.7,
-   "height": 727,
-   "reach": 727
-  },
-  {
-   "shift": [
-    4,
-    0
-   ],
-   "still": 16.3,
-   "head": 45.5,
-   "height": 725,
-   "reach": 725
+   "feet": 24.9,
+   "still": 24.9,
+   "head": 36.7,
+   "height": 643,
+   "reach": 641
   },
   {
    "shift": [
     -1,
-    0
+    2
    ],
-   "still": 14.1,
-   "head": 27.1,
-   "height": 728,
-   "reach": 728
+   "feet": 29.0,
+   "still": 29.0,
+   "head": 59.0,
+   "height": 645,
+   "reach": 643
+  },
+  {
+   "shift": [
+    -5,
+    2
+   ],
+   "feet": 28.0,
+   "still": 28.0,
+   "head": 39.1,
+   "height": 645,
+   "reach": 643
   }
  ]
 }

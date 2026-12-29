@@ -1,15 +1,15 @@
 {
- "sheet": "pun-frontback-1.png",
+ "sheet": "frontback-2.png",
  "size": [
-  306,
-  703
+  284,
+  518
  ],
  "foot": [
-  153.0,
-  690
+  125.0,
+  505
  ],
  "top": 17,
- "headWidth": 203,
+ "headWidth": 174,
  "frames": [
   "1.webp",
   "2.webp",
@@ -30,25 +30,25 @@
    ],
    "still": 0.0,
    "head": 0.0,
-   "height": 674
-  },
-  {
-   "shift": [
-    0,
-    0
-   ],
-   "still": 29.0,
-   "head": 9.3,
-   "height": 675
+   "height": 489
   },
   {
    "shift": [
     1,
     0
    ],
-   "still": 28.7,
-   "head": 8.1,
-   "height": 675
+   "still": 34.4,
+   "head": 10.5,
+   "height": 490
+  },
+  {
+   "shift": [
+    1,
+    0
+   ],
+   "still": 38.0,
+   "head": 12.1,
+   "height": 490
   }
  ]
 }

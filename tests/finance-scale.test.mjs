@@ -29,8 +29,8 @@ import { balanceIndex } from "../grades.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-// NSO Labour Force Survey average wage via BOT (SOURCES.botWage).
-const LFS_MEAN = 15972;
+// NSO Labour Force Survey average wage of employees, Q3 2026 (SOURCES.botWage).
+const LFS_MEAN = 15947;
 // Revenue Department top 35% band: 4,000,000 THB/yr (SOURCES.rdTaxBands).
 const TOP_BAND = 333333;
 
@@ -76,7 +76,7 @@ test("THE REGRESSION: high incomes are no longer indistinguishable", () => {
 });
 
 test("the scale is strictly increasing across the whole realistic range", () => {
-  const rungs = [3000, 5000, 10400, 12900, 15972, 20000, 30000, 50000, 100000, 200000, 333333];
+  const rungs = [3000, 5000, 10400, 12900, 15947, 20000, 30000, 50000, 100000, 200000, 333333];
   for (let i = 1; i < rungs.length; i++) {
     assert.ok(
       incomeStandingScore(rungs[i], "Provinces") > incomeStandingScore(rungs[i - 1], "Provinces"),

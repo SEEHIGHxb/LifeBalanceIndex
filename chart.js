@@ -1,5 +1,5 @@
 // chart.js - the eight aspects' labels, their order, and the geometry of
-// your star: Home, Side by Side and the share card (story-card.js) all draw
+// your star: Home, Side by Side and your star's page all draw
 // it from here. The on-screen radar chart that lived here went with the
 // redesign.
 
@@ -14,7 +14,7 @@ export const ASPECT_LABELS = {
   humanityFuture: "Humanity's Future"
 };
 
-// The axis ORDER of the radar, clockwise from the top: the share card draws
+// The axis ORDER of the radar, clockwise from the top: your star draws
 // its eight points in this order.
 export const RADAR_KEYS = [
   "finance",

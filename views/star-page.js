@@ -7,16 +7,15 @@
 // character, both, or names alone. v138 (the owner): the page drops the name
 // and the Balance Index, and the labels show a score or a character.
 //
-// The page's choices are the share window's (views/share.js keeps them), so
-// "Share your star" opens that window already set to what this page shows.
+// The page keeps its own choices. The card it shares has none (v201): it is
+// the reader's constellation (views/share-card.js).
 // The star arrives by zooming out of Home's (views/star-zoom.js) and goes
 // back the same way from the Overview link.
-import { t } from "../i18n.js";
+import { t, tp } from "../i18n.js";
 import { radarPoints } from "../chart.js";
-import { legendValue } from "../story-card.js";
-import { readSharePrefs, writeSharePrefs, DETAIL_LABELS } from "./share.js";
+import { openShareSheet } from "./share.js";
 import { shapeFigure, shapeDial, shapeSwitchMarkup, bindShapeSwitch, adoptShape } from "./shape.js";
-import { readHome, regionLabels, shareStar } from "./dashboard.js";
+import { readHome, regionLabels } from "./dashboard.js";
 import { CHAPTERS } from "./journey.js";
 import { renderStagePage } from "./stage-page.js";
 import { markZoom, takeZoom, enterStar, leaveStar } from "./star-zoom.js";
@@ -31,6 +30,39 @@ const LEAVE = { star: leaveStar, radar: leaveRadar, asterism: leaveAsterism };
 const shownView = (container) => container.querySelector(".sp-mark svg.shape")?.dataset.view;
 
 const THEMES = ["paper", "navy"];
+// What each region's label shows: its score, or your character there.
+const DETAIL_LABELS = () => ({ full: t("Score"), character: t("Character") });
+export const DETAIL_LEVELS = ["full", "character"];
+// A region with no character shows a dash (v182): its score there would read
+// as a character's.
+const NONE = "–";
+// Outside the app's own save, as `lifequest_lang` is: how a page looks should
+// outlast an erase. The key is from when the share window kept these.
+const PREFS_KEY = "lifequest_share_prefs";
+
+export function readStarPrefs() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}") ?? {};
+  } catch {
+    // Unreadable: the page opens as it does the first time.
+  }
+  return {
+    theme: saved.theme === "navy" ? "navy" : "paper",
+    detail: DETAIL_LEVELS.includes(saved.detail) ? saved.detail : "full"
+  };
+}
+
+function writeStarPrefs({ theme, detail }) {
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ theme, detail }));
+  } catch {
+    // A full or blocked storage quota only means the choice is not kept.
+  }
+}
+
+export const legendValue = (detail, score, character) => (detail === "character" ? character || NONE : String(score));
+
 // Where the labels sit, in % of the figure from its centre: just past the
 // dial's ring (the mark is inset 17% each side and the ring fills it, v179).
 const LABEL_R = 37;
@@ -101,10 +133,12 @@ export function starPageMarkup(h, prefs) {
               <span class="sp-control-label">${escapeHtml(t("Shape"))}</span>
               ${shapeSwitchMarkup(h.view)}
             </div>
-            ${optGroup("theme", t("Card style"), [["paper", t("Light")], ["navy", t("Dark")]], prefs.theme)}
+            ${optGroup("theme", t("Background"), [["paper", t("Light")], ["navy", t("Dark")]], prefs.theme)}
             ${optGroup("detail", t("What to show"), Object.entries(labels), prefs.detail)}
           </div>
-          <p class="sp-share sp-fade"><button type="button" class="pill" id="sp-share">${escapeHtml(t("Share your star"))}</button></p>
+          <p class="sp-share sp-fade">${h.constellation?.complete
+            ? `<button type="button" class="pill" id="sp-share">${escapeHtml(t("Share your constellation"))}</button>`
+            : escapeHtml(tp("Your constellation appears once all eight regions have a character. {n} to go.", { n: h.constellation?.left ?? CHAPTERS.length }))}</p>
         </div>
       </section>
     </div>`;
@@ -118,7 +152,7 @@ function bindOptions(container, state, prefs) {
     const allowed = group === "theme" ? THEMES : Object.keys(DETAIL_LABELS());
     if (!allowed.includes(value) || prefs[group] === value) return;
     prefs[group] = value;
-    writeSharePrefs(prefs);
+    writeStarPrefs(prefs);
     container.querySelectorAll(`.sp-opt[data-group="${group}"]`).forEach(other => {
       other.setAttribute("aria-pressed", String(other.dataset.value === value));
     });
@@ -163,7 +197,7 @@ export function renderStarPage(containerId, state) {
   const container = document.getElementById(containerId);
   if (!container) return;
   const h = readHome(state);
-  const prefs = readSharePrefs();
+  const prefs = readStarPrefs();
   const note = takeZoom();
   globalThis.scrollTo?.(0, 0);
   // The warp plays beside the care notice too (the owner, v140).
@@ -171,7 +205,7 @@ export function renderStarPage(containerId, state) {
   adoptShape(container.querySelector(".sp-mark svg.shape"), { view: h.view, you: h.scores });
   bindShapeSwitch(container, scope);
   bindOptions(container, state, prefs);
-  container.querySelector("#sp-share")?.addEventListener("click", () => shareStar(readHome(state)));
+  container.querySelector("#sp-share")?.addEventListener("click", () => openShareSheet(state));
   if (!scope) return;
   bindBack(container, note, scope);
   (ENTER[h.view] ?? enterStar)(note, motionParts(container), scope);

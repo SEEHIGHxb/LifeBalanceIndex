@@ -256,11 +256,11 @@ test("the range band cannot paint over the percentile fill", () => {
 });
 
 test("the share card names Sarabun in every stack, so Thai never renders as tofu", () => {
-  // Canvas cannot read a CSS custom property, so story-card.js repeats its
-  // stacks by hand. Since v182 it sets nothing in the serif.
-  const card = readFileSync(join(root, "story-card.js"), "utf8");
+  // Canvas cannot read a CSS custom property, so share-card.js repeats its
+  // stacks by hand.
+  const card = readFileSync(join(root, "views/share-card.js"), "utf8");
   const stacks = [...card.matchAll(/^const (\w+) = "([^"]+)";$/gm)].filter(m => /serif|sans-serif/.test(m[2]));
-  assert.ok(stacks.length >= 2, "story-card.js should name its stacks in one place");
+  assert.ok(stacks.length >= 2, "share-card.js should name its stacks in one place");
   for (const [, name, stack] of stacks) assert.ok(stack.includes("'Sarabun'"), `${name} has no Thai face`);
 });
 

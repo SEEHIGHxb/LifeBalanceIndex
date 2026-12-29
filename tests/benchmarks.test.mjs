@@ -128,7 +128,7 @@ test("relationships still reports both raw readings and the LSNS isolation cutof
 
 // --- CLS BAND PLACEMENT (v43) ---
 //
-// The Community Life Survey publishes the same 3-9 composite in three bands, so
+// The Community and Engagement Survey publishes the same 3-9 composite in three bands, so
 // the app places a score in one. The tests below exist to keep that a PLACEMENT:
 // the moment a percentile appears here, the aspect has started guessing.
 
@@ -137,10 +137,10 @@ const rel = (ucla, extra = {}, profile = {}) =>
 
 test("CLS band placement follows the published boundaries at 4/5 and 7/8", () => {
   for (const n of [3, 4]) {
-    assert.ok(rel(n).notes.some(x => x.includes("least-lonely band") && x.includes("58%")), `ucla ${n} -> 3-4 band`);
+    assert.ok(rel(n).notes.some(x => x.includes("least-lonely band") && x.includes("56%")), `ucla ${n} -> 3-4 band`);
   }
   for (const n of [5, 6, 7]) {
-    assert.ok(rel(n).notes.some(x => x.includes("middle band") && x.includes("33%")), `ucla ${n} -> 5-7 band`);
+    assert.ok(rel(n).notes.some(x => x.includes("middle band") && x.includes("35%")), `ucla ${n} -> 5-7 band`);
   }
   for (const n of [8, 9]) {
     assert.ok(rel(n).notes.some(x => x.includes("loneliest band") && x.includes("9%")), `ucla ${n} -> 8-9 band`);
@@ -160,13 +160,13 @@ test("band placement never becomes a rank", () => {
 
 test("the CLS source is cited whenever its bands are shown, and not when they are not", () => {
   const shown = rel(6);
-  assert.ok(shown.sources.some(s => /Community Life Survey/.test(s.label)), "cited when placed");
+  assert.ok(shown.sources.some(s => /Community and Engagement Survey/.test(s.label)), "cited when placed");
   shown.sources.forEach(s => assert.match(s.url, /^https:\/\//));
   const hidden = rel(6, { answered: { ucla: false } });
-  assert.ok(!hidden.sources.some(s => /Community Life Survey/.test(s.label)), "not cited when withheld");
+  assert.ok(!hidden.sources.some(s => /Community and Engagement Survey/.test(s.label)), "not cited when withheld");
 });
 
-// Table A3b publishes the age breakdown for the 8-9 band ONLY, so the age line
+// Table C5 publishes the age breakdown for the 8-9 band ONLY, so the age line
 // appears only for users in that band. Showing it to someone scoring 4 would
 // invite them to read a population fact as their own standing.
 test("the age line appears only in the 8-9 band, and only when age is known", () => {
@@ -179,16 +179,16 @@ test("the age line appears only in the 8-9 band, and only when age is known", ()
 });
 
 test("clsAgeRow returns the published rows at their boundaries", () => {
-  assert.equal(clsAgeRow(16).share, 12);
-  assert.equal(clsAgeRow(24).share, 12);
-  assert.equal(clsAgeRow(25).share, 11);
-  assert.equal(clsAgeRow(34).share, 11);
+  assert.equal(clsAgeRow(16).share, 11);
+  assert.equal(clsAgeRow(24).share, 11);
+  assert.equal(clsAgeRow(25).share, 10);
+  assert.equal(clsAgeRow(34).share, 10);
   assert.equal(clsAgeRow(35).share, 10);
   assert.equal(clsAgeRow(49).share, 10);
   assert.equal(clsAgeRow(50).share, 8);
   assert.equal(clsAgeRow(64).share, 8);
-  assert.equal(clsAgeRow(65).share, 5);
-  assert.equal(clsAgeRow(74).share, 5);
+  assert.equal(clsAgeRow(65).share, 6);
+  assert.equal(clsAgeRow(74).share, 6);
   assert.equal(clsAgeRow(75).share, 7);
   assert.equal(clsAgeRow(120).share, 7);
   assert.equal(clsAgeRow(15), null, "below the survey's floor");
@@ -247,13 +247,13 @@ test("finance percentile rises with income and adjusts for Bangkok", () => {
 
 // --- PHYSICAL ---
 
-test("physical percentile anchors the WHO guideline at ~29 and grows with MET-minutes", () => {
+test("physical percentile anchors the WHO guideline at ~30 and grows with MET-minutes", () => {
   const sedentary = getAllBenchmarks(makeState({ weeklyWalkingDays: 0, weeklyWalkingMins: 0 })).physical;
   assert.equal(sedentary.percentile, 1);
 
   // 3 x 61 min walking ~ 604 MET-min, just over the guideline
   const atGuideline = getAllBenchmarks(makeState({ weeklyWalkingDays: 3, weeklyWalkingMins: 61 })).physical;
-  assert.ok(Math.abs(atGuideline.percentile - 29) <= 1, "guideline = ~29th percentile (71% of Thais meet it)");
+  assert.ok(Math.abs(atGuideline.percentile - 30) <= 1, "guideline = ~30th percentile (70% of Thais meet it)");
 
   const athlete = getAllBenchmarks(makeState({ weeklyVigorousDays: 6, weeklyVigorousMins: 120 })).physical;
   assert.ok(athlete.percentile > 80);
@@ -261,9 +261,9 @@ test("physical percentile anchors the WHO guideline at ~29 and grows with MET-mi
 
 test("physical benchmark includes a gender-specific BMI note", () => {
   const male = getAllBenchmarks(makeState({ gender: "male" })).physical;
-  assert.ok(male.notes.some(n => n.includes("32.9%")), "male BMI note uses the male prevalence");
+  assert.ok(male.notes.some(n => n.includes("42.1%")), "male BMI note uses the male prevalence");
   const unspecified = getAllBenchmarks(makeState({ gender: "unspecified" })).physical;
-  assert.ok(unspecified.notes.some(n => n.includes("37.5%")), "unspecified falls back to combined prevalence");
+  assert.ok(unspecified.notes.some(n => n.includes("45.0%")), "unspecified falls back to combined prevalence");
 });
 
 // --- MENTAL / RELATIONSHIPS / PERSONAL GOALS ---
@@ -706,17 +706,17 @@ test("income uses one shared cited model — the benchmark card matches incomePe
 
 test("the income lognormal still reproduces the published LFS average wage", () => {
   // mean = median * exp(sigma^2 / 2). The published anchor is the LFS average
-  // wage, 15,972 THB/mo (SOURCES.botWage), and the median/sigma pair exists to
+  // wage, 15,947 THB/mo (SOURCES.botWage), and the median/sigma pair exists to
   // reproduce it. A reviewer reading the old comment ("sigma 0.65 is a typical
   // wage dispersion... an estimate") reasonably concluded sigma was free and
   // proposed raising it to ~0.85 to match a mid-0.4s Gini. That would have
-  // moved the implied mean to 18,513 against a published 15,972 -- breaking the
+  // moved the implied mean to 18,513 against a published 15,947 -- breaking the
   // only genuinely sourced number in the model to fix an unsourced one.
   //
   // This test is what makes that impossible to do silently. If sigma or the
   // median changes, the other must move with it, or a new anchor must be cited
   // and this assertion updated deliberately.
-  const PUBLISHED_LFS_MEAN_WAGE = 15972;
+  const PUBLISHED_LFS_MEAN_WAGE = 15947;
   assert.ok(Math.abs(impliedIncomeMean("Provinces") - PUBLISHED_LFS_MEAN_WAGE) < 60,
     `national lognormal implies a mean of ${Math.round(impliedIncomeMean("Provinces"))}, `
     + `which no longer matches the published ${PUBLISHED_LFS_MEAN_WAGE}`);
@@ -824,7 +824,7 @@ test("the sigma a Gini would imply is NOT the sigma this model uses", () => {
   // which is a statement about the model FAMILY, not a misset constant.
   // Gini = 2*Phi(sigma/sqrt(2)) - 1.
   const giniFor = sigma => 2 * normalCdf(sigma / Math.SQRT2, 0, 1) - 1;
-  const sigmaHere = Math.sqrt(2 * Math.log(15972 / 12900));
+  const sigmaHere = Math.sqrt(2 * Math.log(15947 / 12900));
   assert.ok(Math.abs(sigmaHere - 0.65) < 0.01, "the model's sigma is ~0.65");
   assert.ok(giniFor(sigmaHere) < 0.36,
     "and it implies a Gini around 0.35 — well below any published Thai income Gini");

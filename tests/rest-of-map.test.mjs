@@ -19,7 +19,6 @@ const { yearMarkup } = await import("../views/yearreview.js");
 const { renderProfile } = await import("../views/profile.js");
 const { renderMethodology } = await import("../views/methodology.js");
 const { lumiMarkup, lowestAspect, getLumiTip } = await import("../views/lumi.js");
-const { REGION_HUES } = await import("../story-card.js");
 const { TALL } = await import("../asterism/upright/places.js");
 const { CHAPTERS } = await import("../views/journey.js");
 
@@ -138,13 +137,4 @@ test("the floating bubble is gone and the header's star opens Lumi's panel", () 
   assert.match(page, /<aside id="lumi-panel" class="lumi-panel" role="dialog" aria-labelledby="lumi-title"[^>]*hidden>/);
   assert.doesNotMatch(read("app.js"), /triggerLumiMessage|LUMI_PHONE_MAX_PX/);
   assert.doesNotMatch(read("index.css"), /assistant-wrapper|speech-bubble/);
-});
-
-// --- the share poster ---------------------------------------------------------------
-
-test("the poster's region dots are the regions' own hues", () => {
-  // The places' own colours, as on every page (v196).
-  for (const { chat: aspect, key } of TALL) {
-    assert.equal(REGION_HUES[aspect], key, `${aspect}'s dot drifted from its region`);
-  }
 });

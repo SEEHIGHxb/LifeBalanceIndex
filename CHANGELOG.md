@@ -18,6 +18,21 @@ but not a minor version.
 
 ## [Unreleased]
 
+### Added
+- A link to Asterism now shows a picture in chat apps and on social pages: a constellation over the Mirror Lake, with Lumi on the jetty.
+
+### Changed
+- The card you share is your own constellation over the lake, in one design. It took the place of the light and dark cards with three shapes and scores or characters. It carries no score, name or date, and is offered once all eight regions have a character.
+- Survey figures brought up to date: the average wage (Labour Force Survey, third quarter of 2026: 15,947 baht a month), BMI of 25 or more (National Health Examination Survey 7, 2024-25: 45.0%), physical activity (2023 surveillance, adults: 70% meet the guideline; NHES 7 says 57%, and the page says so), and loneliness in England (Community and Engagement Survey 2025/26).
+- On your star's page, the light and dark choice is called Background.
+
+### Fixed
+- The extra frame round some of the places' pictures is gone.
+- Every keeper faces right, as Lumi does. Pun's Thai name is ปัน.
+
+### Removed
+- `story-card.js`, the earlier share card's drawing.
+
 ## [2.121.0] - 2026-12-29 · v200
 
 ### Added

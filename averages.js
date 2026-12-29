@@ -33,8 +33,8 @@ const REFERENCE_PROFILE = {
   savingsRate: 10, // % — ASSUMPTION (app onboarding default)
   digitalLiteracy: 50, // self-rating midpoint — ASSUMPTION
   weeklyLearningHours: 2, // ASSUMPTION (app onboarding default)
-  // ~1,220 MET-min/week: 71% of Thai adults exceed the 600 WHO guideline
-  // (SPA 2012-2019), so the median sits comfortably above it.
+  // ~1,220 MET-min/week: 70% of Thai adults exceed the 600 WHO guideline
+  // (SPA 2023), so the median sits comfortably above it.
   weeklyVigorousDays: 0,
   weeklyVigorousMins: 0,
   weeklyModerateDays: 3,
@@ -42,7 +42,7 @@ const REFERENCE_PROFILE = {
   weeklyWalkingDays: 5,
   weeklyWalkingMins: 45,
   weight: 64, // kg
-  height: 165, // cm -> BMI 23.5, low "overweight" Asian band (NHES: 37.5% of adults are >=25)
+  height: 165, // cm -> BMI 23.5, low "overweight" Asian band (NHES 7: 45.0% are >=25)
   sleepHours: 7, // recommended-range midpoint (ASSUMPTION)
   vegetablePortions: 2, // per day — ASSUMPTION (app onboarding default)
   waterLiters: 1.5, // per day — ASSUMPTION (app onboarding default)

@@ -1,19 +1,17 @@
 // Your star's own page (#/star, v135): the labels round it name regions and
-// show a score, a character, both or nothing more; the share card follows
-// the same choices; and the Home star leads here.
+// show a score or a character, and the Home star leads here.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 
 import { DEFAULT_STATE } from "../defaults.js";
 import { installDom } from "./dom-stub.mjs";
-import { drawStoryCard, storyCardData, legendValue, DETAIL_LEVELS } from "../story-card.js";
 
 const MAIN = "main-view";
 let dom;
 beforeEach(() => { dom = installDom(); });
 
 installDom();
-const { renderStarPage, starLabelsMarkup } = await import("../views/star-page.js");
+const { renderStarPage, starLabelsMarkup, legendValue, DETAIL_LEVELS } = await import("../views/star-page.js");
 const { regionLabels } = await import("../views/dashboard.js");
 const { CHAPTERS } = await import("../views/journey.js");
 
@@ -75,7 +73,7 @@ test("labels sit round the star, each reading outward from its ray", () => {
   assert.deepEqual(sides, ["t", "r", "r", "r", "b", "l", "l", "l"]);
 });
 
-test("the page draws the star, its switches and Share your star", () => {
+test("the page draws the star, its switches and its way to share", () => {
   renderStarPage(MAIN, STATE);
   const html = dom.html[MAIN] || "";
   assert.match(html, /class="stage-page star-page" data-theme="(paper|navy)"/);
@@ -84,33 +82,11 @@ test("the page draws the star, its switches and Share your star", () => {
   assert.match(html, /class="shape-dots" role="group"/);
   for (const level of DETAIL_LEVELS) assert.match(html, new RegExp(`data-group="detail" data-value="${level}"`));
   assert.match(html, /data-group="theme" data-value="navy"/);
-  assert.match(html, /id="sp-share"/);
+  assert.doesNotMatch(html, /id="sp-share"/, "this reader has no constellation to share yet");
+  assert.match(html, /<p class="sp-share sp-fade">Your constellation appears once all eight regions have a character\. \d to go\.<\/p>/);
   assert.doesNotMatch(html, /sp-index|Balance Index|Fixture/, "the page no longer shows the name or the index");
   assert.match(html, /class="pill pill-light sp-back" href="#\/dashboard"/);
   assert.doesNotMatch(html, /NaN|undefined/);
-});
-
-test("the card names regions and shows characters when given them", () => {
-  const texts = [];
-  const ctx = new Proxy({ measureText: s => ({ width: String(s).length * 14 }) }, {
-    get(target, key) {
-      if (key in target) return target[key];
-      if (key === "fillText") return (s) => texts.push(String(s));
-      return () => {};
-    },
-    set(target, key, value) { target[key] = value; return true; }
-  });
-  const data = storyCardData({ name: "Fixture", aspects: STATE.aspects, index: 58, labels: regionLabels(STATE) });
-  drawStoryCard(ctx, data, { detail: "character" });
-  for (const c of CHAPTERS) assert.ok(texts.includes(c.region), `the card left out ${c.region}`);
-  const who = Object.values(regionLabels(STATE)).find(l => l.character).character;
-  assert.ok(texts.includes(who), "the card left out the characters");
-});
-
-test("card labels keep only plain strings", () => {
-  const data = storyCardData({ labels: { finance: { region: "<b>", character: 5 }, bogus: { region: "x" } } });
-  assert.deepEqual(data.labels, { finance: { region: "<b>", character: null } });
-  assert.deepEqual(storyCardData({ labels: "nope" }).labels, {});
 });
 
 test("the star flies home along an arc, not a straight line", async () => {

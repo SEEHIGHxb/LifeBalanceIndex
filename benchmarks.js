@@ -21,20 +21,20 @@ export const SOURCES = {
     url: "https://www.nso.go.th/nsoweb/index?set_lang=en"
   },
   botWage: {
-    label: "NSO Labour Force Survey via Bank of Thailand (avg. monthly wage ~15,972 THB, Q3 2025)",
-    url: "https://app.bot.or.th/BTWS_STAT/statistics/BOTWEBSTAT.aspx?reportID=667&language=ENG"
+    label: "NSO Labour Force Survey, Q3 2026, Table 18 (avg. monthly wage of employees ~15,947 THB)",
+    url: "https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20261119091406_31134.pdf"
   },
   rdTaxBands: {
     label: "Thai Revenue Department, personal income tax rates (top 35% band begins at 4,000,000 THB/yr — 333,333 THB/mo)",
     url: "https://www.rd.go.th/english/6045.html"
   },
   thaiSpa: {
-    label: "Thailand Surveillance on Physical Activity 2012-2019 (66.6-75.6% of adults meet the WHO activity guideline)",
-    url: "https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-021-10736-6"
+    label: "Thailand Surveillance on Physical Activity 2012-2023, TPAK, Mahidol University (70.1% of adults 18+ met the WHO activity guideline in 2023; the 7th National Health Examination Survey, 2024-25, ages 15 and over, puts it at 57.4%)",
+    url: "https://www.hiso.or.th/portal/document/factsheet/4.%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%99%E0%B9%84%E0%B8%97%E0%B8%A2.pdf"
   },
   nhesBmi: {
-    label: "Thai National Health Examination Survey (2014: BMI >= 25 in 37.5% of adults; men 32.9%, women 41.8%)",
-    url: "https://pubmed.ncbi.nlm.nih.gov/32493314/"
+    label: "7th Thai National Health Examination Survey, 2024-25, ages 15 and over (BMI >= 25 in 45.0%; men 42.1%, women 47.7%)",
+    url: "https://www.thai-nhes.com/MiddleFiles/ExecutiveSummary/NHES7%E0%B8%9A%E0%B8%97%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.pdf"
   },
   who5Norms: {
     label: "WHO-5 community norms, representative German sample (Kliem et al. 2025, Front Psychol 16:1592614, doi:10.3389/fpsyg.2025.1592614, N=2,515). Table 2 publishes cumulative percentiles by age band, which is what this app looks up; the pooled mean 67.6 / SD 23.0 on 0-100 comes from the same paper.",
@@ -53,8 +53,8 @@ export const SOURCES = {
     url: "https://www.researchgate.net/publication/6867225_Performance_of_an_Abbreviated_Version_of_the_Lubben_Social_Network_Scale_Among_Three_European_Community-Dwelling_Older_Adult_Populations"
   },
   clsLoneliness: {
-    label: "Community Life Survey 2024/25, DCMS - England, adults 16+, Oct 2024-Mar 2025, unweighted base 160,755. Annual data tables A3a (indirect loneliness composite, 3-9, in three bands: 58% / 33% / 9%) and A3b (the 8-9 band by age).",
-    url: "https://www.gov.uk/government/statistics/community-life-survey-202425-annual-publication"
+    label: "Community and Engagement Survey 2025/26, DCMS - England, adults 16+, Oct 2025-Mar 2026, unweighted base 160,813. Loneliness data tables C4 (indirect loneliness composite, 3-9, in three bands: 56% / 35% / 9%) and C5 (the 8-9 band by age).",
+    url: "https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness/community-and-engagement-survey-202526-loneliness-report"
   },
   gseScholz: {
     label: "General Self-Efficacy Scale, 25-country norms, N=19,120 (mean 29.55/40, SD 5.32; ~2.96 per item)",
@@ -447,20 +447,20 @@ export function ordinal(n) {
 
 // --- FINANCE: income vs Thai worker earnings ---
 // Lognormal approximation calibrated so the mean matches the LFS average
-// wage (~15,972 THB/mo); Bangkok median scaled up by the SES household
+// wage (~15,947 THB/mo); Bangkok median scaled up by the SES household
 // income ratio (39,100 / 29,000 ~ 1.35).
 //
 // WHERE sigma ACTUALLY COMES FROM (corrected note, v77). The old comment here
 // called 0.65 "a typical wage dispersion... an estimate", which UNDERSTATED it
 // and caused a review to read it as a free parameter. It is not free. For a
 // lognormal, mean = median * exp(sigma^2 / 2), so fixing the median at 12,900
-// and the mean at the published 15,972 DETERMINES sigma:
+// and the mean at the published 15,947 DETERMINES sigma:
 //
-//     sigma = sqrt(2 * ln(15972 / 12900)) = 0.6536,  which is the 0.65 below.
+//     sigma = sqrt(2 * ln(15947 / 12900)) = 0.6512,  which is the 0.65 below.
 //
 // So the pair reproduces the one published anchor exactly, and any change to
 // sigma alone silently breaks that match — 0.85 would imply a mean of 18,513
-// against a published 15,972. incomeMeanMatchesPublishedWage() in
+// against a published 15,947. incomeMeanMatchesPublishedWage() in
 // tests/benchmarks.test.mjs now guards this.
 //
 // THE REAL WEAKNESS IS THE MEDIAN, NOT sigma. Only ONE of the two is
@@ -490,10 +490,15 @@ export function ordinal(n) {
 // open top, which is too coarse to interpolate but enough to test against.
 //
 // The mean anchor itself now has independent corroboration: LFS Q4/2025 reports
-// a whole-kingdom average wage of 15,912 THB against the 15,972 (Q3/2025) below,
+// a whole-kingdom average wage of 15,912 THB against the 15,947 (Q3/2026) below,
 // and its Bangkok-to-kingdom ratio of 21,458/15,912 = 1.3485 lands on the SES
 // household ratio 39,100/29,000 = 1.3483 that INCOME_MEDIAN_BANGKOK uses -- two
-// different surveys, two different aggregates, the same regional multiplier.
+// different surveys, two different aggregates, the same regional multiplier. In
+// LFS Q3/2026 it is 21,272/15,947 = 1.334, still within 1.1%.
+//
+// EMPLOYEES, NOT ALL WORKERS. NESDC's quarterly report also prints 15,812 for
+// Q3/2026; that one pools the self-employed. The 15,972 used until v200 was the
+// employee figure, so its successor is the employee figure too (Table 18).
 //
 // THE TENSION IS STRUCTURAL, NOT A MISSET CONSTANT. Fitting a lognormal FREELY
 // to those four published brackets -- both parameters loose -- still reaches
@@ -535,7 +540,7 @@ export function incomePercentile(income, region) {
 //
 // Two anchors, both published, so the score carries NO assumed dispersion —
 // INCOME_LOG_SIGMA is deliberately absent here:
-//   * centre  — the LFS average wage, 15,972 THB/mo (SOURCES.botWage), scaled
+//   * centre  — the LFS average wage, 15,947 THB/mo (SOURCES.botWage), scaled
 //               for Bangkok by the SES household income ratio 39,100/29,000.
 //   * ceiling — 333,333 THB/mo, where the Revenue Department's top 35% band
 //               begins (4,000,000 THB/yr). Thailand's own official definition
@@ -548,7 +553,7 @@ export function incomePercentile(income, region) {
 // Log-linear because income is multiplicative: 16k -> 32k is the same stride
 // as 100k -> 200k. On a linear scale everyone under 100,000 would be crushed
 // into the bottom few points — the saturation defect turned upside down.
-const INCOME_MEAN_NATIONAL = 15972;
+const INCOME_MEAN_NATIONAL = 15947;
 const INCOME_BANGKOK_RATIO = 39100 / 29000;
 const INCOME_TOP_ANCHOR = 333333;
 
@@ -588,10 +593,17 @@ function financeBenchmark(profile) {
 }
 
 // --- PHYSICAL: weekly MET-minutes vs Thai adults ---
-// Anchor: ~71% of Thai adults meet the WHO guideline (600 MET-min/week),
-// the midpoint of the 66.6-75.6% range across SPA 2012-2019 rounds.
+// Anchor: 70.1% of Thai adults (18+) met the WHO guideline (600 MET-min/week) in
+// the newest SPA round, 2023. Until v200 this was ~71%, the midpoint of the
+// 2012-2019 rounds; 2020 fell to 56.7% and the series has since come back.
+//
+// NHES 7 (2024-25, ages 15+) prints 57.4% for the same question, down from 69.1%
+// in 2020. The two cannot both be the share, and nothing published reconciles
+// them. SPA stays the anchor because it is a yearly series on adults with this
+// app's own definition; the card names the other figure so the reader sees it.
 const MET_GUIDELINE = 600;
-const SHARE_BELOW_GUIDELINE = 0.29;
+const SHARE_BELOW_GUIDELINE = 0.30;
+const TOP_OF_ACTIVITY_CURVE = 0.95;
 
 function metMinutes(profile) {
   return (8.0 * (profile.weeklyVigorousDays || 0) * (profile.weeklyVigorousMins || 0))
@@ -603,12 +615,12 @@ function physicalBenchmark(profile) {
   const met = metMinutes(profile);
   let p01;
   if (met < MET_GUIDELINE) {
-    // Below the guideline you sit somewhere in the inactive 29%.
+    // Below the guideline you sit somewhere in the inactive 30%.
     p01 = (met / MET_GUIDELINE) * SHARE_BELOW_GUIDELINE;
   } else {
-    // 600 MET-min = 29th percentile anchor; the curve above it is an
+    // 600 MET-min = 30th percentile anchor; the curve above it is an
     // estimate (Thai MVPA is work-dominated and high volume).
-    p01 = SHARE_BELOW_GUIDELINE + Math.min(0.66, ((met - MET_GUIDELINE) / 5400) * 0.66);
+    p01 = SHARE_BELOW_GUIDELINE + Math.min(1, (met - MET_GUIDELINE) / 5400) * (TOP_OF_ACTIVITY_CURVE - SHARE_BELOW_GUIDELINE);
   }
 
   const notes = [];
@@ -627,17 +639,17 @@ function physicalBenchmark(profile) {
     // measures, on a separate clause, because no verified Thai share at >= 23
     // is in hand and interpolating one would be inventing data. Two true
     // statements beat one convenient number.
-    const overweightShare = profile.gender === "male" ? 32.9 : profile.gender === "female" ? 41.8 : 37.5;
+    const overweightShare = profile.gender === "male" ? 42.1 : profile.gender === "female" ? 47.7 : 45.0;
     notes.push(tp(bmi < 23
       ? "BMI {bmi} — below the WHO Asia-Pacific overweight line of 23.0. For reference, {share}% of Thai adults are at BMI 25 or above."
-      : "BMI {bmi} — at or above the WHO Asia-Pacific overweight line of 23.0, which is lower than the global 25 because risk rises earlier in Asian populations. For reference, {share}% of Thai adults are at BMI 25 or above.", { bmi: bmi.toFixed(1), share: overweightShare }));
+      : "BMI {bmi} — at or above the WHO Asia-Pacific overweight line of 23.0, which is lower than the global 25 because risk rises earlier in Asian populations. For reference, {share}% of Thai adults are at BMI 25 or above.", { bmi: bmi.toFixed(1), share: overweightShare.toFixed(1) }));
   }
 
-  // ONE published number is doing all the work here: ~71% of Thai adults meet
+  // ONE published number is doing all the work here: ~70% of Thai adults meet
   // the 600 MET-min guideline. That single share genuinely fixes ONE point on
-  // the curve — the 29th percentile at 600 MET-min — and nothing else. Both
+  // the curve — the 30th percentile at 600 MET-min — and nothing else. Both
   // segments around it are this app's own shape: below the guideline it assumes
-  // the inactive 29% are spread evenly from 0, and above it a linear ramp
+  // the inactive 30% are spread evenly from 0, and above it a linear ramp
   // saturating at the 95th. Neither is published, and the second one ranks
   // occupational and agricultural activity, which is most of Thai MVPA.
   //
@@ -649,8 +661,8 @@ function physicalBenchmark(profile) {
   // is the precision of the number around it, so as of v77 the card says so
   // instead of leaving it in a code comment where no user could read it.
   notes.push(met >= MET_GUIDELINE
-    ? t("You are above the WHO guideline, which ~71% of Thai adults also meet — that part is published. How far above is this app's own estimate: no per-person distribution of Thai activity minutes exists.")
-    : t("You are below the WHO guideline, which ~29% of Thai adults also are — that part is published. Your position inside that 29% is this app's own estimate: no per-person distribution of Thai activity minutes exists."));
+    ? t("You are above the WHO guideline, which ~70% of Thai adults also met in 2023 (another national survey, from 2024-25, says 57%). That part is published. How far above is this app's own estimate: no per-person distribution of Thai activity minutes exists.")
+    : t("You are below the WHO guideline, which ~30% of Thai adults also were in 2023 (another national survey, from 2024-25, says 43%). That part is published. Your position inside that 30% is this app's own estimate: no per-person distribution of Thai activity minutes exists."));
 
   return {
     percentile: toPercentile(p01),
@@ -740,17 +752,17 @@ function physicalBenchmark(profile) {
 // rather than as a composite.
 //
 // A follow-up search did find the closest thing that exists, and as of v43 the
-// app uses it: DCMS's Community Life Survey (England, adults 16+, Oct 2024-Mar
-// 2025, unweighted base 160,755) publishes the 3-9 composite in THREE BANDS —
-// 3-4: 58%, 5-7: 33%, 8-9: 9% (Table A3a), with the 8-9 band broken out by age
-// (Table A3b). Same three items, same 3-9 coding as surveys.js. That is enough
+// app uses it: DCMS's Community and Engagement Survey, until 2025 the Community
+// Life Survey (England, adults 16+, Oct 2025-Mar 2026, unweighted base 160,813) publishes the 3-9 composite in THREE BANDS —
+// 3-4: 56%, 5-7: 35%, 8-9: 9% (Table C4), with the 8-9 band broken out by age
+// (Table C5). Same three items, same 3-9 coding as surveys.js. That is enough
 // for a banded comparison against a correctly-aged population; it is NOT enough
 // for a percentile, because getting one would mean interpolating inside a band.
 // So `relationships` gains a BAND PLACEMENT note and keeps `percentile: null`.
 // See CLS_BANDS below; figures and caveats:
 // docs/research/round-4-social-connection-norms.md.
 //
-// Note the age gradient in A3b: 12% of 16-24s score 8-9, falling to 5% of
+// Note the age gradient in C5: 11% of 16-24s score 8-9, falling to 6% of
 // 65-74s. Younger adults are lonelier, so an older-adult norm is not merely the
 // wrong sample for a 28-year-old — it slopes the wrong way. That is the
 // empirical case for this aspect staying unranked.
@@ -775,7 +787,7 @@ function physicalBenchmark(profile) {
 //     2019, not a permanent property of the measure. If a later wave reopens
 //     the gap, this decision should be reopened with it.
 //   - RELATIONSHIPS: cannot be age-banded FOR A RANK, and still cannot be
-//     ranked at all. (v43 does quote one age-stratified row — CLS Table A3b,
+//     ranked at all. (v43 does quote one age-stratified row — CLS Table C5,
 //     the 8-9 band by age — but as a population fact beside a band placement,
 //     never as a percentile. The paragraph below is about ranking.)
 //     The only age-stratified loneliness prevalence found (Meta-Gallup 2023,
@@ -979,8 +991,8 @@ function mentalBenchmark(profile, baseline) {
 // surface renders it as an explicit disclosure, never as missing data.
 // --- The one correctly-aged reference that exists: CLS band placement ---
 //
-// DCMS Community Life Survey 2024/25 annual data tables, Table A3a. England,
-// adults 16+, Oct 2024-Mar 2025, unweighted base 160,755 — a general-population
+// DCMS Community and Engagement Survey 2025/26, Table C4. England,
+// adults 16+, Oct 2025-Mar 2026, unweighted base 160,813 — a general-population
 // sample, not an older-adult one, which is the whole reason it is usable here.
 //
 // It asks THIS APP'S three UCLA items on THIS APP'S three-point coding
@@ -994,30 +1006,30 @@ function mentalBenchmark(profile, baseline) {
 // band the user sits, which is the fabrication this whole aspect exists to
 // refuse. `percentile` therefore stays null.
 const CLS_BANDS = [
-  { max: 4, share: 58, below: 0 },
-  { max: 7, share: 33, below: 58 },
+  { max: 4, share: 56, below: 0 },
+  { max: 7, share: 35, below: 56 },
   { max: 9, share: 9, below: 91 }
 ];
 
-// Table A3b, published for the 8-9 band ONLY. There is no age breakdown of the
+// Table C5, published for the 8-9 band ONLY. There is no age breakdown of the
 // other two bands to be had, so the app shows this line only to users who are
 // in the 8-9 band, where it answers "is that unusual for someone my age?" with
-// a printed number. Showing "11% of 25-34s score 8-9" to someone scoring 4
+// a printed number. Showing "10% of 25-34s score 8-9" to someone scoring 4
 // would invite them to read a population fact as their own rank.
 //
 // The gradient is also the empirical case for this aspect staying unranked:
-// 12% at 16-24 down to 5% at 65-74, then back up to 7% at 75+. Not monotonic,
+// 11% at 16-24 down to 6% at 65-74, then back up to 7% at 75+. Not monotonic,
 // but younger adults are the lonelier group across almost the whole range, so
 // the older-adult UCLA norm does not merely use the wrong sample — it slopes
 // the wrong way. Note this does NOT resurrect the U-shape claim removed in v41
-// (see below): one 7-vs-5 uptick in the oldest band of one country's survey is
+// (see below): one 7-vs-6 uptick in the oldest band of one country's survey is
 // not loneliness rising again in old age, and it is not enough to rank on.
 const CLS_LONELIEST_BY_AGE = [
-  { max: 24, label: "16-24", share: 12 },
-  { max: 34, label: "25-34", share: 11 },
+  { max: 24, label: "16-24", share: 11 },
+  { max: 34, label: "25-34", share: 10 },
   { max: 49, label: "35-49", share: 10 },
   { max: 64, label: "50-64", share: 8 },
-  { max: 74, label: "65-74", share: 5 },
+  { max: 74, label: "65-74", share: 6 },
   { max: Infinity, label: "75 and over", share: 7 }
 ];
 
@@ -1032,12 +1044,12 @@ export function clsAgeRow(age) {
 // tests/i18n-coverage.test.mjs can see all three strings.
 function clsBandNote(ucla) {
   if (ucla <= CLS_BANDS[0].max) {
-    return tp("A national survey of 160,755 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the least-lonely band, where 58% of them sit; 42% score higher.", { n: ucla });
+    return tp("A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the least-lonely band, where 56% of them sit; 44% score higher.", { n: ucla });
   }
   if (ucla <= CLS_BANDS[1].max) {
-    return tp("A national survey of 160,755 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the middle band, where 33% of them sit; 58% score lower and 9% score higher.", { n: ucla });
+    return tp("A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the middle band, where 35% of them sit; 56% score lower and 9% score higher.", { n: ucla });
   }
-  return tp("A national survey of 160,755 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the loneliest band, where 9% of them sit; 91% score lower.", { n: ucla });
+  return tp("A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the loneliest band, where 9% of them sit; 91% score lower.", { n: ucla });
 }
 
 // `profile` is taken for the age row, mirroring mentalBenchmark above.
@@ -1401,7 +1413,7 @@ export function getAllBenchmarks(state) {
     // stratified by, mirroring socialContributionBenchmark below.
     mental: mentalBenchmark(profile, baseline),
     // Takes `profile` for the same reason mental does: the one age-stratified
-    // row its cited source publishes (CLS Table A3b).
+    // row its cited source publishes (CLS Table C5).
     relationships: relationshipsBenchmark(profile, baseline),
     personalGoals: personalGoalsBenchmark(baseline),
     // These three take `baseline` too: their cited sources publish

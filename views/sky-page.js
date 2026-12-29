@@ -14,8 +14,8 @@ import { mountMotion, writeMotionStyle } from "./motion-mount.js";
 import { onAbort } from "./stage.js";
 import { LAKE_PLACE, colours, placeOf, still } from "./place-scene.js";
 
-const LAKE = "./asterism/upright/kit/lake/";
-const FIGURES = "./asterism/sky/figures/";
+export const LAKE = "./asterism/upright/kit/lake/";
+export const FIGURE_ART = "./asterism/sky/figures/";
 const WIDE = "(min-width: 901px)";
 const nameAt = (i) => familyOf(pairAt(i))[0];
 
@@ -64,8 +64,8 @@ export function yourFigure(state) {
   return { mine: indexOf(c.name.pair), order, left: 0 };
 }
 
-const byLetter = (of) => Object.fromEntries(RADAR_KEYS.map((key, i) => [REGION_LETTER[i], of(key)]));
-const share = (score) => Math.max(0, Math.min(100, Number(score) || 0));
+export const byLetter = (of) => Object.fromEntries(RADAR_KEYS.map((key, i) => [REGION_LETTER[i], of(key)]));
+export const share = (score) => Math.max(0, Math.min(100, Number(score) || 0));
 
 export function renderSky(containerId, state) {
   const container = document.getElementById(containerId);
@@ -86,7 +86,7 @@ export function renderSky(containerId, state) {
     yours: () => t("Yours"),
     scores: byLetter(key => share(state.aspects?.[key])),
     colours: byLetter(key => placeOf(key).key),
-    pictures: { stars: byLetter(key => `${LAKE}star-${placeOf(key).star}.webp`), plain: `${LAKE}star.webp`, lake: LAKE, figures: FIGURES },
+    pictures: { stars: byLetter(key => `${LAKE}star-${placeOf(key).star}.webp`), plain: `${LAKE}star.webp`, lake: LAKE, figures: FIGURE_ART },
     room: () => ({ wide: !!wide?.matches, base: wide?.matches ? canvas.clientHeight : canvas.clientHeight - panel.offsetHeight }),
     changed() {
       writeMotionStyle($(".sky-hint"), { opacity: 0 });

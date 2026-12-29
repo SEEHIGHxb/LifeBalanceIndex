@@ -1,10 +1,8 @@
 // The three views of your eight scores (v134): the geometry they share
-// (chart.js shapeKite), the figure and its switch (views/shape.js), the share
-// card drawn in each, and the Landing the ASTERISM wordmark now leads to.
+// (chart.js shapeKite), the figure and its switch (views/shape.js), and the Landing the ASTERISM wordmark now leads to.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shapeKite, shapeRim, SHAPE_VIEWS, RADAR_KEYS } from "../chart.js";
-import { drawStoryCard, storyCardData, THEMES, DETAIL_LEVELS, STORY_W } from "../story-card.js";
+import { shapeKite, shapeRim, radarPoints, starOutline, starRay, STAR_VALLEY, SHAPE_VIEWS, RADAR_KEYS } from "../chart.js";
 
 const store = new Map();
 globalThis.localStorage = {
@@ -125,34 +123,68 @@ test("the chosen view is remembered, and anything else reads as the star", () =>
   assert.equal(readShapeView(), "star");
 });
 
-test("the share card draws every view inside the card, under the Asterism wordmark", () => {
-  const points = [];
-  const texts = [];
-  const ctx = new Proxy({ measureText: s => ({ width: String(s).length * 14 }) }, {
-    get(target, key) {
-      if (key in target) return target[key];
-      if (key === "moveTo" || key === "lineTo") return (x, y) => points.push({ x, y });
-      if (key === "arc") return (x, y) => points.push({ x, y });
-      if (key === "fillText") return (s) => texts.push(String(s));
-      return () => {};
-    },
-    set(target, key, value) { target[key] = value; return true; }
+
+test("radarPoints puts 0 at the centre and 100 on the rim, in chart order", () => {
+  const zero = radarPoints({}, RADAR_KEYS, 500, 500, 300);
+  zero.forEach(pt => {
+    assert.ok(Math.abs(pt.x - 500) < 1e-9 && Math.abs(pt.y - 500) < 1e-9, "0 should sit at the centre");
   });
-  const data = storyCardData({ name: "Fixture", date: new Date("2026-09-28"), aspects: Object.fromEntries(RADAR_KEYS.map((k, i) => [k, SCORES[i]])), index: 58, bandLabel: "Steady", standing: { count: 5, total: 8 }, grades: {} });
-  for (const shape of SHAPE_VIEWS) {
-    for (const theme of Object.keys(THEMES)) {
-      for (const detail of DETAIL_LEVELS) {
-        drawStoryCard(ctx, data, { theme, detail, shape });
-      }
-    }
-  }
-  assert.ok(points.length > 0);
-  assert.deepEqual(points.filter(p => !Number.isFinite(p.x) || p.x < 0 || p.x > STORY_W), []);
-  assert.ok(texts.includes("Asterism"));
-  assert.ok(!texts.includes("LIFE BALANCE INDEX"));
+
+  const rim = radarPoints(
+    Object.fromEntries(RADAR_KEYS.map(k => [k, 100])), RADAR_KEYS, 500, 500, 300
+  );
+  rim.forEach(pt => {
+    const dist = Math.hypot(pt.x - 500, pt.y - 500);
+    assert.ok(Math.abs(dist - 300) < 1e-9, "100 should sit on the rim");
+  });
+
+  // First axis points straight up; the eight are evenly spaced clockwise.
+  assert.equal(rim[0].key, "finance");
+  assert.ok(Math.abs(rim[0].x - 500) < 1e-9 && rim[0].y < 500, "the first axis should point up");
+  assert.equal(rim.length, 8);
 });
 
-test("an unknown shape on the card falls back to the star", () => {
-  assert.equal(storyCardData({ shape: "pie" }).shape, "star");
-  assert.equal(storyCardData({ shape: "asterism" }).shape, "asterism");
+test("out-of-range and missing scores are clamped, never escaping the rim", () => {
+  const pts = radarPoints(
+    { finance: 250, physical: -40, mental: NaN, relationships: "oops" },
+    RADAR_KEYS, 500, 500, 300
+  );
+  assert.equal(pts[0].value, 100);
+  assert.equal(pts[1].value, 0);
+  assert.equal(pts[2].value, 0);
+  assert.equal(pts[3].value, 0);
+  pts.forEach(pt => {
+    assert.ok(Math.hypot(pt.x - 500, pt.y - 500) <= 300 + 1e-9, "a point escaped the rim");
+  });
+});
+
+const CX = 540;
+const CY = 880;
+const R = 260;
+const dist = (pt) => Math.hypot(pt.x - CX, pt.y - CY);
+
+test("the star's outline is symmetric: every tip on the rim, every valley at S1's depth", () => {
+  const pts = starOutline(CX, CY, R);
+  assert.equal(pts.length, 16);
+  pts.forEach((pt, i) => {
+    const want = pt.tip ? R : STAR_VALLEY * R;
+    assert.ok(Math.abs(dist(pt) - want) < 1e-9, `point ${i} is off the symmetric star`);
+    assert.equal(pt.tip, i % 2 === 0);
+  });
+});
+
+test("a ray fills to its score and never leaves the outline", () => {
+  for (const score of [0, 12, 50, 100, 140, -3, "junk"]) {
+    const [centre, before, tip, after] = starRay(3, score, CX, CY, R);
+    const f = Math.max(0, Math.min(100, Number(score) || 0)) / 100;
+    assert.deepEqual(centre, { x: CX, y: CY });
+    assert.ok(Math.abs(dist(tip) - R * f) < 1e-9, `score ${score}: the tip is not at its level`);
+    for (const v of [before, after]) assert.ok(dist(v) <= STAR_VALLEY * R + 1e-9, "a valley escapes the outline");
+  }
+  // The halves share the tip: one reading on each side of the ray.
+  const start = starRay(0, 60, CX, CY, R, "start");
+  const end = starRay(0, 60, CX, CY, R, "end");
+  assert.equal(start.length, 3);
+  assert.deepEqual(start[2], end[1]);
+  assert.ok(start[1].x < CX && end[2].x > CX, "the top ray's start side is its left");
 });

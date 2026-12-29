@@ -28,7 +28,7 @@ import { getMentalHealthNotice } from "../suggestions.js";
 import { characterFor } from "../characters.js";
 import { constellationFor } from "../constellation.js";
 import {
-  balanceIndex, weakestAspect, gradeAllAspects, isBottomGrade
+  balanceIndex, weakestAspect, gradeAllAspects
 } from "../grades.js";
 import { openShareSheet } from "./share.js";
 import { shapeFigure, shapeDial, shapeSwitchMarkup, bindShapeSwitch, adoptShape, readShapeView } from "./shape.js";
@@ -205,7 +205,7 @@ function topSection(h) {
           </div>
         </div>
         ${constellationBlock(h.constellation)}
-        <button type="button" id="btn-share-radar" class="share-btn" title="${escapeHtml(t("Share your star"))}">${SHARE_ICON}<span class="share-text">${escapeHtml(t("Share your star"))}</span></button>
+        ${h.constellation?.complete ? `<button type="button" id="btn-share-radar" class="share-btn" title="${escapeHtml(t("Share your constellation"))}">${SHARE_ICON}<span class="share-text">${escapeHtml(t("Share your constellation"))}</span></button>` : ""}
       </div>
     </section>`;
 }
@@ -369,26 +369,11 @@ export function renderDashboard(containerId, state) {
     e.target.closest(".notice-panel")?.remove();
   });
 
-  document.getElementById("btn-share-radar")?.addEventListener("click", () => shareStar(h));
-}
-
-// The share card is handed the readings this render already computed, so it
-// cannot disagree with the page behind it. A bottom-decile mental grade adds
-// one informational line to the sheet; it never blocks the share.
-export function shareStar(h) {
-  openShareSheet({
-    name: h.profile.name,
-    date: new Date(),
-    aspects: h.state.aspects,
-    index: h.index,
-    shape: readShapeView(),
-    labels: regionLabels(h.state),
-    constellation: h.constellation
-  }, { showMentalNote: isBottomGrade(h.grades.mental) });
+  document.getElementById("btn-share-radar")?.addEventListener("click", () => openShareSheet(state));
 }
 
 // Each region's name and your character there (null where a side is still
-// unanswered), for the labels on your star's page and on the card.
+// unanswered), for the labels on your star's page.
 export function regionLabels(state) {
   return Object.fromEntries(CHAPTERS.map(c => [c.aspect, {
     region: c.region,

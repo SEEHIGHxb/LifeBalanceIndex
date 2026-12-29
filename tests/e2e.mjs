@@ -703,93 +703,26 @@ try {
   problems.push(`flow3 (language persistence): ${err.message}`);
 }
 
-// --- FLOW 4: the share sheet produces a real story image ---
-// Asserts on the exported pixels rather than on any string, both because the
-// app is in Thai by this point and because "the PNG is real and responds to
-// the controls" is the thing that would actually break.
+// --- FLOW 4: the share sheet makes a real picture ---
+// The card is the reader's constellation, so it needs all eight regions
+// answered. Asserts on the picture, not on words: the app is in Thai by now.
 try {
-  const dataUrl = () => page.evaluate(() =>
-    document.getElementById("share-preview").toDataURL("image/png"));
-
   // Earlier flows leave the app on another route, and flow 3's reload preserves
-  // the hash — so come back to the dashboard before looking for its controls.
+  // the hash, so come back to the dashboard before looking for its controls.
   await goTo("dashboard");
   await page.waitForSelector("#btn-share-radar", { timeout: 10000 });
   await page.click("#btn-share-radar");
-  await page.waitForSelector("#share-preview", { timeout: 10000 });
-
-  const dims = await page.evaluate(() => {
-    const c = document.getElementById("share-preview");
-    return { w: c.width, h: c.height };
+  await page.waitForSelector("#share-preview.is-drawn", { timeout: 20000 });
+  const card = await page.evaluate(() => {
+    const c = document.getElementById("share-preview"), g = c.getContext("2d");
+    const colours = new Set();
+    for (let y = 60; y < c.height; y += 120) for (let x = 60; x < c.width; x += 120) colours.add(g.getImageData(x, y, 1, 1).data.join());
+    return { w: c.width, h: c.height, colours: colours.size };
   });
-  if (dims.w !== 1080 || dims.h !== 1920) {
-    problems.push(`flow4: preview is ${dims.w}x${dims.h}, expected 1080x1920`);
-  }
-
-  // A blank canvas still encodes to a valid PNG, so size is the cheap proof
-  // that something was actually painted onto it.
-  const bytes = await page.evaluate(async () => {
-    const c = document.getElementById("share-preview");
-    const blob = await new Promise(r => c.toBlob(r, "image/png"));
-    return blob ? blob.size : 0;
-  });
-  if (bytes < 5000) problems.push(`flow4: exported PNG is only ${bytes} bytes — likely blank`);
-
-  // Each control must visibly change the image. until() doubles as the
-  // wait and the assertion, so a control that silently does nothing times out.
-  const beforeDetail = await dataUrl();
-  // What the card shows changes by turning it over (v184: the switch went).
-  await page.focus(".share-stack");
-  await page.keyboard.press("Enter");
-  await until(
-    prev => document.getElementById("share-preview").toDataURL("image/png") !== prev,
-    "the turned card to be redrawn", beforeDetail
-  );
-
-  // The dark card waits behind the light one (v182): a tap on its showing
-  // edge brings it forward, and it is drawn, not blank.
-  const edge = await page.evaluate(() => {
-    const front = document.querySelector(".share-card.is-front").getBoundingClientRect();
-    const back = document.querySelector('.share-card[data-theme="navy"]').getBoundingClientRect();
-    const sheet = document.querySelector(".share-sheet").getBoundingClientRect();
-    return { x: (front.right + Math.min(back.right, sheet.right)) / 2, y: front.top + front.height / 2 };
-  });
-  await page.mouse.click(edge.x, edge.y);
-  await page.waitForSelector('.share-card.is-front[data-theme="navy"]', { timeout: 5000 });
-  const darkBytes = await page.evaluate(async () => {
-    const c = document.querySelector('canvas[data-theme="navy"]');
-    const blob = await new Promise(r => c.toBlob(r, "image/png"));
-    return blob ? blob.size : 0;
-  });
-  if (darkBytes < 5000) problems.push(`flow4: the dark card is only ${darkBytes} bytes — likely blank`);
-
-  // Preferences live outside the app's own save, so an erase cannot clear them
-  // and no schema migration was needed to add them.
-  const prefs = await page.evaluate(() => localStorage.getItem("lifequest_share_prefs"));
-  const parsed = JSON.parse(prefs || "{}");
-  if (parsed.detail !== "character" || parsed.theme !== "navy") {
-    problems.push(`flow4: share prefs stored ${prefs}, expected detail=character theme=navy`);
-  }
-
-  // A tap on the front card turns it over (v183): back to the scores, and
-  // the card is drawn again with them.
-  const beforeFlip = await page.evaluate(() => document.querySelector('canvas[data-theme="navy"]').toDataURL("image/png"));
-  const middle = await page.evaluate(() => {
-    const r = document.querySelector(".share-card.is-front").getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  });
-  await page.mouse.click(middle.x, middle.y);
-  await page.waitForSelector('.share-stack[data-detail="full"]', { timeout: 5000 });
-  // Polled with evaluate: waitForFunction's polling trips the page's CSP
-  // (no 'unsafe-eval') once the first wait is past.
-  let redrawn = false;
-  for (let i = 0; i < 50 && !redrawn; i++) {
-    await page.waitForTimeout(100);
-    redrawn = await page.evaluate(prev => document.querySelector('canvas[data-theme="navy"]').toDataURL("image/png") !== prev, beforeFlip);
-  }
-  if (!redrawn) problems.push("flow4: turning the card over did not redraw it");
-  const flipped = await page.evaluate(() => document.querySelector(".share-card.is-front").dataset.theme);
-  if (flipped !== "navy") problems.push(`flow4: a tap on the front card swapped it to ${flipped}`);
+  if (card.w !== 1080 || card.h !== 1920) problems.push(`flow4: preview is ${card.w}x${card.h}, expected 1080x1920`);
+  if (card.colours < 40) problems.push(`flow4: only ${card.colours} colours on the card, likely blank`);
+  const [download] = await Promise.all([page.waitForEvent("download", { timeout: 10000 }), page.click("#share-save")]);
+  if (!/^asterism-\d{4}-\d\d-\d\d\.jpg$/.test(download.suggestedFilename())) problems.push(`flow4: saved as ${download.suggestedFilename()}`);
 
   await page.click("#share-close");
   const stillOpen = await page.evaluate(() => !!document.getElementById("share-preview"));

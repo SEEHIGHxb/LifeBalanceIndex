@@ -27,7 +27,7 @@ function reader(value, answer) {
 
 test("the ring is in RADAR_KEYS order, so completing the circuit is completing the radar", () => {
   // The whole metaphor rests on this. chart.js fixes the eight aspects
-  // clockwise and story-card.js draws from the same list; a chapter order that
+  // clockwise and your star draws from the same list; a chapter order that
   // drifted from it would light regions in one order and draw axes in another,
   // and the finished map would stop being the reader's radar.
   assert.deepEqual(CHAPTERS.map(c => c.aspect), RADAR_KEYS);

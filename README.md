@@ -92,13 +92,10 @@ set in Sarabun.
 - **Your star**: a symmetric eight-point star, one ray per aspect, each ray
   filled from the centre to its score; drawn in dependency-free SVG. Side by
   Side splits every ray between you and the person you picked
-- **Shareable story card**: exports your star as a 1080×1920 PNG for Instagram
-  Stories and the like, drawn on a canvas (an SVG rasterised through an `<img>`
-  loses both the CSS custom properties and the self-hosted fonts). You choose
-  light or dark and how much is legible — shape only, shape plus aspect names,
-  or everything including scores and grades — and the sheet is candid that
-  Instagram cannot accept a post directly from a website, so the image goes out
-  through the system share sheet or a download
+- **Shareable card**: your constellation over the Mirror Lake as a 1080×1920
+  picture for Instagram Stories and the like, drawn on a canvas. It carries the
+  constellation's name and the app's address, never your name, a date or a
+  score. It is offered once all eight regions have a character
 - **Side by Side (comparison codes)**: share your `LQ1-...` code with others
   and paste theirs to lay your eight aspects out beside theirs — a code carries
   only a name and the eight aspect scores (no age, no points); no backend, no
@@ -189,6 +186,6 @@ stars and keepers come from `views/place-scene.js`; the page frame from
 | `asterism/` | The first page, played upright on a phone, and the nine painted places with their keepers' chats (its own README) |
 | `places-*.js` | The places joined to the app: who gets them, one set of answers with the journey, the hand-over |
 | `release.js` | The offline worker's registration and the check for a newer release |
-| `chart.js` | The aspects' labels, their order, and the `radarPoints` geometry the story card uses |
-| `story-card.js` | Canvas renderer for the 1080×1920 shareable story card |
+| `chart.js` | The aspects' labels, their order, and the `radarPoints` geometry your star is drawn from |
+| `views/share-card.js` | Canvas renderer for the 1080×1920 card you share |
 | `tests/` | Node test suite for assessment/scoring logic |

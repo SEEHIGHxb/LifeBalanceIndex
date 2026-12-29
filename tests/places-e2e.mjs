@@ -176,6 +176,14 @@ try {
   const painted = await page.evaluate(() => [document.querySelectorAll('[data-easy="week"] .wk-cell input:checked').length,
     document.querySelector('input[name="onb-vig-mins-len"]:checked')?.value, document.querySelector('input[name="onb-plastics-last"]')?.checked].join());
   if (first !== GIVEN || painted !== "9,35,true") problems.push(`A2: the form shows ${first} (${painted}), not what the keepers were told`);
+  // The header's five things fit a narrow phone (up to v201 it needed 381 px).
+  const asked = page.viewportSize();
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 740 });
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (wide > width) problems.push(`A2: the questionnaire is ${wide} px wide on a ${width} px phone`);
+  }
+  await page.setViewportSize(asked);
   // Typing anywhere saves the draft; the same answers come back after a reload.
   await page.evaluate(() => document.getElementById("onb-water").dispatchEvent(new Event("input", { bubbles: true })));
   await page.waitForTimeout(600);

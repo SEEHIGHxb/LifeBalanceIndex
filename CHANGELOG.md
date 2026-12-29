@@ -18,6 +18,9 @@ but not a minor version.
 
 ## [Unreleased]
 
+### Fixed
+- On phones narrower than 381 px, the questionnaire no longer runs past the right edge of the screen.
+
 ## [2.122.0] - 2026-12-30 · v201
 
 ### Added

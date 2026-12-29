@@ -749,6 +749,19 @@ try {
   const pans = await page.evaluate(() =>
     document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (pans) problems.push("flow5: the page scrolls horizontally at 375px");
+  // Nor on the common 360px phone, or the narrowest still in use, on any of the app's pages.
+  for (const route of ["dashboard", "week", "year", "star", "sky", "methodology", "profile", "checkin", "aspect/physical"]) {
+    await page.evaluate((r) => { window.location.hash = `#/${r}`; }, route);
+    await page.waitForTimeout(900);
+    for (const width of [360, 320]) {
+      await page.setViewportSize({ width, height: 740 });
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (wide > width) problems.push(`flow5: ${route} is ${wide}px wide on a ${width}px phone`);
+    }
+  }
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.evaluate(() => { window.location.hash = "#/dashboard"; });
+  await page.waitForSelector(".home .home-star svg", { timeout: 10000 });
 
   // Navigation must stay in reach on a long page: the header, and the menu
   // button in it, are sticky, so they are still on screen at the very bottom.

@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `200`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `201`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -18,12 +18,15 @@ but not a minor version.
 
 ## [Unreleased]
 
+## [2.122.0] - 2026-12-30 · v201
+
 ### Added
 - A link to Asterism now shows a picture in chat apps and on social pages: a constellation over the Mirror Lake, with Lumi on the jetty.
 
 ### Changed
 - The card you share is your own constellation over the lake, in one design. A ticket under it tells the constellation's story and how your sky is lit, and below its tear line stand your two strongest areas with their characters, each with its own star pattern. The question "Which constellation are you?" stands on the water under the ticket, and Thai headings are set in Mitr. It took the place of the light and dark cards with three shapes and scores or characters. It carries no score, name or date, and is offered once all eight regions have a character. A character whose line names a weakness has a kinder one on the card.
 - Survey figures brought up to date: the average wage (Labour Force Survey, third quarter of 2026: 15,947 baht a month), BMI of 25 or more (National Health Examination Survey 7, 2024-25: 45.0%), physical activity (2023 surveillance, adults: 70% meet the guideline; NHES 7 says 57%, and the page says so), and loneliness in England (Community and Engagement Survey 2025/26).
+- Pun at the Crossroads has a new look: an apron, a tied-up ponytail and a basket of bread to share, in every pose and in the chat.
 - On your star's page, the light and dark choice is called Background.
 
 ### Fixed

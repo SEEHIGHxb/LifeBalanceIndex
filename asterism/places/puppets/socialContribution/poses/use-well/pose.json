@@ -1,11 +1,11 @@
 {
- "sheet": "well-2.png",
+ "sheet": "pun-well-2.png",
  "size": [
-  384,
+  378,
   518
  ],
  "foot": [
-  175.0,
+  172.0,
   505
  ],
  "top": 17,
@@ -38,58 +38,58 @@
  "lineup": [
   {
    "shift": [
-    13,
+    6,
     1
    ],
-   "feet": 13.5,
-   "still": 16.3,
-   "head": 16.0,
+   "feet": 17.6,
+   "still": 20.0,
+   "head": 35.7,
    "height": 489,
    "reach": 488
   },
   {
    "shift": [
-    49,
-    2
+    6,
+    0
    ],
-   "feet": 48.8,
-   "still": 39.0,
-   "head": 36.3,
-   "height": 489,
-   "reach": 487
+   "feet": 17.8,
+   "still": 25.7,
+   "head": 36.0,
+   "height": 488,
+   "reach": 488
   },
   {
    "shift": [
-    49,
+    -3,
+    4
+   ],
+   "feet": 63.8,
+   "still": 47.3,
+   "head": 61.5,
+   "height": 462,
+   "reach": 458
+  },
+  {
+   "shift": [
+    5,
     1
    ],
-   "feet": 47.7,
-   "still": 37.9,
-   "head": 24.1,
-   "height": 488,
-   "reach": 487
+   "feet": 20.5,
+   "still": 25.7,
+   "head": 59.3,
+   "height": 489,
+   "reach": 488
   },
   {
    "shift": [
-    52,
-    2
+    7,
+    1
    ],
-   "feet": 55.9,
-   "still": 47.0,
-   "head": 39.3,
-   "height": 487,
-   "reach": 485
-  },
-  {
-   "shift": [
-    13,
-    2
-   ],
-   "feet": 18.6,
-   "still": 22.9,
-   "head": 37.4,
-   "height": 488,
-   "reach": 486
+   "feet": 18.4,
+   "still": 25.6,
+   "head": 35.3,
+   "height": 489,
+   "reach": 488
   }
  ]
 }

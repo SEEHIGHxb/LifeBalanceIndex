@@ -54,7 +54,8 @@ const DONKEY = {
   members: [{ fit: "donkey", at: [1229, 567], shadow: 0.42, shadowAt: SHADE_LEFT, still: "donkey-flick",
     idle: routine({ wait: [3, 7], breath: [2, 0.01], acts: [
       [3, [["donkey-up", 0.9], ["donkey-drink", 0.1]]], [1, [["donkey-up", 0.6], ["donkey-flick", 0.35], ["donkey-drink", 0.1]]]] }),
-    keys: [["donkey-up", 0.9], ["donkey-flick", 0.4], ["donkey-up", 0.3], ["donkey-flick", 0.4], ["donkey-up", 0.6]] },
+    // still while Pun holds up the bread (use-donkey's second drawing, to 1.6 s), then a toss, then a stroke
+    keys: [["donkey-up", 1.6], ["donkey-flick", 0.4], ["donkey-up", 0.9]] },
     { fit: "trough-front", cover: true, z: TROUGH_FRONT_Z, keys: [] }]
 };
 

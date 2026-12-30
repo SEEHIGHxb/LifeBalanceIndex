@@ -411,6 +411,7 @@ test("a guide using a thing plays drawings that exist, and what they leave there
     for (const thing of region.roam?.things ?? []) {
       if (thing.use === false) continue;
       const notes = JSON.parse(readFileSync(new URL(`puppets/${region.wave}/poses/use-${thing.id}/pose.json`, places), "utf8"));
+      for (const file of notes.frames) assert.ok(existsSync(new URL(`puppets/${region.wave}/poses/use-${thing.id}/${file}`, places)), `${thing.id}'s ${file} is missing`);
       for (const [frame] of thing.play ?? notes.play) assert.ok(notes.frames[frame - 1], `${region.place}: ${thing.id} has no drawing ${frame}`);
       if (thing.play) own += 1;
       if (!thing.leaves) continue;

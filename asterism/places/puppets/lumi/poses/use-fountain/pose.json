@@ -1,15 +1,15 @@
 {
- "sheet": "market-fountain-1.png",
+ "sheet": "lumi-fountain-2.png",
  "size": [
-  467,
-  702
+  426,
+  652
  ],
  "foot": [
-  233.5,
-  689
+  213.0,
+  639
  ],
- "top": 16,
- "headWidth": 203,
+ "top": 22,
+ "headWidth": 230,
  "frames": [
   "1.webp",
   "2.webp",
@@ -34,62 +34,62 @@
    0.7
   ]
  ],
- "ends": "side",
+ "ends": "back",
  "lineup": [
   {
    "shift": [
-    21,
-    -1
-   ],
-   "feet": 9.7,
-   "still": 7.8,
-   "head": 11.6,
-   "height": 673,
-   "reach": 674
-  },
-  {
-   "shift": [
-    19,
-    -1
+    -4,
+    1
    ],
    "feet": 15.7,
-   "still": 44.8,
-   "head": 91.7,
-   "height": 617,
-   "reach": 618
+   "still": 16.7,
+   "head": 22.6,
+   "height": 623,
+   "reach": 622
   },
   {
    "shift": [
-    19,
+    11,
     0
    ],
-   "feet": 15.9,
-   "still": 54.8,
-   "head": 95.9,
-   "height": 599,
-   "reach": 599
+   "feet": 19.8,
+   "still": 25.6,
+   "head": 21.8,
+   "height": 622,
+   "reach": 622
   },
   {
    "shift": [
-    21,
+    -4,
     0
    ],
-   "feet": 10.2,
-   "still": 33.3,
-   "head": 82.5,
-   "height": 637,
-   "reach": 637
+   "feet": 19.6,
+   "still": 28.2,
+   "head": 29.3,
+   "height": 624,
+   "reach": 624
   },
   {
    "shift": [
-    20,
+    12,
     0
    ],
-   "feet": 10.0,
-   "still": 19.8,
-   "head": 29.5,
-   "height": 672,
-   "reach": 672
+   "feet": 17.7,
+   "still": 25.0,
+   "head": 34.7,
+   "height": 620,
+   "reach": 620
+  },
+  {
+   "shift": [
+    12,
+    0
+   ],
+   "feet": 17.6,
+   "still": 19.2,
+   "head": 20.1,
+   "height": 622,
+   "reach": 622
   }
  ]
 }

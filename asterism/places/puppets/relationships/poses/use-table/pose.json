@@ -1,11 +1,11 @@
 {
- "sheet": "commons-table-2.png",
+ "sheet": "aun-table-2.png",
  "size": [
-  391,
+  407,
   686
  ],
  "foot": [
-  195.5,
+  203.5,
   673
  ],
  "top": 17,
@@ -38,58 +38,58 @@
  "lineup": [
   {
    "shift": [
-    11,
-    0
+    13,
+    1
    ],
-   "feet": 11.9,
-   "still": 17.3,
-   "head": 17.8,
+   "feet": 12.6,
+   "still": 12.2,
+   "head": 14.2,
+   "height": 657,
+   "reach": 656
+  },
+  {
+   "shift": [
+    13,
+    1
+   ],
+   "feet": 12.3,
+   "still": 16.9,
+   "head": 14.2,
+   "height": 657,
+   "reach": 656
+  },
+  {
+   "shift": [
+    13,
+    1
+   ],
+   "feet": 12.2,
+   "still": 21.0,
+   "head": 71.4,
+   "height": 656,
+   "reach": 655
+  },
+  {
+   "shift": [
+    14,
+    4
+   ],
+   "feet": 35.1,
+   "still": 35.5,
+   "head": 75.2,
+   "height": 655,
+   "reach": 651
+  },
+  {
+   "shift": [
+    14,
+    1
+   ],
+   "feet": 10.9,
+   "still": 20.8,
+   "head": 35.1,
    "height": 658,
-   "reach": 658
-  },
-  {
-   "shift": [
-    0,
-    0
-   ],
-   "feet": 14.6,
-   "still": 34.1,
-   "head": 76.5,
-   "height": 640,
-   "reach": 640
-  },
-  {
-   "shift": [
-    10,
-    0
-   ],
-   "feet": 11.8,
-   "still": 20.9,
-   "head": 18.4,
-   "height": 658,
-   "reach": 658
-  },
-  {
-   "shift": [
-    -4,
-    0
-   ],
-   "feet": 11.6,
-   "still": 28.1,
-   "head": 75.6,
-   "height": 625,
-   "reach": 625
-  },
-  {
-   "shift": [
-    -2,
-    0
-   ],
-   "feet": 13.7,
-   "still": 24.8,
-   "head": 27.7,
-   "height": 658,
-   "reach": 658
+   "reach": 657
   }
  ]
 }

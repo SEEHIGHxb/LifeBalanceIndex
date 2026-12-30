@@ -104,7 +104,8 @@ const COMMONS = {
       // lifts the spoon from the pot and tastes (the low stirring drawing reached the fire, not the pot)
       { id: "pot", at: [448, 516], face: "left", play: [[1, 1], [3, 1.6], [1, 0.8]] },
       // lays cups along the table; from the pot's side she rounds the benches' end, from her own she goes straight
-      { id: "table", route: [[560, 562]], fromLeft: true, at: [770, 562], face: "back" }
+      { id: "table", route: [[560, 562]], fromLeft: true, at: [762, 562], face: "back",
+        leaves: { file: "./commons/pieces/table-cup.webp", at: [793.7, 444.5], width: 17.2, row: 556, frame: 4 } }
     ]
   },
   reactions: [
@@ -136,10 +137,10 @@ const CROSSROADS = {
     ground: [[[840, 470], [1330, 470], [1460, 600], [1460, 830], [400, 830], [390, 700], [434, 680], [840, 680]]],
     block: [[434, 205, 831, 675], [940, 500, 1160, 600]],   // the well under its roof; the trough
     things: [
-      // draws a bucket at the well; her tag beside her head, off the bucket and its rope
+      // a hand on the well's post, looking in; the keeper's tag beside the head, off the bucket and its rope
       { id: "well", at: [610, 690], face: "back", tagBy: [-104, 40] },
-      // a hand held out to the donkey; the keeper's tag to the left, off its ears
-      { id: "donkey", at: [1080, 606], face: "back", reaction: "donkey", tagBy: [-92, 52] }
+      // holds bread up to the donkey over the trough; the keeper's tag to the left, off its ears
+      { id: "donkey", at: [1018, 610], face: "right", reaction: "donkey", tagBy: [-92, 52] }
     ]
   },
   reactions: [
@@ -277,7 +278,7 @@ const MARKET = {
         leaves: { file: "./market/kit/pieces/pan-lemon.webp", at: [1189.5, 343.6], width: 16, row: 472, frame: 4 } },
       // a hand in the fountain, from its front step (quality round 1: from row 742 by the near-right pot, she
       // seemed to stand in it and reach into its flowers)
-      { id: "fountain", at: [468, 818], face: "right" }
+      { id: "fountain", at: [468, 818], face: "back" }
     ]
   },
   life: "market-life.js",

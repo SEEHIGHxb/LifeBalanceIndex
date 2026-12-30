@@ -1,14 +1,14 @@
 {
- "sheet": "workshop-anvil-1.png",
+ "sheet": "fah-anvil-1.png",
  "size": [
-  445,
-  725
+  469,
+  724
  ],
  "foot": [
-  222.5,
-  712
+  234.5,
+  711
  ],
- "top": 17,
+ "top": 16,
  "headWidth": 202,
  "frames": [
   "1.webp",
@@ -38,58 +38,58 @@
  "lineup": [
   {
    "shift": [
-    19,
-    1
+    22,
+    0
    ],
-   "feet": 11.3,
-   "still": 9.7,
-   "head": 8.5,
-   "height": 697,
+   "feet": 18.1,
+   "still": 21.7,
+   "head": 40.7,
+   "height": 696,
    "reach": 696
   },
   {
    "shift": [
-    18,
-    1
+    22,
+    0
    ],
-   "feet": 15.7,
-   "still": 26.4,
-   "head": 69.0,
-   "height": 695,
-   "reach": 694
-  },
-  {
-   "shift": [
-    18,
-    1
-   ],
-   "feet": 15.6,
-   "still": 25.6,
-   "head": 63.8,
+   "feet": 18.3,
+   "still": 29.1,
+   "head": 37.0,
    "height": 696,
-   "reach": 695
+   "reach": 696
   },
   {
    "shift": [
-    18,
-    1
+    20,
+    0
    ],
-   "feet": 15.3,
-   "still": 27.9,
-   "head": 82.7,
-   "height": 682,
-   "reach": 681
+   "feet": 19.4,
+   "still": 24.7,
+   "head": 36.3,
+   "height": 696,
+   "reach": 696
   },
   {
    "shift": [
-    19,
-    1
+    21,
+    0
    ],
-   "feet": 11.6,
-   "still": 20.6,
-   "head": 31.4,
-   "height": 695,
-   "reach": 694
+   "feet": 18.9,
+   "still": 24.2,
+   "head": 36.4,
+   "height": 696,
+   "reach": 696
+  },
+  {
+   "shift": [
+    22,
+    0
+   ],
+   "feet": 18.5,
+   "still": 26.9,
+   "head": 50.9,
+   "height": 696,
+   "reach": 696
   }
  ]
 }

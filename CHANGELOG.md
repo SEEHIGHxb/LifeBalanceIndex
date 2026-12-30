@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `203`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `204`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -17,6 +17,11 @@ They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
 
 ## [Unreleased]
+
+## [2.124.1] - 2026-12-30 · v204
+
+### Fixed
+- Thai names and long words stay whole at the end of a line, on every page and on the share card.
 
 ## [2.124.0] - 2026-12-30 · v203
 

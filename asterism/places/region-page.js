@@ -78,12 +78,13 @@ const loadImage = (src) => new Promise((ok, no) => {
   image.onerror = () => no(new Error(`${src} did not load`));
   image.src = src;
 });
+const held = [];   // the keeper's loaded drawings, kept so the browser holds them ready to show
 async function loadStandin() {
   const response = await fetch(new URL(REGION.wave ? "pose.json" : "standin.json", STANDIN_URL));
   if (!response.ok) throw new Error(`${REGION.keeper}'s stand-in notes did not load (${response.status})`);
   const notes = await response.json();
   const frames = (REGION.wave ? notes.frames : ["standin.webp"]).map((file) => new URL(file, STANDIN_URL).href);
-  await Promise.all(frames.map(loadImage));
+  held.push(...await Promise.all(frames.map(loadImage)));
   const [act, walks] = await Promise.all([REGION.wave && REGION.act ? loadAct() : null,
     REGION.wave && REGION.roam && !reduced ? loadWalks() : null]);
   return { notes, src: frames[0], frames, act, walks };
@@ -95,7 +96,7 @@ async function loadPose(pose) {
   if (!response.ok) throw new Error(`${pose}: status ${response.status}`);
   const notes = await response.json();
   const frames = notes.frames.map((file) => new URL(file, at).href);
-  await Promise.all(frames.map(loadImage));
+  held.push(...await Promise.all(frames.map(loadImage)));
   return { notes, frames };
 }
 // The keeper's activity (brief 38): its frames, lined up on the wave's standing frame by tools/pose-cut.py.
@@ -193,6 +194,7 @@ function placeGlass(v) {
   glassShadow.style.zIndex = String(Math.round(row) - 1);
 }
 
+const left = new Map();   // what a use left behind, by thing (leaveBehind below)
 let figure = null, keeperBox = [0, 0, 0, 0], walker = null;
 // The pose on show: its notes (the wave's, the activity's or a walk's: each its own canvas), the notes that
 // set its scale (a walk is lined up on its own standing drawing, the activity on the wave's), and its facing.
@@ -214,10 +216,21 @@ function placeKeeper(v, notes, scale, mirror) {
     height: notes.size[1] * k * v.s, foot: [ax * k * v.s, notes.foot[1] * k * v.s], mirror, scale: v.s, origin: [v.x + sx * v.s, sy * v.s],
     flat: Math.max(0.12, (y - world.lens.horizon) / world.lens.f) });
 }
+// The next drawing takes its size and place only once it is ready (Codex's review, B1): until then the last
+// one keeps its own, or it would show stretched into the next one's box.
+let next = null;
+keeperImg.decoding = "sync";
+keeperImg.addEventListener("load", settlePose);
+function settlePose() {
+  if (!next || !keeperImg.complete) return;
+  shown = next;
+  next = null;
+  placeKeeper(view(), shown.notes, shown.scale, shown.mirror);
+}
 function showPose(notes, src, scale = figure.notes, mirror = false) {
-  shown = { notes, scale, mirror };
-  placeKeeper(view(), notes, scale, mirror);
+  next = { notes, scale, mirror };
   if (keeperImg.src !== src) keeperImg.src = src;
+  settlePose();
 }
 // The keeper, their shadow and their click box (and so their name tag), where they stand now. In front of
 // the star glass's foot they are drawn over it (z 7 against its 6); the covers they are behind show over them.
@@ -237,6 +250,7 @@ function placeFigure(v) {
     keeperImg.style.zIndex = keeperShadow.style.zIndex = fy > glass.box()[3] ? "7" : "";
   }
   placeCovers(v, fy);
+  placeLeft(v);
 }
 
 // The pieces of the painting a walking keeper passes behind (REGION.roam.covers, cut by
@@ -335,12 +349,34 @@ function act() {
 // Reaching a thing, the keeper uses it (brief 40): its drawings play once (side-on, mirrored for a thing on
 // their left), then they stand facing it until they walk on; the walk waits while it plays. Never while
 // talking or waving, or with motion paused; pointed at, talked to or paused, they stop at once.
+// A thing may ask for its own order of drawings (thing.play), and may keep what the keeper leaves there
+// (thing.leaves: { file, at: its middle, width, row, frame }): shown from that drawing on, away again while
+// the keeper starts anew.
 let usePlay = null, uses = 0;
+async function loadLeft() {   // with the page, so the first is there in time
+  if (reduced) return;
+  await Promise.all((REGION.roam?.things ?? []).filter((thing) => thing.leaves).map(async ({ id, leaves }) => {
+    const img = Object.assign(await loadImage(new URL(leaves.file, import.meta.url).href), { alt: "", draggable: false, className: "left-behind", hidden: true });
+    keeperImg.after(img);
+    left.set(id, { ...leaves, img });
+  }));
+}
+function leaveBehind(thing, frame) {
+  const kept = left.get(thing.id);
+  if (kept) kept.img.hidden = frame < kept.frame;
+}
+function placeLeft(v) {
+  for (const { img, at: [x, y], width, row } of left.values()) {
+    const [sx, sy] = v.shift(row, x), high = (width * img.naturalHeight) / img.naturalWidth;
+    place(img, v.x + (x + sx - width / 2) * v.s, (y + sy - high / 2) * v.s, width * v.s, high * v.s);
+    img.style.zIndex = String(row);
+  }
+}
 function useThing(thing) {
   const drawn = figure?.walks?.uses?.[thing.id];
   if (!drawn || reduced || paused || talking || waving || usePlay) return;
   uses += 1;
-  const mirror = thing.face === "left", play = [...drawn.notes.play];
+  const mirror = thing.face === "left", play = [...(thing.play ?? drawn.notes.play)];
   const step = () => {
     if (!play.length) {
       usePlay = null;
@@ -349,6 +385,7 @@ function useThing(thing) {
     }
     const [frame, seconds] = play.shift();
     showPose(drawn.notes, drawn.frames[frame - 1], drawn.notes, mirror);
+    leaveBehind(thing, frame);
     usePlay = setTimeout(step, seconds * 1000);
   };
   step();
@@ -654,7 +691,7 @@ function startWalking() {
 
 // --- Start: the painting, the keeper's stand-in and the reactions load, then the page lays out ----
 settleAnswers();   // a visitor who left on the last recap
-const ready = Promise.all([loadStandin(), loadPlate(), loadLife(), loadCovers()]).then(([loaded, plate, reactions, cut]) => {
+const ready = Promise.all([loadStandin(), loadPlate(), loadLife(), loadCovers(), loadLeft()]).then(([loaded, plate, reactions, cut]) => {
   life = reactions;
   covers = cut;
   figure = loaded;

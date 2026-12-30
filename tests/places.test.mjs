@@ -402,3 +402,43 @@ test("the folder holds only what the pages load, and no picture is too heavy", (
   assert.deepEqual(files.filter((f) => !/\.(js|css|html|json|webp|png|woff2)$/.test(f)), ["asterism/README.md"]);
   for (const file of files) assert.ok(statSync(new URL(file, ROOT)).size < 1.6e6, file);
 });
+
+test("a guide using a thing plays drawings that exist, and what they leave there is in the app", async () => {
+  const { REGIONS } = await import("../asterism/places/regions.js");
+  const places = new URL("asterism/places/", ROOT);
+  let own = 0;
+  for (const region of Object.values(REGIONS)) {
+    for (const thing of region.roam?.things ?? []) {
+      if (thing.use === false) continue;
+      const notes = JSON.parse(readFileSync(new URL(`puppets/${region.wave}/poses/use-${thing.id}/pose.json`, places), "utf8"));
+      for (const [frame] of thing.play ?? notes.play) assert.ok(notes.frames[frame - 1], `${region.place}: ${thing.id} has no drawing ${frame}`);
+      if (thing.play) own += 1;
+      if (!thing.leaves) continue;
+      assert.ok(existsSync(new URL(thing.leaves.file, places)), `${thing.leaves.file} is missing`);
+      assert.ok((thing.play ?? notes.play).some(([frame]) => frame >= thing.leaves.frame), `${thing.id} never leaves it`);
+    }
+  }
+  assert.equal(own, 3, "the telescope, the pot and the gravel have their own order");
+});
+
+test("an animal's next picture takes its size only once it has loaded", async () => {
+  const { piece } = await import("../asterism/places/market-reactions.js");
+  const heard = {};
+  const img = { style: {}, dataset: {}, complete: true, addEventListener: (type, fn) => { heard[type] = fn; } };
+  const createElement = document.createElement;
+  document.createElement = () => img;
+  try {
+    const sprites = { rest: { href: "rest.png", size: [274, 150], anchor: [0, 0] }, stretch: { href: "stretch.png", size: [426, 226], anchor: [0, 0] } };
+    const cat = piece({ append() {} }, sprites, "animal"), view = { x: 0, s: 1 };
+    cat.put("rest", [0, 0], view, { k: 1 });
+    img.complete = false;
+    cat.put("stretch", [0, 0], view, { k: 1 });
+    assert.equal(img.src, "stretch.png");
+    assert.deepEqual([img.style.width, img.style.height], ["274px", "150px"], "the picture still on show keeps its own shape");
+    img.complete = true;
+    heard.load();
+    assert.deepEqual([img.style.width, img.style.height], ["426px", "226px"]);
+  } finally {
+    document.createElement = createElement;
+  }
+});

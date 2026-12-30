@@ -53,6 +53,7 @@ const lerp = (a, b, p) => a + (b - a) * p;
 
 // A cut sheet's sprites (a folder with sprites.json and the PNGs it names), all loaded before use. Each
 // sprite gets its full address as `href`. market-things.js loads brief 18's sheet S the same way.
+// The loaded pictures are kept (s.image), so the browser holds them ready for piece().put.
 export async function loadSprites(folder = SPRITES) {
   const response = await fetch(new URL("sprites.json", folder));
   if (!response.ok) throw new Error(`The sprite notes in ${folder} did not load (${response.status})`);
@@ -63,6 +64,7 @@ export async function loadSprites(folder = SPRITES) {
     image.onload = ok;
     image.onerror = () => no(new Error(`${s.file} did not load`));
     image.src = s.href;
+    s.image = image;
   })));
   return sprites;
 }
@@ -70,17 +72,24 @@ export async function loadSprites(folder = SPRITES) {
 // One painted piece on the page: put() places it by its anchor at a plate point, scaled, turned
 // (radians, round the anchor), facing right when flipped, and shows it. stretch: its height over its
 // scaled width's (1 keeps the sprite's own shape; the Highlands' banners hang a little longer).
+// A new picture takes its size and place only once it is ready: until then the last one keeps its own, or it
+// would show squashed into the new one's box (Codex's review, B1). decoding "sync": drawn in the same frame.
 export function piece(layer, sprites, className = "") {
-  const el = Object.assign(document.createElement("img"), { alt: "", className, hidden: true });
+  const el = Object.assign(document.createElement("img"), { alt: "", className, hidden: true, decoding: "sync" });
   layer.append(el);
-  return {
+  let ready = null, again = null;   // the sprite on show; the last put, for a picture that came late
+  el.addEventListener("load", () => { if (again && !el.hidden) again(); });
+  const self = {
     el,
-    put(name, [px, py], v, { k, turn = 0, flip = false, opacity = 1, z = 0, stretch = 1, flat = 1, upside = false }) {   // flat: it lies on the ground, seen at a slant that shows this share of its depth, and turns there; upside: turned over about its foot
-      const s = sprites[name];
+    put(name, at, v, how) {
+      again = el.complete && ready === name ? null : () => self.put(name, at, v, how);
+      const [px, py] = at, { k, turn = 0, flip = false, opacity = 1, z = 0, stretch = 1, flat = 1, upside = false } = how;   // flat: it lies on the ground, seen at a slant that shows this share of its depth, and turns there; upside: turned over about its foot
       if (el.dataset.sprite !== name) {
-        el.src = s.href;
+        el.src = sprites[name].href;
         el.dataset.sprite = name;
       }
+      if (el.complete || !ready) ready = name;
+      const s = sprites[ready];
       const f = k * v.s, g = f * stretch, [ax, ay] = s.anchor;
       const [sx, sy] = v.shift?.(z, px) ?? [0, 0];   // a region's drift (region-world.js), by where it stands
       Object.assign(el.style, {
@@ -92,6 +101,7 @@ export function piece(layer, sprites, className = "") {
     },
     hide() { el.hidden = true; }
   };
+  return self;
 }
 
 // A soft round shadow on the ground (as Lumi's), centred at a plate point.

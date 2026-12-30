@@ -69,7 +69,8 @@ const HIGHLANDS = {
     things: [
       { id: "alpaca", at: [1035, 574], face: "right", reaction: "alpacas" },   // pats the white alpaca
       { id: "flagpole", at: [1046, 448], face: "left" },                        // a calf stretch at the near pole
-      { id: "telescope", at: [962, 732], face: "right" },                       // looks through the telescope
+      // looks through the telescope, bent to its eyepiece (the crouched drawings put it on Kao's headband)
+      { id: "telescope", at: [947, 752], face: "right", play: [[1, 2.4], [4, 1]] },
       { id: "path", route: [[485, 445], [455, 800]], at: [490, 520], face: "front", pace: 1.7, use: false }   // jogs the path (the jog is the walk)
     ]
   },
@@ -100,7 +101,8 @@ const COMMONS = {
       [1120, 740], [640, 745], [500, 790], [310, 790], [300, 640], [250, 620], [320, 505], [330, 470]]],
     block: [[470, 398, 850, 550], [330, 410, 450, 505]],   // the long table and its benches; the pot on its fire
     things: [
-      { id: "pot", at: [448, 516], face: "left" },                                // stirs the pot
+      // lifts the spoon from the pot and tastes (the low stirring drawing reached the fire, not the pot)
+      { id: "pot", at: [448, 516], face: "left", play: [[1, 1], [3, 1.6], [1, 0.8]] },
       // lays cups along the table; from the pot's side she rounds the benches' end, from her own she goes straight
       { id: "table", route: [[560, 562]], fromLeft: true, at: [770, 562], face: "back" }
     ]
@@ -231,7 +233,7 @@ const WILDWOOD = {
     things: [
       // Scratches the buffalo's head: close by its cheek, behind the tall grass (quality round 3: at [1305, 796]
       // they scratched the air 70 px short of it), just in front of it (it is drawn at row 763).
-      { id: "buffalo", at: [1322, 767], face: "right", then: "front", reaction: "buffalo" },
+      { id: "buffalo", at: [1262, 767], face: "right", then: "front", reaction: "buffalo" },
       { id: "rice", at: [960, 612], face: "back" }                                  // checks the rice
     ]
   },
@@ -270,7 +272,9 @@ const MARKET = {
     // the big basket.
     block: [[1012, 140, 1490, 476], [1088, 370, 1192, 480], [1280, 419, 1350, 488]],
     things: [
-      { id: "scales", at: [1222, 480], face: "back" },                              // weighs lemons
+      // weighs a lemon: it stays in the left pan once let go
+      { id: "scales", at: [1210, 480], face: "back",
+        leaves: { file: "./market/kit/pieces/pan-lemon.webp", at: [1189.5, 343.6], width: 16, row: 472, frame: 4 } },
       // a hand in the fountain, from its front step (quality round 1: from row 742 by the near-right pot, she
       // seemed to stand in it and reach into its flowers)
       { id: "fountain", at: [468, 818], face: "right" }
@@ -306,7 +310,8 @@ const STILL_WATER = {
     // Nim keeps to the stepping stones over the raked gravel (round 66): from the stone by the pavilion's steps
     // down to the stone before the pond's front (their middles, measured on the painting), and home the same way.
     things: [
-      { id: "gravel", route: SW_STONES, along: true, at: [860, 742], face: "left" },          // rakes the gravel
+      // rakes the gravel from the end of a stone; the two drawings whose hands keep their places on the handle
+      { id: "gravel", route: SW_STONES, along: true, at: [785, 766], face: "left", play: [[2, 1.1], [3, 1.1], [2, 1.1], [3, 0.9]] },
       { id: "koi", route: SW_STONES, along: true, at: [780, 670], face: "back", reaction: "koi" }   // feeds the koi
     ]
   },

@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `201`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `202`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -18,7 +18,15 @@ but not a minor version.
 
 ## [Unreleased]
 
+## [2.123.0] - 2026-12-30 · v202
+
+### Changed
+- Five guides use the things around them in new drawings. Pun feeds the donkey and looks into the well, Fah hammers on the anvil, Lumi dips a hand in the fountain, and Aun leaves a cup on the table.
+
 ### Fixed
+- The donkey at the Crossroads has four legs.
+- Ton, Kao, Aun, Nim and Lumi stand where their hands meet what they use, and the lemon Lumi weighs stays in the pan.
+- An animal or a guide no longer looks squashed for a moment while its next picture loads.
 - On phones narrower than 381 px, the questionnaire no longer runs past the right edge of the screen.
 
 ## [2.122.0] - 2026-12-30 · v201

@@ -17,6 +17,7 @@ import { httpsUpgradeUrl } from "./secure-context.js";
 import { bringAnswers, shouldBringAnswers } from "./moved.js";
 import { keepFresh } from "./release.js";
 import { forgetChats } from "./places-progress.js";
+import { isShown } from "./goals.js";
 import { createMotionButton } from "./asterism/shared/motion-button.js";
 
 const TOAST_DURATION_MS = 1600;
@@ -97,7 +98,7 @@ function routeFromHash() {
     return { type: "profile" };
   }
   const [tab, page] = (Object.hasOwn(MOVED, path) ? MOVED[path] : path).split("/");
-  if (tab === "week" && WEEK_PAGES.includes(page)) {
+  if (tab === "week" && WEEK_PAGES.includes(page) && (page !== "breathe" || isShown("breathing"))) {
     // A week already closed has nothing to close: its address shows the week.
     return page === "close" && !stateManager.isWeeklyReviewDue() ? { type: "tab", tab } : { type: "tab", tab, page };
   }
@@ -724,6 +725,9 @@ window.addEventListener("hashchange", () => {
 
 // Offline support and the release check (release.js), once the page is up.
 whenReady("load", () => document.readyState === "complete", () => keepFresh());
+// Back from a place, where an answer may have been changed: a page the browser kept would still hold the old answers,
+// and save them over the new ones.
+addEventListener("pageshow", (event) => { if (event.persisted) location.reload(); });
 
 // Once the document is parsed; at once when it already is. For a Thai reader
 // this module runs only after i18n.js has fetched the dictionary (a top-level

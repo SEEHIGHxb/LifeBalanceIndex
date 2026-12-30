@@ -58,6 +58,7 @@ html[lang="th"] .hook { font-weight: 700; line-height: 1.36; min-height: 2.72em;
 .steps i.done { background: var(--deep); }
 .q { margin: 0 0 14px; font: 700 21px/1.4 "Nunito", "Sarabun", sans-serif; text-wrap: pretty; }
 .q:focus, .hook:focus { outline: none; }
+mark { padding: 0 0.18em; border-radius: 0.28em; background: color-mix(in srgb, var(--key) 55%, #fff); color: inherit; }
 .answers { display: grid; gap: 8px; margin-top: auto; }
 .answer { min-height: 52px; padding: 8px 18px; border: 2px solid var(--deep); border-radius: 16px; background: #fff; text-align: left; font-weight: 700; font-size: 17px; line-height: 1.35; }
 .answer:focus-visible, .ask .go:focus-visible { outline-color: var(--ink); box-shadow: none; }
@@ -114,6 +115,10 @@ html[lang="th"] .hook { font-weight: 700; line-height: 1.36; min-height: 2.72em;
 .mine details { font-size: 15px; } .mine details p { margin: 8px 0 0; }
 .research { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 6px; }
 .mine .go { background: var(--deep); color: #fff; }
+.given { list-style: none; padding: 0; display: grid; gap: 8px; }
+.given button { display: grid; gap: 3px; width: 100%; padding: 12px 16px; border: 0; border-radius: 16px; background: #fff; text-align: left; font-size: 15px; font-weight: 600; line-height: 1.45; }
+@media (hover: hover) { .given button:hover { box-shadow: 0 0 0 2px var(--deep); } }
+.given b { font-size: 17px; color: var(--deep); }
 .quiet { min-height: 48px; margin-top: -8px !important; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .mine .note { font-size: 14px; }
 .mine button:focus-visible, .mine summary:focus-visible, .mine a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: none; }

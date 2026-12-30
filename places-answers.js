@@ -45,7 +45,7 @@ const CHAT_FIELDS = {
 
 // Each chat's questionnaires. A chat counts items from 1 (who5-1), the
 // journey's radio names from 0 (who5-q0).
-const CHAT_INSTRUMENTS = {
+export const CHAT_INSTRUMENTS = {
   opening: [],
   finance: ["cfpb"],
   physical: ["jss"],
@@ -218,5 +218,8 @@ export function chatFromState(chat, state, own = {}) {
     const total = given.reduce((sum, [, v]) => sum + Number(v), 0);
     return total === sums[`${key}-sum`] ? given : [];
   }));
-  return Object.fromEntries(Object.entries({ ...items, ...fields, ...sums }).filter(([, v]) => v !== undefined));
+  const answers = Object.fromEntries(Object.entries({ ...items, ...fields, ...sums }).filter(([, v]) => v !== undefined));
+  // As in chatFromForm: with no days there is no length, so one is asked for once there are days.
+  if (chat === "physical") for (const [days, mins] of WEEK) if (answers[days] === 0) delete answers[mins];
+  return answers;
 }

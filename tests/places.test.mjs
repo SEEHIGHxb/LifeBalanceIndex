@@ -78,7 +78,7 @@ test("the keepers ask the journey's questionnaires, item for item", () => {
   }
 });
 
-test("a chat lists the answer that scores best on top, by the app's own scoring", async () => {
+test("a chat lists the answer that scores best on top for the first question of a set, by the app's own scoring", async () => {
   const { submitFromChats } = await import("../places-submit.js");
   const score = (chats, area) => {
     stateManager.resetState();
@@ -89,17 +89,77 @@ test("a chat lists the answer that scores best on top, by the app's own scoring"
   const middling = answers.chatsFromForm(wholeForm({ pick: 1 }));
   let asked = 0, moved = 0;
   for (const chat of ASPECT_KEYS) {
+    const orders = new Map();
     for (const { id, options } of keeperChat(chat).steps.filter((s) => s.type === "question" && s.options)) {
+      // The rest of the set keeps its order (the owner, 2026-12-30).
+      const labels = options.map((o) => o.l), set = `${id.split("-")[0]}|${[...labels].sort()}`;
+      if (orders.has(set)) { assert.deepEqual(labels, orders.get(set), `${chat} ${id}`); continue; }
+      orders.set(set, labels);
       const scores = options.map(({ v }) => score({ ...middling, [chat]: { ...middling[chat], answers: { ...middling[chat].answers, [id]: v } } }, chat));
       scores.forEach((n, i) => assert.ok(i === 0 || n <= scores[i - 1], `${chat} ${id}: ${scores}`));
       if (scores[0] > scores.at(-1)) moved += 1;
       asked += 1;
     }
   }
-  assert.ok(asked > 50 && moved > 40, `${moved} of ${asked} questions move the score`);
+  assert.ok(asked > 15 && moved > 12, `${moved} of ${asked} questions move the score`);
   const top = (chat, id) => keeperChat(chat).steps.find((s) => s.id === id).options[0].l;
   assert.deepEqual([top("personalGoals", "gse-1"), top("finance", "cfpb-1"), top("finance", "cfpb-4"), top("finance", "cfpb-5"), top("mental", "st5-1")],
-    ["Exactly true", "Not at all", "Always", "Never", "Rarely / Not at all"]);
+    ["Exactly true", "Not at all", "Always", "Always", "Rarely / Not at all"]);
+});
+
+// One answer of a finished journey, put right on its own (the owner, 2026-12-30).
+test("one answer changed later scores as if it had been given at first, and nothing else moves", async () => {
+  const { submitFromChats } = await import("../places-submit.js");
+  const finish = (form) => {
+    stateManager.resetState();
+    kept.clear();
+    const chats = answers.chatsFromForm(form);
+    kept.set("asterism-progress", JSON.stringify({ version: 1, chats }));
+    submitFromChats(chats);
+    return structuredClone(stateManager.state);
+  };
+  const change = async (chat, id, value) => {
+    const given = { ...progress.savedChat(chat).answers, [id]: value };
+    await progress.correctChat(chat, given);
+    return stateManager.state;
+  };
+  const cases = [["finance", "cfpb-1", "cfpb-q0", 4], ["mental", "st5-2", "st5-q1", 3], ["relationships", "lsns-4", "lsns-q3", 5],
+    ["personalGoals", "gse-3", "gse-q2", 4], ["environment", "geb-2", "geb-q1", 0], ["humanityFuture", "lfis-1", "lfis-q0", 0]];
+  for (const [chat, id, name, value] of cases) {
+    const form = wholeForm(), right = finish({ ...form, named: { ...form.named, [name]: String(value) } }).aspects;
+    const before = finish(form), after = await change(chat, id, value);
+    assert.deepEqual(after.aspects, right, `${chat} ${id}`);
+    assert.equal(after.profile.season.earnedXp, before.profile.season.earnedXp, "no points for it");
+    assert.equal(progress.savedChat(chat).answers[id], value);
+    assert.equal(progress.canCorrect(chat), true, "and it can be changed again");
+  }
+  const plastics = finish(wholeForm({ ids: { "onb-plastics": "20" } })).aspects;
+  finish(wholeForm());
+  assert.deepEqual((await change("environment", "plastics-1", 20)).aspects, plastics);
+  assert.equal(stateManager.state.profile.singleUsePlastics, 20);
+});
+
+test("a correction keeps what came after the journey, and is not offered once later answers took its place", async () => {
+  const { submitFromChats } = await import("../places-submit.js");
+  stateManager.resetState();
+  const chats = answers.chatsFromForm(wholeForm());
+  kept.set("asterism-progress", JSON.stringify({ version: 1, chats }));
+  submitFromChats(chats);
+  assert.equal(progress.canCorrect("opening"), false, "those are on the Profile page");
+  // Saved by another page since: a week closed, a score moved, no days of walking now and then some.
+  const key = [...kept.keys()].find((k) => saved(k)?.onboarded), state = saved(key);
+  state.aspects.physical = 50;
+  state.reviews = [{ date: "2026-12-27T05:00:00.000Z", week: "2026-W52", inputs: {}, shifts: {}, goals: [], xp: 50 }];
+  kept.set(key, JSON.stringify(state));
+  assert.equal("activity-6" in progress.savedChat("physical").answers, false, "no length is held for no days");
+  await progress.correctChat("physical", { ...progress.savedChat("physical").answers, "daily-3": 1 });
+  assert.equal(stateManager.state.reviews.length, 1);
+  assert.ok(Math.abs(stateManager.state.aspects.physical - 50) < 15);
+  const now = saved(key);
+  now.baseline.who5 += 1;
+  now.baseline.deepDone = { finance: true };
+  kept.set(key, JSON.stringify(now));
+  assert.deepEqual(["mental", "finance", "physical"].map(progress.canCorrect), [false, false, true]);
 });
 
 test("every question a keeper asks has its control in the journey, and the other way round", () => {

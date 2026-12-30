@@ -156,16 +156,16 @@ const VOLUNTEER_STEPS = [
 const DAYS = { kind: "number", min: 0, max: 7, line: "days", unit: ["{n} day", "{n} days"] };
 const MINUTES = { kind: "number", min: 1, max: 600, line: "minutes", unit: ["{n} min", "{n} min"] };
 const KINDS = [
-  { name: "Hard exercise", length: "How long is a usual hard session?",
+  { days: "How many days a week do you exercise hard?", length: "How long is a usual hard session?",
     hint: "You breathe hard and can't chat: running, football, fast cycling, a gym workout." },
-  { name: "Moderate exercise", length: "How long is a usual moderate session?",
+  { days: "How many days a week do you exercise at an easier pace?", length: "How long is a usual moderate session?",
     hint: "Breathing faster but you can still talk: easy cycling, casual badminton, carrying loads, dancing." },
-  { name: "Walking", length: "How long is a usual walk?",
+  { days: "How many days a week do you walk?", length: "How long is a usual walk?",
     hint: "Any walk of 10 minutes or more: to the bus, around the market, with the dog." }
 ];
 // Days, then length (asked only when the days before it are one or more; otherwise 0).
 const WEEK_ITEMS = KINDS.flatMap((kind, k) => [
-  { field: kind.name, input: DAYS },
+  { field: kind.days, input: DAYS },
   { statement: kind.length, input: MINUTES, when: (get) => Number(get(`activity-${2 * k + 1}`)) > 0, otherwise: 0 }
 ]);
 const WEEK_LEADS = KINDS.flatMap((kind) => [kind.hint, kind.hint]);
@@ -179,6 +179,9 @@ const BAHT = { kind: "number", min: 0, max: 10000000 };
 const number = (line, min, max) => ({ kind: "number", min, max, line });
 const money = (amount) => amount.toLocaleString("en-US");
 
+// Who a question is about, picked out in it: the family and the friends questions differ by that one word (owner, 2026-12-30).
+export const WHO = /relatives|friends|ญาติ|เพื่อน/g;
+
 // journey.js: an instrument counts only when every item has an answer; highCount counts the
 // answers at or above the floor.
 const isComplete = (values) => values.length > 0 && values.every((v) => v !== null && v !== undefined);
@@ -187,15 +190,19 @@ function highCount(values, floor = 3) {
   return values.filter((v) => Number(v) >= floor).length;
 }
 
-// A chat lists the answer that scores best on top and the one that scores least last (owner, 2026-12-23), however the
-// question is worded: "Exactly true" for "I can always solve...", "Not at all" for "I am just getting by". The choices
-// stay written in the app's order here, and an answer keeps its value. A higher value scores better but in these three
-// (stress, broken sleep, loneliness); the opening questions are not scored and keep the app's order.
+// A chat lists the answer that scores best on top and the one that scores least last (owner, 2026-12-23), as the first
+// question of a set is worded: "Not at all" for "I am just getting by". The next ones with the same words to choose from
+// keep that order, whichever end scores best for them, so the choices never turn round within a set (owner, 2026-12-30).
+// The choices stay written in the app's order here, and an answer keeps its value. A higher value scores better but in
+// these three (stress, broken sleep, loneliness); the opening questions are not scored and keep the app's order.
 const LOWER_IS_BETTER = new Set(["st5", "jss", "ucla"]);
-export function bestFirst(groupKey, options) {
-  if (!options || groupKey === "about") return options;
-  const up = LOWER_IS_BETTER.has(groupKey) ? 1 : -1;
-  return [...options].sort((a, b) => up * (a.v - b.v));
+export function inOrder({ key, items, options: shared }, options) {
+  if (!options || key === "about") return options;
+  const words = (list) => list.map((o) => o.l).sort().join("|");
+  const first = items.map((item) => item.options ?? shared).find((list) => list && words(list) === words(options));
+  const up = LOWER_IS_BETTER.has(key) ? 1 : -1;
+  const order = [...first].sort((a, b) => up * (a.v - b.v)).map((o) => o.l);
+  return [...options].sort((a, b) => order.indexOf(a.l) - order.indexOf(b.l));
 }
 
 // groups: the app's screens in order, one instrument or set of fields each. lead: the app's own
@@ -367,7 +374,8 @@ export const AREAS = {
   relationships: {
     groups: [
       {
-        key: "lsns", lead: "Three about family, three about friends.", options: LSNS_COUNT,
+        key: "lsns", lead: "Three about family, three about friends.", options: LSNS_COUNT, marks: WHO,
+        leads: [...Array(3).fill("About your relatives. Parents, brothers and sisters count too."), ...Array(3).fill("Now about your friends, not relatives.")],
         items: [
           "How many relatives do you see or hear from at least once a month?",
           "How many relatives do you feel at ease with to talk about private matters?",
@@ -471,7 +479,7 @@ export const AREAS = {
         ]
       },
       {
-        key: "giving", lead: "Both can be zero.",
+        key: "giving", lead: "A rough guess is fine, and so is none.",
         items: [
           { statement: "What does your giving look like in a usual month?", options: DONATION_STEPS },
           { statement: "How much time do you give to helping others, unpaid, in a usual month?", options: VOLUNTEER_STEPS }
@@ -512,7 +520,7 @@ export const AREAS = {
       },
       {
         key: "plastics", lead: "Bags, straws, cups, cutlery, bottles: anything used once and thrown away.",
-        items: [{ field: "Single-use items", input: number("plastics", 0, 100) }]
+        items: [{ field: "How many single-use items do you use on an ordinary day?", input: { ...number("plastics", 0, 100), unit: ["{n} item a day", "{n} items a day"] } }]
       }
     ],
     recap(read, t) {

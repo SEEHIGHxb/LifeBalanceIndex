@@ -2,7 +2,7 @@
 // a bit more. The star beside a goal is lit if the week just closed met it.
 
 import { t, tp } from "../i18n.js";
-import { goalTemplate, shiftTarget } from "../goals.js";
+import { goalTemplate, isShown, shiftTarget } from "../goals.js";
 import { escapeHtml } from "./helpers.js";
 import { colours, placeOf, starImg } from "./place-scene.js";
 import { APPS, num } from "./week.js";
@@ -37,7 +37,7 @@ export function nextMarkup(goals, results) {
     <div class="part-of wk-nexts">
       <h2 class="label" id="wk-next-title" tabindex="-1">${t("And next week?")}</h2>
       <p>${escapeHtml(line)}</p>
-      <div class="wk-next-list">${goals.filter(g => goalTemplate(g.templateId)).map(g => goalChoice(g, by.get(g.id))).join("")}</div>
+      <div class="wk-next-list">${goals.filter(g => isShown(g.templateId)).map(g => goalChoice(g, by.get(g.id))).join("")}</div>
       <button type="button" class="pill wk-next-go">${t("Start the new week")}</button>
     </div>`;
 }

@@ -159,8 +159,10 @@ test("closing the week grades the mini apps from its counts, and they change no 
   m.setAppGoal("jar", 500);
   const before = structuredClone(m.state.aspects);
   const record = m.submitWeeklyReview({}, { breathing: 3, moving: 0, jar: 200 });
-  assert.deepEqual(record.goals.map(g => [g.templateId, g.value, g.met]), [["breathing", 3, true], ["jar", 200, false]]);
-  assert.equal(record.xp, 60 + 25);
+  // Breathing is put away for now (the owner, 2026-12-30): its goal is kept, but neither graded nor worth points.
+  assert.deepEqual(record.goals.map(g => [g.templateId, g.value, g.met]), [["jar", 200, false]]);
+  assert.equal(record.xp, 60);
+  assert.equal(m.state.goals.length, 2);
   assert.equal(record.week, reviewWeekKey(new Date()));
   assert.deepEqual(m.state.aspects, before);
 });

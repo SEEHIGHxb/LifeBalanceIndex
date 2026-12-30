@@ -41,6 +41,16 @@ function setPhrased(el, text, shown = text.length) {
   }));
 }
 
+// The words that tell a question from its neighbours, picked out (a step's marks: a pattern).
+function markWords(el, marks) {
+  const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), found = [];
+  while (texts.nextNode()) found.push(texts.currentNode);
+  for (const node of found) {
+    const said = node.data.match(marks) ?? [], rest = node.data.split(marks);
+    node.replaceWith(...rest.flatMap((part, i) => (said[i] ? [part, Object.assign(document.createElement("mark"), { textContent: said[i] })] : [part])));
+  }
+}
+
 // focusLayout: questions and the summary take the centre of the screen (statement top
 // centre, choices below it); spoken lines stay in the bottom box. A2 opts in.
 // saved / onSave: save and come back (shared/progress.js). saved is an earlier snapshot to resume
@@ -53,9 +63,10 @@ function setPhrased(el, text, shown = text.length) {
 // with the app's own messages.
 // kept: () => true once the answers are the app's own (shared/progress.js answersKept): the chat then opens on its
 // recap, with what the app holds, and Back changes nothing.
+// fixAction: { label, show(), act() }, a quiet button on the summary that leads to the list of answers.
 // extraAction: { label, show(), act() }, an extra first button on the summary (the region pages' "See your
 // star"): shown when show() is true once the summary is saved; a click closes the chat, then act() runs.
-export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Market", script = LUMI_SCRIPT, focusLayout = false, t = plain, saved = null, onSave = null, kept = () => false, extraAction = null } = {}) {
+export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Market", script = LUMI_SCRIPT, focusLayout = false, t = plain, saved = null, onSave = null, kept = () => false, fixAction = null, extraAction = null } = {}) {
   const { name, steps: STEPS, expressions: EXPRESSIONS = null, resultNote: RESULT_NOTE } = script;
   // A script may word its own summary title (Aun speaks of ยาย and หลาน).
   const resultTitle = script.resultTitle ?? t("What you told {name}", { name });
@@ -195,14 +206,14 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
     if (step.type === "line") {
       showCount(reacting ? STEPS[previousQuestion()] : null);
       if (reacting) {
-        setStatement(STEPS[previousQuestion()].statement, STEPS[previousQuestion()].field);
+        setStatement(STEPS[previousQuestion()]);
         ui.statement.hidden = false;
       }
       say(step.text, () => { ui.next.hidden = false; });
       ui.box.focus();
     } else if (step.type === "question") {
       const counted = showCount(step);
-      setStatement(step.statement, step.field);
+      setStatement(step);
       ui.statement.hidden = false;
       ui.box.focus();   // before say(): with reduced motion, showChoices runs at once and takes focus
       if (focusLayout) {
@@ -221,7 +232,10 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
     save();
   }
 
-  function setStatement(text, field = false) { setPhrased(ui.statement, quote(text, field)); }
+  function setStatement({ statement, field, marks }) {
+    setPhrased(ui.statement, quote(statement, field));
+    if (marks) markWords(ui.statement, marks);
+  }
 
   function say(text, done, spoken = text) {
     stopTyping();
@@ -389,6 +403,7 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
       item.lastChild.textContent = answer ? answer.label : t("Not answered");
       return item;
     }));
+    if (ui.fix) ui.fix.hidden = !fixAction.show();
     if (ui.extra) {
       save();   // so show() reads this summary's answers
       ui.extra.hidden = !extraAction.show();
@@ -472,6 +487,9 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
     root.querySelector('[data-act="direct"]').addEventListener("click", () => openDirectRoute(t));
     root.querySelector('[data-act="close"]').addEventListener("click", () => close());
     let extra = null;
+    const fix = fixAction && Object.assign(document.createElement("button"), { type: "button", className: "lumi-button is-quiet", hidden: true, textContent: fixAction.label });
+    fix?.addEventListener("click", () => fixAction.act());
+    if (fix) q(".lumi-result-actions").prepend(fix);
     if (extraAction) {
       extra = Object.assign(document.createElement("button"), { type: "button", className: "lumi-button is-star", hidden: true, textContent: extraAction.label });
       extra.dataset.act = "extra";
@@ -479,7 +497,7 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
       q(".lumi-result-actions").prepend(extra);
     }
     return {
-      root,
+      root, fix,
       card,
       extra,
       portrait: q(".lumi-portrait"),

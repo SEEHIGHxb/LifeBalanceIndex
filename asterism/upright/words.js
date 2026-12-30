@@ -10,7 +10,8 @@ const WORDS = {
   "Where first?": "ไปที่ไหนก่อนดี", "Eight places": "แปดสถานที่", "Your eight stars": "ดาวทั้งแปดดวงของคุณ", "See your eight stars": "ดูดาวทั้งแปดดวง",
   "Pause motion": "หยุดภาพเคลื่อนไหว", "Play motion": "เล่นภาพเคลื่อนไหว", "Last: five about you": "อีกห้าข้อ เกี่ยวกับตัวคุณ",
   "Eight parts of your life": "แปดด้านของชีวิตคุณ", "{n} of 8 stars": "ดาว {n} จาก 8 ดวง", "{name} is lit": "ดาวแห่ง{name}|สว่างแล้ว",
-  "Change my answers": "แก้คำตอบ", "Thank you, {name}": "ขอบคุณนะ {name}",
+  "Change my answers": "แก้คำตอบ", "Your answers": "คำตอบของคุณ", "Tap one to change it.": "แตะข้อที่อยากแก้ แก้ทีละข้อได้เลย", "Save": "บันทึก", "Done": "เสร็จแล้ว",
+  "These were answered again later, so they stay as they are.": "มีการตอบใหม่ทีหลังแล้ว ข้อเหล่านี้จึงแก้ไม่ได้", "That change could not be saved. Please try again.": "บันทึกไม่สำเร็จ ลองใหม่อีกครั้งนะ", "Thank you, {name}": "ขอบคุณนะ {name}",
   "Tap to light your star": "แตะเพื่อจุดดาวของคุณ", "Choose your first place": "เลือกที่แรกที่อยากไป"
 };
 export const ENDING = { hook: ["Look up. That's you, all of it.", "ลองมองขึ้นไปสิ|นั่นคือตัวคุณ|ทั้งหมดเลย"],

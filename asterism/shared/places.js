@@ -16,3 +16,6 @@ export const PLACES = [
 ];
 // The six regions' pages (2026-11-28) stand on a stand-in until their paintings come (brief 21):
 // place.html with region-page.js, reading each region's data from places/regions.js.
+
+// A finished place's answers as a list, each to be changed on its own (upright/phone.js).
+export const answersPage = (chat) => new URL(`../welcome.html?at=${chat}&screen=answers`, import.meta.url).href;

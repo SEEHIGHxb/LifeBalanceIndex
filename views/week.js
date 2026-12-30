@@ -8,7 +8,7 @@
 
 import { stateManager } from "../state.js";
 import { t, tp, dateLocale } from "../i18n.js";
-import { goalTemplate } from "../goals.js";
+import { goalTemplate, isShown } from "../goals.js";
 import { mondayOf, weekTotals } from "../week.js";
 import { getAllBenchmarks } from "../benchmarks.js";
 import { gradeAllAspects } from "../grades.js";
@@ -23,7 +23,7 @@ import { mountStickers } from "./stickers.js";
 const PAST_ROWS = 8;
 export const num = (n) => Number(n).toLocaleString(dateLocale());
 
-// The four mini apps: the goal each counts for, and how that count and the goal are said.
+// The mini apps (goals.js says which are shown): the goal each counts for, and how that count and the goal are said.
 export const APPS = Object.freeze({
   breathing: { now: w => w.breathing, words: "{n} of {goal} days", aim: "This week I aim for {n} days" },
   moving: { now: w => w.moving, words: "{n} of {goal} minutes", aim: "This week I aim for {n} minutes" },
@@ -134,7 +134,7 @@ export function weekPage(state, view = {}, now = new Date()) {
       ${topMarkup({ word: t("This week"), body: `${weekStrip(reviews, now)}${dueMarkup(state, now)}` })}
       <section class="part-of wk-apps">
         ${label(t("Do a little in each place"))}
-        <ul class="wk-tiles">${Object.keys(APPS).map(id => tile(id, totals)).join("")}</ul>
+        <ul class="wk-tiles">${Object.keys(APPS).filter(isShown).map(id => tile(id, totals)).join("")}</ul>
       </section>
       ${goals}
       ${startSection(state)}

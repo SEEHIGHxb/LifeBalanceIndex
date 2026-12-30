@@ -42,7 +42,7 @@ import { endingMarkup, playEnding } from "./ending.js";
 import { askSide, bindNods, colours, keeperAsks, placeOf, placePicture, starImg } from "./place-scene.js";
 import { chapterOf, shiftSummary } from "./news.js";
 import { chosenTargets, nextMarkup } from "./week-next.js";
-import { goalTemplate } from "../goals.js";
+import { goalTemplate, isShown } from "../goals.js";
 import { animate, easeStar, isReduced } from "../motion.js";
 import { carriedStep, isCarrying } from "./lang-carry.js";
 import { bindNumberLines, LINE_OF } from "./number-lines.js";
@@ -104,7 +104,7 @@ const BOWL_STEP = Object.freeze({ aspect: "relationships", fields: [BOWLS] });
 const boxesOf = (step) => step.fields.filter(f => f !== BREATHED && f !== BOWLS);
 export const stepsFor = (state, totals) => {
   const has = (id) => (state.goals || []).some(g => g.templateId === id);
-  return [...REVIEW_STEPS, ...(totals.breathing || has("breathing") ? [BREATH_STEP] : []), ...(totals.bowls.length || has("table") ? [BOWL_STEP] : [])];
+  return [...REVIEW_STEPS, ...(isShown("breathing") && (totals.breathing || has("breathing")) ? [BREATH_STEP] : []), ...(totals.bowls.length || has("table") ? [BOWL_STEP] : [])];
 };
 export const REVIEW_FIELDS = Object.freeze(Object.keys(FIELD_IDS));
 

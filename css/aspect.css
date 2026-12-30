@@ -31,6 +31,7 @@
 .fact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px; padding: 13px 18px; border-radius: 18px; background: #fff; }
 .fact-label { font-weight: 700; } .fact-value { font-size: 1.125rem; }
 .aspect-compare-link { margin-top: 14px; font-weight: 700; }
+.aspect-answers { margin-top: 18px; }
 
 /* The last weeks, as one line in the place's colour. */
 .trend-card { display: grid; place-items: center; padding: 10px 12px 8px; border-radius: 22px; background: #fff; }

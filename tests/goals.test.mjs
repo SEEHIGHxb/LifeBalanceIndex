@@ -43,19 +43,17 @@ test("the page goes from the mini apps to your other goals, where to start and t
   assert.match(html, /<span class="start-text">[^<]{40,}<\/span>/);
 });
 
-test("the four mini apps are always there, each with its goal, its count this week and its star once met", () => {
+test("the mini apps are always there, breathing put away for now, each with its goal, its count this week and its star once met", () => {
   const on = dayKey(mondayOf(new Date()));
   const tiles = (state) => [...weekPage(state).matchAll(/<a class="wk-tile" href="#\/week\/(\w+)"[\s\S]*?<\/a>/g)];
   const fresh = tiles(STATE);
-  assert.deepEqual(fresh.map(m => m[1]), ["breathe", "walk", "save", "table"]);
-  assert.match(fresh[1][0], /0 of 150 minutes/);
+  assert.deepEqual(fresh.map(m => m[1]), ["walk", "save", "table"]);
+  assert.match(fresh[0][0], /0 of 150 minutes/);
   assert.ok(fresh.every(m => /star\.webp/.test(m[0]) && !/Goal reached/.test(m[0])), "no star before the goal");
   const done = tiles({ ...STATE, weekLog: [{ on, type: "move", n: 160, how: "walk" }, { on, type: "jar", n: 100 }, { on, type: "breathe", n: 1 }, { on, type: "bowl", n: 1, who: "friend" }] });
-  assert.match(done[3][0], /1 of 5 bowls/);
-  assert.match(done[1][0], /160 of 150 minutes[\s\S]*star-2\.webp[\s\S]*Goal reached/);
-  assert.match(done[2][0], /฿100 of ฿[\d,]+/);
-  assert.match(done[0][0], /1 of 4 days/);
-  assert.equal((done[0][0].match(/<i class="on">/g) || []).length, 1, "a dot for the day breathed");
+  assert.match(done[2][0], /1 of 5 bowls/);
+  assert.match(done[0][0], /160 of 150 minutes[\s\S]*star-2\.webp[\s\S]*Goal reached/);
+  assert.match(done[1][0], /฿100 of ฿[\d,]+/);
 });
 
 test("the mini apps' goals are not repeated among your other goals, nor offered", () => {

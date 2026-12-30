@@ -92,8 +92,10 @@ export const GOAL_TEMPLATES = {
   },
   // The four below have a mini app (#/week/<app>) that keeps the count, and are graded from that week (week.js), not
   // from the profile. Breathing, the jar and the table give points and light a star, but no score reads them (the owner, 2026-12-25).
+  // Breathing is put away until it is easier to follow (the owner, 2026-12-30): `hidden` keeps its page, its goal and its
+  // question at the closing out of sight; what was kept of it stays. Taking the word out brings all of it back.
   breathing: {
-    field: "@breathing", cmp: "gte", unit: "days/week", app: "breathe",
+    field: "@breathing", cmp: "gte", unit: "days/week", app: "breathe", hidden: true,
     def: 4, min: 1, max: 7, step: 1, aspect: "mental", xp: 25,
     title: "Six slow breaths", label: "Days a week",
     desc: "Breathe slowly with Nim on at least {target} days this week."
@@ -156,6 +158,7 @@ export function goalTemplate(templateId) {
 }
 
 export const isAppGoal = (templateId) => Boolean(goalTemplate(templateId)?.app);
+export const isShown = (templateId) => { const tmpl = goalTemplate(templateId); return tmpl !== null && !tmpl.hidden; };
 
 // The measured value a pledge template reads from the current profile, or from
 // the week's own counts ({ breathing, moving, jar, table }), rounded to one decimal

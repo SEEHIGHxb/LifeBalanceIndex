@@ -571,6 +571,14 @@ export function isBestAnswerFirst(instrKey, options) {
   return LOWER_IS_BETTER.has(instrKey) ? rises : !rises;
 }
 
+// For each question asked, whether its list is shown with the first answer on top. The first question with those words to
+// choose from decides, and the ones after it keep that order whichever end scores best for them: within one questionnaire
+// the choices never turn round (owner, 2026-12-30). The keepers' chats do the same (areas.js inOrder).
+export function firstOnTop(instrKey, items) {
+  const words = ({ options }) => options.map(o => o.l).join("|");
+  return items.map(item => isBestAnswerFirst(instrKey, items.find(other => words(other) === words(item)).options));
+}
+
 export const DEEP_INSTRUMENTS = {
   // FINANCE — full 10-item CFPB Financial Well-Being Scale (our onboarding
   // CFPB is a 5-item subset of these). Raw oriented sum 0-40.

@@ -58,6 +58,8 @@ import { onRouteEnd } from "./motion-mount.js";
 import { label, topMarkup, renderStagePage } from "./stage-page.js";
 import { character as characterStars, colours, keeperSays, meter, placeOf, smallScene, starImg, wideScene } from "./place-scene.js";
 import { dotDate } from "./news.js";
+import { canCorrect } from "../places-progress.js";
+import { answersPage } from "../asterism/shared/places.js";
 import {
   escapeHtml, percentilePhrase, methodTag, mentalHealthNotice,
   criteriaCard, criteriaNote, sourceList, noteBook, footnoteList, bindFootnotes,
@@ -315,7 +317,8 @@ function partsSection(a, book) {
   return `
     <section class="aspect-parts">
       ${label(t("What it's made of"))}
-      ${rows}${facts}${link}
+      ${rows}${facts}${link}${canCorrect(a.key) ? `
+      <p class="aspect-answers"><a class="pill pill-light" href="${answersPage(a.key)}">${t("Change my answers")}</a></p>` : ""}
     </section>`;
 }
 

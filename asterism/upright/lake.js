@@ -11,7 +11,6 @@ const img = (name, more = "") => `<img src="${KIT}/${name}.webp" alt="" ${more}>
 const SHORE = 0.534;       // where the water begins, share of the height, as in the painting
 // Where each star hangs: x, y (share of the scene), size (share of its height).
 const STARS = [[0.13, 0.41, 0.16], [0.293, 0.335, 0.12], [0.441, 0.25, 0.09], [0.625, 0.29, 0.105], [0.787, 0.24, 0.125], [0.885, 0.375, 0.165], [0.73, 0.425, 0.09], [0.165, 0.245, 0.085]];   // all below the buttons at the top
-const RING = [7, 2, 4, 3, 5, 6, 0, 1];   // your asterism, once all eight are lit: from star to star, crossing nothing
 // What grows in the two near corners: piece, x %, foot % of the height, its height % of the scene, 1 = turned round.
 const REEDS = [["rush-2", 3, 99, 25], ["reed-2", 8, 101, 25], ["rush-1", 15, 102, 20], ["reed-1", 1, 104, 31], ["reed-4", 12, 105, 21], ["reed-5", 20, 106, 15], ["reed-3", 5, 106, 13],
   ["rush-3", 96, 99, 24, 1], ["reed-6", 90, 101, 22, 1], ["reed-1", 99, 104, 30, 1], ["reed-2", 91, 105, 23, 1], ["reed-4", 83, 106, 16, 1], ["reed-3", 96, 106, 13]];
@@ -23,11 +22,6 @@ const PICTURES = ["sky-tall", "sky-wide", "water-tall", "water-wide", "hills-far
 const hash = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 const TWINKLES = Array.from({ length: 150 }, (_, i) => ({ x: hash(i + 1), y: hash(i + 500) ** 1.2 * 0.9, r: 0.55 + 1.5 * hash(i + 900) ** 5, a: 0.35 + 0.6 * hash(i + 70), pace: i % 3 ? 0 : 0.5 + hash(i + 7) }));
 
-const threads = () => `<svg class="threads" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">${RING.map((n, i) => {
-  const [x1, y1] = STARS[n], [x2, y2] = STARS[RING[(i + 1) % RING.length]];
-  return `<line style="--i:${i}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-}).join("")}</svg>`;
-
 // Lumi's painted poses: 1 looking up at the stars, 2 turning, 3 seeing you, 4 a hand held out, 5 the same with a smile; and
 // the wave as you part. [seconds from the start, pose]; then every BLINK seconds the smile, for SMILE seconds.
 const POSES = [1, 2, 3, 4, 5].map((n) => `lumi-${n}`), WAVE = [1, 2, 3, 4, 5].map((n) => `wave-${n}`), AT_REST = "lumi-4", SMILING = "lumi-5";
@@ -35,7 +29,7 @@ const told = (...steps) => steps.map(([from, n]) => [from, typeof n === "number"
 const STORIES = {
   greeting: told([0, 1], [1.8, 2], [2.02, 3], [2.6, 4]),
   watching: told([0, 1], [3.1, 2], [3.32, 5], [5.2, 4]),   // a star lights
-  ending: told([0, 1], [7.4, 2], [7.62, 5], [9.6, 4]),     // the last one, and all eight are joined
+  ending: told([0, 1], [7.4, 2], [7.62, 5], [9.6, 4]),     // the last one: all eight are lit
   goodbye: told([0, "wave-1"], [0.6, "wave-2"], [0.8, "wave-3"], [1, "wave-4"], [1.25, "wave-3"], [1.5, "wave-4"], [1.75, "wave-3"], [2, "wave-5"], [3.6, "wave-1"])
 };
 const BLINK = 7, SMILE = 1.3;
@@ -46,12 +40,11 @@ function poseAt(t, story) {
 }
 
 // lit: which of the eight are lit, in order; keys: their colours; lumi: whether they stand there. rising: the star that
-// comes up to the middle of the sky now, lights there and goes back among the others; joined: the eight are joined.
+// comes up to the middle of the sky now, lights there and goes back among the others; joined: all eight are lit.
 export function lakeScene({ lit, keys, lumi = true, rising = -1, joined = false, parting = false }) {
   const story = parting ? "goodbye" : rising < 0 ? "greeting" : joined ? "ending" : "watching", poses = parting ? WAVE : POSES, first = parting ? "wave-1" : AT_REST;
   return `<div class="scene lake" data-lit="${lit.map(Number).join("")}" data-keys="${keys.join()}" data-rising="${rising}"${joined ? " data-joined" : ""}>
   <canvas class="night-lake"></canvas>
-  ${joined ? threads() : ""}
   ${STARS.map(([x, y, s], i) => `<span class="low-star${lit[i] ? " lit" : ""}${i === rising ? " rising" : ""}" data-n="${i}" style="left:${x * 100}%;top:${y * 100}%;height:${s * 100}%;--key:${keys[i]}">${i === rising ? img("star") : ""}${lit[i] ? img(`star-${i + 1}`, 'class="glass"') : img("star")}</span>`).join("")}
   <div class="jetty"><i class="lamp-light"></i>${img("post", 'class="post"')}${img("mooring", 'class="mooring"')}${img("jetty", 'class="deck"')}</div>
   ${lumi ? `<div class="keeper lumi" data-story="${story}" style="left:50%;top:93.5%;height:50%">${poses.map((n) => img(n, `data-pose="${n}"${n === first ? ' class="now"' : ""}`)).join("")}</div>` : ""}
@@ -119,7 +112,6 @@ export function moveLake(root, still) {
     put(c, W > H * 1.1 ? "water-wide" : "water-tall", 0, shore, W, deep);
     m.drawImage(canvas, 0, 0, W, shore, 0, 0, double.width, double.height);
     m.save(); m.scale(0.5, 0.5);
-    if (joined && (rising < 0 || since > 7)) { m.globalAlpha = 0.7; m.strokeStyle = "#fff3c4"; m.lineWidth = 2.4 * u; m.beginPath(); RING.forEach((n, i) => m[i ? "lineTo" : "moveTo"](STARS[n][0] * W, STARS[n][1] * H + bobs[n] * u)); m.closePath(); m.stroke(); }
     STARS.forEach(([x, y, s], i) => {
       let [sx, sy, tall] = [x * W, y * H + bobs[i] * u, s * H], on = lit[i];
       if (i === rising) { const r = stars[i].getBoundingClientRect(), o = scene.getBoundingClientRect(), k = W / o.width; [sx, sy, tall] = [(r.left + r.width / 2 - o.left) * k, (r.top + r.height / 2 - o.top) * k, r.height * k]; on = since > 1.7 || still(); }

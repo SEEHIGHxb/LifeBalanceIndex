@@ -9,7 +9,7 @@ import { DEFAULT_STATE } from "./defaults.js";
 import { shortId } from "./secure-context.js";
 import {
   createDefaultPledges, createPledge, clampPledgeTarget, goalTemplate,
-  gradeGoal, isAppGoal, PLEDGE_LIMIT, WEEKLY_REVIEW_FIELDS
+  gradeGoal, isAppGoal, isShown, PLEDGE_LIMIT, WEEKLY_REVIEW_FIELDS
 } from "./goals.js";
 import {
   clampNumber, safeString, sanitizeAspectScores, sanitizeImportedFriend,
@@ -23,15 +23,13 @@ import {
 } from "./season.js";
 import {
   rawSum, mentalComposite, relationshipsComposite, personalGoalsComposite,
-  calculateFinanceScore, calculatePhysicalScore, calculateMentalScore,
-  calculateRelationshipsScore, calculatePersonalGoalsScore,
-  calculateSocialContributionScore, calculateEnvironmentScore,
-  calculateHumanityFutureScore, deepAspectScore, weeklyAspectShifts,
+  deepAspectScore, weeklyAspectShifts,
   ageBandShifts, profileEditShifts, clampScore, savingsAmountFrom
 } from "./scoring.js";
 import { bowlsSet, breathed, logged, mondayOf, sanitizeWeekLog, withoutLast } from "./week.js";
 import { INSTRUMENTS, DEEP_INSTRUMENTS, DEEP_CARRY, deepAskIndices } from "./surveys.js";
 import { isStraightLined } from "./validation.js";
+import { carelessIn, profileFrom, scoresFrom, sumsFrom } from "./onboarding-scores.js";
 
 const STORAGE_KEY = "lifequest_state";
 // A save the running code cannot read (corrupt JSON or an incompatible schema)
@@ -137,7 +135,7 @@ export class GameStateManager {
 
   // What a fully-met week is worth: showing up, plus every active pledge.
   weeklyXpEnvelope() {
-    return this.state.goals.reduce(
+    return this.state.goals.filter(g => isShown(g.templateId)).reduce(
       (sum, goal) => sum + (goalTemplate(goal.templateId)?.xp || 0),
       WEEKLY_REVIEW_XP
     );
@@ -633,7 +631,7 @@ export class GameStateManager {
 
     // Grade every pledge against the measured week.
     let goalXp = 0;
-    const goalResults = this.state.goals.map(goal => {
+    const goalResults = this.state.goals.filter(g => isShown(g.templateId)).map(goal => {
       const graded = gradeGoal(goal, p, counts);
       goal.lastResult = { week, value: graded.value, met: graded.met };
       goal.streak = graded.met ? (goal.streak || 0) + 1 : 0;
@@ -930,6 +928,34 @@ export class GameStateManager {
 
   // --- ONBOARDING ---
 
+  // One answer of the finished journey put right (places-progress.js correctChat). before and after are the whole
+  // journey's answers, as submitOnboarding() takes them, the same but for what was changed: only that is written, and
+  // each score moves by what it comes to, so check-ins, weeks and goals since then stay. No points, as for
+  // updateProfile(). Returns whether it was saved.
+  correctAnswers(before, after) {
+    const p = this.state.profile, b = this.state.baseline;
+    if (!this.state.onboarded || !b) return false;
+    const changed = (was, now) => Object.fromEntries(Object.entries(now).filter(([key, value]) => was[key] !== value));
+    const fields = changed(profileFrom(before), profileFrom(after));
+    const sums = changed(sumsFrom(before, p.relationshipStatus), sumsFrom(after, p.relationshipStatus));
+    const profile = { ...p, ...fields };
+    const was = scoresFrom(p, before), now = scoresFrom(profile, after);
+    const reread = Object.keys(INSTRUMENTS).filter(key => String(before[key]) !== String(after[key]) && b.answered && key in b.answered);
+    const careless = new Set(carelessIn(after, reread));
+    const over = (map, pick) => ({ ...map, ...Object.fromEntries(reread.map(key => [key, pick(key)])) });
+
+    const provided = { ...p.provided, ...Object.fromEntries(Object.keys(fields).map(key => [key, true])) };
+    this.state.profile = { ...profile, provided };
+    this.state.baseline = {
+      ...b, ...sums,
+      ...(b.answered && { answered: over(b.answered, key => !careless.has(key)), flagged: over(b.flagged, key => careless.has(key)) })
+    };
+    this.state.aspects = Object.fromEntries(Object.entries(this.state.aspects)
+      .map(([aspect, score]) => [aspect, now[aspect] === was[aspect] ? score : clampScore(score + now[aspect] - was[aspect])]));
+    this.maybeTakeSnapshot();
+    return this.saveState();
+  }
+
   // Set the onboarding baseline. `coverage` (optional) carries the Phase 1
   // input-coverage maps captured at input time: { provided: {field: bool},
   // answered: {instrument: bool} }. When absent (e.g. older callers), the
@@ -938,61 +964,8 @@ export class GameStateManager {
     const p = this.state.profile;
 
     p.name = (surveyData.name || "").trim() || "Guest";
-    p.age = Math.max(15, Math.min(100, parseInt(surveyData.age || 25)));
-    p.gender = ["male", "female"].includes(surveyData.gender) ? surveyData.gender : "unspecified";
-    p.region = surveyData.region;
-    p.employment = surveyData.employment;
-    p.relationshipStatus = surveyData.relationshipStatus;
-    p.income = parseFloat(surveyData.income || 0);
-    p.savingsRate = parseFloat(surveyData.savingsRate || 0);
-    p.familySupport = parseFloat(surveyData.familySupport || 0);
-    p.digitalLiteracy = parseFloat(surveyData.digitalLiteracy || 50);
-    p.weeklyLearningHours = parseFloat(surveyData.weeklyLearningHours || 0);
-    p.weeklyVigorousDays = parseInt(surveyData.weeklyVigorousDays || 0);
-    p.weeklyVigorousMins = parseInt(surveyData.weeklyVigorousMins || 0);
-    p.weeklyModerateDays = parseInt(surveyData.weeklyModerateDays || 0);
-    p.weeklyModerateMins = parseInt(surveyData.weeklyModerateMins || 0);
-    p.weeklyWalkingDays = parseInt(surveyData.weeklyWalkingDays || 0);
-    p.weeklyWalkingMins = parseInt(surveyData.weeklyWalkingMins || 0);
-    p.weight = parseFloat(surveyData.weight || 60);
-    p.height = parseFloat(surveyData.height || 170);
-    // 0 hours is an answer (v189); only a blank falls back to 7.
-    const sleep = parseFloat(surveyData.sleepHours);
-    p.sleepHours = Number.isFinite(sleep) ? sleep : 7;
-    p.vegetablePortions = parseFloat(surveyData.vegetablePortions || 0);
-    p.waterLiters = parseFloat(surveyData.waterLiters || 0);
-    p.singleUsePlastics = parseInt(surveyData.singleUsePlastics || 0);
-    p.monthlyDonations = parseFloat(surveyData.monthlyDonations || 0);
-    p.volunteeringHours = parseFloat(surveyData.volunteeringHours || 0);
-
-    // Raw instrument sums preserved for benchmark percentiles and the
-    // Phase 4 monthly re-assessments.
-    this.state.baseline = {
-      date: new Date().toISOString(),
-      cfpb: rawSum(surveyData.cfpb),
-      jss: rawSum(surveyData.jss),
-      st5: rawSum(surveyData.st5),
-      who5: rawSum(surveyData.who5),
-      lsns: rawSum(surveyData.lsns),
-      ucla: rawSum(surveyData.ucla),
-      ras: p.relationshipStatus === "Single" ? null : rawSum(surveyData.ras),
-      gse: rawSum(surveyData.gse),
-      citacc: rawSum(surveyData.citacc),
-      citlearn: rawSum(surveyData.citlearn),
-      grit: rawSum(surveyData.grit),
-      ptm: rawSum(surveyData.ptm),
-      geb: rawSum(surveyData.geb),
-      lfis: rawSum(surveyData.lfis),
-      // The ONLY instrument whose length has ever changed (5 -> 6 in v65, when
-      // the maintaining item was added). Its sum therefore has two possible
-      // scales, 0-20 and 0-24, and a bare number cannot say which. Recording
-      // the count keeps every reader honest, and keeps a Phase 4 re-assessment
-      // from comparing a 0-24 sum against a 0-20 baseline. Absent on older
-      // saves, where every reader correctly reads it as 5.
-      lfisItems: (surveyData.lfis || []).length,
-      // Same reason, since v177: PTM went from 5 to 6 items (0-20 to 0-24).
-      ptmItems: (surveyData.ptm || []).length
-    };
+    Object.assign(p, profileFrom(surveyData));
+    this.state.baseline = { date: new Date().toISOString(), ...sumsFrom(surveyData, p.relationshipStatus) };
 
     // Coverage flags let later phases tell an answered instrument/field from a
     // defaulted one. Stored only when captured, so older saves stay "unknown".
@@ -1010,25 +983,14 @@ export class GameStateManager {
     // re-answer. Only judged when coverage was captured; untouched instruments
     // are already handled by answered=false.
     if (this.state.baseline.answered) {
-      const flagged = {};
-      for (const [key, instr] of Object.entries(INSTRUMENTS)) {
-        if (this.state.baseline.answered[key] === true && isStraightLined(instr, surveyData[key])) {
-          this.state.baseline.answered[key] = false;
-          flagged[key] = true;
-        }
-      }
+      const { answered } = this.state.baseline;
+      const careless = carelessIn(surveyData, Object.keys(INSTRUMENTS).filter(key => answered[key] === true));
+      const flagged = Object.fromEntries(careless.map(key => [key, true]));
+      for (const key of careless) answered[key] = false;
       this.state.baseline.flagged = flagged;
     }
 
-    const aspects = this.state.aspects;
-    aspects.finance = calculateFinanceScore(p, surveyData.cfpb);
-    aspects.physical = calculatePhysicalScore(p, surveyData.jss);
-    aspects.mental = calculateMentalScore(p, surveyData.st5, surveyData.who5);
-    aspects.relationships = calculateRelationshipsScore(p, surveyData.lsns, surveyData.ucla, surveyData.ras);
-    aspects.personalGoals = calculatePersonalGoalsScore(p, surveyData.gse, surveyData.citacc, surveyData.citlearn);
-    aspects.socialContribution = calculateSocialContributionScore(p, surveyData.ptm);
-    aspects.environment = calculateEnvironmentScore(p, surveyData.geb);
-    aspects.humanityFuture = calculateHumanityFutureScore(p, surveyData.lfis);
+    Object.assign(this.state.aspects, scoresFrom(p, surveyData));
 
     this.state.onboarded = true;
     p.assessmentComplete = !express;

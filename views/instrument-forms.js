@@ -9,7 +9,7 @@
 // page and Weekly Review build their own PRE-FILLED inputs by calling
 // numberField without opts, so those edit screens are unaffected.)
 
-import { INSTRUMENTS, DEEP_INSTRUMENTS, isBestAnswerFirst } from "../surveys.js";
+import { INSTRUMENTS, DEEP_INSTRUMENTS, firstOnTop } from "../surveys.js";
 import { validateProfile } from "../validation.js";
 import { t, tp } from "../i18n.js";
 
@@ -65,13 +65,20 @@ export function numberField(id, label, value, attrs = "", opts = {}) {
 // invalid markup that assistive tech is free to ignore. Overriding the role
 // costs the legend-derived accessible name in some implementations, hence the
 // explicit aria-labelledby back to the legend.
-function radioQuestion(instrKey, itemIndex, item, displayIndex = itemIndex) {
+//
+// `onTop`: this question's list runs from its first answer down on a phone (surveys.js firstOnTop).
+// The family and the friends questions differ by one word, so that word is marked (owner, 2026-12-30).
+const WHO_ASKED = new Set(["lsns", "deep-lsnsR"]);
+const WHO = /relatives|friends|ญาติ|เพื่อน/g;
+
+function radioQuestion(instrKey, itemIndex, item, onTop, displayIndex = itemIndex) {
   const base = `${instrKey}-q${itemIndex}`;
-  const best = isBestAnswerFirst(instrKey.replace(/^deep-/, ""), item.options) ? ' data-best="first"' : "";
+  const best = onTop ? ' data-best="first"' : "";
+  const words = WHO_ASKED.has(instrKey) ? t(item.text).replace(WHO, "<mark>$&</mark>") : t(item.text);
   return `
     <fieldset class="survey-question" data-required="1"
       role="radiogroup" aria-required="true" aria-labelledby="${base}-legend">
-      <legend id="${base}-legend">${displayIndex + 1}. ${t(item.text)}</legend>
+      <legend id="${base}-legend">${displayIndex + 1}. ${words}</legend>
       <div class="radio-group"${best}>
         ${item.options.map(o => `
           <label class="radio-option">
@@ -93,10 +100,11 @@ function radioQuestion(instrKey, itemIndex, item, displayIndex = itemIndex) {
 // was not. One title per screen, translated once.
 export function instrumentBlock(instrKey, { heading = true } = {}) {
   const instr = INSTRUMENTS[instrKey];
+  const onTop = firstOnTop(instrKey, instr.items);
   return `
     <div class="instrument-block">
       ${heading ? `<p class="instrument-title">${t(instr.title)}</p>` : ""}
-      ${instr.items.map((item, i) => radioQuestion(instrKey, i, item)).join("")}
+      ${instr.items.map((item, i) => radioQuestion(instrKey, i, item, onTop[i])).join("")}
     </div>`;
 }
 
@@ -121,11 +129,12 @@ export function collectInstrument(instrKey) {
 export function deepInstrumentBlock(instrKey, askIndices, noteRef = "") {
   const instr = DEEP_INSTRUMENTS[instrKey];
   const ask = askIndices || instr.items.map((_, i) => i);
+  const onTop = firstOnTop(instrKey, ask.map(i => instr.items[i]));
   return `
     <div class="instrument-block">
       <p class="onb-source">${tp("Questionnaire: {name}", { name: t(instr.title) })}${noteRef}</p>
       ${ask.map((itemIndex, position) =>
-        radioQuestion(`deep-${instrKey}`, itemIndex, instr.items[itemIndex], position)
+        radioQuestion(`deep-${instrKey}`, itemIndex, instr.items[itemIndex], onTop[position], position)
       ).join("")}
     </div>`;
 }

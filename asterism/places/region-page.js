@@ -9,10 +9,10 @@ import { prefersReducedMotion } from "../shared/motion.js";
 import { layoutLabels } from "../words/labels.js";
 import { createLumiChat } from "../shared/lumi-chat/chat.js";
 import { keeperChat, recapFor } from "../shared/lumi-chat/keeper-chat.js";
-import { savedChat, saveChat, answersKept, settleAnswers } from "../shared/progress.js";
+import { savedChat, saveChat, answersKept, canCorrect, settleAnswers } from "../shared/progress.js";
 import { createSignCard } from "./sign-card.js";
 import { createMap, arriveFromMap, progressOf } from "../shared/map.js";
-import { PLACES } from "../shared/places.js";
+import { PLACES, answersPage } from "../shared/places.js";
 import { createNightSky, starStrings } from "../shared/stars/sky-star.js";
 import { createOnward, ONWARD_WORDS } from "../shared/onward.js";
 import { createStarGlass, GLASS_WORDS } from "../shared/stars/star-glass.js";
@@ -424,6 +424,8 @@ const chat = createLumiChat({ focusLayout: true, t,
   script: { ...translateScript(script), recap: (answers) => recapFor(CHAT_ID, answers, t) },
   saved: savedChat(CHAT_ID), onSave: (snapshot) => saveChat(CHAT_ID, snapshot), kept: answersKept,
   closeLabel: t("Back to {place}", { place: placeIn }),
+  fixAction: { label: t("Change my answers"), show: () => !REGION.dial && (!answersKept() || canCorrect(CHAT_ID)),
+    act: () => { location.href = answersPage(CHAT_ID); } },
   // The Star Dial's opening chat has no star of its own: its way onward is the map (quality round 1: it ended
   // with only the direct way and "Back").
   extraAction: REGION.dial

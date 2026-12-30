@@ -36,6 +36,17 @@ function acceptable(draft) {
   return { named: draft.named, ids: Object.fromEntries(ids) };
 }
 
+// One answer of the finished journey, changed in its place's list. Read from storage first: a page kept open may be behind
+// what the app has saved since.
+export function correctFromChats(chats, chat, answers) {
+  stateManager.state = stateManager.loadState();
+  const journey = (all) => {
+    const { named, ids } = formFromChats(all);
+    return surveyDataFrom((id) => ids[id] ?? "", (key) => answersFrom(named, key));
+  };
+  return stateManager.correctAnswers(journey(chats), journey({ ...chats, [chat]: { answers } }));
+}
+
 // Submits once: submitOnboarding() starts the app's history afresh, so someone
 // who has finished the journey is never put through it again.
 export function submitFromChats(chats, draft = null) {

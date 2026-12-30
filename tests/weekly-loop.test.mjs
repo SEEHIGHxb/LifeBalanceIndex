@@ -457,7 +457,7 @@ test("taking a goal away asks on the page first; moving one opens its line", () 
 });
 
 // Closing a week is saying yes to what it already knows (the owner, 2026-12-25).
-test("the mini apps' count fills the closing: the keeper says it, the boxes hold it, and breathing and the table get a screen", () => {
+test("the mini apps' count fills the closing: the keeper says it, the boxes hold it, and the table gets a screen", () => {
   stateManager.state.onboarded = true;
   stateManager.state.baseline = { date: "2020-01-01T00:00:00.000Z" };
   stateManager.state.reviews = [];
@@ -472,19 +472,19 @@ test("the mini apps' count fills the closing: the keeper says it, the boxes hold
   assert.match(out, /id="rev-weeklyWalkingDays"[^>]*value="2"/);
   assert.match(out, /id="rev-weeklyVigorousDays"[^>]*value="1"/);
   assert.match(out, /฿100 went in the jar this week\./);
-  assert.equal((out.match(/<section class="survey-page rv-step/g) || []).length, REVIEW_STEPS.length + 2);
+  assert.equal((out.match(/<section class="survey-page rv-step/g) || []).length, REVIEW_STEPS.length + 1);
   assert.match(out, /We set 2 bowls this week\. Is that everyone\?/);
   assert.match(out, /value="2" data-bowls/);
-  assert.deepEqual([...out.matchAll(/data-breathed="([^"]+)"[^>]*checked/g)].map(m => m[1]), [on[1]]);
+  assert.doesNotMatch(out, /data-breathed/, "breathing is put away for now");
 });
 
 test("next week's goals: each as it is, easier or a bit more, its star lit if it was met", () => {
-  const goals = [{ id: "a", templateId: "moving", target: 150 }, { id: "b", templateId: "plastics", target: 3 }, { id: "c", templateId: "breathing", target: 7 }];
+  const goals = [{ id: "a", templateId: "moving", target: 150 }, { id: "b", templateId: "plastics", target: 3 }, { id: "c", templateId: "sleep", target: 10 }];
   const out = nextMarkup(goals, [{ id: "a", value: 160, met: true }, { id: "b", value: 5, met: false }, { id: "c", value: 2, met: false }]);
   const ways = (id) => [...out.split(`data-goal="${id}"`)[1].split("</fieldset>")[0].matchAll(/value="([^"]+)"( checked)?( disabled)?/g)].map(m => m[1] + (m[2] ? "*" : "") + (m[3] ? "-" : ""));
   assert.deepEqual(ways("a"), ["120", "150*", "180"]);
   assert.deepEqual(ways("b"), ["4", "3*", "2"], "fewer plastics is the harder goal");
-  assert.deepEqual(ways("c"), ["6", "7*", "7-"], "no more than every day");
+  assert.deepEqual(ways("c"), ["9.5", "10*", "10-"], "no more than its range");
   assert.match(out, /1 of 3 stars lit/);
   assert.match(out, /160 of 150 minutes/);
 });

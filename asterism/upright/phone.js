@@ -6,13 +6,13 @@
 // place's own wide scene with its questions already open (place.html?talk=1). A tablet or a small window, for
 // which the wide scenes are not drawn, asks here too. The keepers talk as they ask (talk.js, bust.js), and once a place is
 // done its keeper says goodbye in their own scene before the star rises.
-// ?lang=en|th, ?at=lake|<place>, ?screen=welcome|ask|bye|star|all|mine, ?q=<question number>, ?lit=<places shown as lit>
+// ?lang=en|th, ?at=lake|<place>, ?screen=welcome|ask|bye|star|all|mine|answers, ?q=<question number>, ?lit=<places shown as lit>
 import { LAKE, TALL } from "./places.js";
 import { lakeScene, moveLake } from "./lake.js";
 import { movePieces, pieceScene } from "./pieces.js";
 import { movePaintings } from "./wide.js";
 import { ENDING, loadWords, phrases, sentence, translator } from "./words.js";
-import { answersOf, canChange, characterOf, firstOpen, isDone, keep, progressOf, questionsOf, recapOf } from "./answers.js";
+import { answersOf, canChange, characterOf, firstOpen, isDone, keep, progressOf, questionsOf, recapOf, settleFix } from "./answers.js";
 import { helplines, minePage } from "./mine.js";
 import { bustMarkup, wake } from "./bust.js";
 import { TALK, goodbye, lineAt } from "./talk.js";
@@ -31,9 +31,10 @@ const WAVE = [1, 2, 3, 4, 3, 4, 3, 5], WAVE_MS = 200, NEXT_MS = 260, TAP = 44, L
 const app = document.getElementById("app"), top = document.querySelector(".top");
 const ALL = [LAKE, ...TALL], isLake = (p) => p === LAKE;
 const shown = new Set((query.get("lit") ?? "").split(","));   // for looking at a later moment
-// q: the question's id; fresh: the place whose star lights as the next screen opens.
-const state = { lang: startLang, at: Math.max(0, ALL.findIndex((p) => p.id === query.get("at"))), screen: "welcome", q: null, fresh: null };
+// q: the question's id; fix: it is changed on its own, from the list of answers; fresh: the place whose star lights as the next screen opens.
+const state = { lang: startLang, at: Math.max(0, ALL.findIndex((p) => [p.id, p.chat].includes(query.get("at")))), screen: "welcome", q: null, fix: false, fresh: null };
 const t = translator(() => state.lang), say = (s) => sentence(s, state.lang);
+const marked = (q) => (q.marks ? say(t(q.statement)).replace(q.marks, "<mark>$&</mark>") : say(t(q.statement)));   // family or friends, picked out
 const isWide = () => innerWidth >= 900 && innerHeight >= 560 && innerWidth > innerHeight;
 const MOUSE = matchMedia("(min-width: 1000px) and (min-height: 560px) and (hover: hover) and (pointer: fine)");   // what the wide places are drawn for
 const place = () => ALL[state.at];
@@ -122,12 +123,13 @@ const screens = {
   ask() {
     const p = place(), all = questionsOf(p), q = all.find((x) => x.id === state.q) ?? all.find((x) => x.id === firstOpen(p)), given = answersOf(p)[q.id];
     const [n, m] = q.count, words = t(q.statement);
-    const line = given === undefined ? lineAt(p.chat, all, q) : null, lead = t(q.lead, {}, p.keeper);   // coming back to an answer, only the question
+    const line = given === undefined && !state.fix ? lineAt(p.chat, all, q) : null, lead = t(q.lead, {}, p.keeper);   // coming back to an answer, only the question
     const bubbles = `${line ? `<p class="says talk">${say(mine(line))}</p>` : ""}<p class="says" id="lead">${say(lead)}</p>`;
-    const panel = `<div class="steps" role="img" aria-label="${t("{n} of {m}", { n, m })}">${Array.from({ length: m }, (_, i) => `<i class="${i < n ? "done" : ""}"></i>`).join("")}</div>
-      <h1 class="q${words.length > LONG ? " long" : ""}" tabindex="-1" aria-describedby="chat">${say(words)}</h1>${q.options
+    const steps = state.fix ? "" : `<div class="steps" role="img" aria-label="${t("{n} of {m}", { n, m })}">${Array.from({ length: m }, (_, i) => `<i class="${i < n ? "done" : ""}"></i>`).join("")}</div>`;
+    const panel = `${steps}
+      <h1 class="q${words.length > LONG ? " long" : ""}" tabindex="-1" aria-describedby="chat">${marked(q)}</h1>${q.options
     ? `<div class="answers">${q.options.map((o, i) => `<button class="answer${o.v === given ? " chosen" : ""}" type="button" data-n="${i}" aria-pressed="${o.v === given}">${say(t(o.l))}</button>`).join("")}</div>`
-    : `<div class="count"><input inputmode="decimal" autocomplete="off" value="${given === undefined ? "" : grouped(given)}"><p class="wrong" role="alert"></p>${button(t("Next"), "")}</div>`}`;
+    : `<div class="count"><input inputmode="decimal" autocomplete="off" value="${given === undefined ? "" : grouped(given)}"><p class="wrong" role="alert"></p>${button(t(state.fix ? "Save" : "Next"), "")}</div>`}`;
     // The next question of the same place changes only its words: the scene behind goes on moving.
     const here = app.querySelector(`.ask[data-id="${p.id}"]`);
     if (here) {
@@ -147,6 +149,7 @@ const screens = {
     app.querySelector(".q").focus({ preventScroll: true });
     const go = (value) => {
       const again = isDone(p), next = keep(p, q.id, value);
+      if (state.fix) return settleFix(p).then((open) => (open ? show("ask", { q: open, fix: true }) : show("answers")), (err) => { console.error("The change was not saved:", err); show("answers", { unsaved: true }); });
       if (next) return show("ask", { q: next });
       settleAnswers();   // in the app: all nine done hands the answers over
       if (isLake(p)) return show(isWhole() ? "welcome" : again ? "all" : "bye");
@@ -189,8 +192,19 @@ const screens = {
   mine() {
     const p = place(), next = TALL.find((x) => !isLit(x));
     const buttons = `${next ? button(t("Next: {name}", { name: t(next.name) }), `data-start="${next.id}"`) : button(t("See your eight stars"), "data-all")}
-      ${canChange() ? button(t("Change my answers"), `data-again="${p.id}"`, "quiet") : ""}`;
+      ${canChange(p) ? button(t("Change my answers"), `data-answers="${p.id}"`, "quiet") : ""}`;
     app.innerHTML = `<section class="mine" style="${colours(p)}">${minePage(p, { c: characterOf(p), recap: recapOf(p, t), t, say, buttons })}</section>`;
+    app.querySelector(".hook").focus({ preventScroll: true });
+  },
+  // Every answer given here, one row each: a tap changes that one and comes back.
+  answers() {
+    const p = place(), given = answersOf(p), failed = state.unsaved;
+    state.unsaved = false;
+    const said = (q) => { const v = given[q.id]; return v === undefined ? t("Not answered") : q.options ? t(q.options.find((o) => o.v === v)?.l ?? "") : q.input.unit ? t(q.input.unit[v === 1 ? 0 : 1], { n: grouped(v) }) : grouped(v); };
+    app.innerHTML = `<section class="mine" style="${colours(p)}"><header class="mine-head"><p class="where">${t(p.name)} · ${t(p.area)}</p><h1 class="hook" tabindex="-1">${t("Your answers")}</h1><p class="line">${t(canChange(p) ? "Tap one to change it." : "These were answered again later, so they stay as they are.")}</p></header>
+      <div class="mine-body">${failed ? `<p class="wrong" role="alert">${t("That change could not be saved. Please try again.")}</p>` : ""}
+      ${canChange(p) ? `<ul class="given">${questionsOf(p).map((q) => `<li><button type="button" data-fix="${q.id}"><span>${marked(q)}</span><b>${say(said(q))}</b></button></li>`).join("")}</ul>` : ""}
+      ${button(t("Done"), openResults && isWhole() ? "data-results" : `data-mine="${p.id}"`)}</div></section>`;
     app.querySelector(".hook").focus({ preventScroll: true });
   },
   all() {
@@ -222,25 +236,26 @@ function askNumber(q, words, given, go) {
 }
 
 // Each screen, and each question, is one step of the browser's history: the phone's own Back button goes back one.
-const moment = (depth = history.state?.depth ?? 0) => ({ screen: state.screen, at: state.at, q: state.q, depth });
+const moment = (depth = history.state?.depth ?? 0) => ({ screen: state.screen, at: state.at, q: state.q, fix: state.fix, depth });
 function draw() { drawTop(); screens[state.screen](); }
 function show(screen, more = {}) {
-  Object.assign(state, { q: null }, more, { screen });
+  Object.assign(state, { q: null, fix: false }, more, { screen });
   history.pushState(moment((history.state?.depth ?? 0) + 1), "");
   draw();
 }
-addEventListener("popstate", (e) => { const { screen = "welcome", at = 0, q = null } = e.state ?? {}; Object.assign(state, { screen, at, q }); draw(); });
+addEventListener("popstate", (e) => { const { screen = "welcome", at = 0, q = null, fix = false } = e.state ?? {}; Object.assign(state, { screen, at, q, fix }); draw(); });
 
 const at = (id) => ALL.findIndex((p) => p.id === id);
-function start(id, again = false) {
+function start(id) {
   const p = ALL[at(id)];
   if (MOUSE.matches) { location.href = `${new URL(PLACES.find((x) => x.id === (p.page ?? p.id)).page, import.meta.url)}&lang=${state.lang}&talk=1`; return; }
-  show("ask", { at: at(id), q: again ? questionsOf(p)[0].id : firstOpen(p) });
+  show("ask", { at: at(id), q: firstOpen(p) });
 }
 app.addEventListener("click", (e) => {
   const to = (name) => e.target.closest(`[data-${name}]`)?.dataset[name];
   if (to("start")) start(to("start"));
-  else if (to("again")) start(to("again"), true);
+  else if (to("answers")) show("answers", { at: at(to("answers")) });
+  else if (to("fix")) show("ask", { q: to("fix"), fix: true });
   else if (to("mine")) show("mine", { at: at(to("mine")) });
   else if (to("reply") !== undefined) { if (isLake(place())) show("all"); else show("star", { fresh: place().id }); }
   else if (to("all") !== undefined) show("all");
@@ -290,7 +305,7 @@ function greet() {
 
 if (!calm) top.querySelector(".lang").before(motion.el);
 // A page put away by the phone and opened again is where it was left.
-if (history.state?.screen) Object.assign(state, { screen: history.state.screen, at: history.state.at, q: history.state.q });
+if (history.state?.screen) Object.assign(state, { screen: history.state.screen, at: history.state.at, q: history.state.q, fix: history.state.fix === true });
 else {
   if (screens[query.get("screen")]) state.screen = query.get("screen");
   if (query.get("q")) state.q = questionsOf(place())[Number(query.get("q")) - 1]?.id ?? null;

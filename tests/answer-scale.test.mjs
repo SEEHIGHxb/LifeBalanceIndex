@@ -13,7 +13,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { TALL } from "../asterism/upright/places.js";
-import { INSTRUMENTS, DEEP_INSTRUMENTS, isBestAnswerFirst } from "../surveys.js";
+import { INSTRUMENTS, DEEP_INSTRUMENTS, firstOnTop, isBestAnswerFirst } from "../surveys.js";
 import { DEEP_NORM } from "../scoring.js";
 import { AREAS } from "../asterism/shared/questionnaire/areas.js";
 import { keeperChat } from "../asterism/shared/lumi-chat/keeper-chat.js";
@@ -56,8 +56,9 @@ test("the phone's top answer is the keeper's number 1, question for question", (
   for (const [chat, area] of Object.entries(AREAS)) {
     for (const { key } of area.groups.filter((g) => INSTRUMENTS[g.key])) {
       const steps = keeperChat(chat, { from }).steps.filter((step) => step.id?.startsWith(`${key}-`));
+      const onTop = firstOnTop(key, INSTRUMENTS[key].items);
       INSTRUMENTS[key].items.forEach(({ options }, i) => {
-        const top = isBestAnswerFirst(key, options) ? options[0] : options.at(-1);
+        const top = onTop[i] ? options[0] : options.at(-1);
         assert.equal(top.v, steps[i].options[0].v, `${key} ${i + 1}: ${top.l}`);
       });
     }
@@ -73,12 +74,35 @@ test("the longer questionnaires agree with their scoring on which end is best", 
   }
 });
 
-test("the form marks the questions whose best answer is listed first", () => {
+// The owner, 2026-12-30: "for the same set we can make the choice to be the same format".
+test("questions with the same words to choose from keep one order within a questionnaire, the first one's best on top", () => {
+  for (const [key, { items }] of Object.entries({ ...INSTRUMENTS, ...DEEP_INSTRUMENTS })) {
+    const seen = new Map();
+    firstOnTop(key, items).forEach((onTop, i) => {
+      const words = items[i].options.map((o) => o.l).join("|");
+      if (!seen.has(words)) seen.set(words, isBestAnswerFirst(key, items[i].options));
+      assert.equal(onTop, seen.get(words), `${key} ${i + 1}`);
+    });
+  }
+});
+
+test("a carried-over question decides nothing: the first one asked does", () => {
   const marks = (html) => [...html.matchAll(/<div class="radio-group"( data-best="first")?>/g)].map((m) => Boolean(m[1]));
-  assert.deepEqual(marks(instrumentBlock("cfpb")), [true, true, true, false, true]);
+  assert.deepEqual(marks(deepInstrumentBlock("pss10", [3, 0, 1])), [false, false, false]);
+});
+
+test("relatives and friends are marked where the questions differ by that word, and nowhere else", () => {
+  assert.equal((instrumentBlock("lsns").match(/<mark>(relatives|friends)<\/mark>/g) || []).length, 6);
+  assert.match(deepInstrumentBlock("lsnsR"), /<mark>friends<\/mark>/);
+  assert.doesNotMatch(instrumentBlock("ptm"), /<mark>/);
+});
+
+test("the form marks the questions whose list runs from its first answer", () => {
+  const marks = (html) => [...html.matchAll(/<div class="radio-group"( data-best="first")?>/g)].map((m) => Boolean(m[1]));
+  assert.deepEqual(marks(instrumentBlock("cfpb")), [true, true, true, false, false]);
   assert.deepEqual(marks(instrumentBlock("gse")), Array(6).fill(false));
   assert.deepEqual(marks(instrumentBlock("st5")), Array(5).fill(true));
-  assert.deepEqual(marks(deepInstrumentBlock("pss10")), [true, true, true, false, false, true, false, false, true, true]);
+  assert.deepEqual(marks(deepInstrumentBlock("pss10")), Array(10).fill(true));
 });
 
 const hex = (n) => n.toString(16).padStart(2, "0");

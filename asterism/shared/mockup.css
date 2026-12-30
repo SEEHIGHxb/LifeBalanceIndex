@@ -81,6 +81,8 @@ body { margin: 0; background: #e9dcc2; }
   background: var(--cream-deep); font-size: 21px; font-weight: 700; line-height: 1.4;
 }
 
+.lumi-statement mark { padding: 0 0.18em; border-radius: 0.28em; background: #ffd86b; color: inherit; }
+
 .lumi-next {
   position: absolute; right: 30px; bottom: 50px; color: var(--gold-deep); font-size: 18px;
   animation: lumi-nudge 1s ease-in-out infinite;
@@ -193,7 +195,7 @@ body { margin: 0; background: #e9dcc2; }
 .lumi-chat.is-reduced .lumi-card, .lumi-chat.is-reduced .lumi-statement, .lumi-chat.is-reduced .lumi-choices { animation: none; }
 @keyframes lumi-fade { from { opacity: 0; } }
 /* Short windows: a tighter card, choices and box, so six choices stay clear of the box. */
-@media (max-height: 760px) {
+@media (max-height: 860px) {
   .lumi-chat { --box-h: 168px; --gap: 2vh; }
   .lumi-chat > .lumi-stage { top: 3vh; gap: 10px; }
   .lumi-card { min-height: 96px; padding: 14px 32px; }

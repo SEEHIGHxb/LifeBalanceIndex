@@ -212,6 +212,7 @@ export const TH = {
   "1 litre is about 4 glasses. A small bottle of water is 0.6 L, a large one 1.5 L.": "1 ลิตรประมาณ 4 แก้ว น้ำขวดเล็ก 0.6 ลิตร ขวดใหญ่ 1.5 ลิตร",
   "Water a day (litres)": "น้ำต่อวัน (ลิตร)",
   "Time spent learning": "เวลาที่ใช้เรียนรู้",
+  "Change my answers": "แก้คำตอบ",
   "Both can be zero.": "ใส่ศูนย์ได้ทั้งสองช่อง",
   "Single-use items": "ของใช้ครั้งเดียวทิ้ง",
   "How you move": "การเคลื่อนไหวของคุณ",

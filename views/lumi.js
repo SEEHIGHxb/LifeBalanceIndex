@@ -58,7 +58,7 @@ export function lumiMarkup(aspects) {
   const tip = getLumiTip(aspects);
   const link = TIPS[key] && chapterOf(key)
     ? `<a class="pill" href="#/aspect/${key}">${escapeHtml(tp("Open {aspect} details", { aspect: aspectName(key) }))}</a>`
-    : `<a class="pill" href="#/week">${escapeHtml(t("This week"))}</a>`;
+    : `<a class="pill" href="#/week">${escapeHtml(t("Small steps"))}</a>`;
   return `
     <img class="lumi-img" src="./assets/lumi.png" alt="" width="256" height="256">
     <div class="lumi-body">

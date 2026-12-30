@@ -36,7 +36,7 @@ function frame(goalId, { title = false, aside = "", doing, foot = "", stand = 0,
   return `
     <div class="wk-play" style="${colours(place)}" data-play="${tmpl.app}">
       <div class="scene" style="--foot:${stand || place.stand[1]}">${pieceScene(place.kit, `<canvas class="wk-canvas${whole ? " whole" : ""}" aria-hidden="true"></canvas>`)}</div>
-      <a class="wk-back" href="#/week"><span aria-hidden="true">‹</span> ${t("This week")}</a>
+      <a class="wk-back" href="#/week"><span aria-hidden="true">‹</span> ${t("Small steps")}</a>
       <div class="wk-panel">
         <div class="wk-where"><span>${t(chapterOf(tmpl.aspect).region)}</span>${aside}</div>
         <h2 class="${title ? "wk-title" : "sr-only"}" tabindex="-1">${name}</h2>

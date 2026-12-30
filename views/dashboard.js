@@ -9,9 +9,8 @@
 //
 // Top to bottom:
 //   notice      the duty-of-care notice, only past the screening cutoff; still
-//   top         your star beside the Balance Index, the view switch and share
-//               under the star, your constellation (v171; v172 dropped the
-//               strongest and weakest headline)
+//   top         your constellation in its sky, its name, sharing it; then
+//               your star and the Balance Index, one row to your star's page
 //   aspects     one row per region: score against the average, your
 //               character; each opens its aspect page; the in-depth offer
 //   notes       the method and the sources
@@ -31,11 +30,12 @@ import {
   balanceIndex, weakestAspect, gradeAllAspects
 } from "../grades.js";
 import { openShareSheet } from "./share.js";
-import { shapeFigure, shapeDial, shapeSwitchMarkup, bindShapeSwitch, adoptShape, readShapeView } from "./shape.js";
+import { shapeFigure, shapeDial, readShapeView } from "./shape.js";
 import { CHAPTERS } from "./journey.js";
 import { aspectName } from "./news.js";
 import { label, renderStagePage } from "./stage-page.js";
 import { colours, lakeTop, LAKE_PLACE, meter, paintedStar, placeOf, smallScene, starImg } from "./place-scene.js";
+import { constellationArt } from "./constellation-art.js";
 import { markZoom, takeZoom, zoomFrom } from "./star-zoom.js";
 import { onRouteEnd } from "./motion-mount.js";
 import { tightenLoneWords } from "./lone-words.js";
@@ -100,15 +100,15 @@ function noticeSection(h) {
   return `<section class="part-of notice-panel">${mentalHealthNotice(h.careNotice, { closable: true })}</section>`;
 }
 
-// Sharing is this icon (Android's share mark) beside the view switch; the
-// words stay as its accessible name (css/home.css).
+// Android's share mark, beside the word on the button.
 const SHARE_ICON = `<svg class="share-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></g></svg>`;
 
-// Your constellation (v171): its name and subtitle (v190). Why it is called
+// Your constellation (v171): whose it is, its name and subtitle (v190), and what can be done with it. Why it is called
 // that, its code and how the code is worked out are note 3 (v192). Short of a character in every region it says how many are left.
-export function constellationBlock(c) {
+export function constellationBlock(c, name = "") {
   if (!c) return "";
-  const title = `<p class="home-type-label">${escapeHtml(t("Your constellation"))}${footnoteRef("type", "3")}</p>`;
+  const whose = hasName(name) ? tp("{name}'s constellation", { name }) : t("Your constellation");
+  const title = `<p class="home-type-label"><span class="home-name" tabindex="-1">${escapeHtml(whose)}</span>${footnoteRef("type", "3")}</p>`;
   if (!c.complete) {
     return `<div class="home-type">${title}<p class="home-type-count">${escapeHtml(tp("Your constellation appears once all eight regions have a character. {n} to go.", { n: c.left }))}</p></div>`;
   }
@@ -117,7 +117,10 @@ export function constellationBlock(c) {
       ${title}
       <p class="home-type-name">${escapeHtml(c.name.title)}</p>
       <p class="home-type-sub">${escapeHtml(c.name.subtitle)}</p>
-      <a class="pill home-type-sky" href="#/sky">${escapeHtml(t("See it in the sky"))}</a>
+      <p class="home-type-acts">
+        <button type="button" class="pill home-share" id="btn-share-radar">${SHARE_ICON}${escapeHtml(t("Share it"))}</button>
+        <a class="pill home-type-sky" href="#/sky">${escapeHtml(t("See it in the sky"))}</a>
+      </p>
     </div>`;
 }
 
@@ -145,25 +148,20 @@ export function constellationStory(c, state) {
   return `<ul class="home-type-why">${lines.map(([head, text]) => `<li><b>${escapeHtml(head)}</b> ${escapeHtml(text)}</li>`).join("")}</ul>`;
 }
 
-// Your star beside what it adds up to: the Balance Index, then your
-// constellation (v172, the owner: the headline and its region chips left, to
-// keep the top minimal). Under the star, the view switch and share (v157). How the index is worked out is note 1 (v141, the owner: a
-// first-time reader gets the number and the plain reading, the method is one
-// tap away). The star is a link to its own page (views/star-page.js), which
-// it zooms into.
 const NO_NAME = "Guest";   // what state.js keeps until a name is given
+const hasName = (name) => !!name && name !== NO_NAME;
 
 // The name, asked here once the journey is done instead of before it (the
-// owner, 2026-12-23), then shown in the same place. Left empty, nothing else
-// waits for it; Profile changes it later.
-function nameLine(name) {
-  if (name && name !== NO_NAME) return `<p class="home-name">${escapeHtml(name)}</p>`;
+// owner, 2026-12-23), then shown over the constellation. Left empty, nothing
+// else waits for it; Profile changes it later.
+function nameForm(name) {
+  if (hasName(name)) return "";
   return `
-          <form class="home-name is-asking" id="home-name-form">
-            <label for="home-name">${t("Your name")}</label>
-            <input type="text" id="home-name" maxlength="40" autocomplete="nickname">
-            <button type="submit" class="pill">${t("Save")}</button>
-          </form>`;
+        <form class="home-ask" id="home-name-form">
+          <label for="home-name">${t("Your name")}</label>
+          <input type="text" id="home-name" maxlength="40" autocomplete="nickname">
+          <button type="submit" class="pill">${t("Save")}</button>
+        </form>`;
 }
 
 function bindNameLine() {
@@ -174,38 +172,36 @@ function bindNameLine() {
     const name = box.value.trim();
     if (!name) return box.focus();
     stateManager.updateProfile({ name });
-    const said = document.createElement("p");
-    Object.assign(said, { className: "home-name", textContent: stateManager.state.profile.name, tabIndex: -1 });
-    form.replaceWith(said);
-    said.focus({ preventScroll: true });
+    const whose = document.querySelector(".home-top .home-name");
+    if (whose) whose.textContent = tp("{name}'s constellation", { name: stateManager.state.profile.name });
+    form.remove();
+    whose?.focus({ preventScroll: true });
   });
 }
 
+// What the questionnaire gives, first (the owner, 2026-12-30, design A): your constellation large in its sky, its name,
+// sharing it; then your star and the Balance Index in one row that opens your star's page, where its shape is chosen.
+// How the index is worked out is note 1 (v141).
 function topSection(h) {
+  const c = h.constellation;
   return `
     <section class="page-top home-top" style="${colours(LAKE_PLACE)}">
-      ${lakeTop('<a class="sky-hit" href="#/sky" tabindex="-1"></a>')}
-      <div class="page-top-panel home-top-grid">
+      ${c?.complete ? constellationArt(h.state, c.name.pair) : lakeTop()}
+      <div class="page-top-panel">
         <h2 class="sr-only">${escapeHtml(tp("Your star — Balance Index {n}", { n: h.index }))}</h2>
-        <div class="home-star-col">
-          <div class="home-star">
-            <div class="home-star-mark">${shapeDial(shapeFigure({ view: h.view, you: h.scores }) + paintedStar(h.state.aspects), h.view)}</div>
-            <a class="star-hit" href="#/star" aria-label="${escapeHtml(t("Open your star"))}"></a>
-          </div>
-          ${shapeSwitchMarkup(h.view)}
-        </div>
-        <div class="home-reading">
-          ${nameLine(h.profile.name)}
+        ${constellationBlock(c, h.profile.name)}
+        <div class="home-index">
+          <a class="star-hit" href="#/star" aria-label="${escapeHtml(t("Open your star"))}"></a>
+          <div class="home-star"><div class="home-star-mark">${shapeDial(shapeFigure({ view: h.view, you: h.scores }) + paintedStar(h.state.aspects), h.view)}</div></div>
           <div class="balance-index">
-            <div class="balance-index-figure">
-              <span class="balance-index-value">${escapeHtml(h.index)}</span>
-              <span class="balance-index-max">/100</span>
-            </div>
-            <p class="balance-index-title">${t("Balance Index")}${footnoteRef("index", "1")}</p>
+            <p class="balance-index-title">${t("Balance Index")}<sup class="fn-mark" aria-hidden="true">1</sup></p>
+            <p class="balance-index-figure">
+              <span class="balance-index-value">${escapeHtml(h.index)}</span><span class="balance-index-max">/100</span>
+            </p>
           </div>
+          <svg class="home-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
         </div>
-        ${constellationBlock(h.constellation)}
-        ${h.constellation?.complete ? `<button type="button" id="btn-share-radar" class="share-btn" title="${escapeHtml(t("Share your constellation"))}">${SHARE_ICON}<span class="share-text">${escapeHtml(t("Share your constellation"))}</span></button>` : ""}
+        ${nameForm(h.profile.name)}
       </div>
     </section>`;
 }
@@ -252,14 +248,15 @@ function deepOffer(h) {
     </div>`;
 }
 
-// Under the rows, one line saying what the tick is, and what † is when a
-// score carries it; each leads to its note.
+// Under the rows, one line saying whose number the index is, what the tick is, and what † is when a score carries it;
+// each leads to its note. The index's row at the top has a plain mark: all of that row is already a link.
 function aspectsKey(h) {
+  const own = `<span>${t("The Balance Index is Asterism's own number.")}${footnoteRef("index", "1")}</span> `;
   const tick = `<span>${t("The tick on each bar is the average.")}${footnoteRef("average", "2")}</span>`;
   const est = h.estimated.length
     ? ` <span>${t("† An estimate for now.")}${footnoteRef("estimate", "†")}</span>`
     : "";
-  return `<p class="aspects-key">${tick}${est}</p>`;
+  return `<p class="aspects-key">${own}${tick}${est}</p>`;
 }
 
 function aspectsSection(h) {
@@ -348,9 +345,6 @@ export function renderDashboard(containerId, state) {
   // still flies to and from its page (the owner, 2026-09-29: "Full warp always").
   const calm = !!h.careNotice;
   const scope = renderStagePage(container, () => homeMarkup(h), { calm });
-  // The switch works on a still page too; there it redraws without moving.
-  adoptShape(container.querySelector(".home-star-mark svg.shape"), { view: h.view, you: h.scores });
-  bindShapeSwitch(container, scope);
   // Folded at every width, as on the aspect pages (v164).
   bindFootnotes(container, { fold: "always" });
   bindHomeWords(container);

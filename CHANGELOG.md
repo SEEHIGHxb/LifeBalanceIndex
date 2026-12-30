@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `202`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `203`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -17,6 +17,25 @@ They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
 
 ## [Unreleased]
+
+## [2.124.0] - 2026-12-30 · v203
+
+### Added
+- One answer can be changed on its own, during the journey or after it, from a list of a place's answers. Only the scores that use it move.
+
+### Changed
+- Overview opens on your constellation, with its name and a share button on the first screen. Your star and the Balance Index are one row below it, and the star's shape is chosen on its own page.
+- "This week" is now "Small steps" (ทำทีละนิด).
+- Questions that share the same choices keep them in one order. The first question of the set puts its best answer on top. Scores do not change.
+- Relatives and friends are highlighted in their questions, and every number question says its period.
+- The eight stars at the end are no longer joined by lines.
+
+### Removed
+- Slow breathing is put away until it is redesigned. What was saved is kept.
+
+### Fixed
+- On a laptop, six answers no longer cover what the guide says.
+- On a computer, the paintings on the first page move again.
 
 ## [2.123.0] - 2026-12-30 · v202
 

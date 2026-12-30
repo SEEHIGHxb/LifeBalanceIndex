@@ -118,7 +118,7 @@ function applyChromeTranslations() {
   setText("brand-name", t("Asterism: Life Balance Index"));
   setText("skip-link", t("Skip to main content"));
   setText("navpill-dashboard", t("Overview"));
-  setText("navpill-week", t("This week"));
+  setText("navpill-week", t("Small steps"));
   motionButton?.show();
   setText("footer-privacy", t("Privacy & Data"));
   setText("footer-methodology", t("Methodology"));
@@ -405,7 +405,7 @@ function routePath(route) {
 function announceRoute(route) {
   const el = document.getElementById("route-announcer");
   if (!el) return;
-  const tabNames = { dashboard: "Overview", week: "This week" };
+  const tabNames = { dashboard: "Overview", week: "Small steps" };
   const pageNames = { close: "Close the week", breathe: "Six slow breaths", walk: "Walk with Kao", save: "The savings jar", table: "The long table" };
   let label;
   if (route.type === "aspect") label = t(ASPECT_META[route.key]?.label || route.key);

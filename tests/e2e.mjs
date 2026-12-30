@@ -434,7 +434,7 @@ try {
   await page.fill("#home-name", "  E2E Runner ");
   await page.press("#home-name", "Enter");
   const greeted = await page.evaluate(() => [document.querySelector(".home-name")?.textContent, !!document.getElementById("home-name-form"), document.activeElement?.className].join());
-  if (greeted !== "E2E Runner,false,home-name" || (await readState()).profile.name !== "E2E Runner") problems.push(`flow1: the name on Overview: ${greeted}`);
+  if (greeted !== "E2E Runner's constellation,false,home-name" || (await readState()).profile.name !== "E2E Runner") problems.push(`flow1: the name on Overview: ${greeted}`);
   // A footnote mark (v141) jumps to its note at the end and back, and never
   // changes the route: the router reads the hash.
   const route = await page.evaluate(() => location.hash);

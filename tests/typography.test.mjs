@@ -178,7 +178,8 @@ test("every page that shows the app's own composite marks it as the app's own", 
   // The Index and the 0-100 score are this app's figures, and since v196 they
   // are set large, so the mark that leads to that sentence stands beside them.
   const home = read("views/dashboard.js");
-  assert.match(home, /class="balance-index-title">\$\{t\("Balance Index"\)\}\$\{footnoteRef\("index", "1"\)\}/);
+  assert.match(home, /class="balance-index-title">\$\{t\("Balance Index"\)\}<sup class="fn-mark" aria-hidden="true">1<\/sup>/);
+  assert.match(home, /Asterism's own number\."\)\}\$\{footnoteRef\("index", "1"\)\}/);
   assert.match(home, /this app's own/);
   assert.match(read("views/aspect.js"), /the score is this app's own composite/);
 });

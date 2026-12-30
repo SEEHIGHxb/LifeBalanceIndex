@@ -80,7 +80,7 @@ function menuHtml(onboarded) {
     return `<div class="menu-cols"><div>${start}${about}</div></div>`;
   }
   const home = group(link("#/dashboard", t("Overview"), "menu-top"), [
-    link("#/week", t("This week")),
+    link("#/week", t("Small steps")),
     link("#/sky", t("The night sky"))
   ]);
   const regions = group(`<h2 class="menu-top">${lineHtml(t("Aspects"))}</h2>`,

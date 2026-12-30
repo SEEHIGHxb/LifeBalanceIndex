@@ -131,7 +131,7 @@ export function weekPage(state, view = {}, now = new Date()) {
   const past = reviews.slice(-PAST_ROWS).reverse().map(weekCard).join("");
   return `
     <div class="stage-page week">
-      ${topMarkup({ word: t("This week"), body: `${weekStrip(reviews, now)}${dueMarkup(state, now)}` })}
+      ${topMarkup({ word: t("Small steps"), body: `${weekStrip(reviews, now)}${dueMarkup(state, now)}` })}
       <section class="part-of wk-apps">
         ${label(t("Do a little in each place"))}
         <ul class="wk-tiles">${Object.keys(APPS).filter(isShown).map(id => tile(id, totals)).join("")}</ul>

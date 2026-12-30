@@ -9,6 +9,9 @@
 export const TH = {
   // v171-v172, your constellation (the note awaits the owner's review).
   "Your constellation": "กลุ่มดาวของคุณ",
+  "{name}'s constellation": "กลุ่มดาวของ {name}",
+  "Share it": "แชร์กลุ่มดาว",
+  "The Balance Index is Asterism's own number.": "ดัชนีสมดุลเป็นตัวเลขของ Asterism เอง",
   "The night sky": "ท้องฟ้ายามค่ำคืน",
   "See it in the sky": "ดูบนท้องฟ้า",
   "Drag the sky to look around": "ลากท้องฟ้าเพื่อมองไปรอบ ๆ",
@@ -1923,7 +1926,7 @@ export const TH = {
   "Tawan": "ตะวัน",
 
   // This week: goals, the mini apps and closing the week
-  "This week": "สัปดาห์นี้",
+  "Small steps": "ทำทีละนิด",
   "Week closed": "ปิดสัปดาห์",
   "Close each week to keep your star current and see how you move.": "ปิดสัปดาห์ทุกสัปดาห์ เพื่อให้ดาวของคุณเป็นปัจจุบันและเห็นว่าคุณขยับไปแค่ไหน",
   "This deletes every week you closed, your goals, and your baseline assessment.": "การดำเนินการนี้จะลบทุกสัปดาห์ที่ปิดแล้ว เป้า และผลประเมินพื้นฐานของคุณ",
@@ -1942,7 +1945,7 @@ export const TH = {
   "Close last week": "ปิดสัปดาห์ที่แล้ว",
   "This week closes on {date}.": "สัปดาห์นี้ปิดวันที่ {date}",
   "Your first week closes on {date}.": "สัปดาห์แรกของคุณปิดวันที่ {date}",
-  "Do a little in each place": "ทำทีละนิดในแต่ละที่",
+  "Do a little in each place": "เลือกทำในแต่ละที่",
   "Weeks before": "สัปดาห์ก่อน ๆ",
   "{met}/{total} goals met": "ทำได้ {met}/{total} เป้า",
   "Your other goals": "เป้าอื่นของคุณ",

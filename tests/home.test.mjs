@@ -1,6 +1,8 @@
 // Home (redesign R3, views/dashboard.js): your star, the headline, the news
 // list, the pledge wall, and the rules it keeps (escaping, the notice first).
 // Rendered into the DOM stub and read back as HTML.
+import { FRAMES } from "../views/constellation-art.js";
+import { FIGURES } from "../asterism/sky/figures.js";
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 
@@ -143,7 +145,7 @@ test("Overview asks for a name until there is one, then shows it, escaped", () =
   const named = (name) => render({ ...STATE, profile: { ...STATE.profile, name } });
   assert.match(named("Guest"), /<label for="home-name">Your name<\/label>\s*<input type="text" id="home-name" maxlength="40"/);
   assert.ok(!named("Guest").includes("Guest"), "nobody is called Guest on the page");
-  assert.match(named("Ploy"), /<p class="home-name">Ploy<\/p>/);
+  assert.match(named("Ploy"), /<span class="home-name" tabindex="-1">Ploy&#39;s constellation<\/span>/);
   assert.ok(!named("Ploy").includes("home-name-form"));
   assert.ok(!named("<b>x</b>").includes("<b>x</b>"));
 });
@@ -228,6 +230,28 @@ test("Overview shows your constellation's name, subtitle and code once every reg
   assert.ok(html.includes("1 of 65,536 possible constellations"), "says how many there could be");
   assert.ok(!/rare/i.test(html), "claims no rarity");
   assert.ok(html.includes('id="fn-type"'), "explains how it is worked out in a note");
+});
+
+test("Overview opens on your constellation, with sharing it in words, then the index (design A, 2026-12-30)", () => {
+  const full = {
+    ...STATE,
+    profile: { ...STATE.profile, sleepHours: 8, weeklyLearningHours: 3, singleUsePlastics: 2 },
+    baseline: { ...STATE.baseline, citacc: 12, citlearn: 12, ptm: 14, geb: 14 }
+  };
+  const html = render(full);
+  const at = ["ca-figure", "home-type-name", 'id="btn-share-radar"', "home-type-sky", "balance-index-value", "home-aspects"].map(s => html.indexOf(s));
+  assert.ok(at.every((n, i) => n > (at[i - 1] ?? 0)), `out of order: ${at}`);
+  assert.match(html, /id="btn-share-radar">.*Share it<\/button>/);
+  assert.equal(new Set([...html.matchAll(/data-area="(.)"/g)].map(m => m[1])).size, 8, "one star for each area");
+  assert.ok(!html.includes("home-top-grid") && !html.includes("shape-switch"), "the shape is chosen on the star's page");
+});
+
+test("every figure has a frame that holds its eight stars", () => {
+  assert.equal(Object.keys(FRAMES).length, FIGURES.length);
+  for (const { art, stars } of FIGURES) {
+    const [left, right, top, foot] = FRAMES[art];
+    for (const [x, y] of stars) assert.ok(x * 100 >= left - 1 && x * 100 <= right + 1 && y * 100 >= top - 1 && y * 100 <= foot + 1, `${art}: a star at ${x}, ${y}`);
+  }
 });
 
 test("Overview counts the regions left until your constellation appears", () => {

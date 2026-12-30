@@ -434,7 +434,7 @@ test("a week due is a button at the top of This week", () => {
   stateManager.state.reviews = [];
   renderWeek(MAIN, STATE);
   const out = html();
-  assert.match(out, /<h2 class="page-top-word">This week<\/h2>/);
+  assert.match(out, /<h2 class="page-top-word">Small steps<\/h2>/);
   assert.match(out, /class="page-top-actions"><a class="pill pill-gold" href="#\/week\/close">Close (the|last) week<\/a>/);
 });
 

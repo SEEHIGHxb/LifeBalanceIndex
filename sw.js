@@ -83,6 +83,7 @@ const APP_SHELL = [
   "./views/journey-progress.js",
   "./views/number-lines.js",
   "./asterism/shared/number-line.js",
+  "./asterism/shared/thai-words.js",
   "./asterism/shared/motion-button.js",
   "./asterism/shared/stars/patterns.js",
   "./asterism/places/rig.js",

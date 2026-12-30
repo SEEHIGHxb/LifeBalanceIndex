@@ -7,6 +7,8 @@
 // t(english, vars, speaker): the Thai for an English string (the keeper's own
 // line first), or the English itself.
 
+import { keepAll } from "../shared/thai-words.js";
+
 const KEY = "lifequest_lang";
 const LANGS = ["en", "th"];
 
@@ -23,7 +25,7 @@ export const lang = [stored(), asked].find((choice) => LANGS.includes(choice)) ?
 document.documentElement.lang = lang;
 
 // Fetched only for a Thai reader, before any module that translates runs.
-const TH = lang === "th" ? (await import("../words/th.js")).TH : {};
+const TH = lang === "th" ? keepAll((await import("../words/th.js")).TH) : {};
 
 const missing = new Set(); // Thai mode only: English strings with no Thai yet (for the tests)
 const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));

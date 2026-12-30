@@ -31,7 +31,9 @@ let TH = null;
 // Fetches the dictionary for `lang` if it has not been fetched. The app awaits
 // it before switching language (app.js setupLanguageToggle).
 export async function loadLang(lang) {
-  if (lang === "th" && !TH) TH = (await import("./th.js")).TH;
+  if (lang !== "th" || TH) return;
+  const [words, { keepAll }] = await Promise.all([import("./th.js"), import("./asterism/shared/thai-words.js")]);
+  TH = keepAll(words.TH); // names such as อัลแตร์ are not cut in two at a line's end
 }
 
 // A Thai reader's dictionary loads here, before this module finishes, so every

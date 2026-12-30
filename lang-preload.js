@@ -12,6 +12,9 @@ try {
     link.rel = "modulepreload";
     link.href = "./th.js";
     document.head.appendChild(link);
+    const words = link.cloneNode(); // where Thai may not be cut
+    words.href = "./asterism/shared/thai-words.js";
+    document.head.appendChild(words);
   }
 } catch {
   // Storage is blocked: i18n.js reads English then, and fetches nothing.

@@ -1,12 +1,15 @@
 // views/card-words.js - setting words on the share card (views/share-card.js). A canvas neither breaks a line nor
 // keeps a last word company, and Thai has no spaces to break at, so both are done here.
 
+import { bare, wordRuns } from "../asterism/shared/thai-words.js";
+
 const SMALLEST = 28;
 // A mark or a closing sign stays with the word before it, and so does the Thai repeat sign.
 const CLINGS = /^[\s,.:;!?ๆฯ]+$/;
 
 const segmenter = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function" ? new Intl.Segmenter("th", { granularity: "word" }) : null;
-const wordsOf = (text) => (segmenter ? [...segmenter.segment(text)].map(s => s.segment) : text.split(/(?<=\s)/));
+const cut = (text) => (segmenter ? [...segmenter.segment(text)].map(s => s.segment) : text.split(/(?<=\s)/));
+const wordsOf = (text) => wordRuns(text).flatMap(run => (run.whole ? [run.text] : cut(run.text)));
 
 function fill(c, words, width) {
   const lines = [""];
@@ -32,8 +35,8 @@ function phrases(c, text, width) {
 // Even lines: the narrowest measure that keeps the same number of them, so that no last line is left with one word.
 export function wrap(c, text, width) {
   const words = wordsOf(text), count = fill(c, words, width).length;
-  if (count === 1) return [text];
-  const parted = count === 2 && THAI.test(text) ? phrases(c, text, width) : null;
+  if (count === 1) return [bare(text)];
+  const parted = count === 2 && THAI.test(text) ? phrases(c, bare(text), width) : null;
   if (parted) return parted;
   let low = width / 2, high = width;
   for (let i = 0; i < 9; i++) {
@@ -59,5 +62,5 @@ export function say(c, text, x, y, style) {
   c.textBaseline = "alphabetic";
   c.font = fontOf(style);
   c.fillStyle = style.colour;
-  c.fillText(text, x, y);
+  c.fillText(bare(text), x, y);
 }

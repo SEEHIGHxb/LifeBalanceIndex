@@ -11,7 +11,7 @@ import { disposeMotion, endRoute } from "./views/motion-mount.js";
 import { bindMenu, renderMenu, closeMenu, syncMenuRoute } from "./views/menu.js";
 import { bindMagnet } from "./views/magnet.js";
 import { withCarriedScreen } from "./views/lang-carry.js";
-import { readDraft, clearDraft } from "./draft.js";
+import { readDraft, clearAnswers } from "./draft.js";
 import { bindLumi, closeLumi, setLumiAvailable } from "./views/lumi.js";
 import { httpsUpgradeUrl } from "./secure-context.js";
 import { bringAnswers, shouldBringAnswers } from "./moved.js";
@@ -294,8 +294,8 @@ function confirmReset() {
     html: `
     <div class="popup-card">
       <h2 class="popup-title" style="font-family: var(--font-serif); font-weight: bold;">${t("Erase all data?")}</h2>
-      <p style="font-size: var(--text-md); margin-bottom: 8px;">${t("This deletes every week you closed, your goals, and your baseline assessment.")}</p>
-      <p style="font-size: var(--text-md); margin-bottom: 20px;"><strong>${t("It cannot be undone, and this browser holds the only copy.")}</strong></p>
+      <div class="reset-words"><p style="font-size: var(--text-md); margin-bottom: 8px;">${t("This deletes every week you closed, your goals, and your baseline assessment.")}</p>
+      <p style="font-size: var(--text-md); margin-bottom: 20px;"><strong>${t("It cannot be undone, and this browser holds the only copy.")}</strong></p></div>
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <button class="btn btn-primary btn-reset-export">${t("Download a backup, then erase")}</button>
         <button class="btn btn-danger btn-reset-confirm">${t("Erase without a backup")}</button>
@@ -308,7 +308,7 @@ function confirmReset() {
   const wipe = () => {
     stateManager.resetState();
     // What the places' keepers were told goes with it.
-    clearDraft("onboarding");
+    clearAnswers();
     forgetChats();
     window.location.hash = "";
     close();
@@ -317,7 +317,11 @@ function confirmReset() {
 
   overlay.querySelector(".btn-reset-export").addEventListener("click", () => {
     downloadBackup();
-    wipe();
+    // The browser does not say whether the file was saved (it may ask where, and be told no), so the reader does.
+    overlay.querySelector(".popup-title").textContent = t("Is the backup saved?");
+    overlay.querySelector(".reset-words").innerHTML = `<p style="font-size: var(--text-md); margin-bottom: 20px;">${t("Look for lifequest_backup in your downloads before you erase.")}</p>`;
+    overlay.querySelector(".btn-reset-export").textContent = t("Download it again");
+    overlay.querySelector(".btn-reset-confirm").textContent = t("It is saved. Erase now");
   });
   overlay.querySelector(".btn-reset-confirm").addEventListener("click", wipe);
   overlay.querySelector(".btn-reset-cancel").addEventListener("click", close);
@@ -543,8 +547,8 @@ function bindFileImport(fileInput) {
     if (!file) return;
     try {
       stateManager.importState(await file.text());
-      // A half-answered journey on this device is moot once a backup is in.
-      clearDraft("onboarding");
+      // Anything half-answered on this device is moot once a backup is in, and may be someone else's.
+      clearAnswers();
       forgetChats();
       showToast(t("Data imported successfully."));
       initializeApp();

@@ -142,6 +142,8 @@ export function activityScore(met) {
   return 80 + Math.min(20, ((met - 3000) / 3000) * 20);
 }
 
+const PHYSICAL_BMI_WEIGHT = 0.2; // body weight's share of the Physical score
+
 // Asian BMI bands. Returns null when weight or height is missing so callers
 // OMIT the component rather than show a fabricated "average" 50 that looks
 // like a real measurement (finding #7).
@@ -150,11 +152,22 @@ export function bmiScore(profile) {
   const h = parseFloat(profile.height || 0) / 100; // in meters
   if (!(w > 0 && h > 0)) return null;
   const bmi = w / (h * h);
-  if (bmi >= 18.5 && bmi <= 22.9) return 100; // Ideal
-  if (bmi >= 23.0 && bmi <= 24.9) return 75; // Overweight
-  if (bmi >= 25.0 && bmi <= 29.9) return 50; // Obese Class 1
-  if (bmi >= 30.0) return 25; // Obese Class 2
-  return Math.max(25, (bmi / 18.5) * 100); // Underweight
+  // Each band runs up to the next one's line. They used to stop a tenth short of it (22.9, 24.9, 29.9), and a BMI in
+  // between fell through to the underweight line: 68 kg at 165 cm came to 135 out of 100 (GPT's review of v204).
+  if (bmi < 18.5) return Math.max(25, (bmi / 18.5) * 100); // Underweight
+  if (bmi < 23) return 100; // Ideal
+  if (bmi < 25) return 75; // Overweight
+  if (bmi < 30) return 50; // Obese Class 1
+  return 25; // Obese Class 2
+}
+
+// What the old bands (v204 and earlier) put too much into Physical for a BMI between two of them: 0 for anyone else.
+export function bmiBandExcess(profile) {
+  const score = bmiScore(profile);
+  if (score === null) return 0;
+  const bmi = parseFloat(profile.weight) / (parseFloat(profile.height) / 100) ** 2;
+  const isBetween = (bmi > 22.9 && bmi < 23) || (bmi > 24.9 && bmi < 25) || (bmi > 29.9 && bmi < 30);
+  return isBetween ? PHYSICAL_BMI_WEIGHT * ((bmi / 18.5) * 100 - score) : 0;
 }
 
 // Reported sleep duration -> 0-100 ladder. Returns null when no duration is on
@@ -466,7 +479,7 @@ export function calculatePhysicalScore(profile, jssAnswers) {
   // and the surviving weights are renormalized, so nothing is ever imputed.
   const parts = [
     [0.4, S_activity],
-    [0.2, S_bmi],
+    [PHYSICAL_BMI_WEIGHT, S_bmi],
     [0.2, S_sleep],
     [0.2, S_nutrition]
   ].filter(([, value]) => value !== null);
@@ -746,7 +759,9 @@ export const DEEP_NORM = {
 // Recompute one aspect from the deep instruments. Uses delta/blend forms that
 // adjust the CURRENT score by the change the fuller instrument implies, so any
 // logged drift or check-in shift is preserved. Returns null if the aspect's
-// deep instruments aren't captured yet.
+// deep instruments aren't captured yet. currentScore is the score WITHOUT an
+// earlier in-depth save's own change (state.js submitDeepAssessment takes it
+// off first), or the same answers saved twice would move it twice.
 export function deepAspectScore(aspectKey, profile, baseline, currentScore) {
   const d = (baseline && baseline.deep) || null;
   if (!d) return null;
@@ -828,4 +843,14 @@ export function deepAspectScore(aspectKey, profile, baseline, currentScore) {
     default:
       return null;
   }
+}
+
+// What an in-depth save added to an aspect, for one saved before that was kept (v204 and earlier): the score it came
+// from is the one the same answers turn into today's. Where several do, the nearest to today's is taken.
+export function deepShiftBefore(aspectKey, profile, baseline, currentScore) {
+  const now = clampScore(currentScore);
+  const from = Array.from({ length: SCORE_MAX + 1 }, (_, score) => score)
+    .filter(score => deepAspectScore(aspectKey, profile, baseline, score) === now)
+    .sort((a, b) => Math.abs(a - now) - Math.abs(b - now))[0];
+  return from === undefined ? 0 : now - from;
 }

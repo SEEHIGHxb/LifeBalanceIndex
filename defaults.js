@@ -7,6 +7,7 @@
 export const DEFAULT_STATE = {
   onboarded: false,
   schemaVersion: 5,
+  bmiBandsFixed: true, // false or missing: a save scored with the old BMI bands, put right once (state.js mergeSavedState)
   profile: {
     name: "Guest",
     // Level IS the user's age — a fact about the person, not a claim about

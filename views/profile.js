@@ -179,7 +179,7 @@ export function renderProfile(containerId, state, onSaved) {
   const prefs = readConnectionPrefs();
   const reads = {};
   for (const source of CONNECTION_SOURCES) {
-    reads[source] = readConnection(source, { isoWeek: isoWeekKey(new Date()) });
+    if (prefs[source]) reads[source] = readConnection(source, { isoWeek: isoWeekKey(new Date()) });
   }
 
   const genderOpts = [
@@ -278,7 +278,7 @@ export function renderProfile(containerId, state, onSaved) {
       const next = setConnectionPref(source, box.checked);
       // Re-read rather than reuse the initial read: switching a source on is
       // exactly when the user wants to know whether anything is actually there.
-      const read = readConnection(source, { isoWeek: isoWeekKey(new Date()) });
+      const read = next[source] ? readConnection(source, { isoWeek: isoWeekKey(new Date()) }) : null;
       line.textContent = connectionStatusText(connectionStatus(next[source], read), read);
     });
   }

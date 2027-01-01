@@ -1,7 +1,7 @@
 // upright.js - what the app does its own way on the first page (upright/phone.js, which imports it as host.js): the
 // remembered language, the way to the results, and two small links, a saved backup and the privacy page.
 import { answersKept, forgetChats } from "../../places-progress.js";
-import { clearDraft } from "../../draft.js";
+import { clearAnswers } from "../../draft.js";
 import { openDirectRoute } from "./direct-route.js";
 
 const APP = new URL("../../", import.meta.url);
@@ -44,7 +44,7 @@ async function restore(file, said) {
   try {
     const { stateManager } = await import("../../state.js");
     stateManager.importState(await file.text());
-    clearDraft("onboarding");
+    clearAnswers();
     forgetChats();
     location.replace(new URL("#/dashboard", APP).href);
   } catch (err) {

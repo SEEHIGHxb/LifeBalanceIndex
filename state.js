@@ -23,7 +23,7 @@ import {
 } from "./season.js";
 import {
   rawSum, mentalComposite, relationshipsComposite, personalGoalsComposite,
-  deepAspectScore, weeklyAspectShifts,
+  bmiBandExcess, deepAspectScore, deepShiftBefore, weeklyAspectShifts,
   ageBandShifts, profileEditShifts, clampScore, savingsAmountFrom
 } from "./scoring.js";
 import { bowlsSet, breathed, logged, mondayOf, sanitizeWeekLog, withoutLast } from "./week.js";
@@ -330,11 +330,17 @@ export class GameStateManager {
     delete profile.xp; // v4 field; its balance lives in season.earnedXp
     sanitizeProfileFields(profile);
 
+    const aspects = sanitizeAspectScores(parsed.aspects);
+    if (parsed.bmiBandsFixed !== true && parsed.onboarded) {
+      aspects.physical = clampScore(aspects.physical - bmiBandExcess(profile));
+    }
+
     return {
       ...defaults,
       ...parsed,
+      bmiBandsFixed: true,
       profile,
-      aspects: sanitizeAspectScores(parsed.aspects),
+      aspects,
       levelYears: sanitizeLevelYears(parsed.levelYears),
       history: Array.isArray(parsed.history) ? parsed.history.slice(0, HISTORY_LIMIT) : [],
       goals: Array.isArray(parsed.goals)
@@ -561,9 +567,17 @@ export class GameStateManager {
     }
   }
 
+  // Erase: the save, and the copy kept of one that could not be read. Where the browser refuses the fresh save, the old
+  // one is taken away instead, so nothing of it stays behind.
   resetState() {
     this.state = structuredClone(DEFAULT_STATE);
-    this.saveState();
+    this.clearRecoverableSave();
+    if (this.saveState()) return;
+    try {
+      getStorage()?.removeItem(STORAGE_KEY);
+    } catch {
+      // Storage cannot be reached at all: saveState() has told the reader.
+    }
   }
 
   // --- WEEKLY REVIEW (one measured self-report per ISO week) ---
@@ -849,7 +863,9 @@ export class GameStateManager {
     // be the least trustworthy number in the aspect within a few months.
     const answered = { ...(b.answered || {}), who5: true, st5: true, ucla: true, gse: true, citacc: true, citlearn: true };
     if (sums.ras !== null) answered.ras = true;
-    this.state.baseline = { ...b, who5: sums.who5, st5: sums.st5, ucla: sums.ucla, gse: sums.gse, citacc: sums.citacc, citlearn: sums.citlearn, ras: sums.ras ?? b.ras, answered };
+    // These three now follow the short forms just answered, so nothing of an earlier in-depth save is left to take off.
+    const deepShift = { ...(b.deepShift || {}), ...Object.fromEntries(Object.keys(targets).map(key => [key, 0])) };
+    this.state.baseline = { ...b, deepShift, who5: sums.who5, st5: sums.st5, ucla: sums.ucla, gse: sums.gse, citacc: sums.citacc, citlearn: sums.citlearn, ras: sums.ras ?? b.ras, answered };
 
     this.state.checkins.push({ date: new Date().toISOString(), sums, shifts });
     if (this.state.checkins.length > CHECKIN_LIMIT) {
@@ -914,14 +930,24 @@ export class GameStateManager {
       deepAnswered[key] = true;
     }
     const deepDone = { ...(b.deepDone || {}) };
+    const isFirst = !deepDone[aspectKey];
     if (!anyFlagged) deepDone[aspectKey] = true;
-    this.state.baseline = { ...b, deep, deepAnswered, deepDone, deepFlagged };
 
-    const newScore = deepAspectScore(aspectKey, this.state.profile, this.state.baseline, this.state.aspects[aspectKey]);
+    // A section saved again replaces what its last save added to the score; it does not add to it. What each save added
+    // is kept in baseline.deepShift, so the same answers always come to the same score.
+    const { profile } = this.state;
+    const current = this.state.aspects[aspectKey];
+    const kept = b.deepShift?.[aspectKey];
+    const shiftBefore = Number.isFinite(kept) ? kept : (isFirst ? 0 : deepShiftBefore(aspectKey, profile, b, current));
+    const withDeep = { ...b, deep, deepAnswered, deepDone, deepFlagged };
+    const without = clampScore(current - shiftBefore);
+    const newScore = deepAspectScore(aspectKey, profile, withDeep, without);
+    this.state.baseline = newScore === null ? withDeep
+      : { ...withDeep, deepShift: { ...(b.deepShift || {}), [aspectKey]: newScore - without } };
     if (newScore !== null) this.state.aspects[aspectKey] = newScore;
 
-    // No reward for a flagged submission — straight-lining must not farm XP.
-    if (!anyFlagged) this.addXP(DEEP_ASSESSMENT_XP);
+    // Points once per section, and none for a flagged submission — straight-lining must not farm XP.
+    if (!anyFlagged && isFirst) this.addXP(DEEP_ASSESSMENT_XP);
     this.saveState();
     return { score: this.state.aspects[aspectKey], flagged: anyFlagged };
   }

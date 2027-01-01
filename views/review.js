@@ -174,7 +174,7 @@ function readConnections(now) {
   const reads = {};
   const idle = [];
   for (const source of CONNECTION_SOURCES) {
-    reads[source] = readConnection(source, { now, isoWeek });
+    if (prefs[source]) reads[source] = readConnection(source, { now, isoWeek });
     const status = connectionStatus(prefs[source], reads[source]);
     if (prefs[source] && status !== "connected") idle.push(SOURCE_NAMES[source]);
   }

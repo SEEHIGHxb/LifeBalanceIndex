@@ -10,8 +10,7 @@
 // data. It has not been validated, it has not been scored, and it must never
 // migrate. It is a scratch copy of what is currently on screen.
 //
-// There is no in-app erase; the documented path is clearing site data, which
-// takes these keys with it. Nothing here outlives that.
+// "Erase all data" and restoring a backup take every one of them (clearAnswers).
 
 import { APP_VERSION } from "./version.js";
 
@@ -158,6 +157,23 @@ export function clearDraft(name) {
     store.removeItem(keyFor(name));
   } catch {
     // Nothing to do and nothing worth saying.
+  }
+}
+
+// Answers the forms keep beside the drafts: the plastic tally and the painted week (views/activity-fields.js), and when
+// the helplines were folded away (views/helpers.js).
+const ANSWER_KEYS = ["lifequest_plastic_items", "lifequest_week_days", "lifequest_care_closed"];
+
+// Every half-finished form, and the answers kept beside them: whoever uses this browser next finds none of them.
+// Preferences (language, motion, connections) are not answers and stay.
+export function clearAnswers() {
+  const store = storage();
+  if (!store) return;
+  try {
+    const keys = Array.from({ length: store.length }, (_, i) => store.key(i));
+    keys.filter(key => key?.startsWith(PREFIX) || ANSWER_KEYS.includes(key)).forEach(key => store.removeItem(key));
+  } catch {
+    // Storage cannot be reached, so there is nothing of ours to clear.
   }
 }
 

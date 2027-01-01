@@ -354,10 +354,10 @@ export function renderDeepAssessment(containerId, state, onComplete) {
   const isCoupled = state.profile.relationshipStatus !== "Single";
   const book = noteBook();
   const aboutRef = book.ref("about", [
-    t("These longer questionnaires make each aspect's estimate more reliable and tighten its percentile band."),
+    t("These are the longer versions of the same questionnaires, so each score rests on more answers."),
     t("Completed sections are kept as you go, and each one earns 60 points."),
     t("Questions you already answered in the journey are not asked again: those answers still count here."),
-    t("A finished section marks its aspect Done and its score verified. Save it again any time to update it.")
+    t("A finished section is marked Done. You can answer it again any time.")
   ].map(p => `<p>${escapeHtml(p)}</p>`).join(""));
 
   // The section's note (what its questionnaires add) marks its first one.
@@ -432,7 +432,7 @@ export function renderDeepAssessment(containerId, state, onComplete) {
         if (result && result.flagged) {
           // The answers are kept: the reader is asked to change some and save
           // again, which a cleared draft would lose on the next reload.
-          errorEl.textContent = t("Some answers all sat on the same option, so that questionnaire was not counted. Vary your answers to reflect your real experience and save again.");
+          errorEl.textContent = t("One set has the same answer all the way down, so it was not counted. Check it, change any that are not right, and save again.");
           errorEl.classList.remove("d-none");
           scrollIntoViewGently(errorEl, { block: "center" });
           return;

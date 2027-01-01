@@ -6,7 +6,7 @@
 // place's own wide scene with its questions already open (place.html?talk=1). A tablet or a small window, for
 // which the wide scenes are not drawn, asks here too. The keepers talk as they ask (talk.js, bust.js), and once a place is
 // done its keeper says goodbye in their own scene before the star rises.
-// ?lang=en|th, ?at=lake|<place>, ?screen=welcome|ask|bye|star|all|mine|answers, ?q=<question number>, ?lit=<places shown as lit>
+// ?lang=en|th, ?at=lake|<place>, ?screen=welcome|before|ask|bye|star|all|mine|answers, ?q=<question number>, ?lit=<places shown as lit>
 import { LAKE, TALL } from "./places.js";
 import { lakeScene, moveLake } from "./lake.js";
 import { movePieces, pieceScene } from "./pieces.js";
@@ -47,6 +47,7 @@ const motion = createMotionButton({ t: (s) => t(s), onChange: stopped });
 stopped(motion.paused());
 const still = () => calm || motion.paused();
 
+const BEFORE = ["Answer one place at a time. Take a break and pick it up again.", "About 80 short questions in nine places", "Your answers stay on this device. No account needed."];
 const colours = (p) => `--deep:${p.deep};--key:${p.key}`;
 const button = (words, does, kind = "go") => `<button class="${kind}" type="button" ${does}>${words}</button>`;
 const keeperAt = (p, [x, y], tall) => `<div class="keeper" style="left:${x * 100}%;top:${y * 100}%;height:${tall}%"><img data-poses="${ROOT}upright/kit/${p.kit}/keeper-" loading="lazy" src="${ROOT}upright/kit/${p.kit}/keeper-1.webp" alt=""></div>`;
@@ -128,8 +129,8 @@ const screens = {
     const steps = state.fix ? "" : `<div class="steps" role="img" aria-label="${t("{n} of {m}", { n, m })}">${Array.from({ length: m }, (_, i) => `<i class="${i < n ? "done" : ""}"></i>`).join("")}</div>`;
     const panel = `${steps}
       <h1 class="q${words.length > LONG ? " long" : ""}" tabindex="-1" aria-describedby="chat">${marked(q)}</h1>${q.options
-    ? `<div class="answers">${q.options.map((o, i) => `<button class="answer${o.v === given ? " chosen" : ""}" type="button" data-n="${i}" aria-pressed="${o.v === given}">${say(t(o.l))}</button>`).join("")}</div>`
-    : `<div class="count"><input inputmode="decimal" autocomplete="off" value="${given === undefined ? "" : grouped(given)}"><p class="wrong" role="alert"></p>${button(t(state.fix ? "Save" : "Next"), "")}</div>`}`;
+    ? `<div class="answers">${q.options.map((o, i) => `<button class="answer${o.v === given ? " chosen" : ""}" type="button" data-n="${i}" aria-pressed="${o.v === given}">${say(t(o.l))}${o.note ? `<small>${t(...o.note)}</small>` : ""}</button>`).join("")}</div>`
+    : `<div class="count"><input inputmode="decimal" autocomplete="off" aria-describedby="wrong" value="${given === undefined ? "" : grouped(given)}"><p class="wrong" id="wrong" role="alert"></p>${button(t(state.fix ? "Save" : "Next"), "")}</div>`}`;
     // The next question of the same place changes only its words: the scene behind goes on moving.
     const here = app.querySelector(`.ask[data-id="${p.id}"]`);
     if (here) {
@@ -164,6 +165,13 @@ const screens = {
       setTimeout(() => go(q.options[b.dataset.n].v), NEXT_MS);
     }));
     if (q.input) askNumber(q, words, given, (n) => { keeper.nod(); go(n); });
+  },
+  // Before the very first question: what comes of it, how long it is and where the answers stay.
+  before() {
+    const p = place();
+    app.innerHTML = `<section class="before" style="${colours(LAKE)}"><figure><img src="${ROOT}upright/kit/lake/card-${state.lang}.webp" width="540" height="710" alt="${t("A sample card: a constellation, its name and two strongest areas")}"><figcaption>${t("A sample card")}</figcaption></figure>
+      <div class="before-words"><h1 class="hook" tabindex="-1">${phrases(t("You end up with a card like this"))}</h1><ul>${BEFORE.map((s) => `<li>${star()}<span>${say(t(s))}</span></li>`).join("")}</ul>${button(t("First question"), `data-begin="${p.id}"`)}${smallLinks(t)}</div></section>`;
+    app.querySelector(".hook").focus({ preventScroll: true });
   },
   // The keeper in their own scene, the place done: what they heard, a thought to take along, and the visitor's reply, which
   // lights the star: a button that shows the star waiting, and says so. Nothing has to be waited for.
@@ -231,7 +239,7 @@ function askNumber(q, words, given, go) {
     return box.focus();
   };
   app.querySelector(".count .go").addEventListener("click", send);
-  app.querySelector(".count").addEventListener("input", () => keeper.think());
+  app.querySelector(".count").addEventListener("input", () => { wrong.textContent = ""; box.removeAttribute("aria-invalid"); keeper.think(); });
   app.querySelector(".count").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); send(); } });
 }
 
@@ -246,7 +254,12 @@ function show(screen, more = {}) {
 addEventListener("popstate", (e) => { const { screen = "welcome", at = 0, q = null, fix = false } = e.state ?? {}; Object.assign(state, { screen, at, q, fix }); draw(); });
 
 const at = (id) => ALL.findIndex((p) => p.id === id);
+const isNew = () => !isWhole() && ALL.every((p) => !progressOf(p).answered);
 function start(id) {
+  if (state.screen !== "before" && isNew()) return show("before", { at: at(id) });
+  begin(id);
+}
+function begin(id) {
   const p = ALL[at(id)];
   if (MOUSE.matches) { location.href = `${new URL(PLACES.find((x) => x.id === (p.page ?? p.id)).page, import.meta.url)}&lang=${state.lang}&talk=1`; return; }
   show("ask", { at: at(id), q: firstOpen(p) });
@@ -254,6 +267,7 @@ function start(id) {
 app.addEventListener("click", (e) => {
   const to = (name) => e.target.closest(`[data-${name}]`)?.dataset[name];
   if (to("start")) start(to("start"));
+  else if (to("begin")) begin(to("begin"));
   else if (to("answers")) show("answers", { at: at(to("answers")) });
   else if (to("fix")) show("ask", { q: to("fix"), fix: true });
   else if (to("mine")) show("mine", { at: at(to("mine")) });

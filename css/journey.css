@@ -133,8 +133,7 @@ html[lang="th"] .ending-region { font-weight: 700; }
   .page-top.is-short .hero-scene { display: none; }
   .page-top.is-short + .journey { margin-top: -38px; } /* .stage-page's gap */
   .q-title { position: relative; z-index: 4; width: auto; margin: -20px 0 18px; border-radius: 4px 20px 20px 20px; font-size: 1.375rem; }
-  .journey .radio-group { display: flex; flex-direction: column-reverse; }
-  .journey .radio-group[data-best="first"] { flex-direction: column; }
+  .journey .radio-group { display: flex; flex-direction: column; } /* in the order seen: views/instrument-forms.js */
   .journey .radio-option { flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%; padding: 11px 18px 11px 14px; font-size: 1rem; text-align: left; }
   .journey .wk-len .radio-group { flex-direction: row; flex-wrap: wrap; }
   .journey .wk-len .radio-option { width: auto; padding: 10px 16px 10px 12px; }

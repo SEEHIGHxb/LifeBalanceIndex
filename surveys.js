@@ -600,7 +600,7 @@ export const DEEP_INSTRUMENTS = {
 
   // PHYSICAL — sedentary time + sleep-hygiene self-report. Raw sum 0-12.
   sedentary: {
-    title: "Sedentary time & sleep hygiene",
+    title: "Sitting time and sleep habits",
     items: [
       { text: "On a typical weekday, about how many hours do you spend sitting?", options: SITTING_BANDS, def: 2 },
       { text: "I keep a consistent sleep and wake schedule.", options: FREQ_5, def: 2 },

@@ -39,6 +39,7 @@
 
 import { t, tp } from "./i18n.js";
 import { SOURCES } from "./benchmarks.js";
+import { metMinutes } from "./scoring.js";
 
 // A criterion's three outcomes. `unmeasured` is FIRST-CLASS, never a blank:
 // the app not having asked something is different information from the user
@@ -70,7 +71,7 @@ const AEROBIC_VIGOROUS_MIN = 75;
 // that sentence. 2:1 is the conventional equivalence, and it is already implicit
 // in this app's own MET table (vigorous 8.0 vs moderate 4.0 - exactly 2:1), so
 // using it here keeps the criterion consistent with the score beside it.
-const VIGOROUS_EQUIVALENCE = 2;
+const MODERATE_MET = 4;
 
 // WHO 2020: muscle-strengthening "on 2 or more days a week".
 const STRENGTH_DAYS_MIN = 2;
@@ -79,13 +80,17 @@ const STRENGTH_DAYS_MIN = 2;
 // for Asian populations, NOT the global 25.0, because cardiometabolic risk
 // rises at a lower BMI. This is the line that applies to this app's users.
 const BMI_OVERWEIGHT_ASIA = 23.0;
+const BMI_UNDERWEIGHT = 18.5;
 
 // National Sleep Foundation (Hirshkowitz et al. 2015): 7-9 h for adults,
 // 7-8 h for older adults. A RANGE, not a floor - more is also outside it.
 const SLEEP_MIN = 7;
 const SLEEP_MAX_ADULT = 9;
 const SLEEP_MAX_OLDER = 8;
+const SLEEP_MIN_TEEN = 8;
+const SLEEP_MAX_TEEN = 10;
 const OLDER_ADULT_AGE = 65;
+const ADULT_AGE = 18;
 
 // WHO: "at least 400 grams of fruits and vegetables per day". A WHO portion is
 // 80 g, so 400 g is 5 portions.
@@ -107,9 +112,18 @@ function has(value) {
   return num(value) > 0;
 }
 
-function criterion(id, aspect, status, summary, detail, source) {
-  return { id, aspect, status, summary, detail, source };
+// `label` replaces the status words where "Below guideline" would point the wrong way.
+function criterion(id, aspect, status, summary, detail, source, label = null) {
+  return { id, aspect, status, summary, detail, source, label };
 }
+
+// The app takes answers from 15, and the adult lines below do not hold for teenagers (v205).
+const isMinor = (profile) => num(profile.age) > 0 && num(profile.age) < ADULT_AGE;
+const rangeLabel = (isLow, isHigh) => (isLow ? t("Below the range") : isHigh ? t("Above the range") : null);
+const notForMinors = (id, name, source) => criterion(
+  id, "physical", CRITERION_STATUS.UNMEASURED, name,
+  t("This guideline is for adults aged 18 and over."), source, t("Not for your age")
+);
 
 // --- PHYSICAL: aerobic activity ---
 //
@@ -117,20 +131,21 @@ function criterion(id, aspect, status, summary, detail, source) {
 // at 3.0-5.9 MET and this app already scores walking at 3.3 MET, inside that
 // band, so excluding it here would contradict the score shown beside it. The
 // detail line says walking is included so nobody has to guess.
+// Counted at the same rates as the activity score (v205), so the two can never disagree: until v204 the score counted
+// a walking minute as 3.3 and this check counted it as a full 4, and one page both passed a week and asked for more.
 function aerobicCriterion(profile) {
-  const vigorous = num(profile.weeklyVigorousDays) * num(profile.weeklyVigorousMins);
-  const moderate = num(profile.weeklyModerateDays) * num(profile.weeklyModerateMins)
-    + num(profile.weeklyWalkingDays) * num(profile.weeklyWalkingMins);
-  const equivalent = moderate + VIGOROUS_EQUIVALENCE * vigorous;
-  const met = equivalent >= AEROBIC_MODERATE_MIN;
+  if (isMinor(profile)) return notForMinors("activityAerobic", t("Aerobic activity"), SOURCES.whoActivity2020);
+  const minutes = (days, mins) => num(profile[days]) * num(profile[mins]);
+  const equivalent = metMinutes(profile) / MODERATE_MET;
   return criterion(
     "activityAerobic",
     "physical",
-    met ? CRITERION_STATUS.MET : CRITERION_STATUS.UNMET,
+    equivalent >= AEROBIC_MODERATE_MIN ? CRITERION_STATUS.MET : CRITERION_STATUS.UNMET,
     t("Aerobic activity"),
-    tp("{moderate} min moderate (walking included) and {vigorous} min vigorous per week. The guideline is {modTarget} min moderate, or {vigTarget} min vigorous, or an equivalent mix.", {
-      moderate: Math.round(moderate),
-      vigorous: Math.round(vigorous),
+    tp("{moderate} min moderate, {walking} min walking and {vigorous} min vigorous a week. Walking counts a little less than moderate activity here. The guideline is {modTarget} min moderate, or {vigTarget} min vigorous, or a mix.", {
+      moderate: Math.round(minutes("weeklyModerateDays", "weeklyModerateMins")),
+      walking: Math.round(minutes("weeklyWalkingDays", "weeklyWalkingMins")),
+      vigorous: Math.round(minutes("weeklyVigorousDays", "weeklyVigorousMins")),
       modTarget: AEROBIC_MODERATE_MIN,
       vigTarget: AEROBIC_VIGOROUS_MIN
     }),
@@ -145,6 +160,7 @@ function aerobicCriterion(profile) {
 // were never asked. Reading the field defensively means adding
 // `weeklyStrengthDays` to the review is a one-field change with no edit here.
 function strengthCriterion(profile) {
+  if (isMinor(profile)) return notForMinors("activityStrength", t("Muscle strengthening"), SOURCES.whoActivity2020);
   const raw = profile.weeklyStrengthDays;
   if (raw === undefined || raw === null || raw === "") {
     return criterion(
@@ -168,6 +184,7 @@ function strengthCriterion(profile) {
 
 // --- PHYSICAL: BMI against the Asia-Pacific line ---
 function bmiCriterion(profile) {
+  if (isMinor(profile)) return notForMinors("bmiAsiaPacific", t("Body mass index"), SOURCES.whoWproBmi);
   const weight = num(profile.weight);
   const heightM = num(profile.height) / 100;
   if (!has(weight) || !has(heightM)) {
@@ -179,14 +196,16 @@ function bmiCriterion(profile) {
     );
   }
   const bmi = weight / (heightM * heightM);
+  const isLow = bmi < BMI_UNDERWEIGHT;
+  const isHigh = bmi >= BMI_OVERWEIGHT_ASIA;
   return criterion(
     "bmiAsiaPacific", "physical",
-    bmi < BMI_OVERWEIGHT_ASIA ? CRITERION_STATUS.MET : CRITERION_STATUS.UNMET,
+    isLow || isHigh ? CRITERION_STATUS.UNMET : CRITERION_STATUS.MET,
     t("Body mass index"),
-    tp("BMI {bmi}. The WHO Asia-Pacific overweight line is {line}, lower than the global 25 because risk rises earlier in Asian populations.", {
-      bmi: bmi.toFixed(1), line: BMI_OVERWEIGHT_ASIA.toFixed(1)
+    tp("BMI {bmi}. For Asian adults the healthy range is {low} to just under {line}.", {
+      bmi: bmi.toFixed(1), low: BMI_UNDERWEIGHT.toFixed(1), line: BMI_OVERWEIGHT_ASIA.toFixed(1)
     }),
-    SOURCES.whoWproBmi
+    SOURCES.whoWproBmi, rangeLabel(isLow, isHigh)
   );
 }
 
@@ -209,17 +228,19 @@ function sleepCriterion(profile) {
     );
   }
   const hours = num(profile.sleepHours);
-  const older = num(profile.age) >= OLDER_ADULT_AGE;
-  const max = older ? SLEEP_MAX_OLDER : SLEEP_MAX_ADULT;
-  const withinRange = hours >= SLEEP_MIN && hours <= max;
+  const isOlder = num(profile.age) >= OLDER_ADULT_AGE;
+  const isTeen = isMinor(profile);
+  const min = isTeen ? SLEEP_MIN_TEEN : SLEEP_MIN;
+  const max = isTeen ? SLEEP_MAX_TEEN : isOlder ? SLEEP_MAX_OLDER : SLEEP_MAX_ADULT;
+  const withinRange = hours >= min && hours <= max;
   return criterion(
     "sleepDuration", "physical",
     withinRange ? CRITERION_STATUS.MET : CRITERION_STATUS.UNMET,
     t("Sleep duration"),
     tp("{hours} hours a night. The recommended range for your age is {low}-{high} hours.", {
-      hours, low: SLEEP_MIN, high: max
+      hours, low: min, high: max
     }),
-    SOURCES.nsfSleep
+    SOURCES.nsfSleep, rangeLabel(hours < min, hours > max)
   );
 }
 
@@ -232,7 +253,8 @@ function sleepCriterion(profile) {
 // because silently comparing a narrower measure against a wider guideline is
 // the same class of error as the plastics per-day/per-week mismatch.
 function fruitVegCriterion(profile) {
-  if (!has(profile.vegetablePortions)) {
+  const raw = profile.vegetablePortions;
+  if (raw === undefined || raw === null || raw === "") {
     return criterion(
       "fruitVeg", "physical", CRITERION_STATUS.UNMEASURED,
       t("Fruit and vegetables"),
@@ -240,15 +262,18 @@ function fruitVegCriterion(profile) {
       SOURCES.whoDiet
     );
   }
-  const portions = num(profile.vegetablePortions);
+  // Zero is an answer. Vegetables alone can show the guideline is reached; they cannot show it is missed, because the
+  // guideline counts fruit and this app does not ask about it.
+  const portions = num(raw);
+  const isReached = portions >= VEG_PORTIONS_MIN;
   return criterion(
     "fruitVeg", "physical",
-    portions >= VEG_PORTIONS_MIN ? CRITERION_STATUS.MET : CRITERION_STATUS.UNMET,
+    isReached ? CRITERION_STATUS.MET : CRITERION_STATUS.UNMEASURED,
     t("Fruit and vegetables"),
-    tp("{portions} vegetable portions a day. The guideline is 400 g of fruit and vegetables, about {target} portions — this app asks only about vegetables, so the check is a strict one.", {
-      portions, target: VEG_PORTIONS_MIN
-    }),
-    SOURCES.whoDiet
+    tp(isReached
+      ? "{portions} portions of vegetables a day. That alone reaches the guideline of about {target} portions of fruit and vegetables."
+      : "{portions} portions of vegetables a day. The guideline is about {target} portions of fruit and vegetables together. This app does not ask about fruit, so it cannot tell.", { portions, target: VEG_PORTIONS_MIN }),
+    SOURCES.whoDiet, isReached ? null : t("Cannot tell")
   );
 }
 
@@ -279,8 +304,8 @@ function who5Criterion(baseline) {
     above ? CRITERION_STATUS.MET : CRITERION_STATUS.UNMET,
     t("Well-being screening"),
     above
-      ? tp("WHO-5 well-being {score}/100, above the {cutoff} screening threshold.", { score: score100, cutoff: WHO5_CUTOFF })
-      : tp("WHO-5 well-being {score}/100, at or below the {cutoff} screening threshold. That is a prompt to talk to someone, not a diagnosis or a ranking.", { score: score100, cutoff: WHO5_CUTOFF }),
+      ? tp("WHO-5 {score} of 100. This is above {cutoff}, the line where looking closer is advised.", { score: score100, cutoff: WHO5_CUTOFF })
+      : tp("WHO-5 {score} of 100. At {cutoff} or lower, it is a good idea to talk to someone or get a fuller check. This is a prompt, not a diagnosis.", { score: score100, cutoff: WHO5_CUTOFF }),
     SOURCES.who5Cutoff
   );
 }

@@ -4,11 +4,10 @@
 // the text hard to read. I think softer shade of color would help."
 //
 // Every instrument lists its options from the lowest wording to the highest
-// (Never ... Always), so the order is laid out by the stylesheet alone: the
-// markup, the tab order and what a screen reader hears stay low to high.
-//
-// On a phone the owner then chose "the best answer on top" (2026-12-23), as the
-// keepers' chats list them: the markup says which end that is.
+// (Never ... Always). On a phone the owner then chose "the best answer on top"
+// (2026-12-23), as the keepers' chats list them. Until v204 the stylesheet
+// turned the list round, and the keyboard and a screen reader still met it from
+// the bottom; since v205 the markup itself is in the order it is seen.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -31,6 +30,15 @@ const body = (src, selector) => {
   return src.slice(at, src.indexOf("}", at));
 };
 
+// Which order the form writes depends on the width it is drawn at.
+const onPhone = (draw) => {
+  const before = globalThis.matchMedia;
+  globalThis.matchMedia = () => ({ matches: true });
+  try { return draw(); } finally { if (before) globalThis.matchMedia = before; else delete globalThis.matchMedia; }
+};
+const firstValues = (html) => html.split('class="radio-group"').slice(1).map((g) => g.match(/value="(-?\d+)"/)[1]);
+const turned = (draw) => { const wide = firstValues(draw()), tall = onPhone(() => firstValues(draw())); return wide.map((v, i) => v !== tall[i]); };
+
 test("on a computer the answers run left to right in one row, lowest first", () => {
   const group = body(desktop, ".journey .radio-group");
   assert.match(group, /display: grid;/);
@@ -46,8 +54,11 @@ test("on a computer the answers run left to right in one row, lowest first", () 
 test("on a phone the answer that scores best is on top", () => {
   const group = body(phone, ".journey .radio-group");
   assert.match(group, /display: flex;/);
-  assert.match(group, /flex-direction: column-reverse;/);
-  assert.match(body(phone, '.journey .radio-group[data-best="first"]'), /flex-direction: column;/);
+  assert.match(group, /flex-direction: column;/);
+  assert.doesNotMatch(css, /column-reverse/, "the eye and the keyboard go the same way");
+  const [low, high] = [firstValues(instrumentBlock("gse")), onPhone(() => firstValues(instrumentBlock("gse")))];
+  assert.deepEqual(high, low.map(() => "4"));
+  assert.deepEqual(low, high.map(() => "1"));
 });
 
 test("the phone's top answer is the keeper's number 1, question for question", () => {
@@ -87,8 +98,7 @@ test("questions with the same words to choose from keep one order within a quest
 });
 
 test("a carried-over question decides nothing: the first one asked does", () => {
-  const marks = (html) => [...html.matchAll(/<div class="radio-group"( data-best="first")?>/g)].map((m) => Boolean(m[1]));
-  assert.deepEqual(marks(deepInstrumentBlock("pss10", [3, 0, 1])), [false, false, false]);
+  assert.deepEqual(turned(() => deepInstrumentBlock("pss10", [3, 0, 1])), [true, true, true]);
 });
 
 test("relatives and friends are marked where the questions differ by that word, and nowhere else", () => {
@@ -97,12 +107,11 @@ test("relatives and friends are marked where the questions differ by that word, 
   assert.doesNotMatch(instrumentBlock("ptm"), /<mark>/);
 });
 
-test("the form marks the questions whose list runs from its first answer", () => {
-  const marks = (html) => [...html.matchAll(/<div class="radio-group"( data-best="first")?>/g)].map((m) => Boolean(m[1]));
-  assert.deepEqual(marks(instrumentBlock("cfpb")), [true, true, true, false, false]);
-  assert.deepEqual(marks(instrumentBlock("gse")), Array(6).fill(false));
-  assert.deepEqual(marks(instrumentBlock("st5")), Array(5).fill(true));
-  assert.deepEqual(marks(deepInstrumentBlock("pss10")), Array(10).fill(true));
+test("on a phone the form turns round only the questions whose best answer is last", () => {
+  assert.deepEqual(turned(() => instrumentBlock("cfpb")), [false, false, false, true, true]);
+  assert.deepEqual(turned(() => instrumentBlock("gse")), Array(6).fill(true));
+  assert.deepEqual(turned(() => instrumentBlock("st5")), Array(5).fill(false));
+  assert.deepEqual(turned(() => deepInstrumentBlock("pss10")), Array(10).fill(false));
 });
 
 const hex = (n) => n.toString(16).padStart(2, "0");

@@ -69,9 +69,12 @@ test("moderate and vigorous combine at the 2:1 equivalence WHO allows", () => {
   assert.equal(statusOf({ ...mixed, weeklyVigorousMins: 29 }, "activityAerobic"), UNMET);
 });
 
-test("walking counts toward the moderate total, matching the 3.3 MET the score uses", () => {
-  const walker = { ...BASE, weeklyWalkingDays: 5, weeklyWalkingMins: 30 }; // 150
-  assert.equal(statusOf(walker, "activityAerobic"), MET);
+test("walking counts at the 3.3 MET the score uses, so the two cannot disagree (v205)", () => {
+  // 150 min x 3.3 = 495, under the 600 both read. 182 min is the first that reaches it.
+  const walker = { ...BASE, weeklyWalkingDays: 1, weeklyWalkingMins: 150 };
+  assert.equal(statusOf(walker, "activityAerobic"), UNMET);
+  assert.equal(statusOf({ ...walker, weeklyWalkingMins: 181 }, "activityAerobic"), UNMET);
+  assert.equal(statusOf({ ...walker, weeklyWalkingMins: 182 }, "activityAerobic"), MET);
 });
 
 // --- MUSCLE STRENGTHENING: unmeasured until the review asks ---
@@ -111,6 +114,21 @@ test("BMI is unmeasured without both height and weight", () => {
   assert.equal(statusOf({ ...BASE, weight: undefined, height: undefined }, "bmiAsiaPacific"), UNMEASURED);
 });
 
+test("a BMI under 18.5 is outside the range too, and the label says which way (v205)", () => {
+  const of = (weight) => criteriaForAspect({ ...BASE, weight, height: 170 }, null, "physical").find(x => x.id === "bmiAsiaPacific");
+  assert.deepEqual([of(53).status, of(53).label], [UNMET, "Below the range"]);
+  assert.deepEqual([of(54).status, of(54).label], [MET, null]);
+  assert.deepEqual([of(70).status, of(70).label], [UNMET, "Above the range"]);
+});
+
+test("under 18 the adult guidelines are not used, and sleep has its own range (v205)", () => {
+  const teen = { ...BASE, age: 16, weight: 50, height: 170, weeklyStrengthDays: 3, weeklyModerateDays: 5, weeklyModerateMins: 40 };
+  for (const id of ["activityAerobic", "activityStrength", "bmiAsiaPacific"]) assert.equal(statusOf(teen, id), UNMEASURED, id);
+  assert.equal(statusOf({ ...teen, sleepHours: 7.5 }, "sleepDuration"), UNMET);
+  assert.equal(statusOf({ ...teen, sleepHours: 10 }, "sleepDuration"), MET);
+  assert.equal(statusOf({ ...teen, age: 18, sleepHours: 7.5 }, "sleepDuration"), MET);
+});
+
 // --- SLEEP: a BAND (7-9, or 7-8 from 65), so too much is outside it too ---
 
 test("sleep is a range, not a floor: 6.9 and 9.1 both fall outside", () => {
@@ -140,20 +158,23 @@ test("0 hours of sleep is an answer: outside the range, not unmeasured (v189)", 
 // --- FRUIT AND VEGETABLES: 400 g = 5 portions ---
 
 test("vegetables turn over at 5 portions, the WHO 400 g equivalent", () => {
-  assert.equal(statusOf({ ...BASE, vegetablePortions: 4.9 }, "fruitVeg"), UNMET);
+  assert.equal(statusOf({ ...BASE, vegetablePortions: 4.9 }, "fruitVeg"), UNMEASURED); // fruit is not asked, so it cannot be a miss
   assert.equal(statusOf({ ...BASE, vegetablePortions: 5 }, "fruitVeg"), MET);
 });
 
 test("the vegetable detail line discloses that fruit is not counted", () => {
   // The app measures vegetables only, so this check is stricter than WHO
   // intends. That limitation must be stated, not buried.
-  const c = criteriaForAspect({ ...BASE, vegetablePortions: 5 }, null, "physical")
+  const c = criteriaForAspect({ ...BASE, vegetablePortions: 3 }, null, "physical")
     .find(x => x.id === "fruitVeg");
-  assert.match(c.detail, /only about vegetables/);
+  assert.match(c.detail, /does not ask about fruit/);
+  assert.equal(c.label, "Cannot tell");
 });
 
 test("vegetables are unmeasured when the field is absent", () => {
-  assert.equal(statusOf({ ...BASE, vegetablePortions: 0 }, "fruitVeg"), UNMEASURED);
+  const of = (v) => criteriaForAspect({ ...BASE, vegetablePortions: v }, null, "physical").find(x => x.id === "fruitVeg");
+  for (const missing of [undefined, null, ""]) assert.equal(of(missing).label, null);
+  assert.equal(of(0).label, "Cannot tell", "zero is an answer");
 });
 
 // --- WHO-5: the screening threshold at 50/100 ---
@@ -175,7 +196,7 @@ test("the WHO-5 shortfall wording is a prompt, never a diagnosis or a rank", () 
   // imply a diagnosis or a population standing.
   const c = evaluateCriteria(BASE, { who5: 8 }).find(x => x.id === "who5Threshold");
   assert.equal(c.status, UNMET);
-  assert.match(c.detail, /not a diagnosis or a ranking/);
+  assert.match(c.detail, /a prompt, not a diagnosis/);
   assert.doesNotMatch(c.detail, /average|percentile/i);
 });
 
@@ -215,7 +236,7 @@ test("criteriaForAspect returns an empty array for the six uncovered aspects", (
 
 test("the tally counts only measurable checks, never scoring 'not asked' as a miss", () => {
   // BASE meets nothing measurable; strength is unmeasured and so is WHO-5.
-  assert.deepEqual(criteriaTally(BASE, null), { met: 0, total: 4 });
+  assert.deepEqual(criteriaTally(BASE, null), { met: 0, total: 3 });
   const healthy = {
     ...BASE,
     weeklyModerateDays: 5, weeklyModerateMins: 40,
@@ -256,7 +277,7 @@ test("the BMI benchmark note reports the Asia-Pacific line, not the global 25", 
   assert.doesNotMatch(note, /BMI-25 line/, "the retired global-25 wording must be gone");
   // The Thai NHES share stays pinned to the >= 25 figure it actually measures —
   // no interpolated >= 23 share is invented.
-  assert.match(note, /BMI 25 or above/);
+  assert.match(note, /at 25 or above/);
 });
 
 test("the vegetable pledge default matches the WHO guideline it cites", () => {
@@ -309,7 +330,8 @@ test("AVERAGE_ASPECT_SCORES moved only where v46 and v64 intended", () => {
   //
   // Asserting the whole object is what proves the other five did NOT drift.
   assert.deepEqual({ ...AVERAGE_ASPECT_SCORES }, {
-    finance: 49, physical: 62, mental: 69, relationships: 70,
+    finance: 50, // 49 before v205, when the top tax band moved to 5,000,000 THB a year
+    physical: 62, mental: 69, relationships: 70,
     personalGoals: 57, socialContribution: 41, environment: 50, humanityFuture: 50
   });
 });

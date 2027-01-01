@@ -229,7 +229,7 @@ test("a change of one point looks small on the trend", () => {
 test("an aspect page's explanations are numbered notes at its end, in reading order", () => {
   renderAspectPage(MAIN, STATE, "physical");
   const out = html();
-  for (const gone of ["<details", "percentile-band", "focus-meta", "How this is worked out", "· typical range", "Standing vs Society", "Component Breakdown", "Suggested Focus", "re-measures this aspect from"]) {
+  for (const gone of ["<details", "percentile-band", "focus-meta", "How this is worked out", "· estimated range", "Standing vs Society", "Component Breakdown", "Suggested Focus", "re-measures this aspect from"]) {
     assert.ok(!out.split('class="part-of aspect-notes"')[0].includes(gone), `${gone} is still in the page's main view`);
   }
   for (const heading of ["What it(&#39;|')s made of", "Where to start", "Notes and sources"]) assert.match(out, new RegExp(heading));
@@ -240,7 +240,7 @@ test("an aspect page's explanations are numbered notes at its end, in reading or
   const notes = out.slice(out.indexOf('class="part-of aspect-notes"'));
   assert.deepEqual([...notes.matchAll(/<li id="fn-([a-z]+)"/g)].map(m => m[1]), ["grade", "character", "compare"]);
   assert.match(notes, /made up for fun/, "the character's disclaimer is kept");
-  assert.match(notes, /“Percentile” = the share of people you're ahead of/);
+  assert.match(notes, /The percentile shows where this one measure sits/);
   assert.match(notes, /class="fn-sources"><li><a href="https:/, "the sources are listed");
   assert.ok(out.lastIndexOf("aspect-focus") < out.indexOf("aspect-notes"), "the notes come last");
 });
@@ -267,7 +267,7 @@ test("an unranked aspect says so in the top, and why in a note", () => {
   const out = html();
   assert.match(out, /class="aspect-standing">Not ranked<sup class="fn-ref"><a id="fnref-grade"/);
   assert.doesNotMatch(out, /aspect-society/);
-  assert.match(out, /<li id="fn-grade"[^>]*>[\s\S]*A rank needs a population/);
+  assert.match(out, /<li id="fn-grade"[^>]*>[\s\S]*we need figures about other people/);
 });
 
 test("the trend waits for a second week rather than repeat the score", () => {

@@ -105,7 +105,7 @@ const buildThings = () => ({
   relationships: [[t("Hall"), t("room for everyone you are close to")], [t("Table"), t("where everyone gathers")], [t("Hearth"), t("few people, all of them warm")], [t("Doorway"), t("your people are on the other side")]],
   personalGoals: [[t("Loom"), t("learning and delivering, thread by thread")], [t("Anvil"), t("reliable work, struck true")], [t("Sketchbook"), t("full of ideas, many still drawing")], [t("Workbench"), t("ideas laid out, waiting their turn")]],
   socialContribution: [[t("Compass"), t("time, money and heart, pointed outward")], [t("Bowl"), t("giving steadily, out of habit")], [t("Bridge"), t("the wish to help, still being built")], [t("Road"), t("your own way, for now")]],
-  environment: [[t("Grove"), t("careful habits and a light footprint")], [t("Garden"), t("caring a lot, even in the city")], [t("Clearing"), t("a light footprint, without trying")], [t("Treeline"), t("just arriving at the edge of the woods")]],
+  environment: [[t("Grove"), t("careful habits and a light footprint")], [t("Garden"), t("caring for nature every day")], [t("Clearing"), t("a light footprint, without trying")], [t("Treeline"), t("just arriving at the edge of the woods")]],
   humanityFuture: [[t("Ship"), t("stocked and ready for any weather")], [t("Granary"), t("full stores and skills you trust")], [t("Sail"), t("travelling light, at home anywhere")], [t("Telescope"), t("the view ahead just opening")]]
 });
 

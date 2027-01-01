@@ -280,7 +280,7 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
       const button = document.createElement("button");
       button.type = "button";
       button.className = "lumi-choice";
-      button.innerHTML = `<span class="lumi-key" aria-hidden="true">${i + 1}</span>${option.l}`;
+      button.innerHTML = `<span class="lumi-key" aria-hidden="true">${i + 1}</span><span>${option.l}${option.note ? `<small class="lumi-note">${option.note}</small>` : ""}</span>`;
       if (chosen?.v === option.v) button.setAttribute("aria-pressed", "true");
       button.addEventListener("click", () => choose(option));
       ui.choices.append(button);
@@ -306,6 +306,7 @@ export function createLumiChat({ onClose, onResult, closeLabel = "Back to the Ma
     const send = document.createElement("button");
     Object.assign(send, { type: "submit", className: "lumi-choice lumi-send", textContent: t("Next") });
     form.append(box, send, error);
+    form.addEventListener("input", () => { error.hidden = true; box.removeAttribute("aria-invalid"); });   // what was wrong is being put right
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const typed = accept(step.input, box.value);

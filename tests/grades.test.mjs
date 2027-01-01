@@ -91,7 +91,8 @@ test("survey aspects are ungraded until a baseline exists", () => {
   // average with no distribution behind it, so the rank -- and with it the
   // letter grade -- was removed rather than re-based.
   assert.equal(grades.environment, null, "an unranked aspect is never graded");
-  for (const key of ["physical", "socialContribution"]) {
+  assert.equal(grades.socialContribution, null, "an unranked aspect is never graded (v205)");
+  for (const key of ["physical"]) {
     assert.ok(grades[key] && grades[key].grade, `${key} should be gradeable from the profile alone`);
   }
   // finance is a third route to null: since v77 it grades off its COMPOSITE
@@ -332,6 +333,6 @@ test("a high earner in real distress no longer outranks a calm low earner", () =
   assert.ok(poorCalm > richDistressed,
     `calm low earner ${poorCalm} should score above distressed high earner ${richDistressed}`);
   assert.equal(gradeForFinance(poorCalm).grade, "B", "calm and low-income reads as B");
-  assert.equal(gradeForFinance(richDistressed).grade, "C",
-    "distressed and high-income reads as C — the income no longer buys the A");
+  assert.equal(gradeForFinance(richDistressed).grade, "D",
+    "distressed and high-income reads as D — the income no longer buys the A");
 });

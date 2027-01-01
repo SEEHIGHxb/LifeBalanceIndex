@@ -107,12 +107,8 @@ input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: va
 .gauge-fill { height: 100%; border-radius: 5px 0 0 5px; background: var(--key); }
 .gauge-range { position: absolute; bottom: -10px; height: 4px; border-radius: 2px; background: var(--ink); }
 .gauge-marker { position: absolute; top: -5px; width: 3px; height: 20px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); }
-.gauge-note, .benchmark-detail, .percentile-definition, .component-detail { font-size: var(--text-base); line-height: 1.55; color: var(--soft); }
-.benchmark-plain-lead { font-weight: 700; }
-.benchmark-plain-lead .percentile-band { margin-left: 6px; }
-.benchmark-detail .benchmark-method { white-space: nowrap; }
+.gauge-note, .component-detail { font-size: var(--text-base); line-height: 1.55; color: var(--soft); }
 .benchmark-verified { font-weight: 800; }
-.percentile-band { display: inline-block; padding: 1px 10px; border: 2px solid currentColor; border-radius: 13px; font-size: var(--text-xs); font-weight: 700; white-space: nowrap; }
 .benchmark-sources { margin-top: 10px; font-size: var(--text-base); }
 .benchmark-sources summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
 .benchmark-sources ul { padding-left: 20px; }

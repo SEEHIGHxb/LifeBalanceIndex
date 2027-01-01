@@ -127,8 +127,8 @@ test("activity advice adapts to region", () => {
     .find(s => s.componentKey === "activity");
   const prov = getAspectSuggestions(makeState(), "physical")
     .find(s => s.componentKey === "activity");
-  assert.match(bkk.text, /BTS|MRT/, "Bangkok advice mentions transit walking");
-  assert.doesNotMatch(prov.text, /BTS|MRT/, "Provinces advice does not assume BTS");
+  assert.match(bkk.text, /the train/, "Bangkok advice mentions transit walking");
+  assert.doesNotMatch(prov.text, /the train/, "Provinces advice does not assume a train");
   assert.notEqual(bkk.text, prov.text);
 });
 

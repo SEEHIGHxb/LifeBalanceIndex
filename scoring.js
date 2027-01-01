@@ -337,9 +337,9 @@ export function relationshipsComposite(lsnsRaw, uclaRaw, rasRaw) {
 // domain — it cannot move between yearly retests, and a low number reads as a
 // verdict on who someone is rather than on how their life is going.
 //
-// Grit is still asked, still stored, and still SHOWN: as a component bar on the
-// aspect page and as a note on the benchmark card. It informs, it no longer
-// ranks. That is why gritScore() is still exported.
+// Since v205 the journey no longer asks it; the in-depth section does, and a save
+// that has it still SHOWS it: as a component bar on the aspect page and as a note
+// on the benchmark card. That is why gritScore() is still exported.
 //
 // The two surviving weights are the old 0.4 and 0.3 RENORMALIZED over 0.7,
 // not re-picked. So this change is grit's removal and nothing else — the

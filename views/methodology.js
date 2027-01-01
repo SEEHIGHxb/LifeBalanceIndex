@@ -74,7 +74,7 @@ export const COMPARISON_SAMPLES = [
   // no rank.
   { aspect: "Relationships", sample: "UCLA-3: US Health and Retirement Study, ages 57-85. LSNS-6: European over-65s. Band placement only: Community and Engagement Survey 2025/26 (DCMS), England, adults 16+, base 160,813 — Tables C4 and C5.", where: "wrongAgePlusEngland", rank: "noneBanded" },
   { aspect: "Personal Goals", sample: "General Self-Efficacy Scale, 25-country pooled norms (N=19,120)", where: "multi", rank: "ranked" },
-  { aspect: "Social Contribution", sample: "CAF World Giving Index — Thai donating and volunteering rates", where: "thAdults", rank: "band" },
+  { aspect: "Social Contribution", sample: "CAF World Giving Index — Thai donating and volunteering rates", where: "thAdults", rank: "none" },
   // v77: was `band` on the ~3/day Thai plastic average. `band` means "placed
   // AND ranked inside the band" (see RANK_LABELS), and that second half rested
   // on a 2-99 ladder derived from that single average with no per-person
@@ -90,7 +90,6 @@ export const COMPARISON_SAMPLES = [
 const RANK_LABELS = () => ({
   ranked: t("Ranked"),
   table: t("Ranked from a published table"),
-  band: t("Band placement"),
   none: t("Not ranked"),
   // Distinct from `band`: those aspects place you in a band AND rank you inside
   // it. This one places you and stops.
@@ -98,12 +97,12 @@ const RANK_LABELS = () => ({
 });
 
 const WHERE_LABELS = () => ({
-  thWorking: t("Thailand · working age"),
+  thWorking: t("Thailand · employees"),
   thAdults: t("Thailand · adults"),
   thWorkers: t("Thailand · workers"),
   deAdults: t("Germany · adults"),
   deAdultsAge: t("Germany · adults, by age band"),
-  multi: t("25 countries · adults"),
+  multi: t("25 countries · ages 12 to 94"),
   wrongAgePlusEngland: t("Norms: wrong age band. Band placement: England · adults 16+"),
   noThaiNorm: t("None published — measured, not ranked")
 });
@@ -122,10 +121,10 @@ const WHERE_LABELS = () => ({
 const CRITERION_ROWS = () => [
   { aspect: t("Physical"), check: t("Aerobic activity"), rule: t("150 min moderate or 75 min vigorous per week, or an equivalent mix"), source: "WHO Guidelines on physical activity and sedentary behaviour, 2020" },
   { aspect: t("Physical"), check: t("Muscle strengthening"), rule: t("2 or more days per week"), source: "WHO Guidelines on physical activity and sedentary behaviour, 2020" },
-  { aspect: t("Physical"), check: t("Body mass index"), rule: t("Under 23.0 — the Asia-Pacific overweight line, not the global 25"), source: "WHO Western Pacific / Asia-Pacific BMI classification" },
-  { aspect: t("Physical"), check: t("Sleep duration"), rule: t("7-9 hours a night, or 7-8 from age 65"), source: "National Sleep Foundation (Hirshkowitz et al. 2015, Sleep Health)" },
+  { aspect: t("Physical"), check: t("Body mass index"), rule: t("From 18.5 to under 23.0, the healthy range for Asian adults"), source: "WHO Western Pacific / Asia-Pacific BMI classification" },
+  { aspect: t("Physical"), check: t("Sleep duration"), rule: t("7-9 hours a night, 7-8 from age 65, or 8-10 under 18"), source: "National Sleep Foundation (Hirshkowitz et al. 2015, Sleep Health)" },
   { aspect: t("Physical"), check: t("Fruit and vegetables"), rule: t("400 g a day, about 5 portions"), source: "WHO healthy diet fact sheet" },
-  { aspect: t("Mental"), check: t("Well-being screening"), rule: t("Above 50 of 100 on the WHO-5 — a screening threshold, not a rank"), source: "Topp et al. 2015, Psychother Psychosom 84(3):167-176" }
+  { aspect: t("Mental"), check: t("Well-being screening"), rule: t("Above 50 of 100 on the WHO-5. At 50 or lower, a fuller check is advised"), source: "Topp et al. 2015, Psychother Psychosom 84(3):167-176" }
 ];
 
 function criterionRows() {
@@ -155,7 +154,7 @@ function comparisonRows() {
 function aspectSection(title, formula, rationale, cites) {
   const provenance = cites.length
     ? citeLinks(cites)
-    : escapeHtml(t("App-authored behavioral items — not a standardized instrument. Read this aspect as a habits index, not a validated psychological measure."));
+    : escapeHtml(t("This app wrote these questions itself. They look at everyday habits and are not a tested questionnaire."));
   return foldRow(title, `
       <p>${escapeHtml(formula)}</p>
       <p>${escapeHtml(rationale)}</p>
@@ -171,62 +170,62 @@ export function renderMethodology(containerId, state) {
   renderStagePage(container, () => `
     <div class="stage-page textpage methodology">
     ${topMarkup({ aspect: "humanityFuture", word: t("How scores are measured"), body: [
-      t("Each aspect score (0-100) combines published, validated questionnaires with facts you report about your life. This page shows every instrument, how it is scored, how the parts are weighted, and the known limitations — so no number is a black box."),
-      t("This is a self-reflection tool, not a medical or psychological diagnosis. If a score worries you, treat it as a prompt to talk to a professional, not as a verdict.")
+      t("Each score from 0 to 100 comes from numbers you enter, published questionnaires, and some questions this app wrote itself. This page shows which is which, how each part counts, and what we know is weak."),
+      t("This is for looking at your own life. It cannot diagnose anything. If a score worries you, talk to a professional.")
     ].map(line => `<p>${escapeHtml(line)}</p>`).join("") })}
 
     ${textSection(t("What it does not measure"), `
-      <p class="aspect-blurb methodology-nongoal">${t("One thing this app does not measure: your worth as a person. Every number here is built from behavior you reported and circumstances you were handed — what you earn, how you slept, who is near you, how much time you have — and all of those move. Read a low score as a description of a situation, never as a judgment on the person living in it.")}</p>`, "creed")}
+      <p class="aspect-blurb methodology-nongoal">${t("There is one thing this app does not measure: your worth. The numbers come from your answers and from what is around you, such as income, sleep, people and time, and all of that can change. A low score describes a situation. It does not judge the person in it.")}</p>`, "creed")}
 
     <section class="part-of textsec">
       ${label(t("The eight aspects"))}
       <div>
       ${aspectSection(
         t("Finance"),
-        t("15% income standing + 85% CFPB Financial Well-Being score (official age-banded table). Those two weights are the whole score. Income standing is a magnitude, not a rank: the published average wage (15,947 THB/mo) scores 50 and the Revenue Department's top tax band (333,333 THB/mo) scores full marks, on a log scale so each doubling of income is worth the same. It is not the income percentile shown on the Finance page: a percentile flattens out at the top, because almost everyone is below a top earner. Savings is entered in baht, turned into a rate for you, and shown on the Finance page without being scored, because the CFPB questions already ask about money left over at the end of the month."),
-        t("No validated financial well-being instrument scores raw income, and the CFPB's own published figures move only about 14 points from the lowest income band to the highest. So how you are coping carries the score, and your salary informs it rather than deciding it. The 15% is this app's own reading of that 14-point spread, not a published weight."),
+        t("15% income + 85% financial well-being (CFPB, with its own table by age). Income is placed on a scale this app made: average pay (15,947 THB a month) is 50, and 416,667 THB a month, where the top 35% tax rate begins, is full marks. For Bangkok the middle is higher, because incomes there are. Savings is shown but not scored, because the CFPB questions already ask about money left over at the end of the month."),
+        t("We found no tested financial well-being scale that scores income itself, and in the CFPB's own figures the lowest and highest income groups are only about 14 points apart. So most of the score is about how money feels to you. The 15% for income is our choice, based on that gap. It is not a published weight."),
         ["cfpb"]
       )}
       ${aspectSection(
         t("Physical"),
-        t("40% activity (IPAQ MET-minutes vs the WHO 600 guideline) + 20% Asian-BMI band + 20% sleep (Jenkins Sleep Scale + reported duration) + 20% nutrition (vegetables + water). Missing measurements are omitted and the weights renormalized — never faked."),
-        t("Activity carries the most weight because it has the strongest evidence base and is the component that closing the week re-measures most directly."),
+        t("Movement 40% (MET-minutes, set against the 600 line), BMI 20% (Asian bands), sleep 20% (sleep trouble and hours), vegetables and water 20%. Anything you leave empty is left out, and the rest shares its weight."),
+        t("Movement weighs most because it has strong research behind it, and the weekly check-in asks about it again. The weights are our choice."),
         ["ipaq", "jss"]
       )}
       ${aspectSection(
         t("Mental"),
-        t("50% WHO-5 well-being + 50% ST-5 stress resilience (Thai DMH cutoffs, inverted so calmer scores higher). The in-depth PSS-10 refines the stress half when completed."),
-        t("An equal split of positive well-being and stress keeps one bad week from dominating the score."),
+        t("50% WHO-5 well-being + 50% ST-5 stress, turned around so that less stress scores higher. If you finish the longer section, the PSS-10 shares the stress half."),
+        t("Half comes from how you have been feeling and half from stress, so neither decides the score alone."),
         ["who5", "st5", "pss"]
       )}
       ${aspectSection(
         t("Relationships"),
-        t("40% social network (LSNS-6) + 30% low loneliness (UCLA-3) + 30% relationship satisfaction (RAS, couples only). Singles reweight to 50/50 — being single is never penalized."),
-        t("Network size and felt loneliness measure different things; both matter, so neither dominates."),
+        t("People you can turn to 40% (LSNS-6), loneliness 30% (UCLA-3, where less is better), and how things are with a partner 30% (RAS). If you are single, the first two count half each. Being single takes nothing away."),
+        t("Knowing many people and feeling lonely are two different things, so we look at both."),
         ["lsns", "ucla", "ras"]
       )}
       ${aspectSection(
         t("Personal Goals"),
-        t("An equal third each: goal progress (CIT Accomplishment), self-efficacy (GSE), and active learning — half your weekly study hours, half the CIT Learning subscale. The in-depth section adds the full GSE-10 and Rosenberg self-esteem; both CIT subscales are re-asked at every monthly check-in instead. Grit is asked and shown, but not scored."),
-        t("Goal progress is the only part named after what the aspect is called. Three things to know about it. The equal weighting is our choice, not the instrument's: its authors publish no rule for combining their subscales, so we follow what they did when they built their own short form and weight the parts equally. It is a self-appraisal, not a record of what you did — your weekly goals earn points and change no score, because nothing published licenses scoring wellbeing from attainment you set yourself. And it is deliberately not ranked against a norm: the only published norms are American, and the instrument's own cross-national study found this subscale's wording shifts between countries. It also overlaps with life satisfaction more than most, so a low reading here and a low Mental score are not two independent findings. The learning half pairs your study hours with the same inventory's Learning subscale, which is not ranked either, for the same reason. Its authors describe learning as possibly peripheral to wellbeing rather than central, so a three-question appraisal does not carry the whole term. One limitation across the whole aspect: its three parts correlate moderately with each other in the source research, so they are related readings rather than three independent ones. Grit is not scored for a different reason: a meta-analysis of 66,807 people found it nearly identical to ordinary conscientiousness, making it a personality trait rather than a life domain."),
+        t("A third each: getting things done (CIT), belief that you can handle problems (GSE), and learning, which is half your weekly hours and half three questions. The longer section adds the full ten GSE questions and the Rosenberg self-esteem scale. Grit is asked only in the longer section, and it is shown, not scored."),
+        t("The three parts count the same. That is our choice: the makers of the CIT gave no rule for joining its parts. The CIT questions ask how you see yourself, and do not record what you did. Your weekly goals earn points but do not change this score. We do not rank the CIT questions, because the norms we found are from the US and the words can mean different things in different cultures. The three parts also move together to some degree, so they are not three separate pieces of proof. Grit is not scored, because a review of 66,807 people found it is hard to tell apart from being a careful, steady person."),
         ["citacc", "citlearn", "gse", "grit", "rses"]
       )}
       ${aspectSection(
         t("Social Contribution"),
-        t("40% everyday helping (friends and family, colleagues and neighbours, strangers) + 30% giving money (how often + amount vs income) + 30% volunteering and community (hours, community activities, civic participation)."),
-        t("Giving money and giving time are weighted equally; civic habits count but are the hardest to self-report accurately. Money you send to your family is asked for on its own, shown on the Social Contribution page, and deliberately not part of the score. The two published participation rates that fix the band for this percentile measure donating money to an organisation and formal volunteering, and neither asks about supporting parents. Adding it to a score whose band those rates decide would move you up a ranking whose population was never asked the question. So it is reported, named as giving, and left unranked, the same way this app treats every other measurement it has no honest population for."),
+        t("Everyday help 40% (family and friends, colleagues and neighbours, strangers), giving money 30% (how often, and how much next to your income), volunteering and community 30% (hours, local events, taking part)."),
+        t("Money and time count equally. Money you send to your family is asked separately and shown, but not scored, because this part is about people outside the family. We only have two Thai figures here, the share who gave money and the share who volunteered, so this aspect has no rank."),
         []
       )}
       ${aspectSection(
         t("Environment"),
-        t("40% waste (daily single-use plastics vs the ~3/day Thai average + recycling habits) + 40% transit choices + 20% conservation habits."),
-        t("Plastics and transport dominate the part of an individual Thai footprint that daily habits can actually change."),
+        t("40% waste (single-use plastic a day, against about 3 in one Thai survey, and recycling) + 40% how you travel + 20% saving water and power."),
+        t("Waste and travel weigh more because they are things you can change day to day. The weights are our choice."),
         []
       )}
       ${aspectSection(
         t("Humanity's Future"),
-        t("20% future skills + 20% legacy actions + 20% offering (giving toward future generations and passing skills on) + 20% long-horizon planning + 20% maintaining (keeping a home, tools, land, animals or something shared in good order). The in-depth CFC-12 adds a validated future-orientation reading."),
-        t("Five equal parts, because there is no published evidence for ranking them. This aspect is measured but NOT ranked against a population, because no Thai norm for purpose, legacy or generativity is published. Holding retirement investments is shown here but counts only in Finance: ranking on it would rank your income rather than your contribution. The maintaining question is here because psychology describes contributing to the future as creating, maintaining and offering, and work that sustains rather than originates should count too. If you answered before that question was added, your reading stays on the earlier five-question scale and is labelled with it, because restating an old answer against a question you were never asked would be a guess rather than a measurement."),
+        t("Five parts, 20% each: skills for later, leaving something good behind, passing things on (giving for the next generation and teaching), planning ahead, and looking after things (home, tools, land, pets or shared places). The longer section adds the CFC-12, a published scale about thinking ahead."),
+        t("The five parts count equally because we found no evidence for weighing one above another. There is no rank, because we have not found Thai figures on purpose or legacy. Retirement savings do not count here. If you answered before the question about looking after things was added, your result stays on the earlier five questions."),
         ["cfc"]
       )}
       </div>
@@ -236,7 +235,7 @@ export function renderMethodology(containerId, state) {
       ${label(t("How to read the numbers"))}
       <div>
       ${foldRow(t("Who you are actually compared with"), `
-      <p class="aspect-blurb">${t("A percentile is a claim about where you sit among a group of people — so the group matters as much as the number. A literature search in July 2026 found no representative Thai general-adult norm published for any of the questionnaires here. Every reference sample is therefore either foreign or non-representative, and this table says which is which instead of leaving you to assume the comparison is with Thai people your age.")}</p>
+      <p class="aspect-blurb">${t("When the app says where you stand, it matters who you are compared with. In the searches we have done, we have not found a Thai general-adult table for these questionnaires, so some comparisons use people in other countries. This table says which.")}</p>
       <div class="provenance-scroll">
         <table class="provenance-table">
           <thead>
@@ -250,14 +249,14 @@ export function renderMethodology(containerId, state) {
           <tbody>${comparisonRows()}</tbody>
         </table>
       </div>
-      <p class="aspect-blurb">${t("Relationships is the one aspect with no rank at all. Its two questionnaires are normed on people a generation older — UCLA-3 on US adults aged 57-85, LSNS-6 on European over-65s — and the size of that error is unknown and differs between the two scales. Your scores and the social-isolation cutoff are still shown, because those are real measurements; the rank is withheld, because it would be a guess wearing a number's clothes.")}</p>
-      <p class="aspect-blurb">${t("It does now carry one real population reference. A national survey in England asks the same three loneliness questions on the same three-point scale and publishes the combined 3-9 score in three bands — 56% of adults score 3 or 4, 35% score 5 to 7, and 9% score 8 or 9, out of 160,813 people of every adult age. Your score is shown against those bands. It stops there deliberately: three bands are two dividing lines, and turning two lines into a percentile would mean guessing where inside a band you sit. That guess is the thing this aspect refuses to make.")}</p>
-      <p class="aspect-blurb">${t("That survey is also the clearest evidence that withholding the rank is right rather than merely cautious. It reports the loneliest band by age: 11% of 16-24s score 8 or 9, falling to 6% of 65-74s before ticking back up to 7% at 75 and over. Younger adults are the lonelier group across almost the whole range. So a norm built on 57-to-85-year-olds is not just the wrong sample for a working-age user — it leans the wrong way, and ranking against it would quietly flatter you.")}</p>
-      <p class="aspect-blurb">${t("Where a comparison is foreign but the age range fits — the German WHO-5 sample, the 25-country self-efficacy norms — the rank is shown and the sample is named next to it, on the aspect page as well as here. Read those as indicative rather than as your standing among Thai adults.")}</p>
+      <p class="aspect-blurb">${t("Relationships, Social Contribution, Environment and Humanity's Future have no rank. For Relationships, the published figures come from older adults in the US and Europe, so they may not fit someone of working age. Your own results are still shown.")}</p>
+      <p class="aspect-blurb">${t("A national survey in England asks the same three loneliness questions. Of 160,813 adults, 56% scored 3 or 4, 35% scored 5 to 7, and 9% scored 8 or 9. The app says which of these three groups your score falls in, and nothing finer.")}</p>
+      <p class="aspect-blurb">${t("In that survey, 11% of people aged 16 to 24 were in the loneliest group, 6% of those aged 65 to 74, and 7% from 75 up. Loneliness differs with age, which is another reason not to compare you with older adults.")}</p>
+      <p class="aspect-blurb">${t("Two comparisons use people in other countries: the WHO-5 in Germany and the GSE in 25 countries. The page names the group next to the number. They do not show where you stand among people in Thailand.")}</p>
       `)}
       ${foldRow(t("Guideline checks, and why they are separate"), `
-      <p class="aspect-blurb">${t("Because no representative Thai norm exists for these questionnaires, some aspects also carry a second kind of comparison that needs no sample at all: a published guideline. A norm describes what people do; a guideline states what a body needs. That difference is why a WHO recommendation can be applied to a Thai user without the cross-country problems above — and why these checks are readable side by side in a way eight percentiles against six different populations never were.")}</p>
-      <p class="aspect-blurb">${t("They are kept strictly separate from your scores. A guideline check never changes an aspect score, your standing, or the Balance Index. A standing is a rank; a guideline check is a yes or no against a published recommendation, and mixing the two would make a standing mean different things on different aspects.")}</p>
+      <p class="aspect-blurb">${t("Some aspects also have a second kind of comparison: a published health guideline. It says what is advised for the body, not what other people do. Most of these are for adults, so under 18 the app leaves them out or uses the range for teenagers.")}</p>
+      <p class="aspect-blurb">${t("They never change a score or the Balance Index.")}</p>
       <div class="provenance-scroll">
         <table class="provenance-table">
           <thead>
@@ -274,22 +273,22 @@ export function renderMethodology(containerId, state) {
       <p class="aspect-blurb">${t("A check reads “Not measured” when the app has never asked for the input it needs — strength-training days, for instance, are not yet asked when you close the week. That is shown as missing rather than as a failure, because not being asked is not the same as falling short.")}</p>
       <p class="aspect-blurb">${t("Two things deliberately have no guideline check. Drinking water: the often-quoted 2 litres a day comes from EFSA's adequate intake, which counts total water including the moisture in food, while this app asks only what you drink — so citing it here would compare two different quantities. The 2 litre goal is a useful convention, not a guideline. Sitting time: WHO says only to limit it, without naming a number, so there is nothing to pass or fail.")}</p>
       <p class="aspect-blurb">${t("Finance, social contribution, environment and humanity's future have no guideline checks either, for a simpler reason: no institution publishes a per-person threshold for them. What counts as enough income or enough giving depends on where you live and what things cost, so those aspects stay compared with Thai figures rather than a global rule.")}</p>
-      <p class="aspect-blurb">${t("One limitation worth naming: the fruit-and-vegetable guideline covers both, while closing the week asks only about vegetables. The check is therefore stricter than WHO intends — if you also eat fruit, you are closer to the guideline than it shows.")}</p>
+      <p class="aspect-blurb">${t("The fruit and vegetable guideline counts both, and this app asks only about vegetables. So it says you reach the guideline when vegetables alone are enough, and otherwise says it cannot tell.")}</p>
       `)}
       ${foldRow(t("Confidence, benchmarks, and answer quality"), `
-      <p class="aspect-blurb">${t("Society percentiles are honest approximations against cited published statistics — each benchmark names its method and sources, and the band around it is an indicative range, not a statistical confidence interval.")}</p>
-      <p class="aspect-blurb">${t("Mental well-being is ranked differently from the rest, and better. Its study publishes a full percentile table broken down by age band, so your standing is looked up in that table directly rather than estimated from an average and a spread — and it is read from the row for people your own age, because the same well-being score is common at 70 and uncommon at 30. Nothing is interpolated: every score this app can produce is a printed row. The sample is still German, and being compared with Germans your age is more precise but no more relevant to life in Thailand — that limitation has not gone away.")}</p>
+      <p class="aspect-blurb">${t("The comparisons are rough. Each one names its method and its sources, and the range around it is set by this app, not worked out by statistics. The score formulas were made for adults. If you are 15 to 17, read your scores with that in mind.")}</p>
+      <p class="aspect-blurb">${t("For the WHO-5 we read a published German table by age. It gives the share of people who scored the same as you or lower. Three cells in the printed table did not add up, and we worked them out again from the study's other tables.")}</p>
       <p class="aspect-blurb">${t("Social contribution has no published distribution to sit on, because its source publishes participation rates (“67% of Thais donated money”) rather than a curve. Its percentile is therefore built in two stages: the published rate fixes which band you are in, and your own answers position you inside that band and can never move you out of it. Environment and humanity's future are not ranked: their sources publish a single average and nothing at all respectively, and one number cannot say what share of people you are ahead of, so those two aspects show their measurements and withhold the rank.")}</p>
-      <p class="aspect-blurb">${t("The tick on each bar in Overview is a derived population average: a reference person assembled from the same cited statistics (median income, typical activity levels, published questionnaire means) is scored through the exact formulas that score you.")}</p>
+      <p class="aspect-blurb">${t("The tick on each bar in Overview is the score of one sample person. We build them from published figures such as pay and activity, fill the gaps with our own values, and score them with the same formulas as you. It is a guide to read your bar against, not the average of real people.")}</p>
       <p class="aspect-blurb">${t("Behavior-driven aspects are re-measured when you close the week: the quantities you report replace last week's values inside the same formulas, so a score moves exactly as much as the measured change implies — never by flat per-log bonuses.")}</p>
       <p class="aspect-blurb">${t("Answer quality is checked: a questionnaire answered with the same option on every row (despite reverse-worded questions) is not counted as a confirmed measurement until re-answered.")}</p>
       `)}
       ${foldRow(t("Standing and the Balance Index"), `
       <p class="aspect-blurb">${t("No score in this app reaches 100 — not an aspect, not the Balance Index. The arithmetic is allowed to, and then the displayed figure stops at 99. That is a stance rather than a rounding rule: a perfect score would read as “nothing left to do” on an instrument whose whole purpose is to point at the next step.")}</p>
-      <p class="aspect-blurb">${t("Under each score the app says where you stand. That comes from the aspect's population percentile rather than its 0-100 score: the top 10%, the top 30%, the typical range (30th-69th), below typical, or the bottom 10%. The percentile is the part of an aspect that compares you with published data, so it is normally the only part worth ranking. Finance is the one exception: its percentile is your income standing and nothing else, so it would judge your income alone. Finance is therefore placed by its whole score, which weights the financial well-being questions far more heavily than income. Your income percentile is still shown on its page. An aspect whose questionnaires you have not answered is shown as “not compared yet”, because missing data is not a failing result.")}</p>
-      <p class="aspect-blurb">${t("The Balance Index is this app's own summary figure, not a published or validated measure — unlike the eight aspect scores and their percentiles, no research proposes it and nothing outside this app uses it. Before they are combined, each aspect is rescaled against its population average so that being typical scores 50, whether that aspect's average sits at 32 or 70 — the same population comparison as above. That way an aspect the whole population scores low on (like social contribution) no longer anchors your balance down for being merely average. The index is then the harmonic mean of those eight relative standings, so your weakest one pulls it down hardest: eight standings of 50 give an index of 50, while seven near 57 with one collapsed give a far lower number, even though both average 50. That is deliberate — a single number that rewarded a high average would reward neglecting an aspect entirely, and this app is about balance.")}</p>
-      <p class="aspect-blurb">${t("Because the index is dominated by your weakest aspect, raising a below-average score moves it far more than raising an already-strong one. The tick on each bar in Overview is the 50 mark: sit on it on every aspect and your index is 50. Treat it as a prompt about where attention is missing, not as a verdict on your life.")}</p>
-      <p class="aspect-blurb">${t("Your standing also steers suggestions: when you add a weekly goal, the ones tied to your lowest-standing aspects are listed first, so the easiest win to act on is already at the top.")}</p>
+      <p class="aspect-blurb">${t("Under some scores the app says how one measure compares with other people, and it names the measure and the group: income for Finance, weekly activity for Physical, the WHO-5 for Mental, and the GSE for Personal Goals. These are not comparisons of the whole score. For Finance the word in the note comes from the whole score, because income alone would say too little. The other four aspects have no comparison, because we found no figures that could carry one. An aspect you have not answered says “Not compared yet.”")}</p>
+      <p class="aspect-blurb">${t("The Balance Index is this app's own number. No study proposes it and nothing else uses it. Before the eight scores are put together, each is moved so that the sample person's score sits at 50. That way an aspect where the sample scores low, like social contribution, does not pull you down by itself. Then we take the harmonic mean, so one very low star pulls the index down a lot even when the rest are high. We chose this on purpose: a plain average would hide the one that needs care.")}</p>
+      <p class="aspect-blurb">${t("Raising your lowest star moves the index the most. If every aspect sat exactly on its tick, the index would be 50. Use it to see where to look first, not to judge your life.")}</p>
+      <p class="aspect-blurb">${t("When you add a weekly goal, the ones for your lowest places are listed first.")}</p>
       `)}
       ${foldRow(t("Measurement stability"), `
       <p class="aspect-blurb">${

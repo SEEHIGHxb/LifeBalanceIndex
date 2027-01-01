@@ -29,7 +29,7 @@ const CACHE_NAME = "lifequest-v204";
 // checks the name, and says the new one when a picture changes), so a release
 // that leaves them alone does not make a reader fetch them again. Their code
 // is kept with the release, as it imports the app's own modules.
-const ART_CACHE = "asterism-art-c3e55e9aa987";
+const ART_CACHE = "asterism-art-b35a693f6c58";
 const ART_PATH = /\/asterism\/.+\.(webp|png|woff2)$/;
 
 const APP_SHELL = [

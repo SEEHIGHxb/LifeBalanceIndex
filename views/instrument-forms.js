@@ -66,21 +66,25 @@ export function numberField(id, label, value, attrs = "", opts = {}) {
 // costs the legend-derived accessible name in some implementations, hence the
 // explicit aria-labelledby back to the legend.
 //
-// `onTop`: this question's list runs from its first answer down on a phone (surveys.js firstOnTop).
+// `onTop`: this question's list runs from its first answer down on a phone (surveys.js firstOnTop). Where the answers stand
+// one above another (css/journey.css, the same width) the page holds them in the order they are seen, so the arrow keys
+// and a screen reader go the way the eye does.
 // The family and the friends questions differ by one word, so that word is marked (owner, 2026-12-30).
 const WHO_ASKED = new Set(["lsns", "deep-lsnsR"]);
 const WHO = /relatives|friends|ญาติ|เพื่อน/g;
 
+const isStacked = () => Boolean(globalThis.matchMedia?.("(max-width: 900px)").matches);
+
 function radioQuestion(instrKey, itemIndex, item, onTop, displayIndex = itemIndex) {
   const base = `${instrKey}-q${itemIndex}`;
-  const best = onTop ? ' data-best="first"' : "";
+  const options = isStacked() && !onTop ? [...item.options].reverse() : item.options;
   const words = WHO_ASKED.has(instrKey) ? t(item.text).replace(WHO, "<mark>$&</mark>") : t(item.text);
   return `
     <fieldset class="survey-question" data-required="1"
       role="radiogroup" aria-required="true" aria-labelledby="${base}-legend">
       <legend id="${base}-legend">${displayIndex + 1}. ${words}</legend>
-      <div class="radio-group"${best}>
-        ${item.options.map(o => `
+      <div class="radio-group">
+        ${options.map(o => `
           <label class="radio-option">
             <input type="radio" name="${base}" value="${o.v}">
             ${t(o.l)}

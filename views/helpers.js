@@ -2,10 +2,9 @@
 // HTML escaping, aspect labels, confidence badges, benchmark standing lines,
 // and the accessible dialog scaffold.
 
-import { percentileBand } from "../benchmarks.js";
 import { CRITERION_STATUS_LABELS } from "../criteria.js";
 import { getAspectConfidence, ASPECT_KEYS } from "../aspects.js";
-import { t, tp, percentileLabel, dateLocale } from "../i18n.js";
+import { t, tp, dateLocale } from "../i18n.js";
 import { isReduced } from "../motion.js";
 
 // Escape user-provided strings before inserting into innerHTML.
@@ -167,73 +166,20 @@ export function bindFootnotes(root, { fold } = {}) {
   }));
 }
 
-// --- FRIENDLIER PERCENTILE PRESENTATION ---
+// --- WHERE ONE MEASURE STANDS, IN WORDS ---
 //
-// A percentile is jargon; most people read "ahead of ~62% of people like you"
-// far more easily. These helpers turn the raw percentile into a plain-language
-// phrase and a one-line definition; the coarse band label comes from
-// percentileBand() in benchmarks.js. The exact number and its indicative range
-// stay available as secondary detail.
-
-// The headline sentence a non-technical reader understands at a glance.
+// The line under an aspect's score. It NAMES THE MEASURE and the group (v205): the score above it is a mix of several
+// parts, and the comparison is about one of them, so "ahead of 88%" under a money score of 56 read as a claim about
+// the score when it was a claim about pay.
 //
-// `population` NAMES the group the percentile is actually against. The old
-// wording said "people like you" for every aspect, which was true only for the
-// Thai-sourced ones — the WHO-5 comparison is a German community sample and the
-// GSE comparison is a 25-country pooled norm, and calling either "people like
-// you" to a Thai user was the app overstating what it knows. Falls back to the
-// generic phrasing only when a benchmark has not declared its population.
-export function percentilePhrase(percentile, population = null) {
-  return population
-    ? tp("Ahead of about {pct}% of {population}", { pct: percentile, population })
-    : tp("Ahead of about {pct}% of people like you", { pct: percentile });
-}
-
-// One shared "Standing vs society" block, used on the dashboard row and the
-// aspect gauge. `compact` trims it to a single line for the dashboard list.
-//
-// A benchmark with no finite percentile is UNRANKED: measured, but with no
-// defensible population to rank against (see relationshipsBenchmark). It states
-// that plainly instead of a number — never a silent blank, and never a 0.
-//
-// Only the one-line statement, not the full reason: the reason is a paragraph,
-// and both callers already surface it within the same screen — the aspect page
-// in its grade-explainer card, the dashboard in the grade chip's tooltip.
-// Printing it here too put the identical paragraph twice a few hundred pixels
-// apart, which reads as a stutter rather than as emphasis.
-export function benchmarkStanding(b, { compact = false } = {}) {
-  if (!Number.isFinite(b.percentile)) {
-    return `<p class="benchmark-plain-lead benchmark-unranked-lead">${t("Not ranked against a population")}</p>`;
-  }
-  const band = percentileBand(b.percentile);
-  const chip = `<span class="percentile-band band-${band.key}">${t(band.label)}</span>`;
-  const detail = tp("{pct} percentile · typical range {low}–{high}", {
-    pct: percentileLabel(b.percentile),
-    low: percentileLabel(b.range.low),
-    high: percentileLabel(b.range.high)
-  });
-  if (compact) {
-    // Two lines: the plain-language standing + band chip, then the exact
-    // percentile detail on its own line so it never crowds the sentence (and
-    // does not wrap mid-phrase in Thai, which runs longer).
-    //
-    // The phrase carries a .benchmark-phrase span so the phone stylesheet can
-    // drop it and keep the chip. At 375px these two paragraphs wrap to two
-    // lines each and cost 83 of the row's 133px; the sentence and the exact
-    // percentile are detail-page altitude, and the aspect page one tap away
-    // prints them alongside the range and the definition they need to be read
-    // correctly. The chip survives because it is the whole claim in two words.
-    // Wrapped rather than rebuilt as a separate mobile string: splitting the
-    // interpolated detail would cost two new i18n keys plus a th.js entry each,
-    // to show a number whose range would be hidden right beside it.
-    return `
-      <p class="benchmark-plain-lead"><span class="benchmark-phrase">${percentilePhrase(b.percentile, b.population)}</span> ${chip}</p>
-      <p class="benchmark-detail">${detail} <span class="benchmark-method">(${methodTag(b.method)})</span></p>`;
-  }
-  return `
-    <p class="benchmark-plain-lead">${percentilePhrase(b.percentile, b.population)} ${chip}</p>
-    <p class="benchmark-detail">${detail}${b.verified ? ` · <span class="benchmark-verified">${t("in-depth verified")}</span>` : ""}</p>
-    <p class="gauge-note percentile-definition">${t("“Percentile” = the share of people you're ahead of, so higher is better. The range shows how precise this estimate is, not a statistical confidence interval.")}</p>`;
+// The three forms say what kind of number it is. A published table (the WHO-5) gives the share at the same score OR
+// LOWER, and on a scale this coarse that is far from "ahead of": 68% at or below, 42% below. A curve this app drew says
+// it is an estimate.
+export function percentilePhrase({ measure, percentile, population, method }) {
+  const words = { measure, pct: percentile, population };
+  if (method === "norms") return tp("{measure}: about {pct}% of {population} score the same or lower", words);
+  if (method === "estimate") return tp("{measure}: by our estimate, above about {pct}% of {population}", words);
+  return tp("{measure}: above about {pct}% of {population}", words);
 }
 
 // --- GUIDELINE CHECKS (criterion-referenced) ---
@@ -259,7 +205,7 @@ export function criteriaCard(criteria, ref = "") {
   const labels = CRITERION_STATUS_LABELS();
   const rows = criteria.map(c => `
     <li class="criterion-row criterion-${escapeHtml(c.status)}">
-      <span class="criterion-chip criterion-chip-${escapeHtml(c.status)}">${escapeHtml(labels[c.status] || c.status)}</span>
+      <span class="criterion-chip criterion-chip-${escapeHtml(c.status)}">${escapeHtml(c.label || labels[c.status] || c.status)}</span>
       <span class="criterion-name">${escapeHtml(c.summary)}</span>
     </li>`).join("");
   return `
@@ -280,7 +226,7 @@ export function criteriaNote(criteria) {
   const sources = criteria
     .map(c => c.source)
     .filter(src => src && !seen.has(src.url) && seen.add(src.url));
-  return `<p>${t("These compare you with published health guidelines, not with a population. A guideline states what a body needs, so it applies regardless of country — which is why these checks exist for aspects where no representative Thai norm does. They do not affect your score, standing or Balance Index.")}</p>
+  return `<p>${t("These compare you with published health guidelines for adults, not with other people. They do not change your score.")}</p>
     <ul class="fn-points">${criteria.map(c => `<li><strong>${escapeHtml(c.summary)}</strong> · ${escapeHtml(c.detail)}</li>`).join("")}</ul>
     ${sourceList(sources)}`;
 }
@@ -314,7 +260,6 @@ export function methodTag(method) {
     // Keep the two tags distinct so the user can tell which one they got.
     norms: t("vs a published percentile table"),
     distribution: t("vs published norms"),
-    threshold: t("vs participation rates"),
     estimate: t("estimate")
   };
   return tags[method] || method;

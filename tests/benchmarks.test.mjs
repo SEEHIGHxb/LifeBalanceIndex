@@ -84,7 +84,7 @@ test("ordinal renders English suffixes including the 11-13 exceptions", () => {
 // `humanityFuture` because no Thai norm for purpose or generativity is
 // published at all, and the pension checkbox it used to rank on was an income
 // proxy (v64). Every OTHER aspect must still produce a percentile.
-const UNRANKED_ASPECTS = ["relationships", "humanityFuture", "environment"];
+const UNRANKED_ASPECTS = ["socialContribution", "relationships", "humanityFuture", "environment"];
 const RANKED_ASPECTS = ALL_ASPECTS.filter(k => !UNRANKED_ASPECTS.includes(k));
 
 test("getAllBenchmarks returns an entry per aspect with percentile, method, sources", () => {
@@ -93,8 +93,9 @@ test("getAllBenchmarks returns an entry per aspect with percentile, method, sour
   for (const key of ALL_ASPECTS) {
     const b = all[key];
     assert.ok(b, `${key} should be computable with a full baseline`);
-    assert.ok(["norms", "distribution", "threshold", "estimate"].includes(b.method));
-    assert.ok(Array.isArray(b.sources) && b.sources.length > 0, `${key} must cite sources`);
+    assert.ok(["norms", "distribution", "estimate"].includes(b.method));
+    // Humanity's Future cites nothing since v205: it compares with nobody, and its one source was about pensions.
+    assert.ok(Array.isArray(b.sources) && (b.sources.length > 0 || key === "humanityFuture"), `${key} must cite sources`);
     b.sources.forEach(src => assert.match(src.url, /^https:\/\//));
   }
   for (const key of RANKED_ASPECTS) {
@@ -119,11 +120,11 @@ test("relationships is measured but carries no percentile, no range and no grade
 test("relationships still reports both raw readings and the LSNS isolation cutoff", () => {
   const isolated = getAllBenchmarks(makeState({}, { ...BASELINE, ucla: 9, lsns: 8 })).relationships;
   const connected = getAllBenchmarks(makeState({}, { ...BASELINE, ucla: 3, lsns: 25 })).relationships;
-  assert.ok(isolated.notes.some(n => n.includes("under the social-isolation cutoff")));
-  assert.ok(connected.notes.some(n => n.includes("above the social-isolation cutoff")));
+  assert.ok(isolated.notes.some(n => n.includes("30, under 12")));
+  assert.ok(connected.notes.some(n => n.includes("at or above 12")));
   // The user's own numbers survive the loss of the rank — that is the whole
   // point of "measured, not ranked".
-  assert.ok(isolated.notes.some(n => n.includes("9/9") && n.includes("8/30")));
+  assert.ok(isolated.notes.some(n => n.includes("9 of 9") && n.includes("8 of 30")));
 });
 
 // --- CLS BAND PLACEMENT (v43) ---
@@ -137,13 +138,13 @@ const rel = (ucla, extra = {}, profile = {}) =>
 
 test("CLS band placement follows the published boundaries at 4/5 and 7/8", () => {
   for (const n of [3, 4]) {
-    assert.ok(rel(n).notes.some(x => x.includes("least-lonely band") && x.includes("56%")), `ucla ${n} -> 3-4 band`);
+    assert.ok(rel(n).notes.some(x => x.includes("feels lonely least") && x.includes("56%")), `ucla ${n} -> 3-4 band`);
   }
   for (const n of [5, 6, 7]) {
-    assert.ok(rel(n).notes.some(x => x.includes("middle band") && x.includes("35%")), `ucla ${n} -> 5-7 band`);
+    assert.ok(rel(n).notes.some(x => x.includes("middle group") && x.includes("35%")), `ucla ${n} -> 5-7 band`);
   }
   for (const n of [8, 9]) {
-    assert.ok(rel(n).notes.some(x => x.includes("loneliest band") && x.includes("9%")), `ucla ${n} -> 8-9 band`);
+    assert.ok(rel(n).notes.some(x => x.includes("feels lonely most") && x.includes("9%")), `ucla ${n} -> 8-9 band`);
   }
 });
 
@@ -154,7 +155,7 @@ test("band placement never becomes a rank", () => {
     assert.equal(b.population, null, `ucla ${n} must claim no population`);
     assert.equal(gradeForBenchmark(b), null, `ucla ${n} must stay ungraded`);
   }
-  assert.ok(rel(6).notes.some(x => x.includes("cannot say where you rank")),
+  assert.ok(rel(6).notes.some(x => x.includes("not where you stand inside it")),
     "the placement says out loud that it is not a rank");
 });
 
@@ -170,7 +171,7 @@ test("the CLS source is cited whenever its bands are shown, and not when they ar
 // appears only for users in that band. Showing it to someone scoring 4 would
 // invite them to read a population fact as their own standing.
 test("the age line appears only in the 8-9 band, and only when age is known", () => {
-  const ageLine = notes => notes.some(x => x.includes("adults aged"));
+  const ageLine = notes => notes.some(x => x.includes("Of people aged"));
   assert.ok(ageLine(rel(9, {}, { age: 28 }).notes), "8-9 band with a known age");
   assert.ok(!ageLine(rel(4, {}, { age: 28 }).notes), "least-lonely band gets no age line");
   assert.ok(!ageLine(rel(7, {}, { age: 28 }).notes), "middle band gets no age line");
@@ -200,14 +201,14 @@ test("clsAgeRow returns the published rows at their boundaries", () => {
 // Placing that invented 6 in a published band would dress a default as a
 // measurement. Absent flags mean "unknown" on older saves, not "false".
 test("band placement is withheld for a UCLA known not to have been answered", () => {
-  const banded = notes => notes.some(x => x.includes("three bands"));
+  const banded = notes => notes.some(x => x.includes("Three groups"));
   assert.ok(!banded(rel(6, { answered: { ucla: false } }).notes), "known unanswered: withheld");
   assert.ok(banded(rel(6, { answered: { ucla: true } }).notes), "answered: placed");
   assert.ok(banded(rel(6, { answered: { who5: true } }).notes), "flag absent for ucla: unknown, still placed");
   assert.ok(banded(rel(6).notes), "no coverage flags at all: unknown, still placed");
   // The raw reading survives either way — withholding the band must not
   // withhold the measurement.
-  assert.ok(rel(6, { answered: { ucla: false } }).notes.some(x => x.includes("6/9")));
+  assert.ok(rel(6, { answered: { ucla: false } }).notes.some(x => x.includes("6 of 9")));
 });
 
 test("survey-based aspects return null without a stored baseline (pre-benchmark saves)", () => {
@@ -280,7 +281,7 @@ test("mental percentile tracks WHO-5 and flags the ST-5 stress band", () => {
   assert.ok(flourishing.percentile > atMean.percentile && struggling.percentile < atMean.percentile);
 
   const stressed = getAllBenchmarks(makeState({}, { ...BASELINE, st5: 9 })).mental;
-  assert.ok(stressed.notes.some(n => n.includes("stress problem")));
+  assert.ok(stressed.notes.some(n => n.includes("Stress 9 of 15") && n.includes("worth checking further")));
 });
 
 test("personal goals percentile tracks GSE per-item score against the 25-country norm", () => {
@@ -293,48 +294,24 @@ test("personal goals percentile tracks GSE per-item score against the 25-country
 
 // --- PARTICIPATION-BAND ASPECTS ---
 
-test("social contribution bands follow CAF participation rates", () => {
-  const neither = getAllBenchmarks(makeState({ monthlyDonations: 0, volunteeringHours: 0 })).socialContribution;
-  const donor = getAllBenchmarks(makeState({ monthlyDonations: 200, volunteeringHours: 0 })).socialContribution;
-  const volunteer = getAllBenchmarks(makeState({ monthlyDonations: 0, volunteeringHours: 2 })).socialContribution;
-  const both = getAllBenchmarks(makeState({ monthlyDonations: 200, volunteeringHours: 2 })).socialContribution;
-  assert.ok(neither.percentile < donor.percentile);
-  assert.ok(donor.percentile < volunteer.percentile);
-  assert.ok(volunteer.percentile < both.percentile);
+// v205. Two yes/no rates were drawn as four bands (neither, donor, volunteer, both) and read out as percentiles: 24%
+// volunteered became "ahead of 76%", and nobody published how many do both. The rates are shown; the rank is gone.
+test("social contribution is measured but not ranked, whatever is given", () => {
+  for (const giving of [{ monthlyDonations: 0, volunteeringHours: 0 }, { monthlyDonations: 200, volunteeringHours: 0 },
+    { monthlyDonations: 0, volunteeringHours: 2 }, { monthlyDonations: 200, volunteeringHours: 2 }]) {
+    const b = getAllBenchmarks(makeState(giving)).socialContribution;
+    assert.equal(b.percentile, null);
+    assert.equal(b.range, null);
+    assert.equal(b.population, null);
+    assert.equal(gradeForBenchmark(b), null);
+    assert.match(b.unranked, /two separate yes-or-no rates/);
+    assert.match(b.notes.join(" "), /67%[\s\S]*24%/, "both rates are still shown");
+  }
 });
 
-// The test above pins only the ORDER of the bands, and BASELINE carries no ptm,
-// so it exercises the fallback path and never touches a band edge at all. Any
-// three rates keep that order — which is how a swapped CAF column (the helped-a-
-// stranger rate filed as "donated money") and a stale edition both survived
-// several releases with every test green.
-//
-// These pin the EDGES to the rates named in the citation itself. A rate that
-// moves without its band, or a band that moves without its rate, now fails here
-// instead of on someone's screen.
-test("each social band floor is the complement of its cited CAF rate", () => {
-  // ptm 0 plus a donation that is a rounding error against income drives the
-  // stage-2 intensity to 0, which lands the percentile exactly on the floor.
-  const at = (overrides, ptm) =>
-    getAllBenchmarks(makeState(overrides, { ...BASELINE, ptm })).socialContribution;
-
-  const neither = at({ monthlyDonations: 0, volunteeringHours: 0 }, 0);
-  const donor = at({ income: 1000000, monthlyDonations: 1, volunteeringHours: 0 }, 0);
-  const volunteer = at({ monthlyDonations: 0, volunteeringHours: 2 }, 0);
-
-  const label = donor.sources[0].label;
-  const donated = Number(label.match(/(\d+)% donated money/)[1]);
-  const volunteered = Number(label.match(/(\d+)% volunteered/)[1]);
-
-  assert.equal(donor.percentile, 100 - donated, `donor floor must be 100 - ${donated}`);
-  assert.equal(volunteer.percentile, 100 - volunteered, `volunteer floor must be 100 - ${volunteered}`);
-  assert.equal(neither.percentile, 2, "the bottom band starts at 2, not 0");
-
-  // A donor giving the full 5% share with a maximal ptm sits at the donor
-  // ceiling, which must be exactly one below the volunteer floor: the bands
-  // partition the scale with no gap and no overlap.
-  const donorTop = at({ income: 1000000, monthlyDonations: 50000, volunteeringHours: 0 }, 20);
-  assert.equal(donorTop.percentile, volunteer.percentile - 1, "donor ceiling abuts the volunteer floor");
+test("every ranked benchmark names the one measure its comparison is about", () => {
+  const all = getAllBenchmarks(makeState());
+  for (const key of RANKED_ASPECTS) assert.ok(all[key].measure, `${key} must say what is compared`);
 });
 
 // Guards the direction of the v63 correction. The old rates put the donor floor
@@ -367,21 +344,21 @@ test("environment is measured but carries no percentile, no range and no grade",
 test("environment still reports the plastic count and which side of the average it falls", () => {
   const light = getAllBenchmarks(makeState({ singleUsePlastics: 0 })).environment;
   const heavy = getAllBenchmarks(makeState({ singleUsePlastics: 12 })).environment;
-  assert.match(light.notes.join(" "), /0 single-use plastic pieces\/day/);
+  assert.match(light.notes.join(" "), /You use 0, far below that/);
   assert.match(light.notes.join(" "), /far below/, "a light user is placed below the average");
   assert.match(heavy.notes.join(" "), /far above/, "a heavy user is placed above it");
   // The band placement is ORDERED even though it is not a rank: a heavier user
   // can never be described as lighter than a lighter one.
   const bandOf = n => getAllBenchmarks(makeState({ singleUsePlastics: n }))
-    .environment.notes[0].match(/— (.*?)\.$/)[1];
+    .environment.notes[0].match(/You use \d+, (.*?)\.$/)[1];
   assert.deepEqual([0, 1, 2, 3, 4, 6, 20].map(bandOf), [
-    "far below the ~3/day Thai average",
-    "far below the ~3/day Thai average",
-    "below the ~3/day Thai average",
-    "around the ~3/day Thai average",
-    "above the ~3/day Thai average",
-    "far above the ~3/day Thai average",
-    "far above the ~3/day Thai average"
+    "far below that",
+    "far below that",
+    "below that",
+    "around that",
+    "above that",
+    "far above that",
+    "far above that"
   ], "the placement is monotone: a heavier user is never described as lighter");
 });
 
@@ -397,7 +374,7 @@ test("humanity future is not ranked, and a pension cannot move it", () => {
   assert.equal(not.percentile, null, "no percentile");
   assert.equal(invested.population, null, "no population is claimed");
   assert.deepEqual(invested.notes, not.notes, "the pension must not change a single word shown");
-  assert.match(invested.unranked, /No published Thai norm exists/, "the reason says what is missing");
+  assert.match(invested.unranked, /not found Thai figures/, "the reason says what is missing");
   assert.doesNotMatch(invested.unranked, /\bv\d+/, "and tells no version history (2026-12-28)");
   assert.equal(gradeForBenchmark(invested), null, "and therefore no letter grade");
 });
@@ -406,8 +383,8 @@ test("humanity future is not ranked, and a pension cannot move it", () => {
 test("humanity future still responds to its own LFIS answers", () => {
   const low = getAllBenchmarks(makeState({}, { ...BASELINE, lfis: 0 })).humanityFuture;
   const high = getAllBenchmarks(makeState({}, { ...BASELINE, lfis: 20 })).humanityFuture;
-  assert.ok(low.notes.some(n => /0\/20/.test(n)), "the raw reading is shown");
-  assert.ok(high.notes.some(n => /20\/20/.test(n)), "the raw reading is shown");
+  assert.ok(low.notes.some(n => /^0 of 20/.test(n)), "the raw reading is shown");
+  assert.ok(high.notes.some(n => /^20 of 20/.test(n)), "the raw reading is shown");
 });
 
 // v65 added a sixth LFIS item, so this note's denominator stopped being a
@@ -417,8 +394,8 @@ test("humanity future still responds to its own LFIS answers", () => {
 test("the LFIS note denominator follows the baseline, not the current instrument", () => {
   const old = getAllBenchmarks(makeState({}, { ...BASELINE, lfis: 15 })).humanityFuture;
   const now = getAllBenchmarks(makeState({}, { ...BASELINE, lfis: 15, lfisItems: 6 })).humanityFuture;
-  assert.ok(old.notes.some(n => /15\/20/.test(n)), "a pre-v65 baseline stays on its own scale");
-  assert.ok(now.notes.some(n => /15\/24/.test(n)), "a v65 baseline reads out of 24 — 6 items x 4");
+  assert.ok(old.notes.some(n => /^15 of 20/.test(n)), "a pre-v65 baseline stays on its own scale");
+  assert.ok(now.notes.some(n => /^15 of 24/.test(n)), "a v65 baseline reads out of 24 — 6 items x 4");
   assert.equal(old.percentile, null, "still unranked either way");
   assert.equal(now.percentile, null, "still unranked either way");
 });
@@ -430,10 +407,10 @@ test("the LFIS note denominator follows the baseline, not the current instrument
 test("the LFIS note does not claim maintaining is inside a five-item baseline", () => {
   const old = getAllBenchmarks(makeState({}, { ...BASELINE, lfis: 15 })).humanityFuture;
   const now = getAllBenchmarks(makeState({}, { ...BASELINE, lfis: 15, lfisItems: 6 })).humanityFuture;
-  const noteOf = b => b.notes.find(n => /Long-Term Future Index/.test(n));
-  assert.doesNotMatch(noteOf(old), /maintaining what lasts/, "a 5-item sum must not list a facet it never measured");
-  assert.match(noteOf(old), /not counted in this total/, "and it says so, rather than quietly dropping the clause");
-  assert.match(noteOf(now), /maintaining what lasts/, "a 6-item sum does contain it");
+  const noteOf = b => b.notes.find(n => /questions this app wrote itself/.test(n));
+  assert.doesNotMatch(noteOf(old), /, and looking after things/, "a 5-item sum must not list a facet it never measured");
+  assert.match(noteOf(old), /before the question about looking after things was added/, "and it says so, rather than quietly dropping the clause");
+  assert.match(noteOf(now), /, and looking after things/, "a 6-item sum does contain it");
 });
 
 // --- STATE INTEGRATION ---
@@ -514,10 +491,9 @@ test("baseline survives save/reload and export/import", () => {
 // --- PERCENTILE RANGES (Phase 3c) ---
 
 test("percentileRange widens by method and clamps to 1-99", () => {
-  // distribution (real mean/SD) is tightest; threshold (band placement) widest
+  // distribution (real mean/SD) is tighter than an estimate
   assert.deepEqual(percentileRange(50, "distribution"), { low: 44, high: 56 });
   assert.deepEqual(percentileRange(50, "estimate"), { low: 40, high: 60 });
-  assert.deepEqual(percentileRange(50, "threshold"), { low: 38, high: 62 });
   // never leaves the 1-99 band at the extremes
   assert.deepEqual(percentileRange(3, "estimate"), { low: 1, high: 13 });
   assert.deepEqual(percentileRange(97, "estimate"), { low: 87, high: 99 });
@@ -542,13 +518,11 @@ test("null benchmarks carry no range (pre-baseline saves)", () => {
 
 // --- DEEP ASSESSMENT + FRIENDLIER PERCENTILES ---
 
-test("percentileRange tightens (roughly halves) for deep-verified aspects", () => {
-  assert.deepEqual(percentileRange(50, "distribution", true), { low: 47, high: 53 });
-  assert.deepEqual(percentileRange(50, "estimate", true), { low: 45, high: 55 });
-  assert.deepEqual(percentileRange(50, "threshold", true), { low: 42, high: 58 });
-  const short = percentileRange(50, "estimate");
-  const deep = percentileRange(50, "estimate", true);
-  assert.ok((deep.high - deep.low) < (short.high - short.low), "verified band is narrower");
+// v205: answering more questions makes the SCORE steadier. It does not make the comparison group fit better, so a
+// finished longer section no longer halves the range.
+test("a finished longer section leaves the range as it was", () => {
+  const range = (baseline) => getAllBenchmarks(makeState({}, baseline)).mental.range;
+  assert.deepEqual(range({ ...BASELINE, deepDone: { mental: true } }), range(BASELINE));
 });
 
 test("percentileBand maps a percentile to a plain-language band", () => {
@@ -561,132 +535,26 @@ test("percentileBand maps a percentile to a plain-language band", () => {
   assert.equal(percentileBand(10).key, "bottom");
 });
 
-test("a deep-verified aspect gets a narrower band and a verified flag", () => {
-  const plain = getAllBenchmarks(makeState()).personalGoals;
-  const verifiedBaseline = { ...BASELINE, deep: { gse10: 30 }, deepDone: { personalGoals: true } };
-  const deep = getAllBenchmarks(makeState({}, verifiedBaseline)).personalGoals;
-  assert.equal(deep.verified, true);
-  assert.ok(!plain.verified);
-  assert.ok((deep.range.high - deep.range.low) < (plain.range.high - plain.range.low));
-});
-
 test("the full GSE-10 makes the personal-goals benchmark an exact distribution match", () => {
   const shortForm = getAllBenchmarks(makeState({}, { ...BASELINE, gse: 18 })).personalGoals;
   assert.equal(shortForm.method, "estimate");
   // GSE-10 raw 30 -> per-item 3.0, same reading as the short form but now exact.
   const deep = getAllBenchmarks(makeState({}, { ...BASELINE, deep: { gse10: 30 }, deepDone: { personalGoals: true } })).personalGoals;
   assert.equal(deep.method, "distribution");
-  assert.ok(deep.notes.some(n => n.includes("direct match")));
+  assert.ok(deep.notes.some(n => n.includes("all ten questions")));
 });
 
 test("grit note discloses the perseverance-only short form and prefers the full 12-item scale (#8)", () => {
   const shortForm = getAllBenchmarks(makeState({}, { ...BASELINE, gse: 18, grit: 14 })).personalGoals;
   assert.ok(
-    shortForm.notes.some(n => /perseverance facet only/i.test(n)),
+    shortForm.notes.some(n => /four questions about keeping at things/.test(n)),
     "onboarding grit is disclosed as the perseverance facet only"
   );
   const deep = getAllBenchmarks(makeState({}, { ...BASELINE, gse: 18, grit: 14, deep: { grit12: 48 } })).personalGoals;
   assert.ok(
-    deep.notes.some(n => /full 12-item/i.test(n)),
+    deep.notes.some(n => /full 12 questions/.test(n)),
     "with the deep Grit-12 present the note cites the full 12-item scale"
   );
-});
-
-// --- TWO-STAGE, BAND-LOCKED PERCENTILES (the outward three) ---
-//
-// socialContribution, environment and humanityFuture sit on published
-// participation RATES, not distributions. Before the two-stage design their
-// percentiles were nearly constant — humanityFuture returned 30 or 70 and
-// nothing else, so the aspect carrying the app's "lift humanity" thesis could
-// only ever grade C or B. These tests pin the three properties that make the
-// fix legitimate: it resolves, it never crosses a cited boundary, and it does
-// not regrade anyone who has not answered.
-
-const OUTWARD_BASELINE = { ...BASELINE, ptm: 10, geb: 12, lfis: 10 };
-const bench = (profileOverrides, instruments) =>
-  getAllBenchmarks(makeState(profileOverrides, instruments === null ? null : { ...OUTWARD_BASELINE, ...instruments }));
-
-// Was "the outward three" until v64, when humanityFuture stopped being ranked
-// and left the two-stage set. Its instrument sensitivity is covered above.
-// Was "the outward two" until v77, when environment stopped being ranked and
-// left the two-stage set as well. Social contribution is the last member: it is
-// the only one of the three whose stage 1 is a published PARTICIPATION RATE
-// (CAF's 67% donate / 24% volunteer) rather than a bare average, and a rate is
-// a distribution over two outcomes, which is enough to place a band.
-test("the last outward aspect responds to its instrument, not just to a checkbox", () => {
-  // Same profile, opposite instrument answers: the percentile must move.
-  const low = bench({ monthlyDonations: 200 }, { ptm: 0 });
-  const high = bench({ monthlyDonations: 200 }, { ptm: 20 });
-  assert.ok(high.socialContribution.percentile > low.socialContribution.percentile,
-    "PTM answers must move the social-contribution standing");
-});
-
-test("band lock: measured intensity can never cross a cited participation boundary", () => {
-  // The strongest possible non-participant must still rank below the weakest
-  // possible participant. This is what keeps the CITED claim intact.
-  const bestNonGiver = bench({ monthlyDonations: 0, volunteeringHours: 0 }, { ptm: 20 }).socialContribution.percentile;
-  const worstGiver = bench({ monthlyDonations: 1, volunteeringHours: 0 }, { ptm: 0 }).socialContribution.percentile;
-  assert.ok(bestNonGiver < worstGiver,
-    `a non-giver (${bestNonGiver}) outranked a giver (${worstGiver}) — the band lock is broken`);
-
-  // The humanityFuture band lock was DELETED in v64, not relaxed. It used to
-  // read: the best possible uninvested profile must rank below the worst
-  // possible invested one. That assertion was the defect, written down and
-  // guarded — it is exactly the farmer-below-every-pension-holder guarantee.
-  // Its replacement is "a pension cannot move it" above.
-
-  // The environment band lock went the same way in v77, and for the same
-  // reason the humanityFuture one did: there is no cited band left to lock.
-  // Its replacement is "environment is measured but carries no percentile".
-});
-
-test("an unanswered instrument returns the exact pre-two-stage percentile", () => {
-  // No baseline => no measured intensity => the legacy fixed value. A person's
-  // grade must only move when their own answers move it, never because the
-  // band geometry changed underneath them.
-  // PROFILE already donates, so the non-giver case must zero both fields.
-  const noGiving = { monthlyDonations: 0, volunteeringHours: 0 };
-  assert.equal(bench(noGiving, null).socialContribution.percentile, 24);
-  assert.equal(bench({ ...noGiving, monthlyDonations: 100 }, null).socialContribution.percentile, 62);
-  assert.equal(bench({ ...noGiving, volunteeringHours: 5 }, null).socialContribution.percentile, 82);
-  assert.equal(bench({ monthlyDonations: 100, volunteeringHours: 5 }, null).socialContribution.percentile, 88);
-  // environment had a [90, 78, 64, 50, 34, 20, 10] plastic ladder here. Every
-  // rung came from one published average, so v77 removed the rank outright
-  // rather than keeping a fallback to a number that was never measured.
-  assert.equal(bench({ singleUsePlastics: 0 }, null).environment.percentile, null);
-  assert.equal(bench({ singleUsePlastics: 10 }, null).environment.percentile, null);
-  // humanityFuture had a 70/30 pre-two-stage fallback here, driven by the same
-  // pension checkbox. With no baseline it now returns null outright rather than
-  // a fabricated standing.
-  assert.equal(bench({ longTermInvestments: true }, null).humanityFuture.percentile, null);
-  assert.equal(bench({ longTermInvestments: false }, null).humanityFuture.percentile, null);
-});
-
-test("giving as a share of income positions within the donor band", () => {
-  // Participation alone said a 50 THB donor and a 5,000 THB donor were
-  // identical. Magnitude is exactly what CAF's yes/no rate cannot capture.
-  // `income`, NOT `monthlyIncome`. This test used to set monthlyIncome, which
-  // is a Midori connector key that no profile has ever carried — so the fixture
-  // manufactured the field the production code was (wrongly) reading, and the
-  // test passed while the feature was dead for every real user. Fixed with the
-  // benchmark itself in v77.
-  const token = bench({ income: 20000, monthlyDonations: 50 }, { ptm: 10 }).socialContribution.percentile;
-  const generous = bench({ income: 20000, monthlyDonations: 1500 }, { ptm: 10 }).socialContribution.percentile;
-  assert.ok(generous > token, `a 7.5%-of-income donor (${generous}) must outrank a 0.25% donor (${token})`);
-});
-
-test("every outward aspect discloses that the band is cited and the position is not", () => {
-  const set = bench({ monthlyDonations: 100 }, {});
-  assert.ok(set.socialContribution.notes.some(n => /can never move you into a different band/i.test(n)),
-    "socialContribution does not disclose the two-stage design");
-  // environment must NOT carry it any more, for the same reason humanityFuture
-  // must not: as of v77 it has no cited band left to disclose.
-  assert.ok(!set.environment.notes.some(n => /can never move you into a different band/i.test(n)),
-    "an unranked aspect must not advertise a two-stage band");
-  // humanityFuture must NOT carry that note any more: it has no cited band left
-  // to disclose, and saying it did would be a claim about a rank that is gone.
-  assert.ok(!set.humanityFuture.notes.some(n => /can never move you into a different band/i.test(n)),
-    "an unranked aspect must not advertise a two-stage band");
 });
 
 test("income uses one shared cited model — the benchmark card matches incomePercentile (#9)", () => {
@@ -831,30 +699,4 @@ test("the sigma a Gini would imply is NOT the sigma this model uses", () => {
   // If a Thai income Gini is ever verified against a primary source, this is
   // the arithmetic that converts it. See docs/research/round-15-income-dispersion.md.
   assert.ok(giniFor(0.85) > 0.44, "a mid-0.4s Gini would need sigma near 0.85");
-});
-
-test("reporting your income can never LOWER your social-contribution standing", () => {
-  // When v77 fixed the field name, this term ran for the first time and
-  // immediately inverted: a non-donor with an income on file got share = 0 and
-  // lost 40% of their measured intensity, while the same person with no income
-  // kept all of it. A volunteer who gives time but not money scored 90 with an
-  // income and 99 without.
-  //
-  // It was also a double count: not giving money already decided the BAND in
-  // stage 1, so charging it again inside the band paid one fact twice.
-  const withIncome = { income: 15000, volunteeringHours: 5, monthlyDonations: 0 };
-  const noIncome = { ...withIncome, income: 0 };
-  const b = p => bench(p, { ptm: 20 }).socialContribution.percentile;
-  assert.equal(b(withIncome), b(noIncome),
-    "a volunteer who donates nothing must not be penalised for having an income");
-
-  const neither = { income: 15000, volunteeringHours: 0, monthlyDonations: 0 };
-  assert.equal(b(neither), b({ ...neither, income: 0 }),
-    "nor must a non-participant");
-
-  // And the term still does the job it was written for: magnitude positions
-  // DONORS inside their band.
-  const donorProfile = share => ({ income: 20000, volunteeringHours: 0, monthlyDonations: share });
-  assert.ok(b(donorProfile(1500)) > b(donorProfile(50)),
-    "a 7.5%-of-income donor must still outrank a 0.25% donor");
 });

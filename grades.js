@@ -36,7 +36,7 @@ import { clampScore } from "./scoring.js";
 export const GRADE_BANDS = [
   { min: 90, grade: "A", label: "Top 10%" },
   { min: 70, grade: "B", label: "Top 30%" },
-  { min: 30, grade: "C", label: "Typical range" },
+  { min: 30, grade: "C", label: "Middle range" },
   { min: 10, grade: "D", label: "Below typical" },
   { min: 0, grade: "F", label: "Bottom 10%" }
 ];

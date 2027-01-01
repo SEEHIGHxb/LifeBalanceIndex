@@ -5,7 +5,6 @@
 //   method "norms"        - direct lookup in a published percentile table,
 //                           no distributional assumption at all
 //   method "distribution" - normal approximation of a published mean/SD
-//   method "threshold"    - placement against published participation rates
 //   method "estimate"     - calibrated curve anchored to published figures
 // The UI must always show the method and sources next to the number.
 // Source labels stay in English on purpose: they are literature citations.
@@ -25,8 +24,8 @@ export const SOURCES = {
     url: "https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20261119091406_31134.pdf"
   },
   rdTaxBands: {
-    label: "Thai Revenue Department, personal income tax rates (top 35% band begins at 4,000,000 THB/yr — 333,333 THB/mo)",
-    url: "https://www.rd.go.th/english/6045.html"
+    label: "Thai Revenue Department, instructions for form PND 90, tax year 2026 (B.E. 2569), p. 18: the top 35% rate applies above 5,000,000 THB of net income a year",
+    url: "https://www.rd.go.th/fileadmin/tax_pdf/pit/2569/Ins90_131169.pdf#page=18"
   },
   thaiSpa: {
     label: "Thailand Surveillance on Physical Activity 2012-2023, TPAK, Mahidol University (70.1% of adults 18+ met the WHO activity guideline in 2023; the 7th National Health Examination Survey, 2024-25, ages 15 and over, puts it at 57.4%)",
@@ -78,10 +77,6 @@ export const SOURCES = {
     label: "Thai Pollution Control Dept. 2017 (~8 plastic bags/person/day); post-ban studies ~3 single-use pieces/day",
     url: "https://www.mdpi.com/2071-1050/15/16/12135"
   },
-  thaiRetirement: {
-    label: "ILO / OECD Pensions at a Glance Asia-Pacific 2024: most Thai workers lack adequate retirement savings; ~2 in 3 over-60s ineligible for a social-security annuity",
-    url: "https://www.oecd.org/en/publications/pensions-at-a-glance-asia-pacific-2024_d4146d12-en/full-report/thailand_eaeb7aea.html"
-  },
 
   // --- CRITERION sources (used by criteria.js) ---
   //
@@ -107,7 +102,7 @@ export const SOURCES = {
     url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
   },
   who5Cutoff: {
-    label: "WHO-5 screening cut-off (Topp et al. 2015, Psychother Psychosom 84(3):167-176, doi:10.1159/000376585): a score below 50/100 indicates likely depression, sensitivity 79-88%, specificity 76-88%. A CLINICAL SCREENING threshold, not a population rank; the optimal cut-off shifts by population.",
+    label: "WHO-5 screening cut-off (Topp et al. 2015, Psychother Psychosom 84(3):167-176, doi:10.1159/000376585): a score of 50/100 or lower is a sign to check further for depression, sensitivity 79-88%, specificity 76-88%. A CLINICAL SCREENING threshold, not a population rank; the optimal cut-off shifts by population.",
     url: "https://pubmed.ncbi.nlm.nih.gov/25831962/"
   },
 
@@ -355,9 +350,9 @@ function toPercentile(p01) {
 //   norms        = published percentile table -> same as distribution, see below
 //   distribution = real published mean/SD  -> tightest
 //   estimate     = calibrated curve        -> medium
-//   threshold    = participation-band placement -> coarsest
-// A completed deep (long-form) section raises reliability, so its band is
-// roughly half as wide as the short-form one.
+// A finished in-depth section used to halve these. It no longer does (v205): answering more questions makes the score
+// steadier, but it does not make a foreign or modelled comparison group any closer. What the long form does change is
+// the method, where it has one (personalGoals: estimate -> distribution).
 //
 // `norms` gets the SAME widths as `distribution` even though it is strictly
 // more accurate (it removes the normal-approximation error entirely, ~8
@@ -366,12 +361,11 @@ function toPercentile(p01) {
 // the dominant error is that the norming sample is German and the user is Thai,
 // and no margin captures a population mismatch. The band must not shrink just
 // because the arithmetic improved.
-const PERCENTILE_MARGIN = { norms: 6, distribution: 6, estimate: 10, threshold: 12 };
-const PERCENTILE_MARGIN_VERIFIED = { norms: 3, distribution: 3, estimate: 5, threshold: 8 };
+const PERCENTILE_MARGIN = { norms: 6, distribution: 6, estimate: 10 };
+const DEFAULT_MARGIN = 10;
 
-export function percentileRange(percentile, method, verified = false) {
-  const table = verified ? PERCENTILE_MARGIN_VERIFIED : PERCENTILE_MARGIN;
-  const margin = table[method] ?? (verified ? 5 : 10);
+export function percentileRange(percentile, method) {
+  const margin = PERCENTILE_MARGIN[method] ?? DEFAULT_MARGIN;
   return {
     low: Math.max(1, percentile - margin),
     high: Math.min(99, percentile + margin)
@@ -393,50 +387,6 @@ export const PERCENTILE_BANDS = [
 export function percentileBand(percentile) {
   return PERCENTILE_BANDS.find(b => percentile >= b.min) || PERCENTILE_BANDS[PERCENTILE_BANDS.length - 1];
 }
-
-// --- TWO-STAGE, BAND-LOCKED PERCENTILES ---
-//
-// Three aspects have no published DISTRIBUTION to sit on — CAF, the Pollution
-// Control Dept and OECD publish participation RATES and averages ("67% of
-// Thais donated"), not a curve. Anchoring on a single cited rate made those
-// percentiles nearly constant: humanityFuture could only ever return 30 or 70,
-// because it was a two-valued function of one checkbox, and socialContribution
-// could never reach an A no matter what someone actually did.
-//
-// So the percentile is built in two stages:
-//   1. the CITED rate decides which BAND you are in — this is the published
-//      claim, and it is the only thing that can move you across a boundary;
-//   2. the MEASURED intensity (the app's own instrument composite) decides
-//      where inside that band you sit.
-//
-// BAND-LOCKED means stage 2 can never cross a boundary stage 1 set: a
-// non-donor at maximum prosocial intensity still lands below the floor of the
-// donor band. The cited claim survives intact; only the resolution inside it
-// improves. Every consumer surface says so — the notes line below and the
-// methodology page both state that the band is cited and the position within
-// it is this app's composite.
-//
-// `intensity` is 0-1, or null when the instrument was never answered (older
-// saves, express onboarding). Null returns `fallback` — the exact fixed
-// percentile this benchmark returned before the two-stage design — rather than
-// the band midpoint. Using the midpoint would have moved some people's grade
-// purely because the band geometry changed (a volunteer with no answers went
-// 82 -> 90, i.e. B -> A, having done nothing). A grade must only move when the
-// person's own answers move it.
-function positionInBand(floor, ceil, intensity, fallback) {
-  if (!Number.isFinite(intensity)) return fallback;
-  const at = Math.max(0, Math.min(1, intensity));
-  return Math.round(floor + at * (ceil - floor));
-}
-
-// Normalized 0-1 reading of a raw instrument sum, or null when absent.
-function intensityOf(raw, max) {
-  return Number.isFinite(raw) ? Math.max(0, Math.min(1, raw / max)) : null;
-}
-
-// The honesty disclosure that makes the two-stage design legible rather than a
-// hidden fudge. Shown on every aspect that uses it.
-const TWO_STAGE_NOTE = () => t("The band comes from published participation data; where you sit inside it is this app's own composite of your answers, and can never move you into a different band.");
 
 export function ordinal(n) {
   const rem100 = n % 100;
@@ -542,8 +492,9 @@ export function incomePercentile(income, region) {
 // INCOME_LOG_SIGMA is deliberately absent here:
 //   * centre  — the LFS average wage, 15,947 THB/mo (SOURCES.botWage), scaled
 //               for Bangkok by the SES household income ratio 39,100/29,000.
-//   * ceiling — 333,333 THB/mo, where the Revenue Department's top 35% band
-//               begins (4,000,000 THB/yr). Thailand's own official definition
+//   * ceiling — 416,667 THB/mo, where the Revenue Department's top 35% band
+//               begins (5,000,000 THB/yr; until v205 this used the 2013-2014
+//               table's 4,000,000). Thailand's own official definition
 //               of a top income, rather than a round guess.
 // The ceiling does NOT scale by region: the tax band is national law, so a
 // Bangkok earner reaches the top at the same baht figure while starting from a
@@ -555,7 +506,7 @@ export function incomePercentile(income, region) {
 // into the bottom few points — the saturation defect turned upside down.
 const INCOME_MEAN_NATIONAL = 15947;
 const INCOME_BANGKOK_RATIO = 39100 / 29000;
-const INCOME_TOP_ANCHOR = 333333;
+const INCOME_TOP_ANCHOR = 5000000 / 12;
 
 export function incomeStandingScore(income, region) {
   const inc = parseFloat(income || 0);
@@ -580,13 +531,13 @@ function financeBenchmark(profile) {
   return {
     percentile,
     method: "estimate",
-    population: profile.region === "Bangkok" ? t("Bangkok workers") : t("Thai workers"),
+    measure: t("Income"),
+    population: profile.region === "Bangkok" ? t("employees in Bangkok") : t("employees in Thailand"),
     summary: tp(profile.region === "Bangkok"
-      ? "Income of {income} THB/mo vs Bangkok workers"
-      : "Income of {income} THB/mo vs Thai workers", { income: Math.round(income).toLocaleString() }),
+      ? "Income of {income} THB a month, compared with a model of employees' pay in Bangkok"
+      : "Income of {income} THB a month, compared with a model of employees' pay in Thailand", { income: Math.round(income).toLocaleString() }),
     notes: [
-      t("Lognormal curve calibrated to the Labour Force Survey average wage; NSO does not publish worker-level deciles openly."),
-      t("The income spread (log-sigma 0.65) is an assumed wage dispersion, not published decile data — the rank is approximate.")
+      t("The model is a curve this app draws from the average pay in the Labour Force Survey. How widely pay spreads around it is our own assumption, so read the place as a rough one. Freelancers and business owners are not in that average.")
     ],
     sources: [SOURCES.botWage, SOURCES.nsoIncome]
   };
@@ -641,8 +592,9 @@ function physicalBenchmark(profile) {
     // statements beat one convenient number.
     const overweightShare = profile.gender === "male" ? 42.1 : profile.gender === "female" ? 47.7 : 45.0;
     notes.push(tp(bmi < 23
-      ? "BMI {bmi} — below the WHO Asia-Pacific overweight line of 23.0. For reference, {share}% of Thai adults are at BMI 25 or above."
-      : "BMI {bmi} — at or above the WHO Asia-Pacific overweight line of 23.0, which is lower than the global 25 because risk rises earlier in Asian populations. For reference, {share}% of Thai adults are at BMI 25 or above.", { bmi: bmi.toFixed(1), share: overweightShare.toFixed(1) }));
+      ? "BMI {bmi}, below 23.0, the line where overweight starts for Asian adults. For reference, {share}% of {group} in Thailand aged 15 and over are at 25 or above."
+      : "BMI {bmi}, at or above 23.0, the line where overweight starts for Asian adults. It is lower than the global 25 because health risks start earlier. For reference, {share}% of {group} in Thailand aged 15 and over are at 25 or above.", { bmi: bmi.toFixed(1), share: overweightShare.toFixed(1),
+      group: profile.gender === "male" ? t("men") : profile.gender === "female" ? t("women") : t("people") }));
   }
 
   // ONE published number is doing all the work here: ~70% of Thai adults meet
@@ -661,14 +613,15 @@ function physicalBenchmark(profile) {
   // is the precision of the number around it, so as of v77 the card says so
   // instead of leaving it in a code comment where no user could read it.
   notes.push(met >= MET_GUIDELINE
-    ? t("You are above the WHO guideline, which ~70% of Thai adults also met in 2023 (another national survey, from 2024-25, says 57%). That part is published. How far above is this app's own estimate: no per-person distribution of Thai activity minutes exists.")
-    : t("You are below the WHO guideline, which ~30% of Thai adults also were in 2023 (another national survey, from 2024-25, says 43%). That part is published. Your position inside that 30% is this app's own estimate: no per-person distribution of Thai activity minutes exists."));
+    ? t("Your activity reaches 600 by this app's formula. In national surveys 70% of adults met the WHO activity guideline in 2023, and 57% in 2024-25. Neither survey publishes how minutes spread between people, so your place among them is this app's own rough estimate.")
+    : t("Your activity is below 600 by this app's formula. In national surveys 30% of adults fell short of the WHO activity guideline in 2023, and 43% in 2024-25. Neither survey publishes how minutes spread between people, so your place among them is this app's own rough estimate."));
 
   return {
     percentile: toPercentile(p01),
     method: "estimate",
-    population: t("Thai adults"),
-    summary: tp("{met} MET-min/week vs Thai adults (WHO guideline = 600)", { met: Math.round(met) }),
+    measure: t("Weekly activity"),
+    population: t("adults in Thailand"),
+    summary: tp("{met} MET-minutes a week. 600 is this app's line for the WHO guideline.", { met: Math.round(met) }),
     notes,
     // whoWproBmi is cited because the BMI note above now reports the
     // Asia-Pacific line; nhesBmi still backs the Thai >= 25 share beside it.
@@ -904,17 +857,17 @@ export function who5AgeBand(age) {
 // than the one being removed. "The reference sample" is true, neutral, and
 // points at the methodology page, which still names Kliem et al., the German
 // sample and the 25-country GSE pool exactly, under test. Thai-sourced
-// populations stay named ("Thai adults", "Thai workers"): naming Thailand is
+// populations stay named ("adults in Thailand", "employees in Thailand"): naming Thailand is
 // informative to this app's reader in a way naming Germany is not.
 const WHO5_POPULATION_LABELS = () => ({
-  total: t("adults in the reference sample"),
-  a16: t("adults aged 16-24 in the reference sample"),
-  a25: t("adults aged 25-34 in the reference sample"),
-  a35: t("adults aged 35-44 in the reference sample"),
-  a45: t("adults aged 45-54 in the reference sample"),
-  a55: t("adults aged 55-64 in the reference sample"),
-  a65: t("adults aged 65-74 in the reference sample"),
-  a75: t("adults aged 75 and over in the reference sample")
+  total: t("adults in a German sample"),
+  a16: t("people aged 16-24 in a German sample"),
+  a25: t("people aged 25-34 in a German sample"),
+  a35: t("people aged 35-44 in a German sample"),
+  a45: t("people aged 45-54 in a German sample"),
+  a55: t("people aged 55-64 in a German sample"),
+  a65: t("people aged 65-74 in a German sample"),
+  a75: t("people aged 75 and over in a German sample")
 });
 
 // --- MENTAL: WHO-5 vs community norms ---
@@ -938,12 +891,12 @@ function mentalBenchmark(profile, baseline) {
   const row = WHO5_PERCENTILE_TABLE[score100];
   const notes = [];
   if (Number.isFinite(baseline.st5)) {
-    const stress = baseline.st5 <= 4 ? "no stress problem" : baseline.st5 <= 6 ? "possible stress problem" : "stress problem";
-    notes.push(tp('ST-5 stress score {n}/15 — "{band}" band on the Thai DMH scale.', { n: baseline.st5, band: t(stress) }));
+    const stress = baseline.st5 <= 4 ? "low range" : baseline.st5 <= 6 ? "range to keep an eye on" : "range worth checking further";
+    notes.push(tp('Stress {n} of 15 on the ST-5: {band}. The ranges are the Thai Department of Mental Health\'s.', { n: baseline.st5, band: t(stress) }));
   }
   notes.push(band === "total"
-    ? t("Percentile is read straight from a published WHO-5 percentile table — no representative Thai WHO-5 norm is published, so read it as indicative. The methodology page names the sample.")
-    : t("Percentile is read straight from a published WHO-5 percentile table, from the row for your own age band — no representative Thai WHO-5 norm is published, so read it as indicative. The methodology page names the sample."));
+    ? t("The share is read from a published table for all ages. We have not found a Thai one, so this shows how you compare with people in Germany, not in Thailand.")
+    : t("The share is read from a published table, in the column for your age. We have not found a Thai one, so this shows how you compare with people in Germany, not in Thailand."));
   return {
     // Take the cell verbatim. Do not convert it to a mid-percentile rank, do
     // not average adjacent rows, do not adjust for the cumulative-vs-rank
@@ -952,8 +905,9 @@ function mentalBenchmark(profile, baseline) {
     // /100 * 100 round-trip loses the half (28.5 -> 28.4999… -> 28).
     percentile: clampPercentile(row[band]),
     method: "norms",
+    measure: t("Well-being (WHO-5)"),
     population: WHO5_POPULATION_LABELS()[band],
-    summary: tp("WHO-5 well-being {score}/100 vs general-population norms", { score: score100 }),
+    summary: tp("Well-being on the WHO-5: {score} of 100", { score: score100 }),
     notes,
     sources: [SOURCES.who5Norms, SOURCES.st5Dmh]
   };
@@ -1044,23 +998,23 @@ export function clsAgeRow(age) {
 // tests/i18n-coverage.test.mjs can see all three strings.
 function clsBandNote(ucla) {
   if (ucla <= CLS_BANDS[0].max) {
-    return tp("A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the least-lonely band, where 56% of them sit; 44% score higher.", { n: ucla });
+    return tp("A survey of 160,813 adults in England used the same three questions. Your score, {n}, is in the group that feels lonely least, with 56% of them.", { n: ucla });
   }
   if (ucla <= CLS_BANDS[1].max) {
-    return tp("A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the middle band, where 35% of them sit; 56% score lower and 9% score higher.", { n: ucla });
+    return tp("A survey of 160,813 adults in England used the same three questions. Your score, {n}, is in the middle group, with 35% of them.", { n: ucla });
   }
-  return tp("A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the loneliest band, where 9% of them sit; 91% score lower.", { n: ucla });
+  return tp("A survey of 160,813 adults in England used the same three questions. Your score, {n}, is in the group that feels lonely most, with 9% of them.", { n: ucla });
 }
 
 // `profile` is taken for the age row, mirroring mentalBenchmark above.
 function relationshipsBenchmark(profile, baseline) {
   if (!baseline || !Number.isFinite(baseline.ucla) || !Number.isFinite(baseline.lsns)) return null;
   const notes = [
-    tp("Loneliness (UCLA-3) {ucla}/9 — lower is better. Social network (LSNS-6) {lsns}/30 — higher is better.",
+    tp("Loneliness (UCLA-3) {ucla} of 9, where lower is better. People you can turn to (LSNS-6) {lsns} of 30, where higher is better.",
       { ucla: baseline.ucla, lsns: baseline.lsns }),
     tp(baseline.lsns < 12
-      ? "LSNS-6 score {n}/30 is under the social-isolation cutoff of 12."
-      : "LSNS-6 score {n}/30 is above the social-isolation cutoff of 12.", { n: baseline.lsns })
+      ? "LSNS-6 {n} of 30, under 12. In studies of older adults, that line suggests few people to turn to."
+      : "LSNS-6 {n} of 30, at or above 12, the line used in studies of older adults.", { n: baseline.lsns })
   ];
 
   // Shown unless the instrument is KNOWN not to have been answered — a
@@ -1074,17 +1028,17 @@ function relationshipsBenchmark(profile, baseline) {
     notes.push(clsBandNote(baseline.ucla));
     const ageRow = baseline.ucla > CLS_BANDS[1].max ? clsAgeRow((profile || {}).age) : null;
     if (ageRow) {
-      notes.push(tp("In that survey {pct}% of adults aged {band} scored in this band.", { pct: ageRow.share, band: ageRow.label }));
+      notes.push(tp("Of people aged {band} in that survey, {pct}% were in this group.", { pct: ageRow.share, band: ageRow.label }));
     }
-    notes.push(t("Three bands can say which band you are in. They cannot say where you rank, because that would mean guessing your position inside a band."));
+    notes.push(t("Three groups can say which one you are in, not where you stand inside it."));
   }
 
   return {
     percentile: null,
-    unranked: t("Both scales are normed on older adults — UCLA-3 on US adults aged 57-85, LSNS-6 on European over-65s. No Thai working-age norm is published for either, so this app will not pretend to rank you on it. The closest all-ages reference, a national survey in England, publishes only three broad bands — enough to place your loneliness score, not to rank it. Your scores, that band and the isolation cutoff below are all real measurements."),
+    unranked: t("The published figures for these two questionnaires come from older adults: ages 57-85 in the US and over 65 in Europe. We have not found figures for working-age people in Thailand, so there is no rank here. A survey in England covers all adults, but only in three broad groups."),
     method: "estimate",
     population: null,
-    summary: t("Loneliness (UCLA-3) and social network (LSNS-6) — measured, not ranked"),
+    summary: t("Loneliness (UCLA-3) and people you can turn to (LSNS-6). Shown, not ranked"),
     notes,
     sources: uclaAnswered ? [SOURCES.ucla3, SOURCES.lsns6, SOURCES.clsLoneliness] : [SOURCES.ucla3, SOURCES.lsns6]
   };
@@ -1098,15 +1052,16 @@ function personalGoalsBenchmark(baseline) {
   const deepGse = baseline.deep && Number.isFinite(baseline.deep.gse10);
   const perItem = deepGse ? baseline.deep.gse10 / 10 : baseline.gse / 6;
   const notes = [];
-  if (Number.isFinite(baseline.grit)) {
-    const deepGrit = baseline.deep && Number.isFinite(baseline.deep.grit12);
+  const deepGrit = baseline.deep && Number.isFinite(baseline.deep.grit12);
+  const hasGrit = deepGrit || Number.isFinite(baseline.grit);
+  if (hasGrit) {
     notes.push(deepGrit
-      ? tp("Grit {g}/5 from your full 12-item scale vs the ~3.4 adult reference point.", { g: (baseline.deep.grit12 / 12).toFixed(1) })
-      : tp("Grit {g}/5 — the onboarding measure is the perseverance facet only (4 of the 8 Grit-S items), so this is indicative, not an exact match to the ~3.4 reference.", { g: (baseline.grit / 4).toFixed(1) }));
+      ? tp("Grit {g} of 5 from the full 12 questions. Adults in the published study averaged about 3.4. Shown, not scored.", { g: (baseline.deep.grit12 / 12).toFixed(1) })
+      : tp("Grit {g} of 5 from four questions about keeping at things. The published average of about 3.4 comes from longer sets, so the two do not match exactly. Shown, not scored.", { g: (baseline.grit / 4).toFixed(1) }));
   }
   notes.push(deepGse
-    ? t("Scored from your full 10-item GSE — a direct match to the published norm, no short-form approximation.")
-    : t("Your 6-item GSE is compared per-item against 10-item GSE norms — a short-form approximation, not an exact match."));
+    ? t("This uses all ten questions, the same set the published figures come from.")
+    : t("This uses your average over six questions against an average from the full set of ten, so the match is a rough one."));
   return {
     // Per-item comparison against the GSE-10 norm (29.55/10 items = 2.96,
     // SD 5.32/10 = 0.53). With the deep GSE-10 this is exact; the GSE-6 short
@@ -1115,10 +1070,11 @@ function personalGoalsBenchmark(baseline) {
     method: deepGse ? "distribution" : "estimate",
     // See the v42 note on WHO5_POPULATION_LABELS: the board says "the reference
     // sample", the methodology page still names the 25-country pool and N.
-    population: t("adults in the reference sample"),
-    summary: t("Self-efficacy (GSE) vs published adult norms, N=19,120"),
+    measure: t("Belief that you can handle problems (GSE)"),
+    population: t("people in a 25-country sample"),
+    summary: t("Compared with 19,120 people aged 12 to 94 in 25 countries. It covers this one set of questions, not the whole aspect."),
     notes,
-    sources: [SOURCES.gseScholz, SOURCES.gritDuckworth]
+    sources: hasGrit ? [SOURCES.gseScholz, SOURCES.gritDuckworth] : [SOURCES.gseScholz]
   };
 }
 
@@ -1143,120 +1099,32 @@ function personalGoalsBenchmark(baseline) {
 // Thais give than this file claimed, so giving distinguishes a person less.
 // Correcting it moves some standings DOWN. That is the honest direction.
 //
-// STAGE 1 (cited). CAF Thailand, 2024 edition, 2023 data: 67% donated money,
-// 24% volunteered, each measured over the PAST MONTH. Those two rates carve the
-// population into three non-overlapping bands, and nothing a person answers can
-// move them between bands:
-//   volunteers      -> the top 24%                      [76, 99]
-//   donates only    -> above the 33% who gave nothing,
-//                      below the 24% who volunteer      [33, 75]
-//   neither         -> the bottom 33%                   [ 2, 32]
+// WHY THERE IS NO RANK HERE (v205). Until v204 these two rates carved the population into three bands and your answers
+// placed you inside one. That needed something CAF does not publish: how many people do both. The share who do neither
+// could be anywhere from 9% to 33%, and the page put it at 33%. It also put everyone who gives an hour a month above
+// everyone who only gives money, so a single hour moved a person from 17 to 88. The rates are shown; the rank is gone.
 //
-// This series is FINISHED. CAF retired the World Giving Index after the 2024
-// edition and replaced it with the World Giving Report, which measures share of
-// income donated and volunteering HOURS, folds in religious giving, and excludes
-// friends and family from its helping item. None of that is a participation
-// rate, so none of it can carry these bands — the complement of "1.28% of
-// income" is not a share of the population. Do not substitute it when this
-// number starts to look old. If a better Thai participation rate ever appears,
-// it replaces this outright; it does not get averaged with it.
-// Giving as a share of income is capped at 5% — well under a tithe, and the
-// point at which "gives regularly" stops being the interesting variable. That
-// cap is the app's own choice, and it only positions WITHIN a band.
-const SOCIAL_BANDS = {
-  volunteers: [76, 99],
-  donates: [33, 75],
-  neither: [2, 32]
-};
-const GENEROUS_GIVING_SHARE = 0.05;
-
-function socialContributionBenchmark(profile, baseline) {
-  const donations = parseFloat(profile.monthlyDonations || 0);
-  // `profile.income` — NOT the connector-only monthly-income key, which is a
-  // Midori payload field (connections.js) and has never existed on a profile.
-  // Reading it made `income` 0 for every user, so `share` below was always null
-  // and the
-  // 0.4-weighted giving-magnitude half of stage 2 never once executed: PTM
-  // alone drove every placement. Fixed in v77; the comment describing the blend
-  // had been describing dead code since the two-stage design shipped, and the
-  // only test covering it set the wrong key in its own fixture, so it passed.
-  const income = parseFloat(profile.income || 0);
-  const donates = donations > 0;
+// This series is FINISHED. CAF retired the World Giving Index after the 2024 edition; the World Giving Report that
+// replaced it measures other things, so its figures must not be dropped in here when this year starts to look old.
+function socialContributionBenchmark(profile) {
+  const donates = parseFloat(profile.monthlyDonations || 0) > 0;
   const volunteers = parseFloat(profile.volunteeringHours || 0) > 0;
-
-  const key = volunteers ? "volunteers" : donates ? "donates" : "neither";
-  const [floor, ceil] = SOCIAL_BANDS[key];
-  // Pre-two-stage fixed values, used only when PTM was never answered. Left
-  // untouched by the v63 band correction, and re-checked against the new edges:
-  // 88 and 82 still sit inside [76, 99], 62 inside [33, 75], 24 inside [2, 32].
-  // Had any fallen outside, positionInBand would have returned a percentile its
-  // own band excludes.
-  const fallback = volunteers ? (donates ? 88 : 82) : donates ? 62 : 24;
-
-  // STAGE 2 (this app's own). The five PTM items carry helping, civic and
-  // local behaviour; giving share carries magnitude, which the participation
-  // rate deliberately ignores. Falls back to PTM alone when the share does not
-  // apply, and to the band midpoint when the instrument was never answered.
-  //
-  // THE SHARE APPLIES TO DONORS ONLY, and `donations > 0` is why. When v77
-  // fixed the field name this term read for the first time, and on its first
-  // run it did something nobody intended: a NON-donor with an income on file
-  // got share = 0, losing 40% of their measured intensity, while the identical
-  // person with no income on file got share = null and kept all of it. A
-  // volunteer who gives time but not money scored 90 with an income and 99
-  // without. Reporting your income lowered your standing.
-  //
-  // That was also a double count. Not giving money is ALREADY priced, in stage
-  // 1: it is what put this person in the volunteers-only or neither band
-  // instead of a donor band. Charging it again inside the band paid the same
-  // fact twice, which is the defect round 13 exists to catch.
-  //
-  // So the share now positions donors WITHIN their band by magnitude, which is
-  // what it was written to do, and is silent for everyone else. A remaining
-  // asymmetry is deliberate and much smaller: among donors, a token giver who
-  // reports income does rank below one who does not, because magnitude is the
-  // thing this term measures and without income it cannot be measured.
-  // 4 points an item; six items since v177, five on a baseline without
-  // `ptmItems` (the same rule as lfis below).
-  const ptm = intensityOf((baseline || {}).ptm, ((baseline || {}).ptmItems || 5) * 4);
-  const share = (income > 0 && donations > 0)
-    ? Math.min(1, (donations / income) / GENEROUS_GIVING_SHARE)
-    : null;
-  const intensity = ptm === null ? null
-    : share === null ? ptm
-    : (0.6 * ptm) + (0.4 * share);
-
-  const band = key === "volunteers"
-    ? (donates
-      ? "donates and volunteers — inside the 24% of Thais who volunteer"
-      : "volunteers — inside the 24% of Thais who volunteer")
-    : key === "donates"
-      ? "donates — inside the 67% of Thais who gave money"
-      // "last year" was wrong too: CAF asks about the past MONTH.
-      : "no regular giving yet — 67% of Thais donated last month";
-
+  const summary = donates && volunteers ? t("In a usual month you give money and time.")
+    : volunteers ? t("In a usual month you give time.")
+    : donates ? t("In a usual month you give money.")
+    : t("In a usual month you give neither money nor volunteer time.");
   return {
-    percentile: positionInBand(floor, ceil, intensity, fallback),
-    method: "threshold",
-    population: t("Thai adults"),
-    summary: tp("Giving participation: {band}", { band: t(band) }),
+    percentile: null,
+    unranked: t("The Thai figures we have are two separate yes-or-no rates. They do not say how much people give, or how many do both, so they cannot say where you stand."),
+    method: "estimate",
+    population: null,
+    summary,
     notes: [
-      t("Participation-rate placement, not an exact rank — CAF publishes yes/no rates, not amounts."),
-      TWO_STAGE_NOTE()
+      t("In a 2023 survey, 67% of people in Thailand had given money to charity in the past month and 24% had volunteered for an organisation.")
     ],
     sources: [SOURCES.cafWgi]
   };
 }
-
-// --- ENVIRONMENT: single-use plastics vs Thai daily average ---
-//
-// STAGE 1 (cited). Plastic use per day, banded around the post-ban Thai
-// average of ~3 pieces. The bands are contiguous and ordered, so a heavier
-// plastic user can never be placed above a lighter one whatever else they do.
-// Each band's midpoint reproduces the single fixed percentile this used to
-// return (90, 78, 64, 50, 34, 20, 10), so the calibration is unchanged.
-// `fallback` is the fixed percentile each band returned before the two-stage
-// design, used when GEB was never answered.
 
 // THE RANK IS GONE (v77). IT WAS A CURVE INVENTED AROUND A SINGLE NUMBER.
 //
@@ -1292,19 +1160,18 @@ function socialContributionBenchmark(profile, baseline) {
 // ship untranslated with the suite green (the rule is stated in
 // views/methodology.js and in the coverage test's own header).
 function plasticBandLabel(pieces) {
-  if (pieces <= 1) return t("far below the ~3/day Thai average");
-  if (pieces <= 2) return t("below the ~3/day Thai average");
-  if (pieces <= 3) return t("around the ~3/day Thai average");
-  if (pieces <= 5) return t("above the ~3/day Thai average");
-  return t("far above the ~3/day Thai average");
+  if (pieces <= 1) return t("far below that");
+  if (pieces <= 2) return t("below that");
+  if (pieces <= 3) return t("around that");
+  if (pieces <= 5) return t("above that");
+  return t("far above that");
 }
 
 function environmentBenchmark(profile, baseline) {
   const pieces = parseInt(profile.singleUsePlastics || 0);
   const notes = [
-    tp("You report {pieces} single-use plastic pieces/day — {band}.",
-      { pieces, band: plasticBandLabel(pieces) }),
-    t("Banded around the post-plastic-ban Thai average; per-person distribution data is not published.")
+    tp("One Thai survey in 2023 found about 3 pieces of single-use plastic a person a day. You use {pieces}, {band}.",
+      { pieces, band: plasticBandLabel(pieces) })
   ];
   // The six GEB items — recycling, single-use avoidance, transit, energy
   // habits, eco-product choice — are still measured and still scored. They are
@@ -1312,39 +1179,26 @@ function environmentBenchmark(profile, baseline) {
   // behind them either, so they cannot rescue the rank.
   const geb = (baseline || {}).geb;
   if (Number.isFinite(geb)) {
-    notes.push(tp("Green everyday behavior {n}/24 across six habits — this app's own items, which have no published population distribution.", { n: geb }));
+    notes.push(tp("Green habits {n} of 24, from six questions this app wrote itself.", { n: geb }));
   }
   return {
     percentile: null,
-    unranked: t("The only published Thai figure here is an average — about three single-use plastic pieces per person per day. An average can say which side of it you are on; it cannot say what share of people you are ahead of, because no per-person distribution of plastic use is published."),
+    unranked: t("The Thai figure we have is one average, about three pieces of single-use plastic a person a day. An average can say which side of it you are on, but not how many people you are ahead of."),
     method: "estimate",
     population: null,
-    summary: t("Single-use plastics and green habits — measured, not ranked"),
+    summary: t("Single-use plastic and green habits. Shown, not ranked"),
     notes,
     sources: [SOURCES.thaiPlastic]
   };
 }
 
-// --- HUMANITY'S FUTURE: long-term security vs Thai retirement coverage ---
+// --- HUMANITY'S FUTURE: no rank ---
 //
-// STAGE 1 (cited). Most Thai workers lack adequate retirement savings and ~2
-// in 3 over-60s are ineligible for a social-security annuity, so holding
-// long-term investments places a person above that majority. Two bands,
-// non-overlapping — midpoints 71 and 28, matching the 70/30 this used to
-// return.
-//
-// This aspect was the worst offender: a two-valued function of one checkbox,
-// which meant the aspect carrying the app's "lift humanity up" thesis could
-// only ever grade C or B, and every LFIS answer about legacy, philanthropy and
-// long-horizon thinking changed the score but not the standing.
-// `fallback` is the fixed 70/30 this returned before the two-stage design.
 // THE RANK IS GONE, AND IT WAS AN INCOME PROXY (v64).
 //
-// Stage 1 used to be a two-band split on `profile.longTermInvestments`: holding
+// It used to be a two-band split on `profile.longTermInvestments`: holding
 // a retirement product put you in [50, 92], not holding one put you in [8, 49].
-// LFIS then positioned you inside whichever band the checkbox had already
-// chosen — and the two-stage design is BAND-LOCKED, so stage 2 can never cross
-// a stage-1 boundary. A farmer who had taught three children a trade and held a
+// LFIS only moved you inside the band the checkbox had already chosen. A farmer who had taught three children a trade and held a
 // village together, with no pension, sat below every pension-holder in the
 // country by construction, and nothing they answered could lift them out.
 //
@@ -1366,9 +1220,7 @@ function environmentBenchmark(profile, baseline) {
 // already branches on a null percentile.
 function humanityFutureBenchmark(profile, baseline) {
   const lfis = (baseline || {}).lfis;
-  const notes = [
-    t("Holding retirement investments no longer moves this aspect. That is a financial fact, and Finance is where this app scores financial facts.")
-  ];
+  const notes = [];
   // The raw reading is shown when there is one. The REASON for not ranking does
   // not depend on the instrument, so — unlike relationships, whose whole content
   // is its two instrument readings — this aspect still returns a benchmark on a
@@ -1386,17 +1238,17 @@ function humanityFutureBenchmark(profile, baseline) {
     // with a v64-shaped save, not by any test — every fixture had prose and
     // denominator agreeing, so nothing ever compared the two.
     notes.unshift(max >= 24
-      ? tp("Long-Term Future Index {n}/{max} — future skills, legacy, giving toward future generations, long-horizon planning, passing skills on, and maintaining what lasts.", { n: lfis, max })
-      : tp("Long-Term Future Index {n}/{max} — future skills, legacy, giving toward future generations, long-horizon planning, and passing skills on. Taken before the maintaining item existed, so it is not counted in this total.", { n: lfis, max }));
+      ? tp("{n} of {max} on six questions this app wrote itself: learning for later, what you leave behind, giving for the next generations, planning far ahead, passing skills on, and looking after things.", { n: lfis, max })
+      : tp("{n} of {max} on five questions this app wrote itself: learning for later, what you leave behind, giving for the next generations, planning far ahead, and passing skills on. You answered before the question about looking after things was added.", { n: lfis, max }));
   }
   return {
     percentile: null,
-    unranked: t("No published Thai norm exists for purpose, legacy or generativity, so this app will not rank you on it."),
+    unranked: t("We have not found Thai figures on purpose or legacy to compare with, so there is no rank here."),
     method: "estimate",
     population: null,
-    summary: t("Future orientation and legacy — measured, not ranked"),
+    summary: t("Thinking ahead and what you pass on. Shown, not ranked"),
     notes,
-    sources: [SOURCES.thaiRetirement]
+    sources: []
   };
 }
 
@@ -1416,32 +1268,24 @@ export function getAllBenchmarks(state) {
     // row its cited source publishes (CLS Table C5).
     relationships: relationshipsBenchmark(profile, baseline),
     personalGoals: personalGoalsBenchmark(baseline),
-    // These three take `baseline` too: their cited sources publish
-    // participation rates, not distributions, so the instrument sums are what
-    // give the percentile any resolution inside the cited band.
-    socialContribution: socialContributionBenchmark(profile, baseline),
+    socialContribution: socialContributionBenchmark(profile),
     environment: environmentBenchmark(profile, baseline),
     humanityFuture: humanityFutureBenchmark(profile, baseline)
   };
   // Attach an indicative percentile range to every computable benchmark in one
   // place (immutably) so each *Benchmark function stays focused on its score.
-  // Deep-verified aspects get the narrower band.
   //
   // An UNRANKED benchmark (relationships) has no percentile, so it gets no
   // range: a margin around a number that does not exist would be exactly the
   // precision theater this module refuses. Consumers must branch on the
   // percentile being finite, never assume `range` is present.
-  const deepDone = (baseline && baseline.deepDone) || {};
   const withRanges = {};
   for (const [key, b] of Object.entries(set)) {
     if (!b) {
       withRanges[key] = null;
       continue;
     }
-    const verified = !!deepDone[key];
-    withRanges[key] = Number.isFinite(b.percentile)
-      ? { ...b, range: percentileRange(b.percentile, b.method, verified), verified }
-      : { ...b, range: null, verified };
+    withRanges[key] = { ...b, range: Number.isFinite(b.percentile) ? percentileRange(b.percentile, b.method) : null };
   }
   return withRanges;
 }

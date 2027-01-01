@@ -116,6 +116,7 @@ body { margin: 0; background: #e9dcc2; }
   box-shadow: 0 4px 0 var(--gold-deep), 0 8px 16px var(--shade);
   transition: transform 0.12s ease, background 0.12s ease;
 }
+.lumi-note { display: block; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
 .lumi-choice:hover, .lumi-choice:focus-visible { background: #fff6dc; transform: translateX(-6px); }
 .lumi-choice[aria-pressed="true"] { background: #f7e2ad; }
 .lumi-chat.is-reduced .lumi-choice { transition: none; }

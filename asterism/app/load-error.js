@@ -10,9 +10,9 @@
   };
   const isThai = () => {
     try {
-      return localStorage.getItem("lifequest_lang") === "th";
+      return (localStorage.getItem("lifequest_lang") ?? navigator.language.slice(0, 2)) === "th";
     } catch {
-      return false; // storage is blocked: English, as the rest of the app
+      return navigator.language.slice(0, 2) === "th"; // storage is blocked
     }
   };
   let shown = false;

@@ -294,7 +294,7 @@ function confirmReset() {
     html: `
     <div class="popup-card">
       <h2 class="popup-title" style="font-family: var(--font-serif); font-weight: bold;">${t("Erase all data?")}</h2>
-      <div class="reset-words"><p style="font-size: var(--text-md); margin-bottom: 8px;">${t("This deletes every week you closed, your goals, and your baseline assessment.")}</p>
+      <div class="reset-words"><p style="font-size: var(--text-md); margin-bottom: 8px;">${t("This deletes your results, goals, past weeks and unfinished answers.")}</p>
       <p style="font-size: var(--text-md); margin-bottom: 20px;"><strong>${t("It cannot be undone, and this browser holds the only copy.")}</strong></p></div>
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <button class="btn btn-primary btn-reset-export">${t("Download a backup, then erase")}</button>
@@ -436,7 +436,7 @@ function handleCheckinComplete(shifts) {
 
 function handleDeepComplete(aspect, result) {
   if (result && result.score !== undefined) {
-    showToast(tp("{aspect} verified in depth — score now {score} (+60 points)", {
+    showToast(tp("{aspect} saved. Your score is {score} (+60 points)", {
       aspect: t(ASPECT_META[aspect]?.label || aspect),
       score: result.score
     }));
@@ -488,7 +488,7 @@ function downloadBackup() {
   link.download = `lifequest_backup_${stamp}.json`;
   link.click();
   URL.revokeObjectURL(url);
-  showToast(t("Data exported."));
+  showToast(t("Your backup is downloading."));
   renderActiveTab();
 }
 
@@ -517,7 +517,7 @@ function confirmImport() {
     html: `
     <div class="popup-card">
       <h2 class="popup-title" style="font-family: var(--font-serif); font-weight: bold;">${t("Replace all data?")}</h2>
-      <p style="font-size: var(--text-md); margin-bottom: 20px;">${t("The backup you choose replaces everything in this browser.")}</p>
+      <p style="font-size: var(--text-md); margin-bottom: 20px;">${t("The file you choose replaces your Asterism results and history in this browser.")}</p>
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <button class="btn btn-primary btn-import-export">${t("Download a backup, then import")}</button>
         <button class="btn btn-danger btn-import-confirm">${t("Import without a backup")}</button>
@@ -597,7 +597,7 @@ function maybeOfferRecovery() {
     URL.revokeObjectURL(url);
     stateManager.clearRecoverableSave(); // rescued — stop offering it
     banner.remove();
-    showToast(t("Old data downloaded."));
+    showToast(t("Your old data is downloading."));
   });
   banner.appendChild(download);
 

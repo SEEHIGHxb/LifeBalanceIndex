@@ -283,7 +283,7 @@ export function tallyMarkup(id, current = null, { fold = false } = {}) {
   return `
     <div class="easy-field tally" data-easy="tally" data-out="${id}"${folded(fold, n)}>
       <fieldset class="survey-question" aria-labelledby="${id}-legend">
-        <legend id="${id}-legend">${t("How many of each does a usual day bring you? Count each one you use once and throw away.")}</legend>
+        <legend id="${id}-legend">${t("How many of each does a usual day bring you? Count only plastic you use once and throw away.")}</legend>
         <div class="tally-grid" id="${id}-choices">${items}${kept}
         </div>
         <label class="wk-none">

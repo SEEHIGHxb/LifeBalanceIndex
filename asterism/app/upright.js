@@ -16,7 +16,8 @@ function stored() {
   }
 }
 
-export const startLang = [stored(), new URLSearchParams(location.search).get("lang")].find((choice) => LANGS.includes(choice)) ?? "en";
+export const startLang = [stored(), new URLSearchParams(location.search).get("lang")].find((choice) => LANGS.includes(choice)) ??
+  (navigator.language?.toLowerCase().startsWith("th") ? "th" : "en"); // the device's own, as app/i18n.js
 
 export function keepLang(next) {
   try {

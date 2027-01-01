@@ -46,10 +46,11 @@ export const FIELD_CONSTRAINTS = {
   volunteeringHours: { min: 0, max: 168 }
 };
 
-// The 12 onboarding instruments, in the order state.js stores their sums.
+// The onboarding instruments, in the order state.js stores their sums. Grit-S was one until v204: it counts for nothing in
+// the score, so since v205 only the in-depth section asks it, all 12 items (GPT's review, 2027-01-01).
 export const INSTRUMENT_KEYS = [
   "cfpb", "jss", "st5", "who5", "lsns", "ucla",
-  "ras", "gse", "citacc", "citlearn", "grit", "ptm", "geb", "lfis"
+  "ras", "gse", "citacc", "citlearn", "ptm", "geb", "lfis"
 ];
 
 export const NUMERIC_FIELD_KEYS = Object.keys(FIELD_CONSTRAINTS);

@@ -118,6 +118,11 @@ try {
   await page.waitForURL(/\/asterism\/welcome\.html/);
   await until(page, "the first page", () => Boolean(window.welcome));
   await page.click(".strip.open .go");
+  // What you end up with, shown once, before the first question (v205).
+  await page.waitForSelector(".before img");
+  const card = await page.evaluate(() => { const im = document.querySelector(".before img"); return im.decode().then(() => im.naturalWidth); });
+  if (card !== 540) problems.push(`A: the sample card is ${card}px wide, not 540`);
+  await page.click(".before [data-begin]");
   await arrive(page, "star-dial");
   // Lumi is already asking: nothing to find first.
   await page.waitForSelector(".lumi-chat:not([hidden])");

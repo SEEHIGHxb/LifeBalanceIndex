@@ -180,8 +180,8 @@ test("every page that shows the app's own composite marks it as the app's own", 
   const home = read("views/dashboard.js");
   assert.match(home, /class="balance-index-title">\$\{t\("Balance Index"\)\}<sup class="fn-mark" aria-hidden="true">1<\/sup>/);
   assert.match(home, /Asterism's own number\."\)\}\$\{footnoteRef\("index", "1"\)\}/);
-  assert.match(home, /this app's own/);
-  assert.match(read("views/aspect.js"), /the score is this app's own composite/);
+  assert.match(home, /our own number/);
+  assert.match(read("views/aspect.js"), /this app's own mix of several parts/);
 });
 
 test("the area's star leads the score on the aspect header, and is taller", () => {

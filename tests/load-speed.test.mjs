@@ -89,7 +89,7 @@ test("a Thai reader's dictionary starts downloading with the core", () => {
   // High priority: an async script is fetched last otherwise, too late to help.
   assert.match(html, /<script async fetchpriority="high" src="\.\/lang-preload\.js"><\/script>/);
   const src = read("lang-preload.js");
-  assert.match(src, /localStorage\.getItem\("lifequest_lang"\) === "th"/, "the key i18n.js reads");
+  assert.match(src, /localStorage\.getItem\("lifequest_lang"\) \?\? navigator\.language\.slice\(0, 2\)\) === "th"/, "the key i18n.js reads, then the device's language");
   assert.match(src, /link\.rel = "modulepreload";\s*link\.href = "\.\/th\.js";/);
   assert.match(read("i18n.js"), /const LANG_STORAGE_KEY = "lifequest_lang";/);
   assert.match(read("sw.js"), /"\.\/lang-preload\.js"/, "offline too");

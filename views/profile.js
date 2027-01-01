@@ -159,7 +159,7 @@ function notedSection(labelText, ref, inner) {
 // leaving a dead control unexplained. What the switch does is a note.
 function motionCard(book) {
   const device = deviceReducesMotion();
-  const ref = book.ref("motion", `<p>${t("Keeps animations to quick fades and finished states. It can only reduce motion; your device's own setting always applies.")}</p>`);
+  const ref = book.ref("motion", `<p>${t("Pictures and words fade in or simply appear. This switch can only reduce movement: if your device asks for less, the app follows it either way.")}</p>`);
   return notedSection(t("Motion"), ref, `
         <label class="conn-switch">
           <input type="checkbox" id="pf-reduce-motion"${isReduced() ? " checked" : ""}${device ? ' disabled aria-describedby="pf-reduce-motion-note"' : ""}>
@@ -211,7 +211,7 @@ export function renderProfile(containerId, state, onSaved) {
   const birthdayRef = book.ref("birthday", `<p>${t("Month and day only, so the app knows when your year turns.")}</p>`);
   const lifeRef = book.ref("life", `<p>${t("Change your relationship and your recommendations update now; your relationship score refines at your next monthly check-in.")}</p><p>${t("Gender and employment guide your benchmarks and recommendations: they don't change your scores.")}</p>`);
   const moneyRef = book.ref("money", `<p>${t("Money sent to family: leave it blank or enter 0 if you send nothing.")} ${t("Shown on your Social Contribution page as giving. It changes nothing about your score.")}</p>`);
-  const appsRef = book.ref("apps", `<p>${t("If you use these apps on this device, they can fill in their numbers when you close the week, so you type less. Everything stays in this browser: nothing is uploaded, and no account is involved.")}</p><p>${t("Each app has its own sharing switch too. Turning one on here only means this app may read what that app chose to share.")}</p>${CONNECTION_SOURCES.map(s => `<p>${escapeHtml(meta[s].name)}. ${tp("Pre-fills: {fields}", { fields: meta[s].fills })}</p>`).join("")}`);
+  const appsRef = book.ref("apps", `<p>${t("If you use these apps on this device, they can fill in their numbers when you close the week, so you type less. Everything stays in this browser: nothing is uploaded, and no account is involved.")}</p><p>${t("Each app has its own sharing switch too. Turning this on lets Asterism read only the totals that app shares, and you check them before they count.")}</p>${CONNECTION_SOURCES.map(s => `<p>${escapeHtml(meta[s].name)}. ${tp("Pre-fills: {fields}", { fields: meta[s].fills })}</p>`).join("")}`);
   const motion = motionCard(book);
   // The backup reminder, moved here from Overview's To do (v157).
   const sinceExport = stateManager.needsBackupNudge() ? stateManager.daysSinceLastExport() : null;

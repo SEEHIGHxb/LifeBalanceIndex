@@ -1,7 +1,7 @@
 // views/onboarding.js - the baseline assessment, as a journey through eight
 // chapters rather than six long form pages.
 //
-// WHAT CHANGED AND WHY (v81). The content is identical: the same 85 required
+// WHAT CHANGED AND WHY (v81; v205 took the four grit questions out). The content was identical: the same 85 required
 // inputs, the same 14 instruments, the same field ids, the same submitted
 // payload. Only the PARTITION and the PACING changed. The old shape asked for
 // 85 answers across 6 pages -- 12, 14, 10, 12, 17 and 20, heaviest last -- with

@@ -128,7 +128,7 @@ test("Overview leaves the rankings to the aspect pages and the method to the not
   }
   assert.match(html, /<sup class="fn-ref"><a id="fnref-index" href="#fn-index" data-jump="fn-index"/);
   assert.match(html, /<li id="fn-index" tabindex="-1">/);
-  assert.match(html, /this app's own summary figure/, "the index must still say it is the app's own figure");
+  assert.match(html, /our own number, not a published measure/, "the index must still say it is the app's own figure");
   assert.ok(html.indexOf("home-notes") > html.indexOf("home-aspects"), "the notes come at the end");
   assert.match(html, /class="fn-sources"><li><a href="https?:/, "the sources are listed in the notes");
 });

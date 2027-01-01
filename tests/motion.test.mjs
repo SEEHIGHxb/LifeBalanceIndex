@@ -411,7 +411,7 @@ test("Profile: the switch starts off, labelled, its explanation a note, and turn
   assert.doesNotMatch(input, /aria-describedby/, "the switch points at a line that is not there");
   assert.doesNotMatch(html, /id="pf-reduce-motion-note"/);
   assert.match(html, /<label class="conn-switch">\s*<input[^>]*id="pf-reduce-motion"[\s\S]*?Reduce motion<\/span>\s*<\/label>/);
-  assert.match(html, /<li id="fn-motion"[\s\S]*?Keeps animations/);
+  assert.match(html, /<li id="fn-motion"[\s\S]*?can only reduce movement/);
   box.checked = true;
   handlers.change();
   assert.equal(localStorage.getItem(REDUCE_MOTION_KEY), "1");

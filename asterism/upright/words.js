@@ -14,10 +14,16 @@ const WORDS = {
   "Eight parts of your life": "แปดด้านของชีวิตคุณ", "{n} of 8 stars": "ดาว {n} จาก 8 ดวง", "{name} is lit": "ดาวแห่ง{name}|สว่างแล้ว",
   "Change my answers": "แก้คำตอบ", "Your answers": "คำตอบของคุณ", "Tap one to change it.": "แตะข้อที่อยากแก้ แก้ทีละข้อได้เลย", "Save": "บันทึก", "Done": "เสร็จแล้ว",
   "These were answered again later, so they stay as they are.": "มีการตอบใหม่ทีหลังแล้ว ข้อเหล่านี้จึงแก้ไม่ได้", "That change could not be saved. Please try again.": "บันทึกไม่สำเร็จ ลองใหม่อีกครั้งนะ", "Thank you, {name}": "ขอบคุณนะ {name}",
+  "You end up with a card like this": "ตอบครบ|ได้การ์ดกลุ่มดาวแบบนี้", "A sample card": "การ์ดตัวอย่าง", "First question": "เริ่มข้อแรก",
+  "A sample card: a constellation, its name and two strongest areas": "การ์ดตัวอย่าง มีกลุ่มดาว ชื่อ และสองด้านที่เด่นที่สุด",
+  "Answer one place at a time. Take a break and pick it up again.": "ตอบทีละที่ พักได้ กลับมาทำต่อจากข้อเดิม",
+  "About 80 short questions in nine places": "คำถามสั้น ๆ ราว 80 ข้อ ในเก้าสถานที่",
+  "Your answers stay on this device. No account needed.": "คำตอบเก็บไว้ในเครื่องนี้ ไม่ต้องมีบัญชี",
+  "about {n} h": "ประมาณ {n} ชม.", "about {amount} baht": "ประมาณ {amount} บาท", "about {n} h a month": "ประมาณเดือนละ {n} ชม.",
   "Tap to light your star": "แตะเพื่อจุดดาวของคุณ", "Choose your first place": "เลือกที่แรกที่อยากไป"
 };
-export const ENDING = { hook: ["Look up. That's you, all of it.", "ลองมองขึ้นไปสิ|นั่นคือตัวคุณ|ทั้งหมดเลย"],
-  line: ["Come back whenever you change.", "กลับมาได้เสมอ|เมื่อคุณเปลี่ยนไป"] };
+export const ENDING = { hook: ["Look up. All eight stars are lit.", "มองขึ้นไปสิ|ดาวสว่างครบ|ทั้งแปดดวงแล้ว"],
+  line: ["This is your life right now. Come back whenever it changes.", "นี่คือชีวิตช่วงนี้ของคุณ|อยากดูอีกเมื่อไหร่|ก็แวะมาได้เสมอ"] };
 
 // lang(): the page's language now. who: the keeper who says it (some lines are kept under their name).
 export const translator = (lang) => (s, vars = {}, who = "") => (lang() === "th" ? keepWords(WORDS[s] ?? TH[`${who}|${s}`] ?? TH[s] ?? s) : s).replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);

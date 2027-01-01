@@ -101,15 +101,16 @@ test("a recap never renders an unfilled placeholder or a NaN", () => {
   }
 });
 
-test("every scored instrument is asked in exactly one chapter", () => {
+test("every scored instrument is asked in exactly one chapter, and grit in none", () => {
   // The old six-page form was the only place several instruments were ever
   // asked, and that is still true. One dropped in the split means its aspect
   // scores from defaults forever; one duplicated means two radio groups share a
   // name and the second silently overwrites the first.
+  // Grit left the journey in v205: it has not been scored since v64, and the longer section asks all twelve items.
   const asked = allScreens().map(s => s.instrument).filter(Boolean);
   assert.deepEqual(
     [...asked].sort(),
-    Object.keys(INSTRUMENTS).sort(),
+    Object.keys(INSTRUMENTS).filter(key => key !== "grit").sort(),
     "the chapters no longer ask each scored instrument exactly once"
   );
 });

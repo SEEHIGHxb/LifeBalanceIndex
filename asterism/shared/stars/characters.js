@@ -152,7 +152,7 @@ const CAST = {
       { name: "Poet", line: "Calm, and able to notice the good things.", tip: "Notice what keeps you here, and protect it.", pattern: "quill", thing: "a quill" },
       { name: "Boatman", line: "Feeling good while rowing hard against the current.", tip: "Plan a quiet day before the current picks one for you.", pattern: "oar", thing: "an oar" },
       { name: "Fisher", line: "Nothing pressing, but the colour has faded a little.", tip: "Do one thing you used to enjoy, this week.", pattern: "rod", thing: "a fishing rod" },
-      { name: "Wayfarer", line: "Carrying a lot right now. It passes, and you don't have to carry it alone.", tip: "The free, 24-hour numbers are at the top of this page.", pattern: "lantern", thing: "a lantern", helplines: HELPLINES }
+      { name: "Wayfarer", line: "Carrying a lot right now. Someone is ready to listen.", tip: "The free, 24-hour number is at the top of this page.", pattern: "lantern", thing: "a lantern", helplines: HELPLINES }
     ],
     research: [
       "The WHO-5 Well-Being Index is one of the most widely used short checks of well-being (Topp et al., 2015).",
@@ -163,7 +163,7 @@ const CAST = {
     sides: [["Earning", "Earns well", "Earns modestly"], ["Money", "Feels in control", "Feels stretched"]],
     cast: [
       { name: "Treasurer", line: "A good income, and a steady hand on it.", tip: "Give some of the surplus a job: a goal, or a gift.", pattern: "key", thing: "a key" },
-      { name: "Merchant", line: "Good trade, but the till never quite feels settled.", tip: "One automatic transfer on payday does more than a raise.", pattern: "cart", thing: "a covered cart" },
+      { name: "Merchant", line: "Good trade, but the till never quite feels settled.", tip: "If there is some left over, try an automatic transfer to savings on payday.", pattern: "cart", thing: "a covered cart" },
       { name: "Sage", line: "Knows what enough looks like, and lives by it.", tip: "A small emergency pot protects the calm you've built.", pattern: "scales", thing: "a pair of scales" },
       { name: "Vendor", line: "Building up, one stall at a time.", tip: "Track one week of spending; control grows before income does.", pattern: "stall", thing: "a market stall" }
     ],
@@ -187,7 +187,7 @@ const CAST = {
     ]
   },
   relationships: {
-    sides: [["Circle", "A wide circle", "A small circle"], ["Bonds", "Close bonds", "Lighter bonds"]],
+    sides: [["Circle", "A wide circle", "A small circle"], ["Feeling lonely", "Seldom lonely", "Lonely at times"]],
     cast: [
       { name: "Elder", line: "Knows everyone, and is close to many.", tip: "Introduce two friends who would get along.", pattern: "tree", thing: "a shade tree" },
       { name: "Host", line: "Everyone comes to your party; fewer stay to talk.", tip: "Turn one group chat into a coffee for two.", pattern: "teapot", thing: "a teapot" },
@@ -195,7 +195,7 @@ const CAST = {
       { name: "Newcomer", line: "Still on the way to finding your people.", tip: "A class or club gives you the same faces every week.", pattern: "door", thing: "an open door" }
     ],
     research: [
-      "Across 148 studies, people with stronger social ties were 50% more likely to survive over the study period (Holt-Lunstad et al., PLOS Medicine, 2010).",
+      "Across 148 studies, people with stronger social ties were more likely to be alive when the study ended (Holt-Lunstad et al., PLOS Medicine, 2010).",
       "In the Harvard Study of Adult Development, satisfaction with relationships at 50 predicted health at 80 better than cholesterol did (Waldinger and Schulz, 2023)."
     ]
   },
@@ -208,15 +208,15 @@ const CAST = {
       { name: "Tinkerer", line: "Ideas on the bench, waiting their turn.", tip: "Give one idea 20 minutes this week.", pattern: "gear", thing: "a gear" }
     ],
     research: [
-      "Grit, the passion and perseverance for long-term goals, predicted achievement beyond talent (Duckworth et al., 2007).",
+      "Grit, keeping up interest and effort over years, went together with reaching long-term goals (Duckworth et al., 2007).",
       "Belief in your own ability to cope and learn is measured by the General Self-Efficacy Scale (Schwarzer and Jerusalem, 1995)."
     ]
   },
   socialContribution: {
-    sides: [["Giving", "Gives often", "Gives rarely"], ["Instinct", "A strong urge to help", "Helps less by instinct"]],
+    sides: [["Giving", "Gives money or time often", "Gives money or time now and then"], ["Helping people around you", "Helps often", "Helps now and then"]],
     cast: [
       { name: "Wayfinder", line: "Gives time, money and heart.", tip: "Bring a friend along; giving spreads.", pattern: "signpost", thing: "a signpost" },
-      { name: "Almsgiver", line: "Gives steadily, out of habit and duty.", tip: "Pick one cause you care about yourself.", pattern: "jar", thing: "a water jar" },
+      { name: "Almsgiver", line: "Shares money or time steadily.", tip: "Pick one cause you care about yourself.", pattern: "jar", thing: "a water jar" },
       { name: "Helper", line: "Wants to help; the time or money hasn't come yet.", tip: "An hour a month counts. Start there.", pattern: "bucket", thing: "a bucket" },
       { name: "Traveller", line: "On your own road for now.", tip: "A small kindness to a stranger is a first step.", pattern: "road", thing: "a winding road" }
     ],
@@ -229,17 +229,17 @@ const CAST = {
     sides: [["Habits", "Many green habits", "Few green habits"], ["Plastic", "Little plastic", "A lot of plastic"]],
     cast: [
       { name: "Ranger", line: "Careful habits and a light footprint.", tip: "Share one habit; habits spread.", pattern: "leaf", thing: "a leaf" },
-      { name: "Gardener", line: "Cares a lot, but city life keeps handing you plastic.", tip: "Keep a bottle and a bag by the door.", pattern: "can", thing: "a watering can" },
+      { name: "Gardener", line: "Cares for nature, and still uses some plastic.", tip: "Keep a bottle and a bag by the door.", pattern: "can", thing: "a watering can" },
       { name: "Hermit", line: "A light footprint, without really trying.", tip: "Add one green habit on purpose.", pattern: "hut", thing: "a little hut" },
       { name: "Scout", line: "Just arriving at the edge of the woods.", tip: "Say no to the straw and the bag for one week.", pattern: "sapling", thing: "a sapling" }
     ],
     research: [
       "The General Ecological Behavior scale measures green living as everyday actions, not attitudes (Kaiser, 1998).",
-      "Thailand ranked among the top six sources of plastic reaching the ocean (Jambeck et al., Science, 2015)."
+      "One study of 2010 data estimated Thailand to be sixth in plastic waste reaching the sea (Jambeck et al., Science, 2015)."
     ]
   },
   humanityFuture: {
-    sides: [["Safety net", "A strong safety net", "A thin safety net"], ["Skills", "Keeps learning", "Learning less right now"]],
+    sides: [["Share of income saved", "Saves 10% or more", "Saves less than 10%"], ["Skills", "Keeps learning", "Learning less right now"]],
     cast: [
       { name: "Captain", line: "Stocked, trained, and ready for any weather.", tip: "Help someone else build their safety net.", pattern: "wheel", thing: "a ship's wheel" },
       { name: "Farmer", line: "A full granary, and the skills you know.", tip: "One course a year keeps you ready for change.", pattern: "sheaf", thing: "a sheaf of rice" },
@@ -248,12 +248,12 @@ const CAST = {
     ],
     research: [
       "A widely used guideline is an emergency fund covering 3 to 6 months of expenses.",
-      "Employers expect 44% of workers' core skills to change within five years (World Economic Forum, Future of Jobs Report, 2023)."
+      "In 2023, employers expected 44% of workers' core skills to change by 2027 (World Economic Forum, Future of Jobs Report, 2023)."
     ]
   }
 };
 
-export const DISCLAIMER = "These characters are made up for fun, not a professional assessment. The lines they are drawn on come from published research.";
+export const DISCLAIMER = "The characters are made up for fun from your answers. The studies here are about the same topics; they did not invent the characters.";
 
 // Your character for a chat from its answers, in English (the page translates), or null when a side
 // has no answer behind it. { chat, index, name, line, tip, pattern, thing, helplines?, cast, sides, research }.

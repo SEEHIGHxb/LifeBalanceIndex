@@ -243,7 +243,7 @@ function deepOffer(h) {
   if (h.deepDone >= ASPECT_KEYS.length) return "";
   return `
     <div class="todo deep-offer">
-      <p class="todo-text"><strong class="todo-title">${t("Want sharper scores?")}</strong></p>
+      <p class="todo-text"><strong class="todo-title">${t("Want to answer a few more?")}</strong></p>
       <span class="todo-actions"><a href="#/deep" class="pill">${h.deepDone > 0 ? shortLabel(t("Continue in-depth"), t("Continue")) : shortLabel(t("Start in-depth assessment"), t("Start"))}</a></span>
     </div>`;
 }
@@ -252,7 +252,7 @@ function deepOffer(h) {
 // each leads to its note. The index's row at the top has a plain mark: all of that row is already a link.
 function aspectsKey(h) {
   const own = `<span>${t("The Balance Index is Asterism's own number.")}${footnoteRef("index", "1")}</span> `;
-  const tick = `<span>${t("The tick on each bar is the average.")}${footnoteRef("average", "2")}</span>`;
+  const tick = `<span>${t("The tick on each bar is a sample score.")}${footnoteRef("average", "2")}</span>`;
   const est = h.estimated.length
     ? ` <span>${t("† An estimate for now.")}${footnoteRef("estimate", "†")}</span>`
     : "";
@@ -276,8 +276,8 @@ function notesSection(h) {
   const canDeepen = h.estimated.some(k => CHECKIN_ASPECTS.includes(k));
   const sources = sourceList(h.sources);
   const notes = [
-    { id: "index", mark: "1", body: `<p>${t("A harmonic mean of how your eight aspects compare with the population — 50 is the average person, and it rises fastest when your weakest aspect rises. This is this app's own summary figure, not a published measure.")}</p>` },
-    { id: "average", mark: "2", body: `<p>${t("Each average is the score of a reference person built from published population statistics and scored the same way as you. Where no statistic exists, a reasonable default stands in.")}</p>${sources}` }
+    { id: "index", mark: "1", body: `<p>${t("This app sets each sample score to 50, sees where yours falls, and takes a harmonic mean of all eight. A low star pulls it down more than a high one lifts it. It is our own number, not a published measure.")}</p>` },
+    { id: "average", mark: "2", body: `<p>${t("This app builds one sample person from published figures, filling the gaps with its own values, and scores them the same way as you. It is not the average of real people.")}</p>${sources}` }
   ];
   if (h.constellation) {
     notes.push({ id: "type", mark: "3", body: `${constellationStory(h.constellation, h.state)}${constellationCodeLine(h.constellation)}<p>${t("One letter per region, from your character there, in Overview's order. Made up for fun, not a professional assessment.")}</p>` });
@@ -286,7 +286,7 @@ function notesSection(h) {
     notes.push({
       id: "estimate",
       mark: "†",
-      body: `<p>${tp("These are scored from default answers: {aspects}. Re-run your assessment or close a week to confirm them.", { aspects: h.estimated.map(aspectLabel).join(", ") })}${canDeepen ? ` <a href="#/checkin">${t("Deepen my survey scores")}</a>` : ""}</p>`
+      body: `<p>${tp("These are scored from default answers: {aspects}. Re-run your assessment or close a week to confirm them.", { aspects: h.estimated.map(aspectLabel).join(", ") })}${canDeepen ? ` <a href="#/checkin">${t("Answer the survey questions")}</a>` : ""}</p>`
     });
   }
   return `

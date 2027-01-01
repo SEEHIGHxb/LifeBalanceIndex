@@ -52,7 +52,7 @@ test("the journey's questions follow a language switch made after import", () =>
   assert.ok(!cfpbBody().includes(firstItem));
   assert.equal(journey.CHAPTERS[0].region, t("The Market"));
   assert.equal(journey.PROLOGUE.title, TH["Before you set out"]);
-  assert.equal(journey.CHAPTERS[0].fact.text, TH[englishFact], "the chapter fact stayed in English");
+  assert.equal(journey.CHAPTERS[0].fact.text, t(englishFact), "the chapter fact stayed in English");
 
   setLang("en");
   assert.ok(cfpbBody().includes(firstItem), "the question stayed in Thai after switching back");

@@ -94,5 +94,5 @@ test("the grade plays no part: the same answers give the same character at any s
 test("the Still Water's lowest character is the one beside the help numbers", () => {
   const c = characterFor(make({}, { who5: 6, st5: 9 }), "mental");
   assert.equal(c.name, "Wayfarer");
-  assert.match(c.tip, /numbers are at the top of this page/);
+  assert.match(c.tip, /number is at the top of this page/);
 });

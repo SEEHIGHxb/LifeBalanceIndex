@@ -55,7 +55,7 @@ const kinder = () => ({
   relationships: { 1: t("Brings everyone to the same table."), 3: t("At the door, ready to meet new people.") },
   personalGoals: { 2: t("Always starting something new."), 3: t("A bench full of ideas.") },
   socialContribution: { 2: t("A heart that wants to help."), 3: t("Walks a road of their own.") },
-  environment: { 1: t("Cares a lot, even in the middle of the city."), 2: t("Treads lightly, without even trying."), 3: t("At the edge of the woods, ready to explore.") }
+  environment: { 1: t("Cares for nature every day."), 2: t("Treads lightly, without even trying."), 3: t("At the edge of the woods, ready to explore.") }
 });
 
 const hash = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };

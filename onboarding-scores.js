@@ -54,7 +54,8 @@ export function sumsFrom(surveyData, relationshipStatus) {
     gse: rawSum(surveyData.gse),
     citacc: rawSum(surveyData.citacc),
     citlearn: rawSum(surveyData.citlearn),
-    grit: rawSum(surveyData.grit),
+    // Asked on the way in until v204. A save that has it keeps it; a new one has none, never a zero.
+    ...(surveyData.grit && { grit: rawSum(surveyData.grit) }),
     ptm: rawSum(surveyData.ptm),
     geb: rawSum(surveyData.geb),
     lfis: rawSum(surveyData.lfis),

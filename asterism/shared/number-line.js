@@ -31,8 +31,9 @@ export const LINES = {
 const HUNDREDTHS = 100;
 const tidy = (n) => Math.round(n * HUNDREDTHS) / HUNDREDTHS;   // 0.1 + 0.2 is 0.3 here
 export const grouped = (n) => Number(n).toLocaleString("en-US");
+const THAI_ZERO = "๐".charCodeAt(0);
 export function numberIn(text) {
-  const plain = String(text ?? "").replace(/[,\s]/g, "");
+  const plain = String(text ?? "").replace(/[,\s]/g, "").replace(/[๐-๙]/g, (d) => d.charCodeAt(0) - THAI_ZERO);
   return plain === "" || !Number.isFinite(Number(plain)) ? null : Number(plain);
 }
 
@@ -68,6 +69,7 @@ export function attachNumberLine(input, { line, label, title = null, max = Infin
   const [low, high] = ["nl-low", "nl-high"].map((end) => make("span", end));
   for (const end of [low, high]) end.setAttribute("aria-hidden", "true");
   range.setAttribute("aria-label", label);
+  if (!input.labels?.length && !input.hasAttribute("aria-label")) input.setAttribute("aria-label", label);
   input.before(el);
   name.append(...(title ? [title] : []), under);
   track.append(low, range, high);

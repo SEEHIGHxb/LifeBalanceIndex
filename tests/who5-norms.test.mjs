@@ -149,27 +149,18 @@ test("mental uses the norms method and it resolves in both margin tables", () =>
   // Deliberately the same widths as `distribution`: the dominant error is now
   // the German-vs-Thai population mismatch, which no margin captures.
   assert.deepEqual(percentileRange(50, "norms"), { low: 44, high: 56 });
-  assert.deepEqual(percentileRange(50, "norms", true), { low: 47, high: 53 });
 });
 
 test("population names the age band, and the pooled sample when age is absent", () => {
   assert.match(mental({ age: 50 }).population, /45-54/);
   assert.match(mental({ age: 80 }).population, /75/);
-  assert.match(mental({}).population, /reference sample/);
+  assert.match(mental({}).population, /^adults in a German sample$/);
 });
 
-// v42. The board says "the reference sample"; the methodology page still names
-// Kliem et al., the German sample and the 25-country GSE pool, and
-// tests/methodology.test.mjs pins those. This asserts the split holds in the
-// direction that is easy to undo by accident — someone "helpfully" putting the
-// country back on the aspect card.
-test("no benchmark label names the norming country on the aspect board", () => {
-  for (const b of [mental({}), mental({ age: 40 })]) {
-    for (const s of [b.population, b.summary, ...b.notes]) {
-      assert.doesNotMatch(String(s), /German|Germany|25-country/,
-        `board string names the norming sample: ${s}`);
-    }
-  }
+// v42 kept the country off the aspect page and on the methodology page only. v205 turns that round: "Ahead of about 42%
+// of adults" read as adults in Thailand, so the line itself says whose numbers these are.
+test("the aspect page's comparison names the norming country", () => {
+  for (const b of [mental({}), mental({ age: 40 })]) assert.match(b.population, /German sample/);
 });
 
 test("every reachable WHO-5 score is an exact row — no interpolation anywhere", () => {
@@ -228,7 +219,8 @@ test("age changes the mental percentile and nothing score-based", () => {
   // savings rate. Unlike v69's one-point nudge, that IS enough to move
   // balanceIndex above, which is why it now reads 47.
   assert.deepEqual({ ...AVERAGE_ASPECT_SCORES }, {
-    finance: 49, physical: 62, mental: 69, relationships: 70,
+    finance: 50, // 49 before v205, when the top tax band moved to 5,000,000 THB a year
+    physical: 62, mental: 69, relationships: 70,
     personalGoals: 57, socialContribution: 41, environment: 50, humanityFuture: 50
   });
   // Comparison codes encode the scores, so v2 codes stay valid across this

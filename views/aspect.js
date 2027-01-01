@@ -106,7 +106,7 @@ const ranked = (b) => !!b && Number.isFinite(b.percentile);
 
 // Where the score stands, in words.
 function standingLine(a) {
-  if (ranked(a.b)) return percentilePhrase(a.b.percentile, a.b.population);
+  if (ranked(a.b)) return percentilePhrase(a.b);
   if (a.b) return t("Not ranked");
   return t("Not compared yet.");
 }
@@ -119,24 +119,24 @@ function gradeNote(a) {
   const reassess = a.canReassess ? ` <a href="#/checkin">${t("Start Re-assessment")}</a>` : "";
   if (grade && grade.basis === "score") {
     return {
-      line: `<p>${tp("{band} for this aspect, from your score of {score}.", { band: t(grade.label), score: grade.score })}</p>`,
-      why: `<p>${t("This comes from the aspect score, not from the percentile below. The percentile here ranks your income alone, so using it would judge your income rather than your financial life. It says where this score sits against a typical one, not what share of people you are ahead of.")}</p>`
+      line: `<p>${tp("{band}: a score of {score}, against the sample score.", { band: t(grade.label), score: grade.score })}</p>`,
+      why: `<p>${t("The finance score mixes your income with your answers about money. The comparison here is about income alone, so the two numbers can be far apart.")}</p>`
     };
   }
   if (grade) {
     return {
-      line: `<p>${tp("{band} of {population}, from the population comparison below.", { band: t(grade.label), population: b.population || t("people like you") })}</p>`,
-      why: `<p>${t("This comes from the cited percentile, not from the 0-100 score: the score is this app's own composite, while the percentile is the part that compares you with real published data.")}</p>`
+      line: `<p>${tp("{measure}: {band}, compared with {population}.", { measure: b.measure, band: t(grade.label), population: b.population })}</p>`,
+      why: `<p>${t("This compares only the measure named here. The 0 to 100 score is this app's own mix of several parts.")}</p>`
     };
   }
   if (unranked) {
     return {
       line: `<p><strong>${t("Not ranked")}</strong> · ${escapeHtml(unranked)}</p>`,
-      why: `<p>${t("A rank needs a population. Where there is no population this app can honestly rank you against — because the published norms describe the wrong people, or because the source publishes a single average rather than a distribution — it shows your measurements and withholds the rank rather than printing one it cannot stand behind.")}</p>`
+      why: `<p>${t("To say where you stand we need figures about other people that measure the same thing. Here we have not found any that fit, so you see your own results without a place.")}</p>`
     };
   }
   return {
-    line: `<p><strong>${t("Not compared yet.")}</strong> ${t("This aspect is placed by its population comparison, which needs its questionnaires answered first.")}${reassess}</p>`,
+    line: `<p><strong>${t("Not compared yet.")}</strong> ${t("Answer this place's questions and it will show here.")}${reassess}</p>`,
     why: ""
   };
 }
@@ -149,12 +149,12 @@ const blurb = (a) => `<p>${escapeHtml(a.detail.blurb)} <em class="aspect-theme">
 function comparisonNote(b) {
   if (!b) return "";
   const figure = ranked(b) ? `
-    <p>${t("“Percentile” = the share of people you're ahead of, so higher is better. The range shows how precise this estimate is, not a statistical confidence interval.")}</p>
-    <p>${tp("{pct} percentile · typical range {low}–{high}", {
+    <p>${t("The percentile shows where this one measure sits in the comparison group. This app sets the range around it; it is not a statistical margin of error.")}</p>
+    <p>${tp("{pct} percentile · estimated range {low}–{high}", {
       pct: percentileLabel(b.percentile),
       low: percentileLabel(b.range.low),
       high: percentileLabel(b.range.high)
-    })} (${methodTag(b.method)})${b.verified ? ` · ${t("in-depth verified")}` : ""}</p>` : "";
+    })} (${methodTag(b.method)})</p>` : "";
   return `${figure}
     <p>${escapeHtml(b.summary)}</p>
     ${b.notes.map(n => `<p>${escapeHtml(n)}</p>`).join("")}
@@ -183,7 +183,7 @@ function noticeSection(a) {
 }
 
 // Under the photograph, one line (v160): the grade, the score and where they
-// stand, "D · 62/100 · Ahead of about 16% of Thai adults". The letter is read
+// stand, "62/100", then "Weekly activity: by our estimate, above about 16% of adults in Thailand". The letter is read
 // off the cited percentile (or, for finance, off the score, which its note
 // says in as many words) and is set larger than the 0-100 figure, this app's
 // own composite. The band ("Below typical") is in the note and said to a
@@ -237,7 +237,7 @@ function gauge(b) {
   if (!ranked(b)) return "";
   return `
     <div class="gauge-track" role="progressbar" aria-label="${t("Percentile vs society")}" aria-valuenow="${b.percentile}" aria-valuemin="1" aria-valuemax="99"
-         aria-valuetext="${tp("{pct} percentile, typical range {low} to {high}", {
+         aria-valuetext="${tp("{pct} percentile, estimated range {low} to {high}", {
            // Through percentileLabel like every other percentile in the app:
            // it supplies the English ordinal (93rd, not 93) and, in Thai, the
            // "ที่ " prefix the template is written to sit flush against.
@@ -267,7 +267,7 @@ function readingNotes(a, book) {
   const estimated = detail.confidence && detail.confidence.tier === "estimated" ? `
     <p class="aspect-note"><strong>${t("Estimated score.")}</strong> ${tp("This score comes from default answers. Answer the {aspect} questions or close a week to confirm it.", { aspect: detail.label })}${reassess}</p>` : "";
   const uniform = detail.flaggedInstruments && detail.flaggedInstruments.length > 0 ? `
-    <p class="aspect-note"><strong>${t("Uniform answers detected.")}</strong> ${t("Some questionnaire answers all sat on the same option, so they are not counted as a confirmed measurement. Re-answer them honestly to confirm this score.")}</p>` : "";
+    <p class="aspect-note"><strong>${t("Uniform answers detected.")}</strong> ${t("One set has the same answer all the way down, so it is not counted yet. Check that it says what you meant.")}</p>` : "";
   const body = `${noData}${missing}${estimated}${uniform}`;
   return body.trim() ? `<div class="aspect-reading">${body}</div>` : "";
 }

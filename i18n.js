@@ -15,10 +15,15 @@ function readStoredLang() {
     const saved = typeof localStorage === "undefined"
       ? null
       : localStorage.getItem(LANG_STORAGE_KEY);
-    return SUPPORTED_LANGS.includes(saved) ? saved : "en";
+    return SUPPORTED_LANGS.includes(saved) ? saved : deviceLang();
   } catch {
-    return "en";
+    return deviceLang();
   }
+}
+
+// Nothing chosen yet: a device set to Thai starts in Thai (since v205). Outside a browser, English.
+function deviceLang() {
+  return typeof document !== "undefined" && globalThis.navigator?.language?.toLowerCase().startsWith("th") ? "th" : "en";
 }
 
 let currentLang = readStoredLang();

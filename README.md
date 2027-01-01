@@ -28,7 +28,7 @@ set in Sarabun.
   - Physical: IPAQ MET-minutes, Asian BMI bands, sleep quality + duration, nutrition
   - Mental: ST-5 (Thai DMH stress index) + WHO-5 Well-Being Index
   - Relationships: LSNS-6, UCLA Loneliness (3-item), RAS (couples only)
-  - Personal Goals: GSE-6 self-efficacy, Grit-S, learning habits
+  - Personal Goals: GSE-6 self-efficacy, goal progress (CIT), learning habits
   - Social Contribution, Environment (GEB), and Humanity's Future (long-term index)
 - **The night sky** (`#/sky`): the 28 figures a constellation can be, yours lit in
   your own colours; the drawing is `asterism/sky/`, the page `views/sky-page.js`

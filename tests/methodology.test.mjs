@@ -36,7 +36,7 @@ test("every benchmark method has a label, and norms is not just distribution", (
   // `estimate` is excluded from the raw-key check because its English label IS
   // the word "estimate" — it is mapped, it just maps to itself in this
   // language. Its Thai coverage is enforced by tests/i18n-coverage.test.mjs.
-  for (const m of ["norms", "distribution", "threshold"]) {
+  for (const m of ["norms", "distribution"]) {
     assert.notEqual(methodTag(m), m, `method "${m}" renders its raw key instead of a label`);
   }
   assert.equal(methodTag("estimate"), "estimate", "still mapped, just to itself in English");
@@ -65,8 +65,8 @@ test("the methodology page cites validated instruments and discloses app-authore
   assert.match(html, /consumerfinance\.gov/, "CFPB citation present");
   assert.match(html, /Jenkins et al\./, "JSS citation present");
   assert.match(html, /Schwarzer & Jerusalem|Schwarzer &amp; Jerusalem/, "GSE citation present");
-  assert.match(html, /App-authored behavioral items/, "unstandardized aspects are disclosed, not dressed up");
-  assert.match(html, /not a medical or psychological diagnosis/, "disclaimer present");
+  assert.match(html, /This app wrote these questions itself/, "unstandardized aspects are disclosed, not dressed up");
+  assert.match(html, /It cannot diagnose anything/, "disclaimer present");
   assert.match(html, /Complete a monthly re-assessment/, "stability placeholder shown without check-ins");
 });
 
@@ -76,10 +76,10 @@ test("the methodology page cites validated instruments and discloses app-authore
 test("the methodology page states what the app does not measure", () => {
   renderMethodology("main-view", { checkins: [] });
   const html = captured.html;
-  assert.match(html, /does not measure: your worth as a person/, "the non-goal is stated outright");
-  assert.match(html, /behavior you reported and circumstances you were handed/,
+  assert.match(html, /does not measure: your worth/, "the non-goal is stated outright");
+  assert.match(html, /come from your answers and from what is around you/,
     "it says what the numbers ARE built from, not only what they are not");
-  assert.match(html, /never as a judgment on the person living in it/,
+  assert.match(html, /does not judge the person in it/,
     "a low score is explicitly disclaimed as a verdict on the person");
   assert.match(html, /class="aspect-blurb methodology-nongoal"/,
     "the statement is set apart, not styled as fine print");
@@ -117,11 +117,11 @@ test("the relationships row adds the banded reference without claiming a rank", 
   assert.match(html, /Tables C4 and C5/, "and the actual tables, so it can be checked");
   assert.match(html, /Not ranked — band placement only/, "the claim column still says no rank");
   assert.match(html, /provenance-unranked/, "the row stays visually marked as unranked");
-  assert.match(html, /guessing where inside a band you sit/, "why a band cannot become a percentile");
+  assert.match(html, /which of these three groups your score falls in, and nothing finer/, "why a band cannot become a percentile");
   // The age gradient is the empirical case for withholding the rank, not
   // decoration — losing it would leave the refusal looking merely cautious.
-  assert.match(html, /11% of 16-24s/, "the age gradient is stated");
-  assert.match(html, /6% of 65-74s/, "in both directions");
+  assert.match(html, /11% of people aged 16 to 24/, "the age gradient is stated");
+  assert.match(html, /6% of those aged 65 to 74/, "in both directions");
 });
 
 // v41. The mental row is now the only one read out of a published percentile
@@ -136,17 +136,17 @@ test("the mental row names the age-banded table without overselling it", () => {
   assert.match(html, /Kliem et al\. 2025, Table 2/, "the table the percentile is read from is named");
   assert.match(html, /Germany · adults, by age band/, "the row says the comparison is age-stratified");
   assert.match(html, /Ranked from a published table/, "the claim is distinguished from a fitted rank");
-  assert.match(html, /no more relevant to life in Thailand/,
+  assert.match(html, /do not show where you stand among people in Thailand/,
     "precision is not allowed to pass for relevance");
-  assert.match(html, /Nothing is interpolated/, "the exact-row property is stated");
+  assert.match(html, /the same as you or lower/, "what the table gives is stated");
 });
 
 test("the methodology page states that no representative Thai norm exists", () => {
   renderMethodology("main-view", { checkins: [] });
   const html = captured.html;
-  assert.match(html, /no representative Thai general-adult norm published/,
+  assert.match(html, /we have not found a Thai general-adult table/,
     "the finding that drove this disclosure is stated outright, not implied");
-  assert.match(html, /guess wearing a number(&#39;|')s clothes/,
+  assert.match(html, /come from older adults in the US and Europe/,
     "the reason for withholding the relationships rank is given in plain language");
 });
 
@@ -179,7 +179,7 @@ test("no provenance row claims a rank the benchmark does not produce", () => {
     }
   };
   const benchmarks = getAllBenchmarks(state);
-  const RANKED = new Set(["ranked", "table", "band"]);
+  const RANKED = new Set(["ranked", "table"]);
   const KEY = {
     Finance: "finance", Physical: "physical", Mental: "mental",
     Relationships: "relationships", "Personal Goals": "personalGoals",

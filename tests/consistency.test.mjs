@@ -190,28 +190,6 @@ test("humanityFuture deltas use the same per-term weight as the composite", () =
     "both delta sites must route through lfisWeight");
 });
 
-test("the giving-share term reads a field that profiles actually carry", () => {
-  // socialContributionBenchmark read `profile.monthlyIncome` -- a Midori
-  // connector payload key that has never existed on a profile -- so `share` was
-  // always null and the 0.4-weighted giving-magnitude half of stage 2 never ran
-  // for any real user. The one test covering it set monthlyIncome in its own
-  // fixture, manufacturing the field and passing on a shape production never
-  // produces. This asserts against the real field name.
-  const src = readFileSync(join(root, "benchmarks.js"), "utf8");
-  assert.equal(src.match(/profile\.monthlyIncome/g), null,
-    "benchmarks.js must not read the connector-only monthlyIncome key");
-
-  const profile = {
-    income: 20000, region: "Provinces", volunteeringHours: 0,
-    singleUsePlastics: 3, longTermInvestments: false
-  };
-  const baseline = { ptm: 10, geb: 12, lfis: 10 };
-  const token = getAllBenchmarks({ profile: { ...profile, monthlyDonations: 50 }, baseline });
-  const generous = getAllBenchmarks({ profile: { ...profile, monthlyDonations: 1500 }, baseline });
-  assert.ok(generous.socialContribution.percentile > token.socialContribution.percentile,
-    "giving magnitude must move the standing when income is on the profile");
-});
-
 test("the browser CI runs is the one package.json declares, exactly", () => {
   // Third mirrored fact, added in v79. The smoke and e2e flows are the only
   // check that the app BOOTS, and which Chromium they boot is decided by the

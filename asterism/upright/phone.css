@@ -61,6 +61,7 @@ html[lang="th"] .hook { font-weight: 700; line-height: 1.36; min-height: 2.72em;
 mark { padding: 0 0.18em; border-radius: 0.28em; background: color-mix(in srgb, var(--key) 55%, #fff); color: inherit; }
 .answers { display: grid; gap: 8px; margin-top: auto; }
 .answer { min-height: 52px; padding: 8px 18px; border: 2px solid var(--deep); border-radius: 16px; background: #fff; text-align: left; font-weight: 700; font-size: 17px; line-height: 1.35; }
+.answer small { display: block; font-size: 15px; font-weight: 600; }
 .answer:focus-visible, .ask .go:focus-visible { outline-color: var(--ink); box-shadow: none; }
 .answer.chosen { background: var(--deep); color: #fff; }
 .q.long { font-size: 18.5px; line-height: 1.36; }
@@ -122,6 +123,22 @@ mark { padding: 0 0.18em; border-radius: 0.28em; background: color-mix(in srgb, 
 .quiet { min-height: 48px; margin-top: -8px !important; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .mine .note { font-size: 14px; }
 .mine button:focus-visible, .mine summary:focus-visible, .mine a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: none; }
+
+/* Before the first question (phone.js before). */
+.before { position: absolute; inset: 68px 0 0; overflow-y: auto; display: grid; grid-template-rows: minmax(190px, 1fr) auto; background: var(--deep); color: #fff; }
+.before figure { min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.before img { flex: 1 1 0; min-height: 0; width: auto; max-width: 84%; object-fit: contain; border-radius: 18px; }
+.before figcaption { font-size: 15px; font-weight: 600; }
+.before-words { padding: 14px 22px max(18px, env(safe-area-inset-bottom)); }
+.before .hook { min-height: 0 !important; margin: 0 0 12px; font-size: clamp(25px, 7vw, 32px); }
+.before ul { list-style: none; display: grid; gap: 8px; margin: 0 0 18px; padding: 0; font-weight: 600; }
+.before li { display: flex; gap: 10px; }
+.before li svg { flex: none; width: 18px; height: 18px; margin-top: 4px; fill: var(--key); }
+.wide.asking:has(.before) #app { max-width: none; }
+.wide .before { grid-template: minmax(0, 1fr) / 1fr 1fr; align-items: center; gap: 56px; padding: 0 6vw 24px; }
+.wide .before figure { justify-self: end; gap: 10px; }
+.wide .before img { flex: none; height: min(710px, 100vh - 150px); max-width: none; }
+.wide .before-words { max-width: 480px; padding: 0; }
 
 /* All eight at once. */
 .all .hook { grid-column: 1 / -1; min-height: 0 !important; margin: 0 4px 4px; color: #fff; }

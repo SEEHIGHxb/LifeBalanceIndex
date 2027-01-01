@@ -192,7 +192,9 @@ test("the in-depth assessment renders its sections", async () => {
 
 test("onboarding asks every instrument the app scores", async () => {
   const { renderOnboarding } = await import("../views/onboarding.js");
-  const { INSTRUMENTS } = await import("../surveys.js");
+  const { INSTRUMENTS: ALL } = await import("../surveys.js");
+  const { grit, ...INSTRUMENTS } = ALL; // not scored, and asked only in the longer section (v205)
+  assert.ok(grit);
   const html = render(() => renderOnboarding(MAIN, () => {}));
 
   for (const key of Object.keys(INSTRUMENTS)) {
@@ -209,7 +211,9 @@ test("onboarding asks every instrument the app scores", async () => {
 // and "Select" on the select boxes.
 test("onboarding titles are plain words, with the questionnaire named in a note", async () => {
   const { renderOnboarding } = await import("../views/onboarding.js");
-  const { INSTRUMENTS } = await import("../surveys.js");
+  const { INSTRUMENTS: ALL } = await import("../surveys.js");
+  const { grit, ...INSTRUMENTS } = ALL; // not scored, and asked only in the longer section (v205)
+  assert.ok(grit);
   const html = render(() => renderOnboarding(MAIN, () => {}));
 
   const titles = [...html.matchAll(/<h2 class="q-title"[^>]*>([\s\S]*?)<\/h2>/g)].map(m => m[1]);
@@ -232,7 +236,9 @@ test("onboarding asks every question of every instrument, not just the first", a
   // A truncated block is the quieter failure: the form still looks right, the
   // sum is just short, and the score is wrong by a defensible-looking amount.
   const { renderOnboarding } = await import("../views/onboarding.js");
-  const { INSTRUMENTS } = await import("../surveys.js");
+  const { INSTRUMENTS: ALL } = await import("../surveys.js");
+  const { grit, ...INSTRUMENTS } = ALL; // not scored, and asked only in the longer section (v205)
+  assert.ok(grit);
   const html = render(() => renderOnboarding(MAIN, () => {}));
 
   for (const [key, instrument] of Object.entries(INSTRUMENTS)) {
@@ -378,14 +384,14 @@ test("the Finance grade card does not contradict the percentile beside it", asyn
   const html = render(() => renderAspectPage(MAIN, state, "finance"));
   const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
-  assert.match(text, /Above typical for this aspect/, "where it stands still renders");
-  assert.match(text, /from your score of 73/, "and says where it came from");
+  assert.match(text, /Above typical: a score of 73, against the sample score/, "where it stands still renders");
+  assert.match(text, /a score of 73, against the sample score/, "and says where it came from");
   assert.doesNotMatch(text, /Top 30% of/,
     "a score-based grade must not claim a share of the population");
-  assert.doesNotMatch(text, /from the population comparison below/,
+  assert.doesNotMatch(text, /compared with employees/,
     "and must not point at a percentile it was not computed from");
-  // The income percentile is still shown — it just is not the grade any more.
-  assert.match(text, /1st percentile/, "the income rank is still on the card");
+  // The income comparison is still shown, under the name of what it compares.
+  assert.match(text, /1st percentile/, "the income comparison is still on the card");
 });
 
 // The aspect page tells you your character, the two sides it came from,

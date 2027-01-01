@@ -108,11 +108,12 @@ async function openJourney(browser, { reduced = false } = {}) {
   return { context, page };
 }
 
-// The first option everywhere, unless `last` names instruments to answer with
-// their last option instead (a calm reader: WHO-5 high, so no care notice).
+// The lowest answer everywhere, unless `last` names instruments to answer with
+// the highest instead (a calm reader: WHO-5 high, so no care notice). By value:
+// the list itself runs the other way on a phone (v205).
 const answerAll = (page, { last = [] } = {}) => page.evaluate((lastKeys) => {
   document.querySelectorAll("#onboarding-form fieldset.survey-question").forEach(fs => {
-    const radios = [...fs.querySelectorAll('input[type="radio"]')];
+    const radios = [...fs.querySelectorAll('input[type="radio"]')].sort((a, b) => a.value - b.value);
     const key = (radios[0]?.name || "").split("-q")[0];
     const r = lastKeys.includes(key) ? radios.at(-1) : radios[0];
     if (r && !fs.querySelector("input:checked")) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }

@@ -21,7 +21,9 @@ function stored() {
 }
 
 const asked = new URLSearchParams(location.search).get("lang");
-export const lang = [stored(), asked].find((choice) => LANGS.includes(choice)) ?? "en";
+// Nothing chosen yet: a phone set to Thai starts in Thai (since v205; before that everyone began in English).
+export const deviceLang = () => (navigator.language?.toLowerCase().startsWith("th") ? "th" : "en");
+export const lang = [stored(), asked].find((choice) => LANGS.includes(choice)) ?? deviceLang();
 document.documentElement.lang = lang;
 
 // Fetched only for a Thai reader, before any module that translates runs.
@@ -53,7 +55,7 @@ export function translateScript(script) {
       lead: say(step.lead),
       statement: say(step.statement),
       // An option worded from a template ("{n} min") is filled in the page's language.
-      options: step.options?.map((o) => ({ ...o, l: o.tpl ? t(o.tpl, o.vars) : t(o.l) })),
+      options: step.options?.map((o) => ({ ...o, l: o.tpl ? t(o.tpl, o.vars) : t(o.l), ...(o.note && { note: t(...o.note) }) })),
       // A typed question's hint: words are translated ("e.g. 3,000"); a range ("15–100") is not.
       input: step.input && {
         ...step.input,

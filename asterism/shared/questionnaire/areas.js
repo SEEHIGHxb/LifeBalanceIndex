@@ -107,14 +107,6 @@ const AGREE_5 = [
   { v: 5, l: "Strongly Agree" }
 ];
 
-const LIKE_ME_5 = [
-  { v: 1, l: "Not like me at all" },
-  { v: 2, l: "Not much like me" },
-  { v: 3, l: "Somewhat like me" },
-  { v: 4, l: "Mostly like me" },
-  { v: 5, l: "Very much like me" }
-];
-
 const FREQ_5 = [
   { v: 0, l: "Never" },
   { v: 1, l: "Rarely" },
@@ -124,29 +116,30 @@ const FREQ_5 = [
 ];
 
 // views/activity-fields.js: the app's everyday answers, each worth a set number.
+// note: the amount the app counts, said under the words (GPT's review of v204: "one evening" alone is 3 hours to nobody).
 const LEARNING_STEPS = [
   { v: 0, l: "None" },
-  { v: 1, l: "A video or an article here and there" },
-  { v: 3, l: "About one evening's worth" },
-  { v: 5, l: "A couple of evenings" },
-  { v: 8, l: "A class plus some practice" },
-  { v: 12, l: "Like a part-time course, or more" }
+  { v: 1, l: "A video or an article here and there", note: ["about {n} h", { n: 1 }] },
+  { v: 3, l: "About one evening's worth", note: ["about {n} h", { n: 3 }] },
+  { v: 5, l: "A couple of evenings", note: ["about {n} h", { n: 5 }] },
+  { v: 8, l: "A class plus some practice", note: ["about {n} h", { n: 8 }] },
+  { v: 12, l: "Like a part-time course, or more", note: ["about {n} h", { n: 12 }] }
 ];
 const DONATION_STEPS = [
   { v: 0, l: "Nothing this month" },
-  { v: 50, l: "Spare change in a donation box" },
-  { v: 200, l: "Making merit at the temple now and then" },
-  { v: 500, l: "A regular gift, like a monthly pledge" },
-  { v: 1500, l: "Supporting a cause I care about every month" },
-  { v: 5000, l: "A big gift, like sponsoring a child's schooling" }
+  { v: 50, l: "Spare change in a donation box", note: ["about {amount} baht", { amount: "50" }] },
+  { v: 200, l: "Making merit at the temple now and then", note: ["about {amount} baht", { amount: "200" }] },
+  { v: 500, l: "A regular gift, like a monthly pledge", note: ["about {amount} baht", { amount: "500" }] },
+  { v: 1500, l: "Supporting a cause I care about every month", note: ["about {amount} baht", { amount: "1,500" }] },
+  { v: 5000, l: "A big gift, like sponsoring a child's schooling", note: ["about {amount} baht", { amount: "5,000" }] }
 ];
 const VOLUNTEER_STEPS = [
   { v: 0, l: "None this month" },
-  { v: 1, l: "A small favour for a group, about an hour" },
-  { v: 3, l: "One afternoon helping out" },
-  { v: 6, l: "A couple of afternoons" },
-  { v: 12, l: "A few hours every week" },
-  { v: 24, l: "Most weekends, or more" }
+  { v: 1, l: "A small favour for a group, about an hour", note: ["about {n} h a month", { n: 1 }] },
+  { v: 3, l: "One afternoon helping out", note: ["about {n} h a month", { n: 3 }] },
+  { v: 6, l: "A couple of afternoons", note: ["about {n} h a month", { n: 6 }] },
+  { v: 12, l: "A few hours every week", note: ["about {n} h a month", { n: 12 }] },
+  { v: 24, l: "Most weekends, or more", note: ["about {n} h a month", { n: 24 }] }
 ];
 
 // The app paints a week (activity-fields.js weekMarkup): three kinds of moving, the days of each,
@@ -220,7 +213,7 @@ export const AREAS = {
   opening: {
     groups: [
       {
-        key: "about", first: 2, lead: "Used to compare you with people like you. Nothing here is scored.",
+        key: "about", first: 2, lead: "These choose your questions and who you are compared with. Age and where you live also count in the money score.",
         items: [
           { field: "Age", input: number("age", 15, 100) },
           { field: "Gender", options: [
@@ -276,10 +269,10 @@ export const AREAS = {
         lines.push(t("Over a year, that is about {annual} baht.", { annual: money(Math.round(savings * 12)) }));
       }
       const well = highCount(read.answers("cfpb"));
-      if (well !== null) lines.push(t("Of five statements about money, {n} described you well.", { n: well }));
+      if (well !== null) lines.push(t("Of five statements about money, {n} came out on the good side.", { n: well }));
       return lines;
     },
-    fact: "Across Thailand, 63.1% of adults set aside money at some point last year. The survey deliberately never asked how much — only whether any was set aside at all."
+    fact: "In a 2024 survey, 63.1% of people in Thailand aged 15 and over had set money aside in the past 12 months. It asked only whether they had, not how much."
   },
 
   mental: {
@@ -314,12 +307,12 @@ export const AREAS = {
       const good = highCount(who5);
       if (good !== null) {
         lines.push(good > 0
-          ? t("In {n} of the five well-being questions, you said that was true of you most of the time or more.", { n: good })
-          : t("None of the five well-being questions landed in the upper half for you. That is recorded exactly as you gave it."));
+          ? t("In {n} of the five well-being questions, you said you felt that way more than half of the time.", { n: good })
+          : t("Good feelings came by less than half of the time lately."));
       }
       return lines;
     },
-    fact: "Thailand's national mental-health score has sat between 31.4 and 33.6 out of 45 every single year from 2008 to 2015. Whatever else changed in those eight years, that did not."
+    fact: "Between 2008 and 2015, Thailand's national mental-health score stayed between 31.4 and 33.6 out of 45."
   },
 
   // The Highlands (journey.js chapter 2): the basics, an ordinary day, the painted week, then sleep.
@@ -365,7 +358,7 @@ export const AREAS = {
       }
       return lines;
     },
-    fact: "In a national time-use survey of 167,577 Thai adults, 56.4% slept within the recommended seven to nine hours. The other 43.6% are not a small group."
+    fact: "In a 2015 time-use survey, 56.4% of Thai adults aged 18 to 59 slept seven to nine hours that day, naps included."
   },
 
   // The Commons (chapter 4). The relationship questions are asked only of a couple, as in the app
@@ -415,7 +408,7 @@ export const AREAS = {
       }
       return lines;
     },
-    fact: "Asked whether they have relatives or friends they can count on whenever they need them, 87.6% of people in Thailand say yes. It is one of the country's strongest showings on any measure of this kind."
+    fact: "87.6% of people in Thailand say they have relatives or friends they can count on when they are in trouble (2022 to 2024)."
   },
 
   // The Workshop (chapter 5): four short scales, then time spent learning.
@@ -441,10 +434,6 @@ export const AREAS = {
         items: ["I learned something new yesterday", "Learning new things is important to me", "I always learn something everyday"]
       },
       {
-        key: "grit", lead: "Sticking with things", options: LIKE_ME_5,
-        items: ["I finish whatever I begin.", "Setbacks don't discourage me.", "I am a hard worker.", "I am diligent."]
-      },
-      {
         key: "learning", lead: "Any deliberate learning counts: a course, a language, a craft, a manual.",
         items: [{ statement: "How much of your week goes to learning something on purpose?", options: LEARNING_STEPS }]
       }
@@ -461,7 +450,7 @@ export const AREAS = {
       if (coped !== null) lines.push(t("Of six statements about handling difficulty, {n} were true of you.", { n: coped }));
       return lines;
     },
-    fact: "Of 57 million Thais aged 15 and over, 5.33 million said they wanted to develop a skill. Among those who did not, the reason given most often — by 22.24 million people — was having no free time."
+    fact: "In a 2021 survey, 5.33 million of Thailand's 57 million people aged 15 and over wanted to develop a skill. Among the rest, the most common reason, from 22.24 million, was having no free time."
   },
 
   // The Crossroads (chapter 6): helping in a typical month, then money and hours.
@@ -496,11 +485,11 @@ export const AREAS = {
         lines.push(t(hours === 1 ? "{hours} hour a month adds up to roughly {annual} hours a year given to other people." : "{hours} hours a month adds up to roughly {annual} hours a year given to other people.", { hours, annual: Math.round(hours * 12) }));
       }
       if (donations === 0 && hours === 0) {
-        lines.push(t("No money and no hours this month — recorded as given, and not weighed against anything."));
+        lines.push(t("In a usual month you give neither money nor volunteer time yet."));
       }
       return lines;
     },
-    fact: "The share of people in Thailand who volunteered their time in the past month went from 15% to 19% to 24% across three editions of the same global survey. It is one of the steepest rises anywhere in it."
+    fact: "19% of people in Thailand said in 2021 that they had volunteered in the past month. In 2023 it was 24%."
   },
 
   // The Wildwood (chapter 7): six habits, then single-use items. The app counts each kind of item a
@@ -519,8 +508,8 @@ export const AREAS = {
         ]
       },
       {
-        key: "plastics", lead: "Bags, straws, cups, cutlery, bottles: anything used once and thrown away.",
-        items: [{ field: "How many single-use items do you use on an ordinary day?", input: { ...number("plastics", 0, 100), unit: ["{n} item a day", "{n} items a day"] } }]
+        key: "plastics", lead: "Bags, straws, cups, cutlery, bottles: any plastic you use once and throw away.",
+        items: [{ field: "How many pieces of single-use plastic do you use on an ordinary day?", input: { ...number("plastics", 0, 100), unit: ["{n} item a day", "{n} items a day"] } }]
       }
     ],
     recap(read, t) {
@@ -528,14 +517,14 @@ export const AREAS = {
       const [plastics] = read.answers("plastics");
       if (plastics !== null) {
         lines.push(plastics > 0
-          ? t("{n} single-use items a day is about {annual} in a year.", { n: plastics, annual: money(Math.round(plastics * 365)) })
-          : t("Nothing single-use on an ordinary day."));
+          ? t("{n} pieces of single-use plastic a day is about {annual} in a year.", { n: plastics, annual: money(Math.round(plastics * 365)) })
+          : t("No single-use plastic on an ordinary day."));
       }
       const habits = highCount(read.answers("geb"));
       if (habits !== null) lines.push(t("Of six green habits, {n} are ones you do often or very often.", { n: habits }));
       return lines;
     },
-    fact: "Thailand produced 27.76 million tonnes of municipal waste last year and put 10.62 million tonnes of it back to use — composted, recycled or burned for energy. That is 38.3%."
+    fact: "In 2025 Thailand produced 27.76 million tonnes of household and city waste. 10.62 million tonnes, or 38.3%, was put back to use: recycled, composted or burned for energy."
   },
 
   // The Lookout (chapter 8). Its character reads your savings (the Market) and your learning hours (the
@@ -561,6 +550,6 @@ export const AREAS = {
       const longTerm = highCount(read.answers("lfis"));
       return longTerm === null ? [] : [t("Of six questions about the long term, {n} described something you do often.", { n: longTerm })];
     },
-    fact: "In 2015, 10.3% of Thailand's population was 65 or older. By 2024 it was 15.4%. The country the long term belongs to is not the one that exists now."
+    fact: "In 2015, 10.3% of Thailand's population was 65 or older. By 2024 it was 15.4%."
   }
 };

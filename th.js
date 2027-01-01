@@ -143,7 +143,7 @@ export const TH = {
   "Grove": "ดงไม้",
   "careful habits and a light footprint": "นิสัยที่รอบคอบ และรอยเท้าที่เบา",
   "Garden": "สวน",
-  "caring a lot, even in the city": "ใส่ใจมาก แม้อยู่ในเมือง",
+  "caring for nature every day": "ใส่ใจธรรมชาติในทุกวัน",
   "Clearing": "ลานโล่งกลางป่า",
   "a light footprint, without trying": "รอยเท้าที่เบา โดยไม่ต้องพยายาม",
   "Treeline": "ชายป่า",
@@ -173,10 +173,10 @@ export const TH = {
 
   // v154, approved by the owner: the in-depth assessment trimmed.
   "Optional. Save each section on its own.": "ไม่บังคับ บันทึกแต่ละหมวดแยกกันได้",
-  "These longer questionnaires make each aspect's estimate more reliable and tighten its percentile band.": "แบบสอบถามที่ยาวขึ้นเหล่านี้ทำให้ค่าประมาณของแต่ละด้านน่าเชื่อถือขึ้นและช่วงเปอร์เซ็นไทล์แคบลง",
-  "Completed sections are kept as you go, and each one earns 60 points.": "หมวดที่ทำเสร็จจะถูกเก็บไว้ระหว่างทาง และแต่ละหมวดได้ 60 คะแนน",
-  "Questions you already answered in the journey are not asked again: those answers still count here.": "คำถามที่คุณตอบไปแล้วระหว่างการเดินทางจะไม่ถามซ้ำ: คำตอบเหล่านั้นยังนับรวมที่นี่",
-  "A finished section marks its aspect Done and its score verified. Save it again any time to update it.": "หมวดที่ทำเสร็จจะแสดงว่าเสร็จแล้ว และคะแนนด้านนั้นได้รับการยืนยัน บันทึกซ้ำได้ทุกเมื่อเพื่ออัปเดต",
+  "These are the longer versions of the same questionnaires, so each score rests on more answers.": "ชุดนี้คือแบบสอบถามฉบับเต็ม คะแนนแต่ละด้านจึงคิดจากคำตอบที่มากขึ้น",
+  "Completed sections are kept as you go, and each one earns 60 points.": "ทำครบหมวดไหน ระบบเก็บหมวดนั้นไว้ให้ และได้หมวดละ 60 แต้ม",
+  "Questions you already answered in the journey are not asked again: those answers still count here.": "ข้อที่เคยตอบไปแล้วจะไม่ถามซ้ำ และนับรวมให้ที่นี่",
+  "A finished section is marked Done. You can answer it again any time.": "ส่วนที่ตอบครบจะขึ้นว่าเสร็จแล้ว กลับมาตอบใหม่ได้ทุกเมื่อ",
   "Done": "เสร็จแล้ว",
   "Update": "อัปเดต",
 
@@ -186,67 +186,66 @@ export const TH = {
   // v150, approved by the owner: Profile trimmed.
   "About you": "เกี่ยวกับคุณ",
   "Birthday (optional)": "วันเกิด (ไม่บังคับ)",
-  "Change your relationship and your recommendations update now; your relationship score refines at your next monthly check-in.": "เปลี่ยนสถานะความสัมพันธ์แล้วคำแนะนำจะอัปเดตทันที ส่วนคะแนนความสัมพันธ์จะปรับให้แม่นยำขึ้นในการทบทวนรายเดือนครั้งถัดไป",
+  "Change your relationship and your recommendations update now; your relationship score refines at your next monthly check-in.": "ถ้าเปลี่ยนสถานะความสัมพันธ์ คำแนะนำจะเปลี่ยนทันที ส่วนคะแนนด้านนี้จะคิดใหม่ตอนทบทวนรายเดือนครั้งหน้า",
   "Money sent to family: leave it blank or enter 0 if you send nothing.": "เงินที่ส่งให้ครอบครัว: เว้นว่างหรือใส่ 0 หากไม่ได้ส่ง",
   "Sent to family a month (baht)": "ส่งให้ครอบครัวต่อเดือน (บาท)",
   "Your data": "ข้อมูลของคุณ",
-  "Stored only in this browser. Export a backup now and then.": "เก็บไว้ในเบราว์เซอร์นี้เท่านั้น ส่งออกสำรองข้อมูลไว้เป็นระยะ",
+  "Stored only in this browser. Export a backup now and then.": "บันทึกไว้ในเบราว์เซอร์นี้ที่เดียว ดาวน์โหลดไฟล์สำรองเก็บไว้บ้างก็ดีนะ",
 
   // v150, approved Thai carried to a new key (a dash made a colon, or a prefix dropped).
-  "Gender and employment guide your benchmarks and recommendations: they don't change your scores.": "เพศและสถานะการงานใช้เลือกเกณฑ์เทียบและคำแนะนำ: ไม่ได้เปลี่ยนคะแนนของคุณ",
+  "Gender and employment guide your benchmarks and recommendations: they don't change your scores.": "เพศและการทำงานใช้เลือกกลุ่มที่นำมาเทียบและคำแนะนำ ไม่ได้เปลี่ยนคะแนน",
   "If you use these apps on this device, they can fill in their numbers when you close the week, so you type less. Everything stays in this browser: nothing is uploaded, and no account is involved.": "ถ้าคุณใช้แอปเหล่านี้บนอุปกรณ์นี้ แอปเหล่านั้นกรอกตัวเลขให้คุณตอนปิดสัปดาห์ได้ คุณจะได้พิมพ์น้อยลง ทุกอย่างอยู่ในเบราว์เซอร์นี้: ไม่มีการอัปโหลด และไม่ต้องใช้บัญชีใด ๆ",
   "Relationship": "สถานะความสัมพันธ์",
   "Reset": "ล้างข้อมูล",
-  "Month and day only, so the app knows when your year turns.": "ระบุเพียงเดือนและวันที่ เพื่อให้แอปรู้ว่าปีของคุณเปลี่ยนวันไหน",
+  "Month and day only, so the app knows when your year turns.": "ใส่แค่วันกับเดือน แอปจะเริ่มนับปีใหม่ของคุณในวันเกิด",
 
   // v149, approved by the owner: onboarding trimmed.
-  "Used to compare you with people like you. Nothing here is scored.": "ใช้เพื่อเทียบคุณกับคนที่คล้ายกับคุณ ข้อมูลส่วนนี้ไม่นำไปคิดคะแนน",
+  "These choose your questions and who you are compared with. Age and where you live also count in the money score.": "ใช้เลือกคำถามและกลุ่มที่นำมาเทียบ อายุและที่อยู่มีผลต่อคะแนนการเงินด้วย",
   "Gender": "เพศ",
-  "Where you live": "ที่อยู่อาศัย",
-  "Work": "การทำงาน",
+  "Where you live": "ตอนนี้อยู่แถวไหน",
+  "Work": "ตอนนี้ทำอะไรอยู่",
   "Round numbers are fine.": "ใส่ตัวเลขคร่าว ๆ ได้",
   "Monthly income after tax (baht)": "รายได้ต่อเดือนหลังหักภาษี (บาท)",
   "Monthly savings (baht)": "เงินออมต่อเดือน (บาท)",
-  "A typical day.": "วันธรรมดาทั่วไป",
+  "A typical day.": "ลองนึกถึงวันปกติสักวัน",
   "Sleep a night (hours)": "นอนคืนละ (ชั่วโมง)",
   "Vegetable portions a day": "ผักต่อวัน (ส่วน)",
   // v174, the portion hints (await the owner's review).
-  "1 portion is about 80 g: a cupped handful of raw leafy greens, or 3 heaped tablespoons cooked. Vegetables only, not fruit.": "1 ส่วนประมาณ 80 กรัม: ผักใบดิบหนึ่งกำมือ หรือผักสุก 3 ช้อนโต๊ะพูน นับเฉพาะผัก ไม่รวมผลไม้",
-  "1 litre is about 4 glasses. A small bottle of water is 0.6 L, a large one 1.5 L.": "1 ลิตรประมาณ 4 แก้ว น้ำขวดเล็ก 0.6 ลิตร ขวดใหญ่ 1.5 ลิตร",
+  "1 portion is about 80 g: a cupped handful of raw leafy greens, or 3 heaped tablespoons cooked. Vegetables only, not fruit.": "ผัก 1 ส่วนหนักราว 80 กรัม เช่น ผักใบสด 1 กำมือ หรือผักสุก 3 ช้อนโต๊ะพูน ๆ ไม่นับผลไม้",
+  "1 litre is about 4 glasses. A small bottle of water is 0.6 L, a large one 1.5 L.": "น้ำ 1 ลิตรราว 4 แก้ว ขวดเล็กมักจุ 0.6 ลิตร ขวดใหญ่ 1.5 ลิตร",
   "Water a day (litres)": "น้ำต่อวัน (ลิตร)",
   "Time spent learning": "เวลาที่ใช้เรียนรู้",
   "Change my answers": "แก้คำตอบ",
   "Both can be zero.": "ใส่ศูนย์ได้ทั้งสองช่อง",
-  "Single-use items": "ของใช้ครั้งเดียวทิ้ง",
+  "Single-use plastic": "พลาสติกใช้ครั้งเดียวทิ้ง",
   "How you move": "การเคลื่อนไหวของคุณ",
   "How money feels": "ความรู้สึกเรื่องเงิน",
   "How you sleep": "การนอนของคุณ",
   "The past month.": "ในช่วงเดือนที่ผ่านมา",
   "Stress": "ความเครียด",
-  "The past 2 to 4 weeks. Nothing here is a diagnosis.": "ในช่วง 2 ถึง 4 สัปดาห์ที่ผ่านมา ส่วนนี้ไม่ใช่การวินิจฉัยโรค",
+  "The past 2 to 4 weeks. Nothing here is a diagnosis.": "นึกถึงช่วง 2–4 สัปดาห์ที่ผ่านมา แบบประเมินนี้ใช้วินิจฉัยโรคไม่ได้",
   "Well-being": "ความเป็นอยู่ที่ดี",
   "The past 2 weeks.": "ในช่วง 2 สัปดาห์ที่ผ่านมา",
   "The people around you": "คนรอบตัวคุณ",
   "Three about family, three about friends.": "สามข้อเรื่องครอบครัว สามข้อเรื่องเพื่อน",
   "Loneliness": "ความเหงา",
-  "Asked of everyone, including people with plenty of company.": "ถามทุกคน รวมถึงคนที่มีเพื่อนมากมาย",
+  "Asked of everyone, including people with plenty of company.": "คำถามชุดนี้ถามทุกคน ไม่ว่าจะมีเพื่อนกี่คน",
   "Your relationship": "ความสัมพันธ์ของคุณ",
-  "Asked because you said you are in a relationship.": "ถามเพราะคุณบอกว่ามีคู่",
-  "Handling difficulty": "การรับมือกับความยาก",
-  "Finishing things": "การทำสิ่งต่าง ๆ ให้สำเร็จ",
+  "Asked because you said you are in a relationship.": "ส่วนนี้สำหรับคนที่มีคนรัก",
+  "Handling difficulty": "เวลาเจอเรื่องยาก ข้อนี้จริงแค่ไหน",
+  "Finishing things": "เป้าหมายที่ตั้งไว้ ไปถึงไหนแล้ว",
   "Learning things": "การเรียนรู้สิ่งใหม่",
-  "Sticking with things": "การทำสิ่งใดอย่างต่อเนื่อง",
   "Helping others": "การช่วยเหลือผู้อื่น",
-  "A typical month.": "เดือนทั่วไป",
+  "A typical month.": "ลองนึกถึงเดือนปกติสักเดือน",
   "Everyday green habits": "นิสัยรักษ์โลกในชีวิตประจำวัน",
-  "Looking ahead": "การมองไปข้างหน้า",
+  "Looking ahead": "เรื่องอนาคต คุณทำสิ่งเหล่านี้บ่อยแค่ไหน",
   "Select": "เลือก",
   "Finish": "เสร็จสิ้น",
   "Questionnaire: {name}": "แบบสอบถาม: {name}",
 
   // v149, a dash made a colon on approved Thai.
-  "Any deliberate learning counts: a course, a language, a craft, a manual.": "การเรียนรู้อย่างตั้งใจนับได้ทั้งหมด ไม่ว่าจะเป็นคอร์ส ภาษา งานฝีมือ หรือคู่มือสักเล่ม",
-  "Bags, straws, cups, cutlery, bottles: anything used once and thrown away.": "ถุง หลอด แก้ว ช้อนส้อม ขวด อะไรก็ตามที่ใช้ครั้งเดียวแล้วทิ้ง",
+  "Any deliberate learning counts: a course, a language, a craft, a manual.": "นับทุกอย่างที่ตั้งใจเรียนรู้ เช่น ลงคอร์ส ฝึกภาษา ฝึกงานฝีมือ หรืออ่านคู่มือ",
+  "Bags, straws, cups, cutlery, bottles: any plastic you use once and throw away.": "นับถุง หลอด แก้ว ช้อนส้อม ขวด และพลาสติกอื่น ๆ ที่ใช้ครั้งเดียวแล้วทิ้ง",
 
   // v148, approved by the owner 2026-09-29: Side by Side trimmed.
 
@@ -282,7 +281,7 @@ export const TH = {
   // v144, approved by the owner 2026-09-29: the weekly review trimmed.
   "Some answers come from your connected apps. Check them before you finish.": "คำตอบบางข้อมาจากแอปที่เชื่อมต่อไว้ ตรวจดูก่อนส่ง",
   "Picked up where you left off.": "กลับมาต่อจากที่ค้างไว้",
-  "Tap or drag across days. A day can hold more than one kind.": "แตะหรือลากผ่านวัน วันเดียวเลือกได้มากกว่าหนึ่งแบบ",
+  "Tap or drag across days. A day can hold more than one kind.": "แตะหรือลากผ่านวันที่ทำ วันเดียวเลือกได้มากกว่าหนึ่งแบบ",
   "Your monthly re-assessment is due.": "ถึงกำหนดประเมินซ้ำประจำเดือนแล้ว",
 
   // v144, punctuation only (a middle dot, a capital) on approved Thai.
@@ -295,7 +294,7 @@ export const TH = {
   "Scores steady": "คะแนนคงที่",
 
   // v143, approved by the owner 2026-09-29: the runway removed.
-  "Shown on your Social Contribution page as giving. It changes nothing about your score.": "แสดงในหน้าการช่วยเหลือสังคมในฐานะการให้ และไม่มีผลต่อคะแนนของคุณ",
+  "Shown on your Social Contribution page as giving. It changes nothing about your score.": "เงินที่ส่งให้ครอบครัวจะแสดงในหน้า “การช่วยเหลือสังคม” ไม่มีผลต่อคะแนน",
 
   // v142, approved by the owner 2026-09-29: the aspect pages trimmed.
   "How you compare": "เทียบกับคนอื่น",
@@ -305,26 +304,25 @@ export const TH = {
   "Note {n}": "หมายเหตุ {n}",
   "Back to the text": "กลับไปที่เนื้อหา",
   "Last backup {days} days ago.": "สำรองข้อมูลล่าสุดเมื่อ {days} วันก่อน",
-  "Want sharper scores?": "อยากได้คะแนนที่แม่นยำขึ้นไหม",
-  "The tick on each bar is the average.": "ขีดบนแต่ละแถบคือค่าเฉลี่ย",
+  "Want to answer a few more?": "อยากตอบเพิ่มอีกหน่อยไหม",
+  "The tick on each bar is a sample score.": "ขีดบนแต่ละแถบคือคะแนนตัวอย่าง",
   "† An estimate for now.": "† เป็นค่าประมาณในตอนนี้",
-  "Each average is the score of a reference person built from published population statistics and scored the same way as you. Where no statistic exists, a reasonable default stands in.": "ค่าเฉลี่ยแต่ละค่าคือคะแนนของบุคคลอ้างอิงที่สร้างจากสถิติประชากรที่เผยแพร่แล้ว และคิดคะแนนด้วยวิธีเดียวกับของคุณ หากไม่มีสถิติ จะใช้ค่าตั้งต้นที่สมเหตุสมผลแทน",
+  "This app builds one sample person from published figures, filling the gaps with its own values, and scores them the same way as you. It is not the average of real people.": "แอปสร้างคนตัวอย่างขึ้นมาหนึ่งคนจากสถิติที่หาได้ ส่วนที่ไม่มีข้อมูลแอปกำหนดเอง แล้วคิดคะแนนด้วยวิธีเดียวกับคุณ จึงไม่ใช่ค่าเฉลี่ยของคนจริง",
   "Notes and sources": "หมายเหตุและแหล่งอ้างอิง",
   // --- Duty-of-care mental-health support (finding #4) ---
-  "If things feel heavy, you don't have to face it alone": "ถ้ารู้สึกหนักใจ คุณไม่จำเป็นต้องเผชิญมันเพียงลำพัง",
-  "Your recent well-being and stress answers suggest you may be going through a difficult time. This is a self-check, not a diagnosis — talking to a professional can help.": "คำตอบเรื่องสุขภาวะและความเครียดล่าสุดของคุณ บ่งชี้ว่าคุณอาจกำลังเผชิญช่วงเวลาที่ยากลำบาก นี่เป็นเพียงการประเมินตนเอง ไม่ใช่การวินิจฉัย การพูดคุยกับผู้เชี่ยวชาญสามารถช่วยได้",
+  "If things feel heavy right now, someone is ready to listen": "ถ้าช่วงนี้รู้สึกหนัก มีคนพร้อมรับฟังนะ",
+  "Your latest answers suggest this may be a hard time. This is a way to check in with yourself and cannot diagnose anything. If you would like to talk, these people can help.": "คำตอบล่าสุดของคุณบอกว่าช่วงนี้อาจไม่ง่ายนัก แบบสอบถามนี้ใช้สำรวจตัวเอง วินิจฉัยโรคไม่ได้ ถ้าอยากคุยกับใครสักคน ติดต่อได้ตามนี้",
   "Dept. of Mental Health hotline (free, 24 hrs)": "สายด่วนสุขภาพจิต กรมสุขภาพจิต (ฟรี ตลอด 24 ชม.)",
   "Samaritans of Thailand": "สมาคมสะมาริตันส์แห่งประเทศไทย",
   "Medical emergency": "เหตุฉุกเฉินทางการแพทย์",
   "Mental health support": "การสนับสนุนด้านสุขภาพจิต",
   // --- Instrument-fidelity disclosures (finding #8) ---
-  "Grit (perseverance)": "ความมุ่งมั่น (ด้านความเพียร)",
-  "Not scored — shown for information. Perseverance facet only, {g}/5 vs the ~3.4 full-scale reference.":
-    "ไม่ถูกนำไปคิดคะแนน แสดงเพื่อเป็นข้อมูล เฉพาะด้านความเพียร {g}/5 เทียบกับค่าอ้างอิงฉบับเต็ม ~3.4",
-  "Raw {n}/20 · converted with the CFPB's official scoring table (self-administered)": "คะแนนดิบ {n}/20 · แปลงด้วยตารางคะแนนทางการของ CFPB (แบบตอบด้วยตนเอง)",
-  "Full 10-item scale — raw {n}/40, converted with the CFPB's official scoring table": "แบบเต็ม 10 ข้อ — คะแนนดิบ {n}/40 แปลงด้วยตารางคะแนนทางการของ CFPB",
-  "Grit {g}/5 from your full 12-item scale vs the ~3.4 adult reference point.": "ความมุ่งมั่น {g}/5 จากแบบวัดฉบับเต็ม 12 ข้อ เทียบกับค่าอ้างอิงผู้ใหญ่ ~3.4",
-  "Grit {g}/5 — the onboarding measure is the perseverance facet only (4 of the 8 Grit-S items), so this is indicative, not an exact match to the ~3.4 reference.": "ความมุ่งมั่น {g}/5 — แบบวัดตอนเริ่มต้นครอบคลุมเฉพาะด้านความเพียร (4 จาก 8 ข้อของ Grit-S) จึงเป็นเพียงค่าชี้บ่ง ไม่ใช่การเทียบตรงกับค่าอ้างอิง ~3.4",
+  "Grit (perseverance)": "ความมุ่งมั่น",
+  "Shown, not scored. {g} of 5 from four questions about keeping at things": "แสดงไว้แต่ไม่คิดคะแนน ได้ {g} จาก 5 จากสี่คำถามเรื่องความเพียร",
+  "{n} of 20, turned into a score with the CFPB's own table": "ได้ {n} จาก 20 แล้วแปลงเป็นคะแนนด้วยตารางของ CFPB",
+  "{n} of 40 from all ten questions, turned into a score with the CFPB's own table": "ตอบครบสิบข้อ ได้ {n} จาก 40 แล้วแปลงเป็นคะแนนด้วยตารางของ CFPB",
+  "Grit {g} of 5 from the full 12 questions. Adults in the published study averaged about 3.4. Shown, not scored.": "ความมุ่งมั่นได้ {g} จาก 5 จากแบบวัดเต็ม 12 ข้อ ผู้ใหญ่ในงานวิจัยที่ตีพิมพ์เฉลี่ยราว 3.4 แสดงไว้แต่ไม่คิดคะแนน",
+  "Grit {g} of 5 from four questions about keeping at things. The published average of about 3.4 comes from longer sets, so the two do not match exactly. Shown, not scored.": "ความมุ่งมั่นได้ {g} จาก 5 จากสี่คำถามเรื่องความเพียร ค่าเฉลี่ยราว 3.4 ที่ตีพิมพ์มาจากชุดที่ยาวกว่า จึงเทียบกันตรง ๆ ไม่ได้ แสดงไว้แต่ไม่คิดคะแนน",
   // --- Core-surface i18n leaks fixed (finding #10) ---
   "Asterism: Life Balance Index": "Asterism: ดัชนีสมดุลชีวิต", // v131 rename, approved by the owner 2026-09-29
   // v134 drafts, approved by the owner 2026-09-29: the star / radar / asterism switch.
@@ -343,14 +341,14 @@ export const TH = {
   // Recovery banner + storage-error toast (findings #1/#2, now translated)
   "We found earlier data we couldn't open after an update. Download it before it's replaced.": "เราพบข้อมูลเก่าที่เปิดไม่ได้หลังการอัปเดต ดาวน์โหลดเก็บไว้ก่อนที่จะถูกแทนที่",
   "Download old data": "ดาวน์โหลดข้อมูลเก่า",
-  "Old data downloaded.": "ดาวน์โหลดข้อมูลเก่าแล้ว",
+  "Your old data is downloading.": "กำลังดาวน์โหลดข้อมูลเก่า",
   "Dismiss": "ปิด",
   "Your device wouldn't save that change — storage may be full or you're in private mode. Export a backup to avoid losing progress.": "อุปกรณ์ของคุณบันทึกการเปลี่ยนแปลงนั้นไม่ได้ — พื้นที่จัดเก็บอาจเต็มหรือคุณอยู่ในโหมดส่วนตัว ส่งออกข้อมูลสำรองเพื่อไม่ให้ความคืบหน้าสูญหาย",
   // Age is collected but no benchmark norm uses it yet, so the label no
   // longer implies it does (review LOW finding).
   "Age": "อายุ",
   // --- The population average (the tick on Overview's bars) ---
-  "The tick on each bar in Overview is a derived population average: a reference person assembled from the same cited statistics (median income, typical activity levels, published questionnaire means) is scored through the exact formulas that score you.": "ขีดบนแถบแต่ละด้านในหน้าภาพรวมคือค่าเฉลี่ยของประชากรที่ประมาณขึ้น: บุคคลอ้างอิงที่ประกอบขึ้นจากสถิติที่มีการอ้างอิงชุดเดียวกัน (รายได้มัธยฐาน ระดับกิจกรรมทางกายทั่วไป ค่าเฉลี่ยของแบบสอบถามที่ตีพิมพ์) จะถูกคำนวณผ่านสูตรเดียวกับที่ใช้คำนวณคะแนนของคุณ",
+  "The tick on each bar in Overview is the score of one sample person. We build them from published figures such as pay and activity, fill the gaps with our own values, and score them with the same formulas as you. It is a guide to read your bar against, not the average of real people.": "ขีดบนแต่ละแถบในหน้าภาพรวมคือคะแนนของคนตัวอย่างหนึ่งคน เราสร้างจากสถิติที่หาได้ เช่น ค่าจ้างและการขยับร่างกาย ส่วนที่ไม่มีข้อมูลเรากำหนดเอง แล้วคิดด้วยสูตรเดียวกับคุณ ใช้ดูเทียบคร่าว ๆ ได้ แต่ไม่ใช่ค่าเฉลี่ยของคนจริง",
   "Behavior-driven aspects are re-measured when you close the week: the quantities you report replace last week's values inside the same formulas, so a score moves exactly as much as the measured change implies — never by flat per-log bonuses.": "ด้านที่ขับเคลื่อนด้วยพฤติกรรมจะถูกวัดใหม่ตอนปิดสัปดาห์: ปริมาณที่คุณรายงานจะแทนที่ค่าของสัปดาห์ก่อนในสูตรเดียวกัน คะแนนจึงขยับเท่าที่การเปลี่ยนแปลงที่วัดได้บ่งชี้เท่านั้น — ไม่ใช่โบนัสคงที่ต่อการบันทึก",
   // --- Footer (privacy/source/version reachable from the app) ---
   "Privacy & Data": "ความเป็นส่วนตัวและข้อมูล",
@@ -370,11 +368,11 @@ export const TH = {
   "Close menu": "ปิดเมนู",
   "Aspects": "แปดด้าน",
   "You": "คุณ",
-  "Stored only in this browser": "เก็บไว้ในเบราว์เซอร์นี้เท่านั้น",
+  "Stored only in this browser": "บันทึกไว้ในเบราว์เซอร์นี้ที่เดียว",
   "Export": "ส่งออก",
   "Import": "นำเข้า",
   "Overview": "ภาพรวม",
-  "Data exported.": "ส่งออกข้อมูลแล้ว",
+  "Your backup is downloading.": "กำลังดาวน์โหลดไฟล์สำรอง",
   "Data imported successfully.": "นำเข้าข้อมูลสำเร็จ",
   "Import failed: {msg}": "นำเข้าไม่สำเร็จ: {msg}",
   "Re-assessment needs a baseline — complete the initial assessment first.": "การประเมินซ้ำต้องมีข้อมูลพื้นฐานก่อน — กรุณาทำแบบประเมินเริ่มต้นให้เสร็จก่อน",
@@ -398,14 +396,14 @@ export const TH = {
   "Social Contribution": "การช่วยเหลือสังคม",
   "Environment": "สิ่งแวดล้อม",
   "Humanity's Future": "อนาคตมนุษยชาติ",
-  "Income standing, financial well-being, and savings habits.": "สถานะรายได้ สุขภาวะทางการเงิน และนิสัยการออม",
-  "Weekly activity, body composition, sleep, and nutrition.": "กิจกรรมรายสัปดาห์ องค์ประกอบร่างกาย การนอน และโภชนาการ",
-  "Well-being (WHO-5) and stress resilience (Thai DMH ST-5).": "สุขภาวะ (WHO-5) และความทนทานต่อความเครียด (ST-5 กรมสุขภาพจิต)",
-  "Social network strength, loneliness, and romantic satisfaction.": "ความแข็งแรงของเครือข่ายสังคม ความเหงา และความพึงพอใจในความรัก",
-  "Goal progress, self-efficacy, and active learning habits.": "ความคืบหน้าตามเป้าหมาย การรับรู้ความสามารถของตนเอง และนิสัยการเรียนรู้",
-  "Giving, volunteering, and prosocial habits.": "การให้ การอาสา และพฤติกรรมเพื่อสังคม",
-  "Plastic footprint and everyday green behavior.": "การใช้พลาสติกและพฤติกรรมรักษ์โลกในชีวิตประจำวัน",
-  "Future skills, future orientation, and maintaining what lasts.": "ทักษะแห่งอนาคต การมองการณ์ไกล และการดูแลรักษาสิ่งที่อยู่ได้นาน",
+  "What you earn and how steady your money feels.": "รายได้ และความรู้สึกมั่นคงเรื่องเงิน",
+  "How you move, sleep, eat and drink, and your BMI.": "การขยับตัว การนอน ผักกับน้ำ และค่า BMI",
+  "How you have been feeling (WHO-5) and stress (ST-5).": "ความรู้สึกช่วงนี้ (WHO-5) และความเครียด (ST-5)",
+  "People you can turn to, loneliness, and how things are with a partner.": "คนที่พึ่งพาได้ ความเหงา และความพอใจในชีวิตคู่",
+  "Getting things done, believing you can handle problems, and learning.": "การทำเรื่องที่ตั้งใจ ความเชื่อว่ารับมือปัญหาได้ และการเรียนรู้",
+  "Giving, volunteering, and helping people around you.": "การให้ งานอาสา และการช่วยคนรอบตัว",
+  "Single-use plastic and everyday green habits.": "พลาสติกใช้แล้วทิ้ง และนิสัยรักษ์โลกในแต่ละวัน",
+  "Skills for later, thinking ahead, and looking after things.": "ทักษะสำหรับวันหน้า การคิดเผื่ออนาคต และการดูแลรักษาของ",
 
   // --- Profile values shown on the dashboard ---
   "Bangkok": "กรุงเทพฯ",
@@ -425,14 +423,14 @@ export const TH = {
   "Prefer not to say": "ไม่ระบุ",
   "Male": "ชาย",
   "Female": "หญิง",
-  "Provinces / Upcountry Thailand": "ต่างจังหวัด",
+  "Provinces / Upcountry Thailand": "จังหวัดอื่น ๆ",
   "Bangkok & Vicinity": "กรุงเทพฯ และปริมณฑล",
   "Office Worker / Salary Employee": "พนักงานออฟฟิศ / พนักงานประจำ",
   "Freelancer / Independent": "ฟรีแลนซ์ / อาชีพอิสระ",
   "Business Owner / Entrepreneur": "เจ้าของธุรกิจ / ผู้ประกอบการ",
   "Unemployed / Looking for Work": "ว่างงาน / กำลังหางาน",
-  "Student": "นักเรียน/นักศึกษา",
-  "In a Relationship / Married": "มีแฟน / แต่งงานแล้ว",
+  "Student": "นักเรียน / นักศึกษา",
+  "In a Relationship / Married": "มีแฟนหรือแต่งงานแล้ว",
   "Not answered": "ยังไม่ได้ตอบ",
   // --- RUNWAY (v70): asked in onboarding and on the Profile page, shown on the
   // Finance aspect page, scored nowhere. ---
@@ -445,8 +443,7 @@ export const TH = {
   // they are and what they are not, because on that page everything around
   // them IS scored.
   "Family support": "เงินช่วยเหลือครอบครัว",
-  "Money you send to your family. Not scored — the two published participation rates this page's percentile is built on count donating money to an organisation and formal volunteering, and neither asks about supporting your parents. Ranking you on a measure that population was never asked about would be inventing the comparison. It is shown here because it is giving, whatever those two surveys count.":
-    "เงินที่คุณส่งให้ครอบครัว ไม่นำไปคิดคะแนน เพราะอัตราการมีส่วนร่วมที่เผยแพร่สองชุดซึ่งเป็นฐานของเปอร์เซ็นไทล์หน้านี้ นับการบริจาคเงินให้องค์กรและการเป็นอาสาสมัครอย่างเป็นทางการ และไม่มีชุดใดถามถึงการดูแลพ่อแม่ การจัดอันดับคุณด้วยมาตรวัดที่ไม่เคยถามประชากรกลุ่มนั้นเลย เท่ากับเป็นการสร้างการเปรียบเทียบขึ้นมาเอง ค่านี้แสดงไว้ตรงนี้เพราะมันคือการให้ ไม่ว่าแบบสำรวจสองชุดนั้นจะนับหรือไม่",
+  "Money you send to your family. Shown, not scored: this part is about people outside the family. It still counts as giving.": "เงินที่ให้ครอบครัว แสดงไว้แต่ไม่คิดคะแนน เพราะส่วนนี้ดูการช่วยคนนอกครอบครัว แต่ก็เป็นการให้เหมือนกัน",
   // Shown in the runway row's place while its two inputs are not on file.
   "Height (cm)": "ส่วนสูง (ซม.)",
   "Weight (kg)": "น้ำหนัก (กก.)",
@@ -464,73 +461,50 @@ export const TH = {
   // --- Survey option scales ---
   "Describes me completely": "ตรงกับฉันที่สุด",
   "Describes me very well": "ตรงกับฉันมาก",
-  "Somewhat": "ปานกลาง",
-  "Very little": "ตรงเพียงเล็กน้อย",
-  "Not at all": "ไม่ตรงเลย",
+  "Somewhat": "ตรงกับฉันบ้าง",
+  "Very little": "ตรงกับฉันนิดเดียว",
+  "Not at all": "ไม่ตรงกับฉันเลย",
   "Always": "เสมอ",
   "Often": "บ่อยครั้ง",
   "Sometimes": "บางครั้ง",
   "Rarely": "นาน ๆ ครั้ง",
   "Never": "ไม่เคย",
   "Very often": "บ่อยมาก",
-  "Rarely / Not at all": "แทบไม่มี / ไม่มีเลย",
+  "Rarely / Not at all": "แทบไม่มีหรือไม่มีเลย",
   "Not at all (0 days)": "ไม่มีเลย (0 วัน)",
-  "Uniform answers detected.": "ตรวจพบคำตอบแบบเดียวกันทั้งหมด",
-  "Some questionnaire answers all sat on the same option, so they are not counted as a confirmed measurement. Re-answer them honestly to confirm this score.":
-    "คำตอบบางชุดเลือกตัวเลือกเดียวกันทุกข้อ จึงยังไม่ถูกนับเป็นผลวัดที่ยืนยันแล้ว โปรดตอบใหม่ตามความเป็นจริงเพื่อยืนยันคะแนนนี้",
-  "Some answers all sat on the same option, so that questionnaire was not counted. Vary your answers to reflect your real experience and save again.":
-    "คำตอบทั้งหมดเลือกตัวเลือกเดียวกันทุกข้อ แบบสอบถามชุดนั้นจึงไม่ถูกนับ โปรดตอบให้ตรงกับประสบการณ์จริงแล้วบันทึกอีกครั้ง",
+  "Uniform answers detected.": "คุณเลือกคำตอบเดียวกันทุกข้อในชุดนี้",
+  "One set has the same answer all the way down, so it is not counted yet. Check that it says what you meant.": "มีชุดที่เลือกคำตอบเดียวกันทุกข้อ จึงยังไม่นับรวม ลองตรวจดูว่าตรงกับที่ตั้งใจตอบไหม",
+  "One set has the same answer all the way down, so it was not counted. Check it, change any that are not right, and save again.": "มีชุดที่เลือกคำตอบเดียวกันทุกข้อ จึงไม่ได้นับชุดนั้น ลองตรวจดู แก้ข้อที่ไม่ตรง แล้วบันทึกอีกครั้ง",
 
   // --- Methodology page (#/methodology) ---
   "Methodology": "ระเบียบวิธี",
   "How scores are measured": "คะแนนวัดอย่างไร",
-  "Each aspect score (0-100) combines published, validated questionnaires with facts you report about your life. This page shows every instrument, how it is scored, how the parts are weighted, and the known limitations — so no number is a black box.":
-    "คะแนนแต่ละด้าน (0-100) มาจากแบบสอบถามมาตรฐานที่ตีพิมพ์แล้ว ร่วมกับข้อมูลจริงที่คุณรายงาน หน้านี้แสดงเครื่องมือทุกชิ้น วิธีคิดคะแนน น้ำหนักของแต่ละส่วน และข้อจำกัดที่ทราบ — เพื่อให้ไม่มีตัวเลขใดเป็นกล่องดำ",
-  "This is a self-reflection tool, not a medical or psychological diagnosis. If a score worries you, treat it as a prompt to talk to a professional, not as a verdict.":
-    "นี่คือเครื่องมือสำรวจตนเอง ไม่ใช่การวินิจฉัยทางการแพทย์หรือจิตวิทยา หากคะแนนใดทำให้กังวล โปรดถือเป็นสัญญาณให้ปรึกษาผู้เชี่ยวชาญ ไม่ใช่คำตัดสิน",
-  "One thing this app does not measure: your worth as a person. Every number here is built from behavior you reported and circumstances you were handed — what you earn, how you slept, who is near you, how much time you have — and all of those move. Read a low score as a description of a situation, never as a judgment on the person living in it.":
-    "มีสิ่งหนึ่งที่แอปนี้ไม่ได้วัด นั่นคือคุณค่าความเป็นมนุษย์ของคุณ ทุกตัวเลขที่นี่สร้างขึ้นจากพฤติกรรมที่คุณรายงานและสภาพแวดล้อมที่คุณได้รับมา — รายได้ การนอน ผู้คนรอบตัว เวลาที่คุณมี — และทั้งหมดนั้นเปลี่ยนแปลงได้ โปรดอ่านคะแนนที่ต่ำในฐานะคำอธิบายของสถานการณ์ ไม่ใช่คำตัดสินคุณค่าของคนที่กำลังอยู่ในสถานการณ์นั้น",
+  "Each score from 0 to 100 comes from numbers you enter, published questionnaires, and some questions this app wrote itself. This page shows which is which, how each part counts, and what we know is weak.": "คะแนนแต่ละด้าน (0 ถึง 100) มาจากตัวเลขที่คุณกรอก แบบสอบถามที่ตีพิมพ์แล้ว และคำถามบางชุดที่แอปเขียนเอง หน้านี้บอกว่าส่วนไหนมาจากไหน คิดคะแนนอย่างไร และมีจุดอ่อนตรงไหนที่เรารู้",
+  "This is for looking at your own life. It cannot diagnose anything. If a score worries you, talk to a professional.": "แอปนี้มีไว้สำรวจตัวเอง วินิจฉัยโรคไม่ได้ ถ้าคะแนนไหนทำให้กังวล ลองปรึกษาผู้เชี่ยวชาญ",
+  "There is one thing this app does not measure: your worth. The numbers come from your answers and from what is around you, such as income, sleep, people and time, and all of that can change. A low score describes a situation. It does not judge the person in it.": "แอปนี้ไม่ได้วัดคุณค่าของคุณ ตัวเลขมาจากคำตอบและสิ่งรอบตัว เช่น รายได้ การนอน ผู้คน และเวลาที่มี ซึ่งเปลี่ยนได้ทั้งนั้น คะแนนน้อยบอกแค่ว่าช่วงนี้เป็นอย่างไร ไม่ได้ตัดสินว่าคุณเป็นคนแบบไหน",
   "The eight aspects": "แปดด้านของชีวิต",
-  "15% income standing + 85% CFPB Financial Well-Being score (official age-banded table). Those two weights are the whole score. Income standing is a magnitude, not a rank: the published average wage (15,947 THB/mo) scores 50 and the Revenue Department's top tax band (333,333 THB/mo) scores full marks, on a log scale so each doubling of income is worth the same. It is not the income percentile shown on the Finance page: a percentile flattens out at the top, because almost everyone is below a top earner. Savings is entered in baht, turned into a rate for you, and shown on the Finance page without being scored, because the CFPB questions already ask about money left over at the end of the month.":
-    "15% ระดับรายได้ + 85% คะแนนสุขภาวะทางการเงิน CFPB (ตารางทางการแยกช่วงอายุ) สองน้ำหนักนี้คือคะแนนทั้งหมด — ระดับรายได้เป็นค่าเชิงขนาด ไม่ใช่อันดับ: ค่าจ้างเฉลี่ยที่เผยแพร่ (15,947 บาท/เดือน) ได้ 50 คะแนน และขั้นภาษีสูงสุดของกรมสรรพากร (333,333 บาท/เดือน) ได้เต็ม โดยใช้มาตราส่วนลอการิทึม รายได้ที่เพิ่มเป็นเท่าตัวจึงมีค่าเท่ากันทุกช่วง ค่านี้ไม่ใช่เปอร์เซ็นไทล์รายได้ที่แสดงบนหน้าการเงิน เพราะเปอร์เซ็นไทล์ย่อมตันที่ปลายบน แทบทุกคนอยู่ต่ำกว่าผู้มีรายได้สูงสุด ส่วนการออมกรอกเป็นจำนวนเงินบาท แล้วแอปแปลงเป็นอัตราให้เอง โดยแสดงบนหน้าการเงินแต่ไม่คิดคะแนน เพราะคำถามของ CFPB ถามเรื่องเงินเหลือสิ้นเดือนอยู่แล้ว",
+  "15% income + 85% financial well-being (CFPB, with its own table by age). Income is placed on a scale this app made: average pay (15,947 THB a month) is 50, and 416,667 THB a month, where the top 35% tax rate begins, is full marks. For Bangkok the middle is higher, because incomes there are. Savings is shown but not scored, because the CFPB questions already ask about money left over at the end of the month.": "รายได้ 15% และความรู้สึกมั่นคงทางการเงิน (CFPB) 85% ซึ่งใช้ตารางคะแนนตามอายุของ CFPB เอง ส่วนรายได้ใช้เกณฑ์ที่แอปกำหนด ค่าจ้างเฉลี่ย 15,947 บาทต่อเดือนได้ 50 และ 416,667 บาทต่อเดือน ซึ่งเริ่มเสียภาษีอัตรา 35% ได้คะแนนเต็ม สำหรับกรุงเทพฯ จุดกลางจะสูงกว่า เพราะรายได้เฉลี่ยสูงกว่า เงินออมแสดงไว้แต่ไม่คิดคะแนน เพราะคำถามของ CFPB ถามเรื่องเงินเหลือปลายเดือนอยู่แล้ว",
   "No score in this app reaches 100 — not an aspect, not the Balance Index. The arithmetic is allowed to, and then the displayed figure stops at 99. That is a stance rather than a rounding rule: a perfect score would read as “nothing left to do” on an instrument whose whole purpose is to point at the next step.":
     "ไม่มีคะแนนใดในแอปนี้ที่ถึง 100 ไม่ว่าจะเป็นด้านใดหรือดัชนีสมดุล การคำนวณไปถึง 100 ได้ แต่ตัวเลขที่แสดงจะหยุดที่ 99 นี่เป็นจุดยืน ไม่ใช่กฎการปัดเศษ เพราะคะแนนเต็มย่อมสื่อว่า “ไม่เหลืออะไรให้ทำอีกแล้ว” บนเครื่องมือที่มีขึ้นเพื่อชี้ก้าวต่อไป",
-  "No validated financial well-being instrument scores raw income, and the CFPB's own published figures move only about 14 points from the lowest income band to the highest. So how you are coping carries the score, and your salary informs it rather than deciding it. The 15% is this app's own reading of that 14-point spread, not a published weight.":
-    "ไม่มีเครื่องมือวัดสุขภาวะทางการเงินที่ผ่านการตรวจสอบชิ้นใดให้คะแนนรายได้ดิบ และตัวเลขที่ CFPB เผยแพร่เองก็ต่างกันเพียงราว 14 คะแนนระหว่างกลุ่มรายได้ต่ำสุดกับสูงสุด คะแนนจึงยึดที่ว่าคุณรับมือกับการเงินได้ดีแค่ไหน ส่วนเงินเดือนเป็นข้อมูลประกอบ ไม่ใช่ตัวตัดสิน ค่า 15% เป็นการตีความช่วง 14 คะแนนนั้นของแอปเอง ไม่ใช่น้ำหนักที่มีการเผยแพร่",
-  "40% activity (IPAQ MET-minutes vs the WHO 600 guideline) + 20% Asian-BMI band + 20% sleep (Jenkins Sleep Scale + reported duration) + 20% nutrition (vegetables + water). Missing measurements are omitted and the weights renormalized — never faked.":
-    "40% การเคลื่อนไหว (MET-นาทีตาม IPAQ เทียบเกณฑ์ WHO 600) + 20% ช่วง BMI เอเชีย + 20% การนอน (Jenkins Sleep Scale + ชั่วโมงนอนที่รายงาน) + 20% โภชนาการ (ผัก + น้ำ) ค่าที่ไม่ได้กรอกจะถูกตัดออกและกระจายน้ำหนักใหม่ ไม่มีการแต่งตัวเลขแทน",
-  "Activity carries the most weight because it has the strongest evidence base and is the component that closing the week re-measures most directly.":
-    "การเคลื่อนไหวได้น้ำหนักมากที่สุดเพราะมีหลักฐานวิชาการแข็งแรงที่สุด และเป็นส่วนที่การปิดสัปดาห์วัดใหม่ได้ตรงที่สุด",
-  "50% WHO-5 well-being + 50% ST-5 stress resilience (Thai DMH cutoffs, inverted so calmer scores higher). The in-depth PSS-10 refines the stress half when completed.":
-    "50% สุขภาวะ WHO-5 + 50% ความทนทานต่อความเครียด ST-5 (เกณฑ์กรมสุขภาพจิต กลับด้านให้ยิ่งสงบยิ่งคะแนนสูง) แบบประเมินเชิงลึก PSS-10 จะละเอียดขึ้นเมื่อทำครบ",
-  "An equal split of positive well-being and stress keeps one bad week from dominating the score.":
-    "การแบ่งครึ่งระหว่างสุขภาวะเชิงบวกกับความเครียด ทำให้สัปดาห์แย่ ๆ สัปดาห์เดียวไม่ครอบงำคะแนน",
-  "40% social network (LSNS-6) + 30% low loneliness (UCLA-3) + 30% relationship satisfaction (RAS, couples only). Singles reweight to 50/50 — being single is never penalized.":
-    "40% เครือข่ายสังคม (LSNS-6) + 30% ความเหงาต่ำ (UCLA-3) + 30% ความพึงพอใจในความสัมพันธ์ (RAS เฉพาะคู่รัก) คนโสดกระจายน้ำหนักเป็น 50/50 — ความโสดไม่ถูกหักคะแนน",
-  "Network size and felt loneliness measure different things; both matter, so neither dominates.":
-    "ขนาดเครือข่ายกับความเหงาที่รู้สึกวัดคนละสิ่ง ทั้งคู่สำคัญจึงไม่ให้ด้านใดครอบงำ",
-  "An equal third each: goal progress (CIT Accomplishment), self-efficacy (GSE), and active learning — half your weekly study hours, half the CIT Learning subscale. The in-depth section adds the full GSE-10 and Rosenberg self-esteem; both CIT subscales are re-asked at every monthly check-in instead. Grit is asked and shown, but not scored.":
-    "แบ่งเท่ากันสามส่วน: ความคืบหน้าตามเป้าหมาย (CIT Accomplishment), การรับรู้ความสามารถของตนเอง (GSE) และการเรียนรู้เชิงรุก — ครึ่งหนึ่งมาจากชั่วโมงเรียนต่อสัปดาห์ อีกครึ่งมาจากแบบวัด CIT Learning ส่วนเชิงลึกเพิ่ม GSE-10 ฉบับเต็มและแบบวัดการเห็นคุณค่าในตนเองของ Rosenberg ส่วนแบบวัด CIT ทั้งสองชุดจะถูกถามใหม่ทุกครั้งที่เช็คอินรายเดือนแทน ส่วนความมุ่งมั่น (Grit) มีถามและแสดงผล แต่ไม่นำมาคิดคะแนน",
-  "Goal progress is the only part named after what the aspect is called. Three things to know about it. The equal weighting is our choice, not the instrument's: its authors publish no rule for combining their subscales, so we follow what they did when they built their own short form and weight the parts equally. It is a self-appraisal, not a record of what you did — your weekly goals earn points and change no score, because nothing published licenses scoring wellbeing from attainment you set yourself. And it is deliberately not ranked against a norm: the only published norms are American, and the instrument's own cross-national study found this subscale's wording shifts between countries. It also overlaps with life satisfaction more than most, so a low reading here and a low Mental score are not two independent findings. The learning half pairs your study hours with the same inventory's Learning subscale, which is not ranked either, for the same reason. Its authors describe learning as possibly peripheral to wellbeing rather than central, so a three-question appraisal does not carry the whole term. One limitation across the whole aspect: its three parts correlate moderately with each other in the source research, so they are related readings rather than three independent ones. Grit is not scored for a different reason: a meta-analysis of 66,807 people found it nearly identical to ordinary conscientiousness, making it a personality trait rather than a life domain.":
-    "ความคืบหน้าตามเป้าหมายเป็นส่วนเดียวที่ตรงกับชื่อของด้านนี้ มีสามเรื่องที่ควรรู้ หนึ่ง การถ่วงน้ำหนักเท่ากันเป็นการตัดสินใจของเราเอง ไม่ใช่ของเครื่องมือ ผู้พัฒนาไม่ได้ตีพิมพ์กฎการรวมคะแนนย่อยไว้ เราจึงทำตามสิ่งที่พวกเขาทำจริงตอนสร้างแบบวัดฉบับสั้นของตนเอง คือให้น้ำหนักทุกส่วนเท่ากัน สอง นี่คือการประเมินตนเอง ไม่ใช่บันทึกสิ่งที่คุณทำ เป้ารายสัปดาห์ของคุณได้แต้ม แต่ไม่เปลี่ยนคะแนนใด ๆ เพราะไม่มีงานตีพิมพ์ใดรองรับการให้คะแนนสุขภาวะจากเป้าหมายที่ตั้งเอง สาม เราตั้งใจไม่จัดอันดับเทียบเกณฑ์ เพราะเกณฑ์ที่ตีพิมพ์มีเฉพาะของสหรัฐฯ และงานวิจัยข้ามประเทศของเครื่องมือนี้เองพบว่าถ้อยคำของคะแนนย่อยนี้เปลี่ยนความหมายไปตามวัฒนธรรม อีกทั้งยังทับซ้อนกับความพึงพอใจในชีวิตมากกว่าส่วนอื่น ดังนั้นคะแนนต่ำตรงนี้กับคะแนนสุขภาพจิตที่ต่ำ ไม่ถือเป็นสองหลักฐานที่เป็นอิสระจากกัน ส่วนการเรียนรู้ใช้ชั่วโมงเรียนของคุณคู่กับแบบวัด Learning ของชุดเดียวกัน ซึ่งก็ไม่จัดอันดับเช่นกันด้วยเหตุผลเดียวกัน ผู้พัฒนาระบุเองว่าการเรียนรู้อาจอยู่รอบนอกของสุขภาวะมากกว่าจะเป็นแกนกลาง คำถามประเมินตนเองสามข้อจึงไม่ได้รับน้ำหนักทั้งส่วน ข้อจำกัดหนึ่งของทั้งด้านนี้: ทั้งสามส่วนมีความสัมพันธ์กันในระดับปานกลางตามงานวิจัยต้นทาง จึงเป็นการวัดที่เกี่ยวเนื่องกัน ไม่ใช่สามหลักฐานที่เป็นอิสระจากกัน ส่วนความมุ่งมั่น (Grit) ไม่คิดคะแนนด้วยเหตุผลอื่น: การวิเคราะห์อภิมานจาก 66,807 คนพบว่ามันแทบไม่ต่างจากความรับผิดชอบตามปกติ จึงเป็นลักษณะนิสัยมากกว่าจะเป็นด้านหนึ่งของชีวิต",
+  "We found no tested financial well-being scale that scores income itself, and in the CFPB's own figures the lowest and highest income groups are only about 14 points apart. So most of the score is about how money feels to you. The 15% for income is our choice, based on that gap. It is not a published weight.": "เรายังไม่พบแบบวัดเรื่องนี้ที่ให้คะแนนจากรายได้โดยตรง และตัวเลขของ CFPB เองก็พบว่ากลุ่มรายได้ต่ำสุดกับสูงสุดต่างกันราว 14 คะแนนเท่านั้น คะแนนส่วนใหญ่จึงดูว่าคุณรู้สึกอย่างไรกับเงิน ส่วนรายได้ 15% เราเลือกเองโดยดูจากช่วงห่างนั้น ไม่ใช่น้ำหนักที่มีใครตีพิมพ์ไว้",
+  "Movement 40% (MET-minutes, set against the 600 line), BMI 20% (Asian bands), sleep 20% (sleep trouble and hours), vegetables and water 20%. Anything you leave empty is left out, and the rest shares its weight.": "การขยับตัว 40% (MET-นาที เทียบกับเกณฑ์ 600) ค่า BMI 20% (ช่วงของคนเอเชีย) การนอน 20% (ปัญหาการนอนและชั่วโมงนอน) ผักและน้ำ 20% ข้อไหนไม่ได้กรอกจะไม่นำมาคิด แล้วแบ่งน้ำหนักให้ข้อที่เหลือ",
+  "Movement weighs most because it has strong research behind it, and the weekly check-in asks about it again. The weights are our choice.": "การขยับตัวมีน้ำหนักมากที่สุด เพราะมีงานวิจัยรองรับมาก และตอนปิดสัปดาห์จะถามใหม่ทุกครั้ง น้ำหนักเหล่านี้เราเลือกเอง",
+  "50% WHO-5 well-being + 50% ST-5 stress, turned around so that less stress scores higher. If you finish the longer section, the PSS-10 shares the stress half.": "ความรู้สึกช่วงนี้ (WHO-5) 50% และความเครียด (ST-5) 50% โดยกลับคะแนนให้เครียดน้อยได้คะแนนมาก ถ้าตอบชุดเพิ่มเติมครบ แบบวัด PSS-10 จะร่วมคิดในครึ่งของความเครียดด้วย",
+  "Half comes from how you have been feeling and half from stress, so neither decides the score alone.": "ครึ่งหนึ่งมาจากความรู้สึกช่วงนี้ อีกครึ่งมาจากความเครียด จึงไม่มีเรื่องไหนตัดสินคะแนนอยู่เรื่องเดียว",
+  "People you can turn to 40% (LSNS-6), loneliness 30% (UCLA-3, where less is better), and how things are with a partner 30% (RAS). If you are single, the first two count half each. Being single takes nothing away.": "คนที่พึ่งพาได้ 40% (LSNS-6) ความเหงา 30% (UCLA-3 ยิ่งน้อยยิ่งดี) และความพอใจในชีวิตคู่ 30% (RAS) ถ้าเป็นโสด สองข้อแรกนับอย่างละครึ่ง และไม่มีการหักคะแนน",
+  "Knowing many people and feeling lonely are two different things, so we look at both.": "รู้จักคนเยอะกับรู้สึกเหงาเป็นคนละเรื่องกัน เราจึงดูทั้งสองอย่าง",
+  "A third each: getting things done (CIT), belief that you can handle problems (GSE), and learning, which is half your weekly hours and half three questions. The longer section adds the full ten GSE questions and the Rosenberg self-esteem scale. Grit is asked only in the longer section, and it is shown, not scored.": "แบ่งเท่ากันสามส่วน คือการทำเรื่องที่ตั้งใจให้สำเร็จ (CIT) ความเชื่อว่าตัวเองรับมือปัญหาได้ (GSE) และการเรียนรู้ ซึ่งคิดจากเวลาเรียนครึ่งหนึ่งกับคำถามสามข้ออีกครึ่งหนึ่ง ชุดเพิ่มเติมมีคำถาม GSE ครบสิบข้อและแบบวัดการเห็นคุณค่าในตัวเองของ Rosenberg ส่วนความมุ่งมั่น (grit) ถามเฉพาะในชุดเพิ่มเติม แสดงผลแต่ไม่คิดคะแนน",
+  "The three parts count the same. That is our choice: the makers of the CIT gave no rule for joining its parts. The CIT questions ask how you see yourself, and do not record what you did. Your weekly goals earn points but do not change this score. We do not rank the CIT questions, because the norms we found are from the US and the words can mean different things in different cultures. The three parts also move together to some degree, so they are not three separate pieces of proof. Grit is not scored, because a review of 66,807 people found it is hard to tell apart from being a careful, steady person.": "ทั้งสามส่วนนับเท่ากัน ซึ่งเราเลือกเอง เพราะผู้สร้าง CIT ไม่ได้บอกวิธีรวมคะแนนไว้ คำถามของ CIT ถามว่าคุณมองตัวเองอย่างไร ไม่ได้บันทึกว่าคุณทำอะไรไปบ้าง เป้าหมายรายสัปดาห์ได้แต้ม แต่ไม่เปลี่ยนคะแนนนี้ เราไม่จัดอันดับคำถามของ CIT เพราะตัวเลขที่พบเป็นของคนในสหรัฐฯ และคำเดียวกันอาจมีความหมายต่างกันในแต่ละวัฒนธรรม ทั้งสามส่วนยังมักขึ้นลงไปด้วยกันอยู่บ้าง จึงไม่ใช่หลักฐานสามชิ้นที่แยกจากกัน ส่วนความมุ่งมั่น (grit) ไม่คิดคะแนน เพราะงานที่รวมข้อมูลจาก 66,807 คนพบว่าแทบแยกไม่ออกจากการเป็นคนรอบคอบและสม่ำเสมอ",
   // v177, the rebalanced Social Contribution (await the owner's review).
-  "40% everyday helping (friends and family, colleagues and neighbours, strangers) + 30% giving money (how often + amount vs income) + 30% volunteering and community (hours, community activities, civic participation).":
-    "40% การช่วยเหลือในชีวิตประจำวัน (ครอบครัวและเพื่อน เพื่อนร่วมงานและเพื่อนบ้าน คนแปลกหน้า) + 30% การให้เงิน (ความถี่ + จำนวนเทียบรายได้) + 30% จิตอาสาและชุมชน (ชั่วโมงจิตอาสา กิจกรรมชุมชน การมีส่วนร่วมทางสังคม)",
-  "Giving money and giving time are weighted equally; civic habits count but are the hardest to self-report accurately. Money you send to your family is asked for on its own, shown on the Social Contribution page, and deliberately not part of the score. The two published participation rates that fix the band for this percentile measure donating money to an organisation and formal volunteering, and neither asks about supporting parents. Adding it to a score whose band those rates decide would move you up a ranking whose population was never asked the question. So it is reported, named as giving, and left unranked, the same way this app treats every other measurement it has no honest population for.":
-    "การให้เงินกับการให้เวลาได้น้ำหนักเท่ากัน ส่วนกิจกรรมพลเมืองนับด้วยแต่รายงานเองได้แม่นยำยากที่สุด เงินที่คุณส่งให้ครอบครัวถามแยกไว้ต่างหาก แสดงบนหน้าการมีส่วนร่วมต่อสังคม และจงใจไม่นับรวมในคะแนน อัตราการมีส่วนร่วมที่เผยแพร่สองชุดซึ่งกำหนดช่วงของเปอร์เซ็นไทล์นี้ วัดการบริจาคเงินให้องค์กรและการเป็นอาสาสมัครอย่างเป็นทางการ และไม่มีชุดใดถามถึงการดูแลพ่อแม่ การเพิ่มมันเข้าไปในคะแนนที่อัตราเหล่านั้นเป็นตัวกำหนดช่วง จะเลื่อนอันดับคุณขึ้นในการจัดอันดับที่ไม่เคยถามประชากรกลุ่มนั้นเลย ค่านี้จึงถูกรายงาน เรียกว่าการให้ และปล่อยไว้โดยไม่จัดอันดับ เช่นเดียวกับที่แอปนี้ปฏิบัติต่อทุกการวัดที่ไม่มีประชากรอ้างอิงอย่างซื่อตรง",
-  "40% waste (daily single-use plastics vs the ~3/day Thai average + recycling habits) + 40% transit choices + 20% conservation habits.":
-    "40% ขยะ (พลาสติกใช้ครั้งเดียวต่อวันเทียบค่าเฉลี่ยไทย ~3 ชิ้น/วัน + นิสัยแยกขยะ) + 40% การเลือกการเดินทาง + 20% นิสัยประหยัดพลังงาน",
-  "Plastics and transport dominate the part of an individual Thai footprint that daily habits can actually change.":
-    "พลาสติกกับการเดินทางคือส่วนใหญ่ของรอยเท้าสิ่งแวดล้อมรายบุคคลที่นิสัยประจำวันเปลี่ยนได้จริง",
-  "20% future skills + 20% legacy actions + 20% offering (giving toward future generations and passing skills on) + 20% long-horizon planning + 20% maintaining (keeping a home, tools, land, animals or something shared in good order). The in-depth CFC-12 adds a validated future-orientation reading.":
-    "20% ทักษะแห่งอนาคต + 20% การสร้างมรดกเชิงบวก + 20% การส่งต่อ (การให้เพื่อคนรุ่นหลังและการถ่ายทอดทักษะ) + 20% การวางแผนระยะยาว + 20% การดูแลรักษา (การดูแลบ้าน เครื่องมือ ที่ดิน สัตว์เลี้ยง หรือของส่วนรวมให้อยู่ในสภาพดี) แบบประเมินเชิงลึก CFC-12 เพิ่มการวัดมุมมองต่ออนาคตที่ผ่านการตรวจสอบแล้ว",
-  "Five equal parts, because there is no published evidence for ranking them. This aspect is measured but NOT ranked against a population, because no Thai norm for purpose, legacy or generativity is published. Holding retirement investments is shown here but counts only in Finance: ranking on it would rank your income rather than your contribution. The maintaining question is here because psychology describes contributing to the future as creating, maintaining and offering, and work that sustains rather than originates should count too. If you answered before that question was added, your reading stays on the earlier five-question scale and is labelled with it, because restating an old answer against a question you were never asked would be a guess rather than a measurement.":
-    "ห้าส่วนเท่ากัน เพราะยังไม่มีหลักฐานตีพิมพ์ที่บอกว่าอะไรสำคัญกว่า ด้านนี้มีการวัดผลแต่ไม่ถูกจัดอันดับเทียบประชากร เพราะยังไม่มีค่ามาตรฐานของคนไทยที่เผยแพร่สำหรับเป้าหมายชีวิต สิ่งที่ทิ้งไว้ หรือการส่งต่อสู่คนรุ่นหลัง การมีการลงทุนเพื่อเกษียณแสดงที่นี่ แต่นับคะแนนเฉพาะในด้านการเงิน เพราะการจัดอันดับจากมันเท่ากับจัดอันดับรายได้ ไม่ใช่การมีส่วนร่วม คำถามเรื่องการดูแลรักษามีไว้เพราะจิตวิทยาอธิบายการมีส่วนร่วมต่ออนาคตว่าประกอบด้วยการสร้าง การดูแลรักษา และการส่งต่อ งานที่ประคับประคองมากกว่าสร้างใหม่จึงควรได้นับด้วย หากคุณตอบก่อนมีคำถามนี้ ผลของคุณยังอยู่บนมาตรห้าคำถามเดิมและมีกำกับไว้ เพราะการนำคำตอบเก่ามาคิดใหม่กับคำถามที่คุณไม่เคยถูกถามคือการเดา ไม่ใช่การวัดผล",
-  "App-authored behavioral items — not a standardized instrument. Read this aspect as a habits index, not a validated psychological measure.":
-    "ชุดคำถามพฤติกรรมที่แอปสร้างเอง — ไม่ใช่เครื่องมือมาตรฐาน โปรดอ่านด้านนี้เป็นดัชนีนิสัย ไม่ใช่การวัดทางจิตวิทยาที่ผ่านการตรวจสอบ",
+  "Everyday help 40% (family and friends, colleagues and neighbours, strangers), giving money 30% (how often, and how much next to your income), volunteering and community 30% (hours, local events, taking part).": "การช่วยคนรอบตัว 40% (ครอบครัวและเพื่อน เพื่อนร่วมงานและเพื่อนบ้าน คนแปลกหน้า) การให้เงิน 30% (ให้บ่อยแค่ไหน และมากแค่ไหนเมื่อเทียบกับรายได้) งานอาสาและชุมชน 30% (ชั่วโมงอาสา กิจกรรมในชุมชน และการมีส่วนร่วม)",
+  "Money and time count equally. Money you send to your family is asked separately and shown, but not scored, because this part is about people outside the family. We only have two Thai figures here, the share who gave money and the share who volunteered, so this aspect has no rank.": "เงินกับเวลานับเท่ากัน เงินที่ให้ครอบครัวถามแยกและแสดงไว้ แต่ไม่คิดคะแนน เพราะส่วนนี้ดูการช่วยคนนอกครอบครัว ตัวเลขของไทยที่เรามีคือสัดส่วนคนที่บริจาคกับคนที่ทำงานอาสาเท่านั้น ด้านนี้จึงไม่จัดอันดับ",
+  "40% waste (single-use plastic a day, against about 3 in one Thai survey, and recycling) + 40% how you travel + 20% saving water and power.": "ขยะ 40% (พลาสติกใช้แล้วทิ้งต่อวัน เทียบกับราว 3 ชิ้นในงานสำรวจของไทย และการแยกขยะ) การเดินทาง 40% และการประหยัดน้ำไฟ 20%",
+  "Waste and travel weigh more because they are things you can change day to day. The weights are our choice.": "ขยะกับการเดินทางมีน้ำหนักมากกว่า เพราะเป็นเรื่องที่ปรับได้ในแต่ละวัน น้ำหนักเหล่านี้เราเลือกเอง",
+  "Five parts, 20% each: skills for later, leaving something good behind, passing things on (giving for the next generation and teaching), planning ahead, and looking after things (home, tools, land, pets or shared places). The longer section adds the CFC-12, a published scale about thinking ahead.": "มีห้าส่วน ส่วนละ 20% คือ ทักษะสำหรับวันหน้า การสร้างสิ่งดี ๆ ทิ้งไว้ การส่งต่อ (ให้เพื่อคนรุ่นหลังและสอนสิ่งที่รู้) การวางแผนระยะยาว และการดูแลรักษาของ (บ้าน เครื่องมือ ที่ดิน สัตว์เลี้ยง หรือของส่วนรวม) ชุดเพิ่มเติมมี CFC-12 ซึ่งเป็นแบบวัดที่ตีพิมพ์แล้วเรื่องการคิดเผื่ออนาคต",
+  "The five parts count equally because we found no evidence for weighing one above another. There is no rank, because we have not found Thai figures on purpose or legacy. Retirement savings do not count here. If you answered before the question about looking after things was added, your result stays on the earlier five questions.": "ทั้งห้าส่วนนับเท่ากัน เพราะเราไม่พบหลักฐานว่าส่วนไหนควรมีน้ำหนักมากกว่า ด้านนี้ไม่จัดอันดับ เพราะยังไม่พบข้อมูลของคนไทยเรื่องนี้ เงินออมเพื่อเกษียณไม่นับในด้านนี้ ถ้าคุณตอบก่อนที่จะเพิ่มคำถามเรื่องการดูแลรักษาของ ผลของคุณยังคิดจากห้าคำถามเดิม",
+  "This app wrote these questions itself. They look at everyday habits and are not a tested questionnaire.": "ชุดนี้แอปเขียนคำถามเอง ใช้ดูนิสัยในชีวิตประจำวัน ไม่ใช่แบบวัดมาตรฐาน",
   "Confidence, benchmarks, and answer quality": "ความเชื่อมั่น เกณฑ์เปรียบเทียบ และคุณภาพคำตอบ",
-  "Society percentiles are honest approximations against cited published statistics — each benchmark names its method and sources, and the band around it is an indicative range, not a statistical confidence interval.":
-    "เปอร์เซ็นไทล์เทียบสังคมเป็นการประมาณอย่างตรงไปตรงมาจากสถิติที่ตีพิมพ์และอ้างอิงได้ — แต่ละเกณฑ์ระบุวิธีและแหล่งที่มา และช่วงคะแนนเป็นช่วงบ่งชี้ ไม่ใช่ช่วงความเชื่อมั่นทางสถิติ",
+  "The comparisons are rough. Each one names its method and its sources, and the range around it is set by this app, not worked out by statistics. The score formulas were made for adults. If you are 15 to 17, read your scores with that in mind.": "การเทียบทั้งหมดเป็นค่าคร่าว ๆ แต่ละด้านบอกวิธีและแหล่งข้อมูลไว้ ส่วนช่วงรอบตัวเลขแอปกำหนดเอง ไม่ได้คำนวณทางสถิติ สูตรคะแนนทำมาสำหรับผู้ใหญ่ ถ้าคุณอายุ 15 ถึง 17 ปี ดูเป็นแนวทางก็พอ",
   "Answer quality is checked: a questionnaire answered with the same option on every row (despite reverse-worded questions) is not counted as a confirmed measurement until re-answered.":
     "มีการตรวจคุณภาพคำตอบ: แบบสอบถามที่เลือกตัวเลือกเดียวกันทุกข้อ (ทั้งที่มีข้อกลับความหมาย) จะไม่ถูกนับเป็นผลวัดที่ยืนยัน จนกว่าจะตอบใหม่",
   "Measurement stability": "ความเสถียรของการวัด",
@@ -545,11 +519,11 @@ export const TH = {
   "22-31 days": "22-31 วัน",
   "Regularly": "เป็นประจำ",
   "All of the time": "ตลอดเวลา",
-  "Most of the time": "เกือบตลอดเวลา",
+  "Most of the time": "เป็นส่วนใหญ่",
   "More than half the time": "มากกว่าครึ่งหนึ่งของเวลา",
   "Less than half the time": "น้อยกว่าครึ่งหนึ่งของเวลา",
   "Some of the time": "เป็นบางครั้ง",
-  "At no time": "ไม่มีเลย",
+  "At no time": "ไม่เคยเลย",
   "None": "ไม่มี",
   "0": "0 คน",
   "1": "1 คน",
@@ -558,13 +532,13 @@ export const TH = {
   "5 to 8": "5-8 คน",
   "9 or more": "9 คนขึ้นไป",
   "Hardly ever or never": "แทบไม่เคยหรือไม่เคยเลย",
-  "Poorly": "ค่อนข้างแย่",
+  "Poorly": "ไม่ดี",
   // RAS per-item anchors (Hendrick labels A/C/E differently for every item).
-  "Slightly": "เล็กน้อย",
-  "Unsatisfied": "ไม่พึงพอใจ",
-  "Slightly satisfied": "พึงพอใจเล็กน้อย",
-  "Satisfied": "พึงพอใจ",
-  "Extremely satisfied": "พึงพอใจมากที่สุด",
+  "Slightly": "ดีนิดหน่อย",
+  "Unsatisfied": "ไม่พอใจ",
+  "Slightly satisfied": "พอใจเล็กน้อย",
+  "Satisfied": "พอใจ",
+  "Extremely satisfied": "พอใจมากที่สุด",
   "Poor": "แย่",
   "Good": "ดี",
   "Excellent": "ดีเยี่ยม",
@@ -572,7 +546,7 @@ export const TH = {
   "A little": "เล็กน้อย",
   "Mostly": "เกือบทั้งหมด",
   "Completely": "ทั้งหมด",
-  "Not much": "ไม่มากนัก",
+  "Not much": "น้อยมาก",
   "Much": "มาก",
   "Very much": "มากที่สุด",
   "Average": "ปานกลาง",
@@ -596,17 +570,17 @@ export const TH = {
   "LSNS-6 Social Network Scale": "แบบวัดเครือข่ายสังคม LSNS-6",
   "UCLA Loneliness Index": "แบบวัดความเหงา UCLA",
   "Relationship Assessment (couples only)": "แบบประเมินความสัมพันธ์ (เฉพาะคนมีคู่)",
-  "GSE-6 Self-Efficacy Scale": "แบบวัดการรับรู้ความสามารถของตนเอง GSE-6",
+  "GSE-6 Self-Efficacy Scale": "ความมั่นใจว่าตัวเองรับมือได้ (GSE-6)",
   "CIT Accomplishment": "แบบวัดความสำเร็จตามเป้าหมาย CIT",
   // Round 12 flagged item 3 as the one to watch: "dreams" is aspirational in a
   // way that does not carry evenly into Thai, and the instrument's own
   // cross-national study had to free this subscale's marker item to reach
   // partial scalar invariance. Kept concrete rather than poetic.
-  "I am achieving most of my goals": "ฉันบรรลุเป้าหมายส่วนใหญ่ของฉัน",
-  "I am fulfilling my ambitions": "ฉันกำลังทำสิ่งที่ตั้งใจไว้ให้สำเร็จ",
-  "I am on track to reach my dreams": "ฉันกำลังเดินหน้าไปสู่ความฝันของฉัน",
+  "I am achieving most of my goals": "ฉันกำลังทำได้ตามเป้าหมายส่วนใหญ่ที่ตั้งไว้",
+  "I am fulfilling my ambitions": "ฉันกำลังทำสิ่งที่ใฝ่ฝันไว้ให้เป็นจริง",
+  "I am on track to reach my dreams": "ฉันกำลังมาถูกทางที่จะไปถึงความฝัน",
   "Strongly Disagree": "ไม่เห็นด้วยอย่างยิ่ง",
-  "Neither Agree nor Disagree": "เฉย ๆ",
+  "Neither Agree nor Disagree": "เป็นกลาง",
   "Strongly Agree": "เห็นด้วยอย่างยิ่ง",
   "CIT Learning": "แบบวัดการเรียนรู้ CIT",
   // Item 1 is a fact about yesterday, not an attitude — kept concrete, because
@@ -614,81 +588,79 @@ export const TH = {
   // paraphrase toward "I like learning" would blur it into item 2.
   "I learned something new yesterday": "เมื่อวานฉันได้เรียนรู้สิ่งใหม่",
   "Learning new things is important to me": "การเรียนรู้สิ่งใหม่เป็นเรื่องสำคัญสำหรับฉัน",
-  "I always learn something everyday": "ฉันได้เรียนรู้บางสิ่งทุกวันเสมอ",
+  "I always learn something everyday": "ฉันได้เรียนรู้อะไรสักอย่างทุกวัน",
   "Grit-S (Perseverance)": "แบบวัดความมุ่งมั่น Grit-S",
-  "Prosocial Tendencies (typical month)": "พฤติกรรมเพื่อสังคม (ในเดือนทั่วไป)",
+  "Prosocial Tendencies (typical month)": "การช่วยเหลือคนอื่น (ในเดือนปกติ)",
   "Green Everyday Behavior": "พฤติกรรมรักษ์โลกในชีวิตประจำวัน",
   "Long-Term Future Index": "ดัชนีการมองอนาคตระยะยาว",
 
   // --- Instrument items ---
-  "Because of my money situation, I feel like I will never have the things I want in life.": "เพราะสถานะการเงินของฉัน ฉันรู้สึกว่าคงไม่มีวันได้สิ่งที่ต้องการในชีวิต",
-  "I am just getting by financially.": "ฉันแค่พอประทังตัวไปเดือนต่อเดือน",
+  "Because of my money situation, I feel like I will never have the things I want in life.": "พอนึกถึงเงินที่มี ฉันรู้สึกว่าคงไม่มีวันได้สิ่งที่อยากได้ในชีวิต",
+  "I am just getting by financially.": "ฉันมีเงินพอใช้ไปได้แบบเฉียดฉิว",
   "I am concerned that the money I have or will save won't last.": "ฉันกังวลว่าเงินที่มีหรือที่จะเก็บออมจะไม่พอใช้ในระยะยาว",
   "I have money left over at the end of the month.": "ฉันมีเงินเหลือตอนสิ้นเดือน",
-  "My finances control my life.": "เรื่องเงินควบคุมชีวิตของฉัน",
-  "How often did you have difficulty falling asleep?": "คุณนอนหลับยากบ่อยแค่ไหน?",
-  "How often did you wake up during the night?": "คุณตื่นกลางดึกบ่อยแค่ไหน?",
-  "How often did you wake up earlier than planned?": "คุณตื่นเช้ากว่าที่ตั้งใจบ่อยแค่ไหน?",
-  "How often did you wake up feeling unrefreshed?": "คุณตื่นมาแล้วรู้สึกไม่สดชื่นบ่อยแค่ไหน?",
-  "How often did you have trouble sleeping — sleeping too little, or sleeping too much?": "มีปัญหาการนอน นอนไม่หลับหรือนอนมาก บ่อยแค่ไหน?",
-  "How often did you have poor concentration?": "มีสมาธิน้อยลง บ่อยแค่ไหน?",
-  "How often did you feel irritable, restless, or agitated?": "หงุดหงิด กระวนกระวาย ว้าวุ่นใจ บ่อยแค่ไหน?",
-  "How often did you feel bored or fed up?": "รู้สึกเบื่อ เซ็ง บ่อยแค่ไหน?",
-  "How often did you not want to meet people?": "ไม่อยากพบปะผู้คน บ่อยแค่ไหน?",
+  "My finances control my life.": "เงินเป็นตัวกำหนดว่าฉันจะใช้ชีวิตยังไง",
+  "How often did you have difficulty falling asleep?": "คุณหลับยากบ่อยแค่ไหน",
+  "How often did you wake up during the night?": "คุณตื่นกลางดึกบ่อยแค่ไหน",
+  "How often did you wake up earlier than planned?": "คุณตื่นเช้ากว่าที่ตั้งใจบ่อยแค่ไหน",
+  "How often did you wake up feeling unrefreshed?": "คุณตื่นมาแล้วไม่สดชื่นบ่อยแค่ไหน",
+  "How often did you have trouble sleeping — sleeping too little, or sleeping too much?": "มีปัญหาการนอน นอนไม่หลับหรือนอนมาก บ่อยแค่ไหน",
+  "How often did you have poor concentration?": "มีสมาธิน้อยลง บ่อยแค่ไหน",
+  "How often did you feel irritable, restless, or agitated?": "หงุดหงิด กระวนกระวาย ว้าวุ่นใจ บ่อยแค่ไหน",
+  "How often did you feel bored or fed up?": "รู้สึกเบื่อ เซ็ง บ่อยแค่ไหน",
+  "How often did you not want to meet people?": "ไม่อยากพบปะผู้คน บ่อยแค่ไหน",
   "I have felt cheerful and in good spirits.": "ฉันรู้สึกร่าเริงและอารมณ์ดี",
   "I have felt calm and relaxed.": "ฉันรู้สึกสงบและผ่อนคลาย",
   "I have felt active and vigorous.": "ฉันรู้สึกกระฉับกระเฉงและมีพลัง",
-  "I woke up feeling fresh and rested.": "ฉันตื่นนอนอย่างสดชื่นและรู้สึกได้พักผ่อนเต็มที่",
+  "I woke up feeling fresh and rested.": "ฉันตื่นมาแล้วรู้สึกสดชื่นและได้พักพอ",
   "My daily life has been filled with things that interest me.": "ชีวิตประจำวันของฉันเต็มไปด้วยสิ่งที่น่าสนใจ",
-  "How many relatives do you see or hear from at least once a month?": "มีญาติกี่คนที่คุณได้พบหรือติดต่อกันอย่างน้อยเดือนละครั้ง?",
-  "How many relatives do you feel at ease with to talk about private matters?": "มีญาติกี่คนที่คุณสบายใจพอจะคุยเรื่องส่วนตัวด้วย?",
-  "How many relatives do you feel close to such that you could call on them for help?": "มีญาติกี่คนที่สนิทพอจะขอความช่วยเหลือได้?",
-  "How many friends do you see or hear from at least once a month?": "มีเพื่อนกี่คนที่คุณได้พบหรือติดต่อกันอย่างน้อยเดือนละครั้ง?",
-  "How many friends do you feel at ease with to talk about private matters?": "มีเพื่อนกี่คนที่คุณสบายใจพอจะคุยเรื่องส่วนตัวด้วย?",
-  "How many friends do you feel close to such that you could call on them for help?": "มีเพื่อนกี่คนที่สนิทพอจะขอความช่วยเหลือได้?",
-  "How often do you feel that you lack companionship?": "คุณรู้สึกขาดเพื่อนหรือคนใกล้ชิดบ่อยแค่ไหน?",
-  "How often do you feel left out?": "คุณรู้สึกว่าไม่ได้เป็นส่วนหนึ่งของกลุ่ม บ่อยแค่ไหน?",
-  "How often do you feel isolated from others?": "คุณรู้สึกโดดเดี่ยวแปลกแยกจากคนอื่นบ่อยแค่ไหน?",
-  "How well does your partner meet your needs?": "คู่ของคุณตอบสนองความต้องการของคุณได้ดีแค่ไหน?",
-  "In general, how satisfied are you with your relationship?": "โดยรวมแล้วคุณพึงพอใจกับความสัมพันธ์ของคุณแค่ไหน?",
-  "How good is your relationship compared to most?": "ความสัมพันธ์ของคุณดีแค่ไหนเมื่อเทียบกับคู่อื่น ๆ?",
-  "I can always manage to solve difficult problems if I try hard enough.": "ฉันสามารถแก้ปัญหาที่ยากได้เสมอ ถ้าฉันพยายามมากพอ",
-  "If someone opposes me, I can find the means and ways to get what I want.": "หากมีใครขัดขวาง ฉันก็หาหนทางเพื่อให้ได้สิ่งที่ต้องการได้",
+  "How many relatives do you see or hear from at least once a month?": "มีญาติกี่คนที่คุณเจอหรือติดต่อกันอย่างน้อยเดือนละครั้ง",
+  "How many relatives do you feel at ease with to talk about private matters?": "มีญาติกี่คนที่คุณสบายใจพอจะคุยเรื่องส่วนตัวด้วย",
+  "How many relatives do you feel close to such that you could call on them for help?": "มีญาติกี่คนที่สนิทพอจะขอความช่วยเหลือได้",
+  "How many friends do you see or hear from at least once a month?": "มีเพื่อนกี่คนที่คุณเจอหรือติดต่อกันอย่างน้อยเดือนละครั้ง",
+  "How many friends do you feel at ease with to talk about private matters?": "มีเพื่อนกี่คนที่คุณสบายใจพอจะคุยเรื่องส่วนตัวด้วย",
+  "How many friends do you feel close to such that you could call on them for help?": "มีเพื่อนกี่คนที่สนิทพอจะขอความช่วยเหลือได้",
+  "How often do you feel that you lack companionship?": "คุณรู้สึกว่าขาดคนอยู่เป็นเพื่อนบ่อยแค่ไหน",
+  "How often do you feel left out?": "คุณรู้สึกว่าไม่ได้เป็นส่วนหนึ่งของกลุ่ม บ่อยแค่ไหน",
+  "How often do you feel isolated from others?": "คุณรู้สึกโดดเดี่ยว ห่างจากคนอื่นบ่อยแค่ไหน",
+  "How well does your partner meet your needs?": "คนรักให้สิ่งที่คุณต้องการในความสัมพันธ์นี้ได้ดีแค่ไหน",
+  "In general, how satisfied are you with your relationship?": "โดยรวมแล้ว คุณพอใจกับความสัมพันธ์นี้แค่ไหน",
+  "How good is your relationship compared to most?": "เทียบกับคู่ส่วนใหญ่แล้ว ความสัมพันธ์ของคุณสองคนดีแค่ไหน",
+  "I can always manage to solve difficult problems if I try hard enough.": "ถ้าพยายามมากพอ ฉันแก้ปัญหายาก ๆ ได้เสมอ",
+  "If someone opposes me, I can find the means and ways to get what I want.": "แม้มีคนขัดขวาง ฉันก็หาวิธีให้ได้สิ่งที่ต้องการได้",
   "I am confident that I could deal efficiently with unexpected events.": "ฉันเชื่อมั่นว่าจะรับมือกับเรื่องที่ไม่คาดคิดได้ดี",
   "Thanks to my resourcefulness, I know how to handle unforeseen situations.": "เมื่อเจอเรื่องที่ไม่คาดคิด ฉันคิดหาทางจัดการได้ด้วยไหวพริบของตัวเอง",
-  "I can solve most problems if I invest the necessary effort.": "ฉันแก้ปัญหาส่วนใหญ่ได้ ถ้าทุ่มเทความพยายามเท่าที่จำเป็น",
-  "I can usually handle whatever comes my way.": "ฉันมักรับมือกับสิ่งที่ผ่านเข้ามาได้เสมอ",
+  "I can solve most problems if I invest the necessary effort.": "ถ้าลงแรงเท่าที่ต้องใช้ ฉันแก้ปัญหาส่วนใหญ่ได้",
+  "I can usually handle whatever comes my way.": "ไม่ว่าจะเจออะไร ฉันก็มักรับมือได้",
   "I finish whatever I begin.": "ฉันทำสิ่งที่เริ่มไว้ให้เสร็จเสมอ",
   "I am a hard worker.": "ฉันเป็นคนขยัน",
-  "How often do you donate money to charity, temples, or people in need?": "คุณบริจาคเงินให้การกุศล วัด หรือผู้เดือดร้อนบ่อยแค่ไหน?",
-  "How often do you help friends or family members who are in need?": "คุณช่วยเหลือเพื่อนหรือครอบครัวที่เดือดร้อนบ่อยแค่ไหน?",
-  "How often do you help colleagues, classmates or neighbours (e.g., covering a task, lending something)?": "คุณช่วยเหลือเพื่อนร่วมงาน เพื่อนร่วมชั้น หรือเพื่อนบ้าน (เช่น ช่วยรับงานแทน ให้ยืมของ) บ่อยแค่ไหน?",
-  "How often do you help strangers (e.g., giving directions, carrying things)?": "คุณช่วยเหลือคนแปลกหน้า (เช่น บอกทาง ช่วยถือของ) บ่อยแค่ไหน?",
-  "How often do you participate in community or neighborhood activities?": "คุณเข้าร่วมกิจกรรมชุมชนหรือละแวกบ้านบ่อยแค่ไหน?",
-  "How often do you engage in local civic issues (e.g., voting, community meetings)?": "คุณมีส่วนร่วมในประเด็นบ้านเมือง (เช่น เลือกตั้ง ประชุมชุมชน) บ่อยแค่ไหน?",
-  "How often do you separate recyclables (plastic, paper, glass) from general waste?": "คุณแยกขยะรีไซเคิล (พลาสติก กระดาษ แก้ว) ออกจากขยะทั่วไปบ่อยแค่ไหน?",
-  "How often do you refuse or avoid single-use plastics (bags, straws, cups)?": "คุณปฏิเสธหรือหลีกเลี่ยงพลาสติกใช้ครั้งเดียว (ถุง หลอด แก้ว) บ่อยแค่ไหน?",
-  "How often do you use public transit, walk, or cycle instead of a private car?": "คุณใช้ขนส่งสาธารณะ เดิน หรือปั่นจักรยานแทนรถส่วนตัวบ่อยแค่ไหน?",
-  "How often do you turn off lights and appliances when not in use?": "คุณปิดไฟและเครื่องใช้ไฟฟ้าเมื่อไม่ใช้งานบ่อยแค่ไหน?",
-  "How often do you limit air-conditioning use or set it to 25°C or higher?": "คุณจำกัดการใช้แอร์หรือตั้งอุณหภูมิ 25°C ขึ้นไปบ่อยแค่ไหน?",
-  "How often do you choose eco-friendly or refillable products?": "คุณเลือกสินค้ารักษ์โลกหรือแบบเติมได้บ่อยแค่ไหน?",
-  "I actively learn or practise skills that will still matter in ten years, whatever work I do.":
-    "ฉันเรียนรู้หรือฝึกฝนทักษะที่จะยังสำคัญในอีกสิบปีข้างหน้าอย่างจริงจัง ไม่ว่าฉันจะทำงานอะไร",
-  "I do things intended to leave a positive legacy beyond my own life.": "ฉันทำสิ่งที่ตั้งใจให้เป็นมรดกที่ดีเกินอายุขัยของตัวเอง",
+  "How often do you donate money to charity, temples, or people in need?": "คุณบริจาคเงินให้การกุศล วัด หรือคนที่เดือดร้อนบ่อยแค่ไหน",
+  "How often do you help friends or family members who are in need?": "คุณช่วยเหลือเพื่อนหรือครอบครัวที่เดือดร้อนบ่อยแค่ไหน",
+  "How often do you help colleagues, classmates or neighbours (e.g., covering a task, lending something)?": "คุณช่วยเหลือเพื่อนร่วมงาน เพื่อนร่วมชั้น หรือเพื่อนบ้าน (เช่น ช่วยรับงานแทน ให้ยืมของ) บ่อยแค่ไหน",
+  "How often do you help strangers (e.g., giving directions, carrying things)?": "คุณช่วยเหลือคนแปลกหน้า (เช่น บอกทาง ช่วยถือของ) บ่อยแค่ไหน",
+  "How often do you participate in community or neighborhood activities?": "คุณร่วมกิจกรรมของชุมชนหรือแถวบ้านบ่อยแค่ไหน",
+  "How often do you engage in local civic issues (e.g., voting, community meetings)?": "คุณมีส่วนร่วมกับเรื่องในท้องถิ่น เช่น ไปเลือกตั้งหรือประชุมชุมชน บ่อยแค่ไหน",
+  "How often do you separate recyclables (plastic, paper, glass) from general waste?": "คุณแยกขยะรีไซเคิล (พลาสติก กระดาษ แก้ว) ออกจากขยะทั่วไปบ่อยแค่ไหน",
+  "How often do you refuse or avoid single-use plastics (bags, straws, cups)?": "คุณปฏิเสธหรือหลีกเลี่ยงพลาสติกใช้ครั้งเดียว (ถุง หลอด แก้ว) บ่อยแค่ไหน",
+  "How often do you use public transit, walk, or cycle instead of a private car?": "คุณเดิน ปั่นจักรยาน หรือนั่งรถสาธารณะแทนรถส่วนตัวบ่อยแค่ไหน",
+  "How often do you turn off lights and appliances when not in use?": "คุณปิดไฟและเครื่องใช้ไฟฟ้าเมื่อไม่ใช้งานบ่อยแค่ไหน",
+  "How often do you limit air-conditioning use or set it to 25°C or higher?": "คุณเปิดแอร์ให้น้อยลง หรือตั้งแอร์ไว้ที่ 25°C ขึ้นไปบ่อยแค่ไหน",
+  "How often do you choose eco-friendly or refillable products?": "คุณเลือกของที่เป็นมิตรกับสิ่งแวดล้อมหรือแบบเติมบ่อยแค่ไหน",
+  "I actively learn or practise skills that will still matter in ten years, whatever work I do.": "ฉันตั้งใจเรียนหรือฝึกทักษะที่อีกสิบปีก็ยังสำคัญ ไม่ว่าจะทำงานอะไร",
+  "I do things intended to leave a positive legacy beyond my own life.": "ฉันตั้งใจทำสิ่งดี ๆ ให้ยังเกิดประโยชน์ต่อไป แม้วันที่ฉันไม่อยู่แล้ว",
   // v74: the English deliberately avoids both "give" and "save" — the first
   // would re-collide with Social Contribution, the second reads as money in
   // Thai. "ใช้...น้อยลง / ยังเหลือไว้" keeps it about using less of a thing.
-  "I use less of something now so more of it is left for the people who come after me.": "ฉันใช้บางสิ่งให้น้อยลงในวันนี้ เพื่อให้ยังเหลือไว้มากขึ้นสำหรับคนรุ่นหลัง",
+  "I use less of something now so more of it is left for the people who come after me.": "ฉันลดการใช้บางอย่างลงตอนนี้ เพื่อให้เหลือถึงคนรุ่นหลังมากขึ้น",
   "I plan my finances with a horizon of 10 years or more.": "ฉันวางแผนการเงินโดยมองไกล 10 ปีขึ้นไป",
   "I teach or pass on skills and knowledge to younger or less experienced people.":
     "ฉันสอนหรือถ่ายทอดทักษะและความรู้ให้คนรุ่นหลังหรือผู้ที่มีประสบการณ์น้อยกว่า",
-  "I maintain, repair or care for things meant to last — a home, tools, land, animals, or something shared in my community.":
-    "ฉันดูแล ซ่อมแซม หรือรักษาสิ่งที่ควรอยู่ได้นาน — บ้าน เครื่องมือ ที่ดิน สัตว์เลี้ยง หรือของส่วนรวมในชุมชนของฉัน",
+  "I maintain, repair or care for things meant to last — a home, tools, land, animals, or something shared in my community.": "ฉันดูแลหรือซ่อมแซมสิ่งที่อยากให้อยู่ได้นาน เช่น บ้าน เครื่องมือ ที่ดิน สัตว์ หรือของส่วนรวมในชุมชน",
 
   // --- Dashboard ---
   "Erase all data": "ลบข้อมูลทั้งหมด",
   "Erase all data?": "ลบข้อมูลทั้งหมดหรือไม่",
-  "It cannot be undone, and this browser holds the only copy.": "ไม่สามารถกู้คืนได้ และเบราว์เซอร์นี้เก็บข้อมูลสำเนาเดียวเท่านั้น",
+  "It cannot be undone, and this browser holds the only copy.": "ลบแล้วกู้คืนไม่ได้ เพราะข้อมูลมีอยู่ในเบราว์เซอร์นี้ที่เดียว",
   "Download a backup, then erase": "ดาวน์โหลดไฟล์สำรอง แล้วจึงลบ",
   "Erase without a backup": "ลบโดยไม่สำรองข้อมูล",
   "Is the backup saved?": "บันทึกไฟล์สำรองแล้วใช่ไหม",
@@ -729,7 +701,6 @@ export const TH = {
   "Open {aspect} details": "เปิดรายละเอียดด้าน{aspect}",
   "vs published norms": "เทียบเกณฑ์ที่ตีพิมพ์",
   "vs a published percentile table": "เทียบตารางเปอร์เซ็นไทล์ที่ตีพิมพ์",
-  "vs participation rates": "เทียบอัตราการมีส่วนร่วม",
   "estimate": "ค่าประมาณ",
 
   // --- Aspect pages ---
@@ -765,8 +736,8 @@ export const TH = {
   "Cancel": "ยกเลิก",
   "Import a backup": "นำเข้าข้อมูลสำรอง",
   "Replace all data?": "แทนที่ข้อมูลทั้งหมดไหม",
-  "The backup you choose replaces everything in this browser.": "ข้อมูลสำรองที่คุณเลือกจะแทนที่ทุกอย่างในเบราว์เซอร์นี้",
-  "Download a backup, then import": "ดาวน์โหลดข้อมูลสำรองก่อน แล้วนำเข้า",
+  "The file you choose replaces your Asterism results and history in this browser.": "ไฟล์ที่เลือกจะแทนที่ผลและประวัติของ Asterism ในเบราว์เซอร์นี้",
+  "Download a backup, then import": "ดาวน์โหลดไฟล์สำรองก่อน แล้วค่อยนำเข้า",
   "Import without a backup": "นำเข้าโดยไม่สำรอง",
   "{n} questions": "{n} คำถาม",
   "How to read the numbers": "วิธีอ่านตัวเลข",
@@ -828,7 +799,7 @@ export const TH = {
   "Your physical activity could use a lift. A short walk today is an easy way to build momentum.":
     "กิจกรรมทางกายของคุณน่าจะเพิ่มได้อีก เดินสั้น ๆ วันนี้เป็นวิธีง่าย ๆ ในการสร้างแรงส่ง",
   "Feeling stretched? Try a slow breathing break — two short inhales through the nose, then one long exhale.":
-    "รู้สึกตึงเครียดไหม? ลองพักหายใจช้า ๆ — สูดเข้าทางจมูกสั้น ๆ สองครั้ง แล้วผ่อนออกยาว ๆ หนึ่งครั้ง",
+    "รู้สึกตึงเครียดไหม ลองพักหายใจช้า ๆ — สูดเข้าทางจมูกสั้น ๆ สองครั้ง แล้วผ่อนออกยาว ๆ หนึ่งครั้ง",
   "Connection matters. Consider reaching out to a close friend or relative this week.":
     "ความสัมพันธ์สำคัญ ลองติดต่อเพื่อนสนิทหรือญาติสักคนในสัปดาห์นี้",
   "Steady practice moves your goals forward. Even 20 minutes of focused learning today helps.":
@@ -841,110 +812,96 @@ export const TH = {
     "ความมั่นคงระยะยาวเติบโตจากนิสัยที่สม่ำเสมอ — การออมและการอัปสกิลต่างช่วยยึดอนาคตของคุณ",
 
   // --- Component labels & details (aspects.js) ---
-  "Income standing": "สถานะรายได้",
-  "Percentile vs Thai worker earnings (estimate)": "เปอร์เซ็นไทล์เทียบรายได้แรงงานไทย (ค่าประมาณ)",
-  "Financial well-being (CFPB)": "สุขภาวะทางการเงิน (CFPB)",
+  "Income": "รายได้",
+  "On this app's own scale. Average pay is 50": "คิดตามเกณฑ์ของแอป ค่าจ้างเฉลี่ยได้ 50",
+  "Feeling in control of money (CFPB)": "ความรู้สึกมั่นคงเรื่องเงิน (CFPB)",
   // Both forms are live. PTM is a fixed 5-item instrument and keeps the literal
   // /20; LFIS changed length in v65 and carries its own max.
-  "Raw {n}/{max} at baseline": "คะแนนดิบ {n}/{max} ณ จุดเริ่มต้น",
+  "{n} of {max} from your answers": "คำตอบรวมกันได้ {n} จาก {max}",
   "Monthly saving": "เงินออมต่อเดือน",
   "{thb} THB/mo": "{thb} บาท/เดือน",
-  "{rate}% of your income. Not scored — the CFPB questions already ask whether you have money left over at the end of the month, and no published source says what savings rate is good enough to count.": "{rate}% ของรายได้คุณ ไม่คิดคะแนน — คำถาม CFPB ถามอยู่แล้วว่าคุณมีเงินเหลือสิ้นเดือนหรือไม่ และยังไม่มีแหล่งอ้างอิงใดกำหนดว่าอัตราการออมเท่าไหร่จึงจะดีพอ",
-  "Activity": "การเคลื่อนไหว",
-  "{met} MET-min/week (WHO guideline 600)": "{met} MET-นาที/สัปดาห์ (เกณฑ์ WHO 600)",
-  "Body composition": "องค์ประกอบร่างกาย",
-  "Asian BMI bands (18.5-22.9 ideal)": "เกณฑ์ BMI เอเชีย (18.5-22.9 คือช่วงดี)",
+  "{rate}% of your income. Shown, not scored: the CFPB questions already ask about money left at the end of the month.": "คิดเป็น {rate}% ของรายได้ แสดงไว้แต่ไม่คิดคะแนน เพราะคำถามของ CFPB ถามเรื่องเงินเหลือปลายเดือนอยู่แล้ว",
+  "Activity": "การขยับตัว",
+  "{met} MET-minutes a week. 600 is the guideline, and scores 40 here": "{met} MET-นาทีต่อสัปดาห์ เกณฑ์แนะนำคือ 600 ซึ่งตรงนี้ได้ 40 คะแนน",
+  "BMI": "ค่า BMI",
+  "From height and weight only. 18.5 to 22.9 is full": "คิดจากส่วนสูงและน้ำหนักเท่านั้น ช่วง 18.5 ถึง 22.9 ได้เต็ม",
   "Sleep": "การนอน",
   "Sleep and nutrition": "การนอนและโภชนาการ", // v192 draft, awaiting the owner's review
-  "{h}h/night + baseline quality {jss}/20 issues": "{h} ชม./คืน + ปัญหาคุณภาพการนอน {jss}/20 ณ จุดเริ่มต้น",
-  "Sleep duration": "ระยะเวลานอน",
-  "{h}h/night (7-9h ideal)": "{h} ชม./คืน (7-9 ชม. คือช่วงดี)",
+  "{h} hours a night, and sleep trouble {jss} of 20, where lower is better": "นอนคืนละ {h} ชั่วโมง ปัญหาการนอน {jss} จาก 20 ยิ่งน้อยยิ่งดี",
+  "Sleep duration": "ชั่วโมงนอน",
+  "{h} hours a night. Most adults need 7 to 9": "นอนคืนละ {h} ชั่วโมง ผู้ใหญ่ส่วนใหญ่ควรนอน 7 ถึง 9 ชั่วโมง",
   "Sleep quality": "คุณภาพการนอน",
-  "Baseline quality {jss}/20 issues · no sleep duration recorded": "ปัญหาคุณภาพการนอน {jss}/20 ณ จุดเริ่มต้น · ไม่ได้บันทึกระยะเวลานอน",
-  "Nutrition": "โภชนาการ",
-  "{veg} veg portions, {water}L water/day": "ผัก {veg} ส่วน, น้ำ {water} ลิตร/วัน",
-  "Well-being (WHO-5)": "สุขภาวะ (WHO-5)",
-  "Raw {n}/25 at baseline (scores under 50/100 suggest low mood)": "คะแนนดิบ {n}/25 ณ จุดเริ่มต้น (ต่ำกว่า 50/100 บ่งชี้อารมณ์ซึม)",
-  "Stress resilience (ST-5)": "ความทนทานต่อความเครียด (ST-5)",
-  "Stress {n}/15 · DMH bands: 0-4 fine, 5-6 watch, 7+ problem": "ความเครียด {n}/15 · เกณฑ์กรมสุขภาพจิต: 0-4 ปกติ, 5-6 เฝ้าระวัง, 7 ขึ้นไปมีปัญหา",
-  "Social network (LSNS-6)": "เครือข่ายสังคม (LSNS-6)",
-  "Raw {n}/30 (under 12 = isolation risk)": "คะแนนดิบ {n}/30 (ต่ำกว่า 12 = เสี่ยงโดดเดี่ยว)",
-  "Low loneliness (UCLA-3)": "ความเหงาต่ำ (UCLA-3)",
-  "Loneliness {n}/9, inverted (higher bar = less lonely)": "ความเหงา {n}/9 กลับด้าน (แถบสูง = เหงาน้อย)",
-  "Romantic satisfaction (RAS)": "ความพึงพอใจในความรัก (RAS)",
-  "Raw {n}/15 at baseline": "คะแนนดิบ {n}/15 ณ จุดเริ่มต้น",
-  "Self-efficacy (GSE)": "การรับรู้ความสามารถของตนเอง (GSE)",
-  "Goal progress": "ความคืบหน้าตามเป้าหมาย",
-  "{h}h/week study + CIT Learning {n}/15 · not ranked against a norm": "เรียน {h} ชม./สัปดาห์ + CIT Learning {n}/15 · ไม่จัดอันดับเทียบเกณฑ์",
-  "CIT Accomplishment, raw {n}/15 · not ranked against a norm": "CIT Accomplishment คะแนนดิบ {n}/15 · ไม่จัดอันดับเทียบเกณฑ์",
-  "Raw {n}/24 at baseline": "คะแนนดิบ {n}/24 ณ จุดเริ่มต้น",
-  "Active learning": "การเรียนรู้เชิงรุก",
-  "{h}h/week study + digital skills {d}/100": "เรียน {h} ชม./สัปดาห์ + ทักษะดิจิทัล {d}/100",
+  "Sleep trouble {jss} of 20, where lower is better. Hours are not filled in": "ปัญหาการนอน {jss} จาก 20 ยิ่งน้อยยิ่งดี ยังไม่ได้กรอกชั่วโมงนอน",
+  "Vegetables and water": "ผักและน้ำ",
+  "{veg} portions of vegetables and {water} litres of water a day": "ผักวันละ {veg} ส่วน และน้ำวันละ {water} ลิตร",
+  "Well-being (WHO-5)": "ความรู้สึกช่วงนี้ (WHO-5)",
+  "{n} of 25. 12 or lower is a sign to look closer": "ได้ {n} จาก 25 ถ้าได้ 12 หรือน้อยกว่า ควรดูแลใจเพิ่มหรือประเมินต่อ",
+  "Low stress (ST-5)": "ความเครียดน้อย (ST-5)",
+  "Stress {n} of 15. A fuller bar means less stress": "ความเครียด {n} จาก 15 แถบยิ่งยาวยิ่งเครียดน้อย",
+  "People you can turn to (LSNS-6)": "คนที่พึ่งพาได้ (LSNS-6)",
+  "{n} of 30. Under 12 can mean few people to turn to": "ได้ {n} จาก 30 ถ้าต่ำกว่า 12 อาจมีคนที่พึ่งพาได้น้อย",
+  "Low loneliness (UCLA-3)": "ความเหงาน้อย (UCLA-3)",
+  "Loneliness {n} of 9. A fuller bar means less lonely": "ความเหงา {n} จาก 9 แถบยิ่งยาวยิ่งเหงาน้อย",
+  "Romantic satisfaction (RAS)": "ความพอใจในชีวิตคู่ (RAS)",
+  "{n} of 15 from your answers": "คำตอบรวมกันได้ {n} จาก 15",
+  "Self-efficacy (GSE)": "ความเชื่อว่ารับมือปัญหาได้ (GSE)",
+  "Goal progress": "การทำเรื่องที่ตั้งใจให้สำเร็จ",
+  "{h} hours a week, and {n} of 15 on three questions about learning (CIT)": "เรียนรู้สัปดาห์ละ {h} ชั่วโมง และคำถามเรื่องการเรียนรู้ (CIT) ได้ {n} จาก 15",
+  "{n} of 15 on the CIT's questions about getting things done": "คำถามเรื่องการทำสิ่งที่ตั้งใจ (CIT) ได้ {n} จาก 15",
+  "{n} of 24 from your answers": "คำตอบรวมกันได้ {n} จาก 24",
+  "Active learning": "การเรียนรู้",
+  "{h} hours a week, and digital skills {d} of 100": "เรียนรู้สัปดาห์ละ {h} ชั่วโมง และทักษะดิจิทัล {d} จาก 100",
   "Giving": "การให้",
-  "{thb} THB/month (500+/mo, or 2% of income, maxes this)": "{thb} บาท/เดือน (500 บาท/เดือน หรือ 2% ของรายได้ ได้เต็ม)",
-  "Volunteering": "จิตอาสา",
-  "{h}h/month (4h+ maxes this)": "{h} ชม./เดือน (4 ชม. ขึ้นไปได้เต็ม)",
-  "Prosocial habits (PTM)": "พฤติกรรมเพื่อสังคม (PTM)",
-  "Plastic reduction": "การลดพลาสติก",
-  "{n} single-use pieces/day (Thai avg ~3)": "พลาสติกใช้ครั้งเดียว {n} ชิ้น/วัน (เฉลี่ยไทย ~3)",
+  "{thb} THB a month. Full at 500 THB, or 2% of income": "เดือนละ {thb} บาท เต็มที่ 500 บาท หรือ 2% ของรายได้",
+  "Volunteering": "งานอาสา",
+  "{h} hours a month. Full at 4 hours": "เดือนละ {h} ชั่วโมง เต็มที่ 4 ชั่วโมง",
+  "Prosocial habits (PTM)": "การช่วยคนรอบตัว (PTM)",
+  "Plastic reduction": "การใช้พลาสติกให้น้อยลง",
+  "{n} pieces of single-use plastic a day (one Thai survey found about 3)": "พลาสติกใช้แล้วทิ้ง {n} ชิ้นต่อวัน (งานสำรวจในไทยพบราว 3 ชิ้น)",
   "Green habits (GEB)": "นิสัยรักษ์โลก (GEB)",
-  "Future skills": "ทักษะแห่งอนาคต",
-  "{h}h/week toward future-proof skills · reuses your weekly learning hours": "{h} ชม./สัปดาห์กับทักษะที่พร้อมรับอนาคต · ใช้ชั่วโมงการเรียนรู้รายสัปดาห์ร่วมกัน",
+  "Future skills": "ทักษะสำหรับวันหน้า",
+  "{h} hours a week, the same learning hours as in Personal Goals": "สัปดาห์ละ {h} ชั่วโมง ใช้ชั่วโมงเรียนรู้เดียวกับเป้าหมายส่วนตัว",
   // The "Long-term security" row and its two detail strings were deleted in
   // v68 along with the question that fed them. v67 had already made them
   // unscored; a row reading 0 for everyone who was never asked is worse than
   // no row.
-  "Future orientation (LFIS)": "การมองการณ์ไกล (LFIS)",
+  "Future orientation (LFIS)": "การคิดเผื่ออนาคต",
 
   // --- Benchmarks (benchmarks.js) ---
-  "Income of {income} THB/mo vs Bangkok workers": "รายได้ {income} บาท/เดือน เทียบกับแรงงานกรุงเทพฯ",
-  "Income of {income} THB/mo vs Thai workers": "รายได้ {income} บาท/เดือน เทียบกับแรงงานไทย",
-  "Lognormal curve calibrated to the Labour Force Survey average wage; NSO does not publish worker-level deciles openly.":
-    "เส้นโค้ง lognormal ปรับเทียบกับค่าจ้างเฉลี่ยจากการสำรวจภาวะการทำงาน; สสช. ไม่เผยแพร่ข้อมูลเดไซล์รายบุคคล",
-  "The income spread (log-sigma 0.65) is an assumed wage dispersion, not published decile data — the rank is approximate.":
-    "การกระจายของรายได้ (log-sigma 0.65) เป็นค่าสมมติของการกระจายค่าจ้าง ไม่ใช่ข้อมูลเดไซล์ที่ตีพิมพ์ — อันดับจึงเป็นค่าโดยประมาณ",
-  "{met} MET-min/week vs Thai adults (WHO guideline = 600)": "{met} MET-นาที/สัปดาห์ เทียบกับผู้ใหญ่ไทย (เกณฑ์ WHO = 600)",
+  "Income of {income} THB a month, compared with a model of employees' pay in Bangkok": "รายได้ {income} บาทต่อเดือน เทียบกับค่าจ้างลูกจ้างในกรุงเทพฯ ที่แอปประมาณไว้",
+  "Income of {income} THB a month, compared with a model of employees' pay in Thailand": "รายได้ {income} บาทต่อเดือน เทียบกับค่าจ้างลูกจ้างในไทยที่แอปประมาณไว้",
+  "The model is a curve this app draws from the average pay in the Labour Force Survey. How widely pay spreads around it is our own assumption, so read the place as a rough one. Freelancers and business owners are not in that average.": "แอปสร้างเส้นโค้งจากค่าจ้างเฉลี่ยในการสำรวจภาวะการทำงานของประชากร ส่วนที่ว่าค่าจ้างของแต่ละคนต่างกันมากแค่ไหน แอปกำหนดเอง ตำแหน่งจึงเป็นค่าคร่าว ๆ และค่าเฉลี่ยนี้ไม่รวมคนทำอาชีพอิสระหรือเจ้าของกิจการ",
+  "{met} MET-minutes a week. 600 is this app's line for the WHO guideline.": "{met} MET-นาทีต่อสัปดาห์ แอปใช้ 600 แทนเกณฑ์ของ WHO",
   // These two are built as tp(bmi < 23 ? "..." : "...") in benchmarks.js, so the
   // literal does not sit directly after tp( and the scanner in
   // tests/i18n-coverage.test.mjs cannot see them. They must be maintained BY
   // HAND — if the English changes and these are not updated, Thai mode silently
   // falls back to English with no test failure. Same trap for any other
   // ternary-inside-tp() string in benchmarks.js.
-  "BMI {bmi} — below the WHO Asia-Pacific overweight line of 23.0. For reference, {share}% of Thai adults are at BMI 25 or above.":
-    "BMI {bmi} — ต่ำกว่าเส้นน้ำหนักเกินของ WHO เอเชีย-แปซิฟิก ที่ 23.0 เพื่อการเทียบเคียง ผู้ใหญ่ไทย {share}% มี BMI 25 ขึ้นไป",
-  "BMI {bmi} — at or above the WHO Asia-Pacific overweight line of 23.0, which is lower than the global 25 because risk rises earlier in Asian populations. For reference, {share}% of Thai adults are at BMI 25 or above.":
-    "BMI {bmi} — อยู่ที่หรือเหนือเส้นน้ำหนักเกินของ WHO เอเชีย-แปซิฟิก ที่ 23.0 ซึ่งต่ำกว่าเส้นสากล 25 เพราะความเสี่ยงในประชากรเอเชียเพิ่มขึ้นที่ BMI ต่ำกว่า เพื่อการเทียบเคียง ผู้ใหญ่ไทย {share}% มี BMI 25 ขึ้นไป",
-  'ST-5 stress score {n}/15 — "{band}" band on the Thai DMH scale.': 'คะแนนความเครียด ST-5 {n}/15 — อยู่ในเกณฑ์ "{band}" ของกรมสุขภาพจิต',
-  "no stress problem": "ไม่มีปัญหาความเครียด",
-  "possible stress problem": "อาจมีปัญหาความเครียด",
-  "stress problem": "มีปัญหาความเครียด",
-  "WHO-5 well-being {score}/100 vs general-population norms": "สุขภาวะ WHO-5 {score}/100 เทียบเกณฑ์ประชากรทั่วไป",
-  "Percentile is read straight from a published WHO-5 percentile table — no representative Thai WHO-5 norm is published, so read it as indicative. The methodology page names the sample.":
-    "เปอร์เซ็นไทล์อ่านตรงจากตารางเปอร์เซ็นไทล์ WHO-5 ที่ตีพิมพ์ — ยังไม่มีเกณฑ์ WHO-5 ของไทยที่เป็นตัวแทน จึงควรถือเป็นค่าชี้แนวโน้มเท่านั้น ดูชื่อกลุ่มตัวอย่างได้ที่หน้าระเบียบวิธี",
-  "Percentile is read straight from a published WHO-5 percentile table, from the row for your own age band — no representative Thai WHO-5 norm is published, so read it as indicative. The methodology page names the sample.":
-    "เปอร์เซ็นไทล์อ่านตรงจากตารางเปอร์เซ็นไทล์ WHO-5 ที่ตีพิมพ์ โดยใช้แถวของช่วงอายุเดียวกับคุณ — ยังไม่มีเกณฑ์ WHO-5 ของไทยที่เป็นตัวแทน จึงควรถือเป็นค่าชี้แนวโน้มเท่านั้น ดูชื่อกลุ่มตัวอย่างได้ที่หน้าระเบียบวิธี",
-  "Deepen my survey scores": "เพิ่มความแม่นยำของคะแนนแบบสอบถาม",
-  "LSNS-6 score {n}/30 is under the social-isolation cutoff of 12.": "คะแนน LSNS-6 {n}/30 ต่ำกว่าจุดตัดภาวะโดดเดี่ยวทางสังคมที่ 12",
-  "LSNS-6 score {n}/30 is above the social-isolation cutoff of 12.": "คะแนน LSNS-6 {n}/30 สูงกว่าจุดตัดภาวะโดดเดี่ยวทางสังคมที่ 12",
-  "Self-efficacy (GSE) vs published adult norms, N=19,120": "การรับรู้ความสามารถของตนเอง (GSE) เทียบเกณฑ์ผู้ใหญ่ที่ตีพิมพ์ N=19,120",
-  "Your 6-item GSE is compared per-item against 10-item GSE norms — a short-form approximation, not an exact match.":
-    "GSE แบบ 6 ข้อของคุณถูกเทียบรายข้อกับเกณฑ์ GSE แบบ 10 ข้อ — เป็นการประมาณจากแบบสั้น ไม่ใช่การเทียบที่ตรงกันพอดี",
-  "Giving participation: {band}": "การมีส่วนร่วมในการให้: {band}",
-  "donates and volunteers — inside the 24% of Thais who volunteer": "ทั้งบริจาคและอาสา — อยู่ในกลุ่ม 24% ของคนไทยที่ทำงานอาสา",
-  "volunteers — inside the 24% of Thais who volunteer": "ทำงานอาสา — อยู่ในกลุ่ม 24% ของคนไทยที่ทำงานอาสา",
-  "donates — inside the 67% of Thais who gave money": "บริจาค — อยู่ในกลุ่ม 67% ของคนไทยที่บริจาคเงิน",
-  "no regular giving yet — 67% of Thais donated last month": "ยังไม่มีการให้เป็นประจำ — เดือนที่แล้ว 67% ของคนไทยบริจาค",
-  "Mental well-being is ranked differently from the rest, and better. Its study publishes a full percentile table broken down by age band, so your standing is looked up in that table directly rather than estimated from an average and a spread — and it is read from the row for people your own age, because the same well-being score is common at 70 and uncommon at 30. Nothing is interpolated: every score this app can produce is a printed row. The sample is still German, and being compared with Germans your age is more precise but no more relevant to life in Thailand — that limitation has not gone away.":
-    "ด้านสุขภาพจิตจัดอันดับด้วยวิธีที่ต่างจากด้านอื่น และดีกว่า งานวิจัยที่ใช้อ้างอิงเผยแพร่ตารางเปอร์เซ็นไทล์ฉบับเต็มที่แยกตามช่วงอายุ อันดับของคุณจึงมาจากการเปิดดูในตารางนั้นโดยตรง แทนที่จะประมาณจากค่าเฉลี่ยและค่าการกระจาย และอ่านจากแถวของคนที่อายุเท่ากับคุณ เพราะคะแนนความอยู่ดีมีสุขระดับเดียวกันเป็นเรื่องปกติเมื่ออายุ 70 แต่พบไม่บ่อยเมื่ออายุ 30 ไม่มีการประมาณค่าระหว่างช่วงใด ๆ ทั้งสิ้น เพราะทุกคะแนนที่แอปนี้คำนวณได้ตรงกับแถวที่พิมพ์ไว้พอดี อย่างไรก็ตามกลุ่มตัวอย่างยังเป็นชาวเยอรมัน การถูกเทียบกับชาวเยอรมันวัยเดียวกันแม่นยำขึ้นก็จริง แต่ไม่ได้เกี่ยวข้องกับชีวิตในประเทศไทยมากขึ้นแต่อย่างใด — ข้อจำกัดนั้นยังคงอยู่",
-  "The band comes from published participation data; where you sit inside it is this app's own composite of your answers, and can never move you into a different band.":
-    "ช่วงอันดับมาจากข้อมูลอัตราการมีส่วนร่วมที่มีการเผยแพร่ ส่วนตำแหน่งภายในช่วงนั้นเป็นค่าประกอบที่แอปนี้คำนวณเองจากคำตอบของคุณ และไม่มีทางทำให้คุณข้ามไปอยู่ช่วงอื่นได้",
-  "Participation-rate placement, not an exact rank — CAF publishes yes/no rates, not amounts.":
-    "จัดวางตามอัตราการมีส่วนร่วม ไม่ใช่อันดับที่แน่นอน — CAF เผยแพร่เพียงอัตราใช่/ไม่ใช่ ไม่ใช่จำนวนเงิน",
-  "You are above the WHO guideline, which ~70% of Thai adults also met in 2023 (another national survey, from 2024-25, says 57%). That part is published. How far above is this app's own estimate: no per-person distribution of Thai activity minutes exists.": "คุณอยู่เหนือเกณฑ์ของ WHO ซึ่งผู้ใหญ่ไทยราว 70% ก็ทำได้ในปี 2566 (การสำรวจระดับชาติอีกชุดหนึ่งในปี 2567-2568 ได้ 57%) ส่วนนี้มีการเผยแพร่ ส่วนที่ว่าเหนือกว่ามากแค่ไหนเป็นการประมาณของแอปนี้เอง เพราะไม่มีข้อมูลการกระจายตัวของนาทีกิจกรรมทางกายรายบุคคลของคนไทย",
-  "You are below the WHO guideline, which ~30% of Thai adults also were in 2023 (another national survey, from 2024-25, says 43%). That part is published. Your position inside that 30% is this app's own estimate: no per-person distribution of Thai activity minutes exists.": "คุณอยู่ต่ำกว่าเกณฑ์ของ WHO ซึ่งผู้ใหญ่ไทยราว 30% ก็เป็นเช่นกันในปี 2566 (การสำรวจระดับชาติอีกชุดหนึ่งในปี 2567-2568 ได้ 43%) ส่วนนี้มีการเผยแพร่ ส่วนตำแหน่งของคุณภายใน 30% นั้นเป็นการประมาณของแอปนี้เอง เพราะไม่มีข้อมูลการกระจายตัวของนาทีกิจกรรมทางกายรายบุคคลของคนไทย",
-  "{band} for this aspect, from your score of {score}.": "{band} สำหรับด้านนี้ จากคะแนน {score} ของคุณ",
-  "This comes from the aspect score, not from the percentile below. The percentile here ranks your income alone, so using it would judge your income rather than your financial life. It says where this score sits against a typical one, not what share of people you are ahead of.":
-    "ส่วนนี้มาจากคะแนนของด้านนี้ ไม่ได้มาจากเปอร์เซ็นไทล์ด้านล่าง เปอร์เซ็นไทล์ตรงนี้จัดอันดับเฉพาะรายได้ของคุณ การใช้มันจึงเท่ากับตัดสินจากรายได้ ไม่ใช่ชีวิตทางการเงิน ส่วนนี้บอกว่าคะแนนของคุณอยู่ตรงไหนเมื่อเทียบกับคะแนนทั่วไป ไม่ได้บอกว่าคุณนำหน้าคนกี่เปอร์เซ็นต์",
+  "BMI {bmi}, below 23.0, the line where overweight starts for Asian adults. For reference, {share}% of {group} in Thailand aged 15 and over are at 25 or above.": "ดัชนีมวลกาย {bmi} ต่ำกว่า 23.0 ซึ่งเป็นจุดเริ่มน้ำหนักเกินของผู้ใหญ่เอเชีย ข้อมูลจากการสำรวจพบว่า{group}ในไทยอายุ 15 ปีขึ้นไป {share}% มีค่าตั้งแต่ 25 ขึ้นไป",
+  "BMI {bmi}, at or above 23.0, the line where overweight starts for Asian adults. It is lower than the global 25 because health risks start earlier. For reference, {share}% of {group} in Thailand aged 15 and over are at 25 or above.": "ดัชนีมวลกาย {bmi} ถึง 23.0 ซึ่งเป็นจุดเริ่มน้ำหนักเกินของผู้ใหญ่เอเชีย จุดนี้ต่ำกว่าเกณฑ์สากลที่ 25 เพราะความเสี่ยงต่อสุขภาพเริ่มเร็วกว่า ข้อมูลจากการสำรวจพบว่า{group}ในไทยอายุ 15 ปีขึ้นไป {share}% มีค่าตั้งแต่ 25 ขึ้นไป",
+  "low range": "อยู่ในช่วงต่ำ",
+  "range to keep an eye on": "อยู่ในช่วงที่ควรคอยสังเกต",
+  "range worth checking further": "อยู่ในช่วงที่ควรประเมินต่อ",
+  "Well-being on the WHO-5: {score} of 100": "ความรู้สึกช่วงนี้จาก WHO-5 ได้ {score} จาก 100",
+  "The share is read from a published table for all ages. We have not found a Thai one, so this shows how you compare with people in Germany, not in Thailand.": "ตัวเลขนี้อ่านจากตารางที่ตีพิมพ์แล้ว โดยรวมทุกวัย เรายังไม่พบตารางของคนไทย จึงเป็นการเทียบกับคนในเยอรมนี ไม่ใช่คนไทย",
+  "The share is read from a published table, in the column for your age. We have not found a Thai one, so this shows how you compare with people in Germany, not in Thailand.": "ตัวเลขนี้อ่านจากตารางที่ตีพิมพ์แล้ว ในช่วงอายุเดียวกับคุณ เรายังไม่พบตารางของคนไทย จึงเป็นการเทียบกับคนในเยอรมนี ไม่ใช่คนไทย",
+  "Answer the survey questions": "ไปตอบแบบสอบถาม",
+  "LSNS-6 {n} of 30, under 12. In studies of older adults, that line suggests few people to turn to.": "LSNS-6 ได้ {n} จาก 30 ต่ำกว่า 12 งานวิจัยในผู้สูงอายุใช้จุดนี้บอกว่าอาจมีคนที่พึ่งพาได้น้อย",
+  "LSNS-6 {n} of 30, at or above 12, the line used in studies of older adults.": "LSNS-6 ได้ {n} จาก 30 ถึง 12 ซึ่งเป็นจุดที่งานวิจัยในผู้สูงอายุใช้",
+  "Compared with 19,120 people aged 12 to 94 in 25 countries. It covers this one set of questions, not the whole aspect.": "เทียบกับคน 19,120 คน อายุ 12 ถึง 94 ปี จาก 25 ประเทศ เทียบเฉพาะคำถามชุดนี้ ไม่ใช่ทั้งด้าน",
+  "This uses your average over six questions against an average from the full set of ten, so the match is a rough one.": "เราใช้ค่าเฉลี่ยจากหกข้อของคุณ ไปเทียบกับค่าเฉลี่ยของชุดเต็มสิบข้อ จึงเป็นการเทียบคร่าว ๆ",
+  "In a usual month you give money and time.": "เดือนปกติคุณทั้งบริจาคและทำงานอาสา",
+  "In a usual month you give time.": "เดือนปกติคุณทำงานอาสา",
+  "In a usual month you give money.": "เดือนปกติคุณบริจาคเงิน",
+  "In a usual month you give neither money nor volunteer time.": "เดือนปกติคุณยังไม่ได้บริจาคหรือทำงานอาสา",
+  "For the WHO-5 we read a published German table by age. It gives the share of people who scored the same as you or lower. Three cells in the printed table did not add up, and we worked them out again from the study's other tables.": "สำหรับ WHO-5 เราอ่านจากตารางของเยอรมนีที่แยกตามอายุ ตารางบอกสัดส่วนคนที่ได้คะแนนเท่าคุณหรือต่ำกว่า ในตารางที่ตีพิมพ์มีสามช่องที่ตัวเลขไม่สอดคล้องกัน เราจึงคำนวณใหม่จากตารางอื่นในงานวิจัยเดียวกัน",
+  "The Thai figures we have are two separate yes-or-no rates. They do not say how much people give, or how many do both, so they cannot say where you stand.": "ตัวเลขของไทยที่เรามีคือสัดส่วนคนที่บริจาคกับคนที่ทำงานอาสา แยกกันสองตัว ไม่ได้บอกว่าให้มากแค่ไหนหรือกี่คนที่ทำทั้งสองอย่าง จึงบอกไม่ได้ว่าคุณอยู่ตรงไหน",
+  "In a 2023 survey, 67% of people in Thailand had given money to charity in the past month and 24% had volunteered for an organisation.": "จากการสำรวจปี 2566 คนไทย 67% บริจาคเงินในเดือนที่ผ่านมา และ 24% เป็นอาสาสมัครให้องค์กร",
+  "Your activity reaches 600 by this app's formula. In national surveys 70% of adults met the WHO activity guideline in 2023, and 57% in 2024-25. Neither survey publishes how minutes spread between people, so your place among them is this app's own rough estimate.": "การขยับตัวของคุณถึง 600 ตามสูตรของแอป ผลสำรวจระดับประเทศพบว่าผู้ใหญ่ไทย 70% ขยับตัวถึงเกณฑ์ของ WHO ในปี 2566 และ 57% ในปี 2567-2568 แต่ไม่มีแหล่งไหนบอกว่าแต่ละคนขยับมากน้อยต่างกันอย่างไร ตำแหน่งของคุณจึงเป็นการประมาณคร่าว ๆ ของแอป",
+  "Your activity is below 600 by this app's formula. In national surveys 30% of adults fell short of the WHO activity guideline in 2023, and 43% in 2024-25. Neither survey publishes how minutes spread between people, so your place among them is this app's own rough estimate.": "การขยับตัวของคุณยังไม่ถึง 600 ตามสูตรของแอป ผลสำรวจระดับประเทศพบว่าผู้ใหญ่ไทย 30% ยังขยับตัวไม่ถึงเกณฑ์ของ WHO ในปี 2566 และ 43% ในปี 2567-2568 แต่ไม่มีแหล่งไหนบอกว่าแต่ละคนขยับมากน้อยต่างกันอย่างไร ตำแหน่งของคุณจึงเป็นการประมาณคร่าว ๆ ของแอป",
+  "{band}: a score of {score}, against the sample score.": "{band} จากคะแนน {score} เมื่อเทียบกับคะแนนตัวอย่าง",
+  "The finance score mixes your income with your answers about money. The comparison here is about income alone, so the two numbers can be far apart.": "คะแนนการเงินรวมทั้งรายได้และคำตอบเรื่องเงินของคุณ ส่วนการเทียบตรงนี้ดูรายได้อย่างเดียว สองตัวเลขจึงต่างกันมากได้",
   "Strong": "แข็งแรง",
   "Above typical": "สูงกว่าทั่วไป",
   "Typical": "ทั่วไป",
@@ -952,32 +909,24 @@ export const TH = {
   "Social contribution has no published distribution to sit on, because its source publishes participation rates (“67% of Thais donated money”) rather than a curve. Its percentile is therefore built in two stages: the published rate fixes which band you are in, and your own answers position you inside that band and can never move you out of it. Environment and humanity's future are not ranked: their sources publish a single average and nothing at all respectively, and one number cannot say what share of people you are ahead of, so those two aspects show their measurements and withhold the rank.":
     "การมีส่วนร่วมต่อสังคมไม่มีการกระจายตัวที่เผยแพร่ให้อ้างอิง เพราะแหล่งข้อมูลเผยแพร่เป็นอัตราการมีส่วนร่วม (“คนไทย 67% เคยบริจาคเงิน”) ไม่ใช่เส้นโค้งการกระจายตัว เปอร์เซ็นไทล์ของด้านนี้จึงสร้างขึ้นสองขั้น: อัตราที่เผยแพร่กำหนดว่าคุณอยู่ในช่วงใด และคำตอบของคุณกำหนดตำแหน่งภายในช่วงนั้น โดยไม่สามารถย้ายคุณออกจากช่วงได้ ด้านสิ่งแวดล้อมและอนาคตของมนุษยชาติไม่ถูกจัดอันดับ เพราะแหล่งข้อมูลเผยแพร่เพียงค่าเฉลี่ยค่าเดียวและไม่มีข้อมูลเลยตามลำดับ ตัวเลขเดียวบอกไม่ได้ว่าคุณนำหน้าคนกี่เปอร์เซ็นต์ ทั้งสองด้านจึงแสดงผลการวัดและไม่จัดอันดับ",
   "Thai single-use plastic use per person per day — placement only, no published distribution": "ปริมาณการใช้พลาสติกใช้ครั้งเดียวต่อคนต่อวันของคนไทย — ระบุช่วงเท่านั้น ไม่มีการกระจายตัวที่เผยแพร่",
-  "A rank needs a population. Where there is no population this app can honestly rank you against — because the published norms describe the wrong people, or because the source publishes a single average rather than a distribution — it shows your measurements and withholds the rank rather than printing one it cannot stand behind.":
-    "การจัดอันดับต้องมีประชากรให้เทียบ เมื่อไม่มีประชากรที่แอปนี้จัดอันดับให้คุณได้อย่างซื่อตรง — ไม่ว่าจะเพราะข้อมูลอ้างอิงที่เผยแพร่มาจากคนละกลุ่มประชากร หรือเพราะแหล่งข้อมูลเผยแพร่เพียงค่าเฉลี่ยค่าเดียวแทนที่จะเป็นการกระจายตัว — แอปจะแสดงผลการวัดของคุณและไม่จัดอันดับ ดีกว่าแสดงอันดับที่ยืนยันไม่ได้",
-  "far below the ~3/day Thai average": "ต่ำกว่าค่าเฉลี่ยคนไทยที่ ~3 ชิ้น/วัน อยู่มาก",
-  "below the ~3/day Thai average": "ต่ำกว่าค่าเฉลี่ยคนไทยที่ ~3 ชิ้น/วัน",
-  "around the ~3/day Thai average": "ใกล้เคียงค่าเฉลี่ยคนไทยที่ ~3 ชิ้น/วัน",
-  "above the ~3/day Thai average": "สูงกว่าค่าเฉลี่ยคนไทยที่ ~3 ชิ้น/วัน",
-  "far above the ~3/day Thai average": "สูงกว่าค่าเฉลี่ยคนไทยที่ ~3 ชิ้น/วัน อยู่มาก",
-  "You report {pieces} single-use plastic pieces/day — {band}.": "คุณรายงานการใช้พลาสติกใช้ครั้งเดียว {pieces} ชิ้น/วัน — {band}",
-  "Green everyday behavior {n}/24 across six habits — this app's own items, which have no published population distribution.": "พฤติกรรมรักษ์โลกในชีวิตประจำวัน {n}/24 จากหกพฤติกรรม — เป็นข้อคำถามของแอปนี้เอง ซึ่งไม่มีการเผยแพร่การกระจายตัวในระดับประชากร",
-  "Single-use plastics and green habits — measured, not ranked": "พลาสติกใช้ครั้งเดียวและพฤติกรรมรักษ์โลก — วัดผล ไม่จัดอันดับ",
-  "The only published Thai figure here is an average — about three single-use plastic pieces per person per day. An average can say which side of it you are on; it cannot say what share of people you are ahead of, because no per-person distribution of plastic use is published.": "ตัวเลขไทยที่มีการเผยแพร่ในด้านนี้มีเพียงค่าเฉลี่ย — ประมาณสามชิ้นต่อคนต่อวัน ค่าเฉลี่ยบอกได้ว่าคุณอยู่ฝั่งไหนของมัน แต่บอกไม่ได้ว่าคุณนำหน้าคนกี่เปอร์เซ็นต์ เพราะไม่มีการเผยแพร่การกระจายตัวการใช้พลาสติกรายบุคคล",
-  "Banded around the post-plastic-ban Thai average; per-person distribution data is not published.":
-    "จัดช่วงรอบค่าเฉลี่ยคนไทยหลังมาตรการงดถุงพลาสติก; ไม่มีข้อมูลการแจกแจงรายบุคคลที่เผยแพร่",
+  "To say where you stand we need figures about other people that measure the same thing. Here we have not found any that fit, so you see your own results without a place.": "ถ้าจะบอกว่าคุณอยู่ตรงไหน เราต้องมีข้อมูลของคนอื่นที่วัดเรื่องเดียวกัน ด้านนี้เรายังไม่พบข้อมูลที่ใช้ได้ จึงแสดงเฉพาะผลของคุณ",
+  "far below that": "น้อยกว่านั้นมาก",
+  "below that": "น้อยกว่านั้น",
+  "around that": "ใกล้เคียงกัน",
+  "above that": "มากกว่านั้น",
+  "far above that": "มากกว่านั้นมาก",
+  "One Thai survey in 2023 found about 3 pieces of single-use plastic a person a day. You use {pieces}, {band}.": "งานสำรวจในไทยที่ตีพิมพ์ปี 2566 พบว่าใช้พลาสติกใช้แล้วทิ้งเฉลี่ยคนละราว 3 ชิ้นต่อวัน คุณใช้ {pieces} ชิ้น {band}",
+  "Green habits {n} of 24, from six questions this app wrote itself.": "นิสัยรักษ์โลกได้ {n} จาก 24 จากหกคำถามที่แอปเขียนเอง",
+  "Single-use plastic and green habits. Shown, not ranked": "พลาสติกใช้แล้วทิ้งและนิสัยรักษ์โลก แสดงผลอย่างเดียว ไม่จัดอันดับ",
+  "The Thai figure we have is one average, about three pieces of single-use plastic a person a day. An average can say which side of it you are on, but not how many people you are ahead of.": "ตัวเลขของไทยที่เรามีคือค่าเฉลี่ยตัวเดียว ราวสามชิ้นต่อคนต่อวัน จึงบอกได้แค่ว่าคุณใช้มากหรือน้อยกว่าค่าเฉลี่ย บอกไม่ได้ว่าน้อยกว่าคนกี่คน",
   // v64: this aspect is measured but no longer ranked. The keys that used to
   // live here described a percentile banded on retirement investments.
-  "Future orientation and legacy — measured, not ranked": "มุมมองต่ออนาคตและสิ่งที่ทิ้งไว้ — วัดผล แต่ไม่จัดอันดับ",
-  "No published Thai norm exists for purpose, legacy or generativity, so this app will not rank you on it.":
-    "ยังไม่มีค่ามาตรฐานของคนไทยที่เผยแพร่สำหรับเป้าหมายชีวิต สิ่งที่ทิ้งไว้ หรือการส่งต่อสู่คนรุ่นหลัง แอปนี้จึงจะไม่จัดอันดับคุณในด้านนี้",
-  "Long-Term Future Index {n}/{max} — future skills, legacy, giving toward future generations, long-horizon planning, passing skills on, and maintaining what lasts.":
-    "ดัชนีอนาคตระยะยาว {n}/{max} — ทักษะแห่งอนาคต สิ่งที่ทิ้งไว้ การให้เพื่อคนรุ่นหลัง การวางแผนระยะยาว การส่งต่อทักษะ และการดูแลรักษาสิ่งที่อยู่ได้นาน",
+  "Thinking ahead and what you pass on. Shown, not ranked": "การคิดเผื่ออนาคตและสิ่งที่ส่งต่อ แสดงผลอย่างเดียว ไม่จัดอันดับ",
+  "We have not found Thai figures on purpose or legacy to compare with, so there is no rank here.": "เรายังไม่พบข้อมูลของคนไทยเรื่องนี้ที่ใช้เทียบได้ จึงไม่จัดอันดับ",
+  "{n} of {max} on six questions this app wrote itself: learning for later, what you leave behind, giving for the next generations, planning far ahead, passing skills on, and looking after things.": "ได้ {n} จาก {max} จากหกคำถามที่แอปเขียนเอง คือการเรียนรู้เผื่ออนาคต สิ่งที่อยากทิ้งไว้ การให้เพื่อคนรุ่นหลัง การวางแผนระยะยาว การส่งต่อทักษะ และการดูแลรักษาของ",
   // The five-item wording, for a baseline taken before v65 added the
   // maintaining item. Both forms stay live as long as pre-v65 saves do.
-  "Long-Term Future Index {n}/{max} — future skills, legacy, giving toward future generations, long-horizon planning, and passing skills on. Taken before the maintaining item existed, so it is not counted in this total.":
-    "ดัชนีอนาคตระยะยาว {n}/{max} — ทักษะแห่งอนาคต สิ่งที่ทิ้งไว้ การให้เพื่อคนรุ่นหลัง การวางแผนระยะยาว และการส่งต่อทักษะ วัดไว้ก่อนที่จะเพิ่มข้อการดูแลรักษา จึงยังไม่ถูกนับรวมในคะแนนนี้",
-  "Holding retirement investments no longer moves this aspect. That is a financial fact, and Finance is where this app scores financial facts.":
-    "การมีการลงทุนเพื่อเกษียณไม่มีผลต่อด้านนี้อีกต่อไป เพราะเป็นข้อเท็จจริงทางการเงิน และแอปนี้ให้คะแนนเรื่องการเงินในด้านการเงิน",
+  "{n} of {max} on five questions this app wrote itself: learning for later, what you leave behind, giving for the next generations, planning far ahead, and passing skills on. You answered before the question about looking after things was added.": "ได้ {n} จาก {max} จากห้าคำถามที่แอปเขียนเอง คือการเรียนรู้เผื่ออนาคต สิ่งที่อยากทิ้งไว้ การให้เพื่อคนรุ่นหลัง การวางแผนระยะยาว และการส่งต่อทักษะ คุณตอบไว้ก่อนที่จะเพิ่มคำถามเรื่องการดูแลรักษาของ",
 
   // --- GUIDELINE CHECKS (criteria.js + the aspect card + methodology table) ---
   // Terminology note: "เกณฑ์แนะนำ" (recommended standard) is used throughout for
@@ -987,13 +936,11 @@ export const TH = {
   "Below guideline": "ต่ำกว่าเกณฑ์แนะนำ",
   "Not measured": "ยังไม่ได้วัด",
   "Guideline checks": "การตรวจตามเกณฑ์แนะนำ",
-  "These compare you with published health guidelines, not with a population. A guideline states what a body needs, so it applies regardless of country — which is why these checks exist for aspects where no representative Thai norm does. They do not affect your score, standing or Balance Index.":
-    "ส่วนนี้เทียบคุณกับเกณฑ์แนะนำด้านสุขภาพที่มีการเผยแพร่ ไม่ใช่เทียบกับกลุ่มประชากร เกณฑ์แนะนำระบุสิ่งที่ร่างกายต้องการ จึงใช้ได้ไม่ว่าอยู่ประเทศใด — นี่คือเหตุผลที่การตรวจแบบนี้มีอยู่ในด้านที่ยังไม่มีเกณฑ์ประชากรไทยที่เป็นตัวแทน ส่วนนี้ไม่มีผลต่อคะแนน อันดับ หรือดัชนีสมดุลของคุณ",
+  "These compare you with published health guidelines for adults, not with other people. They do not change your score.": "ส่วนนี้เทียบกับคำแนะนำด้านสุขภาพสำหรับผู้ใหญ่ ไม่ได้เทียบกับคนอื่น และไม่มีผลกับคะแนน",
 
   // Criterion names and detail lines (criteria.js)
   "Aerobic activity": "กิจกรรมแอโรบิก",
-  "{moderate} min moderate (walking included) and {vigorous} min vigorous per week. The guideline is {modTarget} min moderate, or {vigTarget} min vigorous, or an equivalent mix.":
-    "ระดับปานกลาง {moderate} นาที (รวมการเดิน) และระดับหนัก {vigorous} นาทีต่อสัปดาห์ เกณฑ์แนะนำคือปานกลาง {modTarget} นาที หรือหนัก {vigTarget} นาที หรือผสมกันในสัดส่วนเทียบเท่า",
+  "{moderate} min moderate, {walking} min walking and {vigorous} min vigorous a week. Walking counts a little less than moderate activity here. The guideline is {modTarget} min moderate, or {vigTarget} min vigorous, or a mix.": "ในหนึ่งสัปดาห์ ออกแรงปานกลาง {moderate} นาที เดิน {walking} นาที และออกแรงหนัก {vigorous} นาที แอปนับการเดินน้อยกว่าการออกแรงปานกลางเล็กน้อย คำแนะนำคือออกแรงปานกลาง {modTarget} นาที หรือหนัก {vigTarget} นาที หรือผสมกัน",
   "Muscle strengthening": "การฝึกความแข็งแรงของกล้ามเนื้อ",
   "Closing the week does not ask about strength training yet, so this cannot be checked.":
     "ตอนปิดสัปดาห์ยังไม่ได้ถามเรื่องการฝึกความแข็งแรง จึงยังตรวจข้อนี้ไม่ได้",
@@ -1001,21 +948,17 @@ export const TH = {
     "ฝึกความแข็งแรง {days} วันต่อสัปดาห์ เกณฑ์แนะนำคือ {target} วันขึ้นไป",
   "Body mass index": "ดัชนีมวลกาย",
   "Add your height and weight to check this.": "กรอกส่วนสูงและน้ำหนักเพื่อตรวจข้อนี้",
-  "BMI {bmi}. The WHO Asia-Pacific overweight line is {line}, lower than the global 25 because risk rises earlier in Asian populations.":
-    "BMI {bmi} เส้นน้ำหนักเกินของ WHO เอเชีย-แปซิฟิก อยู่ที่ {line} ซึ่งต่ำกว่าเส้นสากล 25 เพราะความเสี่ยงในประชากรเอเชียเพิ่มขึ้นที่ BMI ต่ำกว่า",
+  "BMI {bmi}. For Asian adults the healthy range is {low} to just under {line}.": "ดัชนีมวลกาย {bmi} ช่วงที่เหมาะกับผู้ใหญ่เอเชียคือตั้งแต่ {low} แต่ไม่ถึง {line}",
   "Add your typical sleep hours to check this.": "กรอกจำนวนชั่วโมงนอนโดยทั่วไปเพื่อตรวจข้อนี้",
   "{hours} hours a night. The recommended range for your age is {low}-{high} hours.":
     "นอนคืนละ {hours} ชั่วโมง ช่วงที่แนะนำสำหรับอายุของคุณคือ {low}-{high} ชั่วโมง",
   "Fruit and vegetables": "ผักและผลไม้",
   "Add your daily vegetable portions to check this.": "กรอกจำนวนส่วนผักที่กินต่อวันเพื่อตรวจข้อนี้",
-  "{portions} vegetable portions a day. The guideline is 400 g of fruit and vegetables, about {target} portions — this app asks only about vegetables, so the check is a strict one.":
-    "กินผัก {portions} ส่วนต่อวัน เกณฑ์แนะนำคือผักและผลไม้ 400 กรัม ราว {target} ส่วน — แอปนี้ถามเฉพาะผัก การตรวจข้อนี้จึงเข้มกว่าความจริง",
-  "Well-being screening": "การคัดกรองสุขภาวะ",
+  "{portions} portions of vegetables a day. The guideline is about {target} portions of fruit and vegetables together. This app does not ask about fruit, so it cannot tell.": "กินผักวันละ {portions} ส่วน คำแนะนำคือผักและผลไม้รวมกันราว {target} ส่วน แอปไม่ได้ถามเรื่องผลไม้ จึงยังบอกไม่ได้ว่าถึงไหม",
+  "Well-being screening": "ความรู้สึกช่วงนี้ (WHO-5)",
   "Answer the well-being questionnaire to check this.": "ตอบแบบสอบถามสุขภาวะเพื่อตรวจข้อนี้",
-  "WHO-5 well-being {score}/100, above the {cutoff} screening threshold.":
-    "สุขภาวะ WHO-5 {score}/100 สูงกว่าจุดตัดการคัดกรองที่ {cutoff}",
-  "WHO-5 well-being {score}/100, at or below the {cutoff} screening threshold. That is a prompt to talk to someone, not a diagnosis or a ranking.":
-    "สุขภาวะ WHO-5 {score}/100 อยู่ที่หรือต่ำกว่าจุดตัดการคัดกรองที่ {cutoff} นี่คือสัญญาณให้ลองปรึกษาใครบางคน ไม่ใช่การวินิจฉัยและไม่ใช่การจัดอันดับ",
+  "WHO-5 {score} of 100. This is above {cutoff}, the line where looking closer is advised.": "WHO-5 ได้ {score} จาก 100 สูงกว่า {cutoff} ซึ่งเป็นจุดที่แนะนำให้ประเมินเพิ่ม",
+  "WHO-5 {score} of 100. At {cutoff} or lower, it is a good idea to talk to someone or get a fuller check. This is a prompt, not a diagnosis.": "WHO-5 ได้ {score} จาก 100 ถ้าได้ {cutoff} หรือน้อยกว่า ลองคุยกับใครสักคนหรือประเมินเพิ่มเติมก็ดีนะ ผลนี้เป็นแค่สัญญาณ ไม่ใช่การวินิจฉัย",
 
   // Methodology page: the guideline-checks card and its table
   "Guideline checks, and why they are separate": "การตรวจตามเกณฑ์แนะนำ และเหตุผลที่แยกออกมา",
@@ -1025,113 +968,79 @@ export const TH = {
   "150 min moderate or 75 min vigorous per week, or an equivalent mix":
     "ปานกลาง 150 นาที หรือหนัก 75 นาทีต่อสัปดาห์ หรือผสมกันในสัดส่วนเทียบเท่า",
   "2 or more days per week": "2 วันขึ้นไปต่อสัปดาห์",
-  "Under 23.0 — the Asia-Pacific overweight line, not the global 25":
-    "ต่ำกว่า 23.0 — เส้นน้ำหนักเกินของเอเชีย-แปซิฟิก ไม่ใช่เส้นสากล 25",
-  "7-9 hours a night, or 7-8 from age 65": "คืนละ 7-9 ชั่วโมง หรือ 7-8 ชั่วโมงเมื่ออายุ 65 ปีขึ้นไป",
+  "From 18.5 to under 23.0, the healthy range for Asian adults": "ตั้งแต่ 18.5 แต่ไม่ถึง 23.0 ซึ่งเป็นช่วงที่เหมาะกับผู้ใหญ่เอเชีย",
+  "7-9 hours a night, 7-8 from age 65, or 8-10 under 18": "คืนละ 7-9 ชั่วโมง อายุ 65 ปีขึ้นไป 7-8 ชั่วโมง ต่ำกว่า 18 ปี 8-10 ชั่วโมง",
   "400 g a day, about 5 portions": "400 กรัมต่อวัน ราว 5 ส่วน",
-  "Above 50 of 100 on the WHO-5 — a screening threshold, not a rank":
-    "สูงกว่า 50 จาก 100 ของ WHO-5 — เป็นจุดตัดการคัดกรอง ไม่ใช่อันดับ",
-  "Because no representative Thai norm exists for these questionnaires, some aspects also carry a second kind of comparison that needs no sample at all: a published guideline. A norm describes what people do; a guideline states what a body needs. That difference is why a WHO recommendation can be applied to a Thai user without the cross-country problems above — and why these checks are readable side by side in a way eight percentiles against six different populations never were.":
-    "เพราะยังไม่มีเกณฑ์ประชากรไทยที่เป็นตัวแทนสำหรับแบบสอบถามเหล่านี้ บางด้านจึงมีการเทียบอีกแบบหนึ่งที่ไม่ต้องใช้กลุ่มตัวอย่างเลย นั่นคือเกณฑ์แนะนำที่มีการเผยแพร่ เกณฑ์ประชากรบอกว่าคนทั่วไปทำอย่างไร ส่วนเกณฑ์แนะนำบอกว่าร่างกายต้องการอะไร ความต่างข้อนี้คือเหตุผลที่ข้อแนะนำของ WHO ใช้กับผู้ใช้ชาวไทยได้โดยไม่ติดปัญหาการเทียบข้ามประเทศที่กล่าวไว้ข้างต้น — และเป็นเหตุผลที่การตรวจเหล่านี้อ่านเทียบกันได้ ต่างจากเปอร์เซ็นไทล์แปดค่าที่เทียบกับประชากรหกกลุ่มซึ่งไม่เคยเทียบกันได้",
-  "They are kept strictly separate from your scores. A guideline check never changes an aspect score, your standing, or the Balance Index. A standing is a rank; a guideline check is a yes or no against a published recommendation, and mixing the two would make a standing mean different things on different aspects.":
-    "ส่วนนี้แยกออกจากคะแนนของคุณอย่างเด็ดขาด การตรวจตามเกณฑ์แนะนำไม่เคยเปลี่ยนคะแนนด้านใด อันดับ หรือดัชนีสมดุล อันดับบอกว่าคุณอยู่ตรงไหนในกลุ่มคน ส่วนการตรวจตามเกณฑ์แนะนำคือผ่านหรือไม่ผ่านเทียบกับข้อแนะนำที่เผยแพร่ไว้ หากผสมสองอย่างนี้เข้าด้วยกัน อันดับจะมีความหมายไม่เหมือนกันในแต่ละด้าน",
+  "Above 50 of 100 on the WHO-5. At 50 or lower, a fuller check is advised": "สูงกว่า 50 จาก 100 ใน WHO-5 ถ้าได้ 50 หรือน้อยกว่า ควรประเมินเพิ่มเติม",
+  "Some aspects also have a second kind of comparison: a published health guideline. It says what is advised for the body, not what other people do. Most of these are for adults, so under 18 the app leaves them out or uses the range for teenagers.": "บางด้านเทียบกับคำแนะนำด้านสุขภาพด้วย ส่วนนี้บอกว่าร่างกายควรได้อะไร ไม่ใช่ว่าคนอื่นทำกันแค่ไหน คำแนะนำส่วนใหญ่ใช้กับผู้ใหญ่ ถ้าอายุต่ำกว่า 18 ปี แอปจะไม่เทียบ หรือใช้ช่วงของวัยรุ่นแทน",
+  "They never change a score or the Balance Index.": "ส่วนนี้ไม่มีผลกับคะแนนหรือดัชนีสมดุล",
   "A check reads “Not measured” when the app has never asked for the input it needs — strength-training days, for instance, are not yet asked when you close the week. That is shown as missing rather than as a failure, because not being asked is not the same as falling short.":
     "การตรวจจะแสดงว่า “ยังไม่ได้วัด” เมื่อแอปยังไม่เคยถามข้อมูลที่จำเป็น เช่น จำนวนวันฝึกความแข็งแรงที่ตอนปิดสัปดาห์ยังไม่ได้ถาม กรณีนี้จะแสดงว่าข้อมูลขาด ไม่ใช่ว่าไม่ผ่าน เพราะการไม่ถูกถามไม่เหมือนกับการทำไม่ถึงเกณฑ์",
   "Two things deliberately have no guideline check. Drinking water: the often-quoted 2 litres a day comes from EFSA's adequate intake, which counts total water including the moisture in food, while this app asks only what you drink — so citing it here would compare two different quantities. The 2 litre goal is a useful convention, not a guideline. Sitting time: WHO says only to limit it, without naming a number, so there is nothing to pass or fail.":
     "มีสองเรื่องที่ตั้งใจไม่ทำการตรวจตามเกณฑ์แนะนำ เรื่องน้ำดื่ม: ตัวเลข 2 ลิตรต่อวันที่มักถูกอ้างถึงมาจากค่าปริมาณที่เพียงพอของ EFSA ซึ่งนับน้ำทั้งหมดรวมความชื้นในอาหาร ขณะที่แอปนี้ถามเฉพาะน้ำที่คุณดื่ม การอ้างอิงตัวเลขนั้นที่นี่จึงเป็นการเทียบสองปริมาณที่ไม่ใช่สิ่งเดียวกัน เป้า 2 ลิตรจึงเป็นข้อตกลงที่ใช้ได้จริง ไม่ใช่เกณฑ์แนะนำ เรื่องเวลานั่ง: WHO บอกเพียงให้ลดลง โดยไม่ระบุตัวเลข จึงไม่มีอะไรให้ตัดสินว่าผ่านหรือไม่ผ่าน",
   "Finance, social contribution, environment and humanity's future have no guideline checks either, for a simpler reason: no institution publishes a per-person threshold for them. What counts as enough income or enough giving depends on where you live and what things cost, so those aspects stay compared with Thai figures rather than a global rule.":
     "ด้านการเงิน การมีส่วนร่วมทางสังคม สิ่งแวดล้อม และอนาคตของมนุษยชาติ ก็ไม่มีการตรวจตามเกณฑ์แนะนำ ด้วยเหตุผลที่ง่ายกว่า คือไม่มีองค์กรใดเผยแพร่เกณฑ์ระดับรายบุคคลสำหรับด้านเหล่านี้ รายได้เท่าไรจึงพอ หรือให้เท่าไรจึงพอ ขึ้นอยู่กับว่าคุณอยู่ที่ไหนและค่าครองชีพเท่าไร ด้านเหล่านี้จึงยังเทียบกับข้อมูลของไทย ไม่ใช่กฎเกณฑ์ระดับโลก",
-  "One limitation worth naming: the fruit-and-vegetable guideline covers both, while closing the week asks only about vegetables. The check is therefore stricter than WHO intends — if you also eat fruit, you are closer to the guideline than it shows.":
-    "มีข้อจำกัดหนึ่งที่ควรบอกไว้: เกณฑ์แนะนำครอบคลุมทั้งผักและผลไม้ ขณะที่ตอนปิดสัปดาห์ถามเฉพาะผัก การตรวจข้อนี้จึงเข้มกว่าที่ WHO ตั้งใจไว้ — หากคุณกินผลไม้ด้วย คุณใกล้เกณฑ์มากกว่าที่แสดง",
+  "The fruit and vegetable guideline counts both, and this app asks only about vegetables. So it says you reach the guideline when vegetables alone are enough, and otherwise says it cannot tell.": "คำแนะนำเรื่องผักและผลไม้นับรวมกัน แต่แอปถามแค่ผัก ถ้าผักอย่างเดียวครบแล้วจึงบอกว่าถึงเกณฑ์ ถ้ายังไม่ครบ แอปจะบอกว่ายังบอกไม่ได้",
 
   // --- Suggestions (suggestions.js) ---
-  "Raise your earning power": "เพิ่มพลังการหารายได้",
-  "Review your rates against the market and pitch one new client this month — freelance income moves fastest through rate and volume.":
-    "ทบทวนเรตราคาเทียบตลาด แล้วเสนองานลูกค้าใหม่สักรายในเดือนนี้ — รายได้ฟรีแลนซ์โตเร็วที่สุดผ่านเรตและปริมาณงาน",
-  "Audit your margins: raising prices 5% or cutting one recurring cost usually beats chasing new customers.":
-    "ตรวจสอบมาร์จิน: ขึ้นราคา 5% หรือตัดรายจ่ายประจำหนึ่งรายการ มักได้ผลกว่าการไล่หาลูกค้าใหม่",
-  "A paid internship or part-time role in your field raises income now and your starting salary later.":
-    "ฝึกงานแบบมีค่าตอบแทนหรืองานพาร์ตไทม์ในสายของคุณ เพิ่มทั้งรายได้ตอนนี้และเงินเดือนเริ่มต้นในอนาคต",
-  "Focus applications on roles matching your strongest skill, and treat upskilling hours as your day job.":
-    "โฟกัสสมัครงานที่ตรงกับทักษะที่แข็งที่สุดของคุณ และถือว่าชั่วโมงอัปสกิลคืองานประจำ",
-  "Certifications and a documented win file are the strongest levers for your next salary negotiation.":
-    "ใบรับรองและแฟ้มผลงานที่บันทึกไว้คือแต้มต่อที่ดีที่สุดในการต่อรองเงินเดือนครั้งหน้า",
+  "Raise your earning power": "ลองดูช่องทางเพิ่มรายได้",
+  "Compare your rates with similar work, and pitch one new client this month.": "ลองเทียบค่าจ้างกับงานคล้าย ๆ กัน แล้วเดือนนี้เสนองานให้ลูกค้าใหม่สักราย",
+  "Check what is left from each sale, and look for one regular cost you can cut.": "ลองดูว่าขายแต่ละชิ้นแล้วเหลือเท่าไร และมีรายจ่ายประจำข้อไหนที่ลดได้บ้าง",
+  "A paid internship or part-time role in your field raises income now and your starting salary later.": "ถ้าแบ่งเวลาได้ ลองหาที่ฝึกงานที่มีค่าตอบแทน หรืองานพิเศษในสายที่เรียน",
+  "Focus applications on roles matching your strongest skill, and treat upskilling hours as your day job.": "เริ่มจากงานที่ตรงกับสิ่งที่ถนัดที่สุด แล้วแบ่งเวลาฝึกเพิ่มเท่าที่ไหว",
+  "Certifications and a documented win file are the strongest levers for your next salary negotiation.": "ก่อนคุยเรื่องเงินเดือน ลองรวมผลงานเด่นกับใบรับรองที่มีไว้ในที่เดียว",
   "Reduce money stress": "ลดความเครียดเรื่องเงิน",
-  "Write a simple monthly budget — knowing exactly where you stand improves financial well-being even before income changes.":
-    "เขียนงบประมาณรายเดือนง่าย ๆ — แค่รู้สถานะการเงินชัดเจนก็ช่วยเพิ่มสุขภาวะทางการเงินได้ก่อนที่รายได้จะเปลี่ยน",
+  "Write down what comes in and what goes out this month, so you can see what is left.": "ลองจดเงินเข้ากับค่าใช้จ่ายของเดือนนี้ จะได้เห็นว่าเหลือเท่าไร",
   "Move more each week": "ขยับให้มากขึ้นทุกสัปดาห์",
-  "Get off the BTS/MRT one station early or walk a park loop (Benjakitti, Lumphini) — the WHO guideline is 600 MET-min/week and brisk walking counts.":
-    "ลง BTS/MRT ก่อนถึงหนึ่งสถานี หรือเดินรอบสวน (เบญจกิติ ลุมพินี) — เกณฑ์ WHO คือ 600 MET-นาที/สัปดาห์ และการเดินเร็วก็นับ",
-  "Brisk walks or cycling around your neighborhood count — the WHO guideline is 600 MET-min/week, about 150 minutes of moderate movement.":
-    "เดินเร็วหรือปั่นจักรยานรอบละแวกบ้านก็นับ — เกณฑ์ WHO คือ 600 MET-นาที/สัปดาห์ ราว 150 นาทีของการขยับระดับปานกลาง",
-  "Rebalance body composition": "ปรับสมดุลองค์ประกอบร่างกาย",
-  "Composition follows the activity and nutrition components — pair regular movement with regular meals, not crash changes.":
-    "องค์ประกอบร่างกายตามมาจากการขยับและโภชนาการ — จับคู่การเคลื่อนไหวสม่ำเสมอกับมื้ออาหารสม่ำเสมอ ไม่ใช่การหักโหมเปลี่ยนกะทันหัน",
-  "Protect your sleep window": "ปกป้องช่วงเวลานอน",
-  "Anchor a fixed wake time and go screens-off 30 minutes before bed — 7-9 hours is the target band.":
-    "ตั้งเวลาตื่นให้คงที่และวางหน้าจอ 30 นาทีก่อนนอน — เป้าหมายคือ 7-9 ชั่วโมง",
-  "Hit 5 portions and 2.5L": "ให้ถึงผัก 5 ส่วนและน้ำ 2.5 ลิตร",
-  "Add one vegetable portion to lunch and keep a water bottle at your desk — 5 portions and 2.5L/day max this component.":
-    "เพิ่มผักหนึ่งส่วนในมื้อกลางวันและวางขวดน้ำไว้ที่โต๊ะ — ผัก 5 ส่วนกับน้ำ 2.5 ลิตร/วันได้คะแนนเต็มส่วนนี้",
-  "Schedule something to look forward to": "วางแผนสิ่งที่จะได้ตั้งตารอ",
-  "Low WHO-5 improves with planned positive activities — book one small enjoyable thing this week and journal how it went.":
-    "คะแนน WHO-5 ต่ำดีขึ้นได้ด้วยกิจกรรมเชิงบวกที่วางแผนไว้ — นัดสิ่งเล็ก ๆ ที่ชอบสักอย่างในสัปดาห์นี้ แล้วจดบันทึกว่าเป็นอย่างไร",
+  "Get off the train one station early and walk the rest, or walk a loop of a park. Brisk walking counts.": "ลองลงรถไฟฟ้าก่อนถึงหนึ่งสถานีแล้วเดินต่อ หรือเดินรอบสวนใกล้บ้าน เดินเร็วก็นับ",
+  "Brisk walks or cycling near home count. About 150 minutes a week of moderate movement is the WHO guideline.": "เดินเร็วหรือปั่นจักรยานแถวบ้านก็นับ WHO แนะนำให้ขยับแบบปานกลางสัปดาห์ละราว 150 นาที",
+  "Look at your BMI": "ดูค่า BMI",
+  "BMI comes from height and weight only. Read it beside how you eat and move day to day, and skip sudden changes.": "BMI คิดจากส่วนสูงกับน้ำหนักเท่านั้น ดูควบคู่กับการกินและการขยับตัวในแต่ละวัน ไม่ต้องหักโหม",
+  "Protect your sleep window": "เผื่อเวลาไว้นอน",
+  "Anchor a fixed wake time and go screens-off 30 minutes before bed — 7-9 hours is the target band.": "ลองตื่นเวลาเดิมทุกวัน และวางมือถือก่อนนอนสัก 30 นาที ตั้งเป้านอน 7–9 ชั่วโมง",
+  "Vegetables and water each day": "ผักกับน้ำในแต่ละวัน",
+  "Add one portion of vegetables to lunch, and keep a bottle of water near you. This part is full at 5 portions and 2.5 litres a day.": "เพิ่มผักสักส่วนในมื้อกลางวัน และวางขวดน้ำไว้ใกล้ตัว ส่วนนี้เต็มที่ผัก 5 ส่วนกับน้ำ 2.5 ลิตรต่อวัน",
+  "Schedule something to look forward to": "หาเวลาทำสิ่งที่ชอบ",
+  "Plan one small thing you enjoy this week, and note down how it felt.": "สัปดาห์นี้มีอะไรที่อยากทำบ้าง หาเวลาทำสักอย่าง แล้วจดสั้น ๆ ไว้ว่ารู้สึกยังไง",
   "Downshift stress daily": "ผ่อนความเครียดทุกวัน",
-  "Two quick nasal inhales and one long exhale (the physiological sigh) is the fastest evidence-backed stress reset — do 3 before stressful blocks.":
-    "สูดจมูกสั้น ๆ สองครั้งแล้วผ่อนลมหายใจออกยาว ๆ (physiological sigh) คือวิธีรีเซ็ตความเครียดที่เร็วที่สุดตามหลักฐาน — ทำ 3 ครั้งก่อนช่วงเวลาตึงเครียด",
-  "Widen your circle": "ขยายวงสัมพันธ์",
-  "Message one relative and one friend you haven't spoken to this month — social networks grow with regular contact, not grand gestures.":
-    "ทักญาติหนึ่งคนและเพื่อนหนึ่งคนที่เดือนนี้ยังไม่ได้คุยกัน — เครือข่ายสังคมโตจากการติดต่อสม่ำเสมอ ไม่ใช่ท่าทีอลังการ",
-  "Counter loneliness with contact": "สู้ความเหงาด้วยการติดต่อ",
-  "Loneliness drops fastest with voice or face time, not feeds — call one person today instead of scrolling.":
-    "ความเหงาลดเร็วที่สุดด้วยเสียงหรือการเจอหน้า ไม่ใช่ฟีด — วันนี้โทรหาใครสักคนแทนการไถจอ",
-  "Invest in your relationship": "ลงทุนกับความสัมพันธ์",
-  "Plan one distraction-free date this week — satisfaction tracks shared, novel experiences.":
-    "วางแผนเดตแบบไม่มีสิ่งรบกวนหนึ่งครั้งในสัปดาห์นี้ — ความพึงพอใจมาจากประสบการณ์ใหม่ที่ทำร่วมกัน",
-  "Stack small wins": "สะสมชัยชนะเล็ก ๆ",
-  "Self-efficacy grows from completed challenges — pick one finishable task each morning and see it through.":
-    "ความเชื่อมั่นในความสามารถโตจากความท้าทายที่ทำสำเร็จ — เลือกงานที่จบได้หนึ่งชิ้นทุกเช้าแล้วทำให้เสร็จ",
-  "Build a streak": "สร้างสตรีค",
-  "Choose one skill and touch it daily for 10 minutes — consistency, not intensity, moves grit.":
-    "เลือกหนึ่งทักษะแล้วฝึกทุกวันวันละ 10 นาที — ความสม่ำเสมอ ไม่ใช่ความหนักหน่วง ที่ขยับความมุ่งมั่น",
-  "Block learning hours": "บล็อกเวลาเรียนรู้",
-  "Put 2-3 recurring study blocks on your calendar — 5h/week maxes this component.":
-    "วางช่วงเรียนซ้ำ ๆ 2-3 บล็อกในปฏิทิน — 5 ชั่วโมง/สัปดาห์ได้คะแนนเต็มส่วนนี้",
+  "When you need a pause, try two short breaths in through the nose, then one long breath out. A few rounds are enough.": "ถ้าอยากพัก ลองหายใจเข้าทางจมูกสั้น ๆ สองครั้งติดกัน แล้วค่อย ๆ ผ่อนลมออกยาว ๆ ทำสักสองสามรอบก็พอ",
+  "Widen your circle": "ทักคนที่คิดถึง",
+  "Message one relative and one friend you haven't spoken to this month.": "ทักญาติสักคนกับเพื่อนสักคนที่เดือนนี้ยังไม่ได้คุยกัน",
+  "Counter loneliness with contact": "ชวนใครสักคนคุย",
+  "Is there a voice you would like to hear today? Give them a call.": "วันนี้อยากได้ยินเสียงใครไหม ลองโทรหาดู",
+  "Invest in your relationship": "หาเวลาให้กัน",
+  "Find time this week to try something new together, phones away.": "สัปดาห์นี้หาเวลาลองทำอะไรใหม่ ๆ ด้วยกันสักครั้ง วางมือถือไว้ก่อน",
+  "Stack small wins": "เริ่มจากงานชิ้นเล็ก ๆ",
+  "Each morning, pick one job you can finish that day, and see it through.": "ทุกเช้าเลือกงานที่คิดว่าจะเสร็จได้สักชิ้น แล้วทำชิ้นนั้นให้จบ",
+  "Build a streak": "ทำทีละนิดทุกวัน",
+  "Choose one skill and practise it for 10 minutes a day.": "เลือกเรื่องที่อยากเก่งขึ้นหนึ่งเรื่อง แล้วฝึกวันละ 10 นาที",
+  "Block learning hours": "กันเวลาไว้เรียนรู้",
+  "Put two or three learning slots a week on your calendar. Time counts up to 5 hours a week.": "ลองเลือกเวลาเรียนรู้สัปดาห์ละ 2–3 ช่วง แอปนับเวลาให้ถึงสัปดาห์ละ 5 ชั่วโมง",
   "Give a little, regularly": "ให้ทีละน้อยแต่สม่ำเสมอ",
-  "Small recurring giving beats occasional large gifts — even 100 THB/month of merit-making or charity moves this.":
-    "การให้เล็ก ๆ เป็นประจำชนะการให้ก้อนใหญ่นาน ๆ ครั้ง — แค่ทำบุญหรือบริจาคเดือนละ 100 บาทก็ขยับส่วนนี้ได้",
+  "If you would like to give, choose an amount you are comfortable with. Small and regular counts too.": "ถ้าอยากบริจาค เลือกจำนวนที่สบายใจ ไม่กระทบค่าใช้จ่าย ให้ทีละน้อยก็นับ",
   "Volunteer a few hours": "อาสาสักสองสามชั่วโมง",
-  "4 hours a month maxes this — one weekend morning at a local temple, shelter, or community event is enough.":
-    "4 ชั่วโมงต่อเดือนได้คะแนนเต็ม — เช้าวันหยุดหนึ่งครั้งที่วัด ศูนย์พักพิง หรืองานชุมชนก็พอ",
-  "Practice everyday prosociality": "ฝึกน้ำใจในชีวิตประจำวัน",
-  "Help one stranger or neighbor this week — directions, carrying things, a genuine check-in all count.":
-    "ช่วยคนแปลกหน้าหรือเพื่อนบ้านหนึ่งคนในสัปดาห์นี้ — บอกทาง ช่วยถือของ หรือทักถามสารทุกข์ก็นับ",
-  "Cut single-use plastics": "ลดพลาสติกใช้ครั้งเดียว",
-  "Carry a bottle and a bag — refill stations and no-bag discounts are common around Bangkok, and the Thai average is ~3 pieces/day.":
-    "พกขวดน้ำและถุงผ้า — จุดเติมน้ำและส่วนลดงดถุงมีทั่วกรุงเทพฯ ค่าเฉลี่ยคนไทยอยู่ที่ ~3 ชิ้น/วัน",
-  "Carry a reusable bottle and bag on every errand — the Thai average is ~3 single-use pieces/day; beating it is very achievable.":
-    "พกขวดและถุงใช้ซ้ำทุกครั้งที่ออกไปทำธุระ — ค่าเฉลี่ยคนไทย ~3 ชิ้น/วัน เอาชนะได้ไม่ยากเลย",
-  "Green your commute and home": "เดินทางและอยู่บ้านแบบรักษ์โลก",
-  "Swap two car trips for the BTS/MRT this week and set the aircon to 25°C or higher.":
-    "เปลี่ยนการใช้รถสองเที่ยวเป็น BTS/MRT ในสัปดาห์นี้ และตั้งแอร์ 25°C ขึ้นไป",
-  "Walk or cycle short errands and set the aircon to 25°C or higher — everyday habits are the whole green-behavior score.":
-    "เดินหรือปั่นจักรยานทำธุระใกล้ ๆ และตั้งแอร์ 25°C ขึ้นไป — คะแนนพฤติกรรมรักษ์โลกมาจากนิสัยประจำวันล้วน ๆ",
-  "Upskill for the future": "อัปสกิลเพื่ออนาคต",
-  "One hour of AI/data study per week already scores — 4h/week maxes this component.":
-    "เรียน AI/ข้อมูลสัปดาห์ละหนึ่งชั่วโมงก็ได้คะแนนแล้ว — 4 ชั่วโมง/สัปดาห์ได้เต็มส่วนนี้",
+  "Pick a free morning for a temple, a shelter, or a community event. Time counts up to 4 hours a month.": "ลองเลือกเช้าที่ว่างไปช่วยงานวัด ศูนย์พักพิง หรืองานชุมชน แอปนับเวลาให้ถึงเดือนละ 4 ชั่วโมง",
+  "Practice everyday prosociality": "ช่วยคนใกล้ตัว",
+  "This week, if someone looks like they need a hand, give directions or help carry something.": "สัปดาห์นี้ถ้าเจอคนที่ดูต้องการความช่วยเหลือ จะบอกทางหรือช่วยถือของก็ได้",
+  "Cut single-use plastics": "ลดพลาสติกใช้ครั้งเดียวทิ้ง",
+  "Carry a water bottle and a cloth bag, and refill the bottle when you pass a refill point.": "ลองพกขวดน้ำกับถุงผ้า เจอจุดเติมน้ำก็เติมได้เลย",
+  "Take a water bottle and a cloth bag along when you go out.": "เวลาออกไปธุระ ลองพกขวดน้ำกับถุงผ้าไปด้วย",
+  "Green your commute and home": "เดินทางและใช้ไฟให้น้อยลง",
+  "Take the train instead of the car twice this week, and keep the aircon at 25°C or higher.": "สัปดาห์นี้ลองนั่งรถไฟฟ้าแทนขับรถสักสองเที่ยว และตั้งแอร์ไว้ที่ 25°C ขึ้นไป",
+  "Walk or cycle when it is close, and keep the aircon at 25°C or higher.": "ถ้าไปใกล้ ๆ ลองเดินหรือปั่นจักรยาน และตั้งแอร์ไว้ที่ 25°C ขึ้นไป",
+  "Upskill for the future": "ฝึกสิ่งที่อยากใช้ในวันหน้า",
+  "Spend an hour a week on something you want to be good at. Time counts up to 4 hours a week.": "แบ่งเวลาสัปดาห์ละชั่วโมงฝึกเรื่องที่สนใจ แอปนับเวลาให้ถึงสัปดาห์ละ 4 ชั่วโมง",
   // The "Start long-term investing" suggestion and its body were deleted in
   // v67 (round 9) — product-specific financial advice that returned nothing for
   // users below the tax threshold. Their Thai keys go with them; leaving them
   // here would fail tests/i18n-orphans.test.mjs.
-  "Act with a longer horizon": "ลงมือโดยมองให้ไกลขึ้น",
-  "Mentor someone or support one cause aimed at future generations this month.":
-    "เป็นพี่เลี้ยงให้ใครสักคน หรือสนับสนุนประเด็นเพื่อคนรุ่นหลังหนึ่งเรื่องในเดือนนี้",
+  "Act with a longer horizon": "ส่งต่อให้คนรุ่นหลัง",
+  "Mentor someone or support one cause aimed at future generations this month.": "เดือนนี้ลองสอนสิ่งที่ถนัดให้คนที่เพิ่งเริ่ม หรือช่วยงานที่เป็นประโยชน์กับคนรุ่นหลังสักเรื่อง",
 
   // --- Onboarding input validation (Phase 1) ---
   "Enter a number.": "กรุณากรอกตัวเลข",
-  "Enter a value between {min} and {max}.": "กรุณากรอกค่าระหว่าง {min} ถึง {max}",
-  "Please fix the highlighted fields before continuing.":
-    "กรุณาแก้ไขช่องที่ไฮไลต์ก่อนดำเนินการต่อ",
+  "Enter a value between {min} and {max}.": "ใส่ตัวเลขตั้งแต่ {min} ถึง {max}",
+  "Please fix the highlighted fields before continuing.": "แก้ช่องที่มีข้อความเตือนก่อนนะ",
 
   // NOTE: the in-depth questionnaire ITEM texts are translated in the
   // "Deep instrument item texts" block at the end of this file. They are
@@ -1139,19 +1048,15 @@ export const TH = {
   // (the earlier English-only carve-out rendered half-translated forms,
   // because items shared with onboarding already had Thai entries). The
   // canonical instruments remain the cited English versions on #/methodology.
-  "Ahead of about {pct}% of people like you": "นำหน้าผู้คนที่คล้ายคุณราว {pct}%",
   // {pct}/{low}/{high} arrive from percentileLabel() already prefixed with
   // "ที่ " in Thai, so the template adds no space before them.
-  "{pct} percentile · typical range {low}–{high}": "เปอร์เซ็นไทล์{pct} · ช่วงทั่วไป{low}–{high}",
-  "{pct} percentile, typical range {low} to {high}": "เปอร์เซ็นไทล์{pct} ช่วงทั่วไป{low} ถึง {high}",
-  "in-depth verified": "ยืนยันเชิงลึกแล้ว",
-  "“Percentile” = the share of people you're ahead of, so higher is better. The range shows how precise this estimate is, not a statistical confidence interval.":
-    "“เปอร์เซ็นไทล์” = สัดส่วนของคนที่คุณนำหน้า ยิ่งสูงยิ่งดี ส่วนช่วงบอกว่าค่าประมาณนี้แม่นแค่ไหน ไม่ใช่ช่วงความเชื่อมั่นทางสถิติ",
+  "{pct} percentile · estimated range {low}–{high}": "เปอร์เซ็นไทล์{pct} · ช่วงที่แอปประมาณไว้ {low}–{high}",
+  "{pct} percentile, estimated range {low} to {high}": "เปอร์เซ็นไทล์{pct} ช่วงที่แอปประมาณไว้ {low} ถึง {high}",
+  "The percentile shows where this one measure sits in the comparison group. This app sets the range around it; it is not a statistical margin of error.": "เปอร์เซ็นไทล์บอกว่าเรื่องนี้ของคุณอยู่ตรงไหนในกลุ่มที่นำมาเทียบ ส่วนช่วงรอบ ๆ แอปกำหนดเอง ไม่ใช่ค่าคลาดเคลื่อนทางสถิติ",
 
   "Continue in-depth": "ทำเชิงลึกต่อ",
   "Start in-depth assessment": "เริ่มแบบประเมินเชิงลึก",
-  "{aspect} verified in depth — score now {score} (+60 points)":
-    "{aspect} ยืนยันเชิงลึกแล้ว — คะแนนตอนนี้ {score} (+60 คะแนน)",
+  "{aspect} saved. Your score is {score} (+60 points)": "บันทึก{aspect}แล้ว ได้ {score} คะแนน (+60 แต้ม)",
   "In-depth assessment needs a baseline — complete the initial assessment first.":
     "แบบประเมินเชิงลึกต้องมีค่าพื้นฐานก่อน — กรุณาทำแบบประเมินเริ่มต้นให้เสร็จก่อน",
 
@@ -1166,7 +1071,7 @@ export const TH = {
   // Grade band labels (GRADE_BANDS in grades.js) — rendered via t(variable),
   // so the data-walking guard in tests/i18n-coverage.test.mjs pins them.
   "Top 30%": "30% แรก",
-  "Typical range": "ช่วงทั่วไป",
+  "Middle range": "ช่วงกลาง",
   "Below typical": "ต่ำกว่าทั่วไป",
   "Bottom 10%": "10% ล่าง",
   // Balance Index band labels (BALANCE_BANDS in grades.js).
@@ -1180,70 +1085,59 @@ export const TH = {
   "Balance Index": "ดัชนีสมดุล",
   "Standing and the Balance Index":
     "อันดับและดัชนีสมดุล",
-  "This comes from the cited percentile, not from the 0-100 score: the score is this app's own composite, while the percentile is the part that compares you with real published data.":
-    "ส่วนนี้มาจากเปอร์เซ็นไทล์ที่อ้างอิงแหล่งข้อมูล ไม่ได้มาจากคะแนน 0-100 เพราะคะแนนเป็นค่าที่แอปนี้ประกอบขึ้นเอง ส่วนเปอร์เซ็นไทล์คือส่วนที่เทียบคุณกับข้อมูลที่เผยแพร่จริง",
-  "This aspect is placed by its population comparison, which needs its questionnaires answered first.":
-    "ด้านนี้ดูจากการเทียบกับประชากร ซึ่งต้องตอบแบบสอบถามของด้านนี้ก่อน",
-  "A harmonic mean of how your eight aspects compare with the population — 50 is the average person, and it rises fastest when your weakest aspect rises. This is this app's own summary figure, not a published measure.":
-    "ค่าเฉลี่ยฮาร์มอนิกของการเปรียบเทียบทั้งแปดด้านของคุณกับประชากร — 50 คือคนทั่วไปโดยเฉลี่ย และจะขยับขึ้นเร็วที่สุดเมื่อด้านที่อ่อนที่สุดของคุณดีขึ้น นี่เป็นตัวเลขสรุปที่แอปนี้สร้างขึ้นเอง ไม่ใช่มาตรวัดที่มีการเผยแพร่",
-  "Under each score the app says where you stand. That comes from the aspect's population percentile rather than its 0-100 score: the top 10%, the top 30%, the typical range (30th-69th), below typical, or the bottom 10%. The percentile is the part of an aspect that compares you with published data, so it is normally the only part worth ranking. Finance is the one exception: its percentile is your income standing and nothing else, so it would judge your income alone. Finance is therefore placed by its whole score, which weights the financial well-being questions far more heavily than income. Your income percentile is still shown on its page. An aspect whose questionnaires you have not answered is shown as “not compared yet”, because missing data is not a failing result.":
-    "ใต้คะแนนแต่ละด้าน แอปบอกว่าคุณอยู่ตรงไหน ซึ่งมาจากเปอร์เซ็นไทล์เทียบประชากรของด้านนั้น ไม่ใช่คะแนน 0-100: 10% แรก, 30% แรก, ช่วงทั่วไป (30-69), ต่ำกว่าทั่วไป หรือ 10% ท้าย เปอร์เซ็นไทล์คือส่วนที่เทียบคุณกับข้อมูลที่มีการเผยแพร่ จึงเป็นส่วนที่ควรใช้จัดอันดับตามปกติ ด้านการเงินเป็นข้อยกเว้นเดียว เพราะเปอร์เซ็นไทล์ของด้านนี้คือระดับรายได้ของคุณเพียงอย่างเดียว การใช้มันจึงเท่ากับตัดสินจากรายได้ล้วน ๆ ด้านการเงินจึงดูจากคะแนนรวมทั้งหมด ซึ่งให้น้ำหนักกับคำถามความอยู่ดีมีสุขทางการเงินมากกว่ารายได้มาก เปอร์เซ็นไทล์รายได้ของคุณยังแสดงอยู่บนหน้าของด้านนี้ ส่วนด้านที่คุณยังไม่ได้ทำแบบสอบถามจะแสดงว่า “ยังไม่ได้เทียบ” เพราะการไม่มีข้อมูลไม่ใช่ผลลัพธ์ที่ล้มเหลว",
-  "The Balance Index is this app's own summary figure, not a published or validated measure — unlike the eight aspect scores and their percentiles, no research proposes it and nothing outside this app uses it. Before they are combined, each aspect is rescaled against its population average so that being typical scores 50, whether that aspect's average sits at 32 or 70 — the same population comparison as above. That way an aspect the whole population scores low on (like social contribution) no longer anchors your balance down for being merely average. The index is then the harmonic mean of those eight relative standings, so your weakest one pulls it down hardest: eight standings of 50 give an index of 50, while seven near 57 with one collapsed give a far lower number, even though both average 50. That is deliberate — a single number that rewarded a high average would reward neglecting an aspect entirely, and this app is about balance.":
-    "ดัชนีสมดุลเป็นตัวเลขสรุปที่แอปนี้สร้างขึ้นเอง ไม่ใช่มาตรวัดที่มีการเผยแพร่หรือผ่านการตรวจสอบความตรง ต่างจากคะแนนทั้งแปดด้านและเปอร์เซ็นไทล์ของมัน ไม่มีงานวิจัยใดเสนอค่านี้ และไม่มีที่ใดนอกแอปนี้ใช้มัน ก่อนนำมารวมกัน แต่ละด้านจะถูกปรับมาตราส่วนเทียบกับค่าเฉลี่ยประชากรของด้านนั้น เพื่อให้การอยู่ในระดับทั่วไปได้ 50 คะแนน ไม่ว่าค่าเฉลี่ยของด้านนั้นจะอยู่ที่ 32 หรือ 70 — เป็นการเทียบกับประชากรแบบเดียวกับข้างต้น ด้วยวิธีนี้ ด้านที่ประชากรทั้งหมดได้คะแนนต่ำ (เช่น การมีส่วนร่วมต่อสังคม) จะไม่ดึงสมดุลของคุณลงเพียงเพราะคุณอยู่ในระดับทั่วไป จากนั้นดัชนีคือค่าเฉลี่ยฮาร์มอนิกของทั้งแปดสถานะเชิงเปรียบเทียบนี้ ด้านที่อ่อนที่สุดจึงดึงค่านี้ลงแรงที่สุด: แปดสถานะที่ 50 ได้ดัชนี 50 ขณะที่เจ็ดด้านราว 57 กับอีกหนึ่งด้านที่พังลงได้ตัวเลขที่ต่ำกว่ามาก ทั้งที่ค่าเฉลี่ยเท่ากับ 50 เหมือนกัน นี่เป็นความตั้งใจ เพราะตัวเลขเดียวที่ให้รางวัลกับค่าเฉลี่ยสูง ย่อมให้รางวัลกับการละเลยบางด้านไปเลย และแอปนี้ว่าด้วยเรื่องสมดุล",
-  "Because the index is dominated by your weakest aspect, raising a below-average score moves it far more than raising an already-strong one. The tick on each bar in Overview is the 50 mark: sit on it on every aspect and your index is 50. Treat it as a prompt about where attention is missing, not as a verdict on your life.":
-    "เพราะดัชนีนี้ถูกกำหนดโดยด้านที่อ่อนที่สุดของคุณเป็นหลัก การยกคะแนนที่ต่ำกว่าค่าเฉลี่ยจึงทำให้ดัชนีขยับมากกว่าการยกคะแนนที่แข็งแรงอยู่แล้วมาก ขีดบนแถบแต่ละด้านในหน้าภาพรวมคือเส้น 50: หากคุณอยู่ตรงขีดนั้นทุกด้าน ดัชนีของคุณจะเท่ากับ 50 ให้มองว่านี่เป็นสัญญาณว่าคุณกำลังละเลยด้านไหน ไม่ใช่คำตัดสินชีวิตของคุณ",
-  "Your standing also steers suggestions: when you add a weekly goal, the ones tied to your lowest-standing aspects are listed first, so the easiest win to act on is already at the top.":
-    "อันดับของคุณยังชี้นำคำแนะนำด้วย: เมื่อคุณเพิ่มเป้ารายสัปดาห์ เป้าที่ผูกกับด้านที่คุณอยู่อันดับต่ำที่สุดจะแสดงก่อน เพื่อให้เป้าหมายที่ลงมือทำได้ง่ายที่สุดอยู่บนสุดแล้ว",
+  "This compares only the measure named here. The 0 to 100 score is this app's own mix of several parts.": "ตรงนี้เทียบเฉพาะเรื่องที่ระบุไว้ ส่วนคะแนน 0 ถึง 100 แอปคิดขึ้นเองจากหลายส่วนรวมกัน",
+  "Answer this place's questions and it will show here.": "ตอบคำถามของสถานที่นี้ก่อน แล้วผลจะแสดงตรงนี้",
+  "This app sets each sample score to 50, sees where yours falls, and takes a harmonic mean of all eight. A low star pulls it down more than a high one lifts it. It is our own number, not a published measure.": "แอปให้คะแนนตัวอย่างของแต่ละด้านเป็น 50 ดูว่าของคุณอยู่ตรงไหน แล้วรวมทั้งแปดด้านด้วยค่าเฉลี่ยฮาร์มอนิก ด้านที่ต่ำจึงดึงลงได้มากกว่าที่ด้านสูงดึงขึ้น ตัวเลขนี้แอปคิดขึ้นเอง ไม่ใช่แบบวัดมาตรฐาน",
+  "Under some scores the app says how one measure compares with other people, and it names the measure and the group: income for Finance, weekly activity for Physical, the WHO-5 for Mental, and the GSE for Personal Goals. These are not comparisons of the whole score. For Finance the word in the note comes from the whole score, because income alone would say too little. The other four aspects have no comparison, because we found no figures that could carry one. An aspect you have not answered says “Not compared yet.”": "ใต้คะแนนบางด้าน แอปบอกว่าเรื่องหนึ่งของคุณอยู่ตรงไหนเมื่อเทียบกับคนอื่น โดยบอกทั้งเรื่องที่เทียบและกลุ่มที่นำมาเทียบ การเงินเทียบรายได้ ร่างกายเทียบการขยับตัวในสัปดาห์ จิตใจเทียบ WHO-5 และเป้าหมายส่วนตัวเทียบ GSE ไม่ได้เทียบคะแนนรวมทั้งด้าน สำหรับการเงิน คำในหมายเหตุมาจากคะแนนรวม เพราะดูรายได้อย่างเดียวบอกได้น้อยเกินไป อีกสี่ด้านไม่มีการเทียบ เพราะเรายังไม่พบตัวเลขที่ใช้เทียบได้จริง ด้านที่ยังไม่ได้ตอบจะขึ้นว่า “ยังไม่ได้เทียบ”",
+  "The Balance Index is this app's own number. No study proposes it and nothing else uses it. Before the eight scores are put together, each is moved so that the sample person's score sits at 50. That way an aspect where the sample scores low, like social contribution, does not pull you down by itself. Then we take the harmonic mean, so one very low star pulls the index down a lot even when the rest are high. We chose this on purpose: a plain average would hide the one that needs care.": "ดัชนีสมดุลเป็นตัวเลขที่แอปนี้คิดขึ้นเอง ไม่มีงานวิจัยไหนเสนอไว้และไม่มีใครใช้นอกแอปนี้ ก่อนรวมคะแนนทั้งแปดด้าน เราปรับให้คะแนนของคนตัวอย่างในแต่ละด้านอยู่ที่ 50 ด้านที่คนตัวอย่างได้คะแนนน้อยอยู่แล้ว เช่น การช่วยเหลือสังคม จึงไม่ดึงคะแนนคุณลงเอง จากนั้นใช้ค่าเฉลี่ยฮาร์มอนิก ถ้ามีด้านหนึ่งต่ำมาก ดัชนีจะลดลงเยอะแม้ด้านอื่นจะสูง เราตั้งใจให้เป็นแบบนี้ เพราะค่าเฉลี่ยธรรมดาจะกลบด้านที่ควรดูแล",
+  "Raising your lowest star moves the index the most. If every aspect sat exactly on its tick, the index would be 50. Use it to see where to look first, not to judge your life.": "ถ้าอยากให้ดัชนีขยับ ด้านที่ต่ำที่สุดมีผลมากที่สุด ถ้าทุกด้านอยู่ตรงขีดพอดี ดัชนีจะเท่ากับ 50 ใช้ดูว่าควรเริ่มตรงไหน ไม่ได้มีไว้ตัดสินชีวิตใคร",
+  "When you add a weekly goal, the ones for your lowest places are listed first.": "ตอนเพิ่มเป้าหมายรายสัปดาห์ แอปจะแสดงเป้าของด้านที่อยู่ต่ำก่อน",
 
   // Deep section titles & blurbs
   "The full 10-item CFPB Financial Well-Being Scale (onboarding used 5).":
     "แบบวัดสุขภาวะทางการเงิน CFPB ฉบับเต็ม 10 ข้อ (ตอนเริ่มต้นใช้ 5 ข้อ)",
-  "Sedentary time and sleep hygiene refine your activity and sleep scores.":
-    "เวลานั่งและสุขอนามัยการนอนช่วยปรับคะแนนการเคลื่อนไหวและการนอนให้แม่นขึ้น",
-  "The 10-item Perceived Stress Scale adds a validated stress reading.":
-    "แบบวัดความเครียด PSS-10 เพิ่มการวัดความเครียดที่ผ่านการตรวจสอบ",
+  "Sedentary time and sleep hygiene refine your activity and sleep scores.": "ตอบเรื่องเวลานั่งและนิสัยก่อนนอน ใช้คำนวณคะแนนการขยับตัวกับการนอน",
+  "The 10-item Perceived Stress Scale adds a validated stress reading.": "ถามเพิ่ม 10 ข้อเรื่องความเครียดในเดือนที่ผ่านมา (PSS-10)",
   "The full LSNS-R social-network scale, plus the full relationship scale for couples.":
     "แบบวัดเครือข่ายสังคม LSNS-R ฉบับเต็ม พร้อมแบบวัดความสัมพันธ์ฉบับเต็มสำหรับผู้มีคู่",
   "Full GSE-10 and Grit-12, plus the Rosenberg Self-Esteem Scale.":
     "GSE-10 และ Grit-12 ฉบับเต็ม พร้อมแบบวัดความภาคภูมิใจในตนเองของ Rosenberg",
-  "Additional giving and civic-participation habits.": "พฤติกรรมการให้และการมีส่วนร่วมพลเมืองเพิ่มเติม",
+  "Additional giving and civic-participation habits.": "ถามเพิ่มเรื่องการให้และการมีส่วนร่วมในชุมชน",
   "Additional everyday green habits.": "นิสัยรักษ์โลกในชีวิตประจำวันเพิ่มเติม",
   "The 12-item Consideration of Future Consequences scale.": "แบบวัดการคำนึงถึงผลในอนาคต (CFC) 12 ข้อ",
 
   // Deep instrument titles
   "CFPB Financial Well-Being Scale (full 10-item)": "แบบวัดสุขภาวะทางการเงิน CFPB (ฉบับเต็ม 10 ข้อ)",
-  "Sedentary time & sleep hygiene": "เวลานั่งและสุขอนามัยการนอน",
+  "Sitting time and sleep habits": "เวลานั่งและนิสัยการนอน",
   "Perceived Stress Scale (PSS-10, past month)": "แบบวัดความเครียด (PSS-10, เดือนที่ผ่านมา)",
   "Lubben Social Network Scale – Revised (LSNS-R)": "แบบวัดเครือข่ายสังคม Lubben ฉบับปรับปรุง (LSNS-R)",
   "Relationship Assessment Scale (full 7-item)": "แบบวัดความสัมพันธ์ (ฉบับเต็ม 7 ข้อ)",
   "General Self-Efficacy Scale (full 10-item)": "แบบวัดการรับรู้ความสามารถของตนเอง (ฉบับเต็ม 10 ข้อ)",
   "Grit Scale (full 12-item)": "แบบวัดความมุ่งมั่น (ฉบับเต็ม 12 ข้อ)",
   "Rosenberg Self-Esteem Scale": "แบบวัดความภาคภูมิใจในตนเองของ Rosenberg",
-  "Giving & civic habits (self-report)": "นิสัยการให้และพลเมือง (รายงานตนเอง)",
+  "Giving & civic habits (self-report)": "การให้และการร่วมกิจกรรมในชุมชน (ตอบเอง)",
   "Everyday green habits (self-report)": "นิสัยรักษ์โลกประจำวัน (รายงานตนเอง)",
   "Consideration of Future Consequences (CFC-12)": "การคำนึงถึงผลในอนาคต (CFC-12)",
 
   // Deep component labels & details (aspects.js)
-  "Financial well-being (CFPB-10)": "สุขภาวะทางการเงิน (CFPB-10)",
-  "Perceived stress (PSS-10)": "ความเครียดที่รับรู้ (PSS-10)",
-  "Social network (LSNS-R)": "เครือข่ายสังคม (LSNS-R)",
-  "Relationship quality (RAS-7)": "คุณภาพความสัมพันธ์ (RAS-7)",
-  "Self-efficacy (GSE-10)": "การรับรู้ความสามารถของตนเอง (GSE-10)",
+  "Feeling in control of money (CFPB-10)": "ความรู้สึกมั่นคงเรื่องเงิน (CFPB-10)",
+  "Low stress (PSS-10)": "ความเครียดน้อย (PSS-10)",
+  "People you can turn to (LSNS-R)": "คนที่พึ่งพาได้ (LSNS-R)",
+  "Relationship quality (RAS-7)": "ความพอใจในชีวิตคู่ (RAS-7)",
+  "Belief that you can handle problems (GSE-10)": "ความเชื่อว่ารับมือปัญหาได้ (GSE-10)",
   "Grit (12-item)": "ความมุ่งมั่น (12 ข้อ)",
-  "Self-esteem (Rosenberg)": "ความภาคภูมิใจในตนเอง (Rosenberg)",
-  "Giving & civic habits": "นิสัยการให้และพลเมือง",
-  "Green habits (extended)": "นิสัยรักษ์โลก (ฉบับขยาย)",
-  "Future orientation (CFC-12)": "การมองการณ์ไกล (CFC-12)",
-  "Full 10-item scale — raw {n}/40": "แบบเต็ม 10 ข้อ — คะแนนดิบ {n}/40",
-  "Sitting time + sleep habits — raw {n}/12": "เวลานั่ง + นิสัยการนอน — คะแนนดิบ {n}/12",
-  "Stress {n}/40, inverted (lower stress scores higher)": "ความเครียด {n}/40 กลับด้าน (เครียดน้อยได้คะแนนสูงกว่า)",
-  "Full 12-item network scale — raw {n}/60": "แบบเครือข่ายเต็ม 12 ข้อ — คะแนนดิบ {n}/60",
-  "Full 7-item scale — raw {n}/35": "แบบเต็ม 7 ข้อ — คะแนนดิบ {n}/35",
-  "Full 12-item scale — raw {n}/60": "แบบเต็ม 12 ข้อ — คะแนนดิบ {n}/60",
-  "Rosenberg scale — raw {n}/30": "แบบ Rosenberg — คะแนนดิบ {n}/30",
-  "Additional habits — raw {n}/16": "นิสัยเพิ่มเติม — คะแนนดิบ {n}/16",
-  "Scored from your full 10-item GSE — a direct match to the published norm, no short-form approximation.":
-    "คิดจาก GSE ฉบับเต็ม 10 ข้อของคุณ — ตรงกับเกณฑ์ที่ตีพิมพ์พอดี ไม่ต้องประมาณจากแบบสั้น",
+  "Self-esteem (Rosenberg)": "การเห็นคุณค่าในตัวเอง (Rosenberg)",
+  "Giving & civic habits": "การให้และการช่วยงานชุมชน",
+  "Green habits (extended)": "นิสัยรักษ์โลก (ชุดเพิ่มเติม)",
+  "Future orientation (CFC-12)": "การคิดเผื่ออนาคต (CFC-12)",
+  "{n} of 40 from all ten questions": "ตอบครบสิบข้อ ได้ {n} จาก 40",
+  "{n} of 12 from your answers": "คำตอบรวมกันได้ {n} จาก 12",
+  "Stress {n} of 40. A fuller bar means less stress": "ความเครียด {n} จาก 40 แถบยิ่งยาวยิ่งเครียดน้อย",
+  "{n} of 60 from all twelve questions": "ตอบครบสิบสองข้อ ได้ {n} จาก 60",
+  "{n} of 35 from all seven questions": "ตอบครบเจ็ดข้อ ได้ {n} จาก 35",
+  "{n} of 30 from all ten questions": "ตอบครบสิบข้อ ได้ {n} จาก 30",
+  "{n} of 16 from your answers": "คำตอบรวมกันได้ {n} จาก 16",
+  "This uses all ten questions, the same set the published figures come from.": "เราใช้คำตอบครบสิบข้อ ซึ่งเป็นชุดเดียวกับตัวเลขที่นำมาเทียบ",
 
   // New answer-option labels used by the deep instruments
   "Almost never": "แทบไม่เคย",
@@ -1260,15 +1154,15 @@ export const TH = {
   "Less than monthly": "น้อยกว่าเดือนละครั้ง",
   "Monthly": "เดือนละครั้ง",
   "A few times a month": "เดือนละไม่กี่ครั้ง",
-  "Weekly": "ทุกสัปดาห์",
+  "Weekly": "สัปดาห์ละครั้ง",
   "A few times a week": "สัปดาห์ละไม่กี่ครั้ง",
   "Daily": "ทุกวัน",
   "Seldom": "นาน ๆ ครั้ง",
-  "None / very few": "ไม่มี / น้อยมาก",
-  "A few": "ไม่กี่อย่าง",
-  "Some": "บ้าง",
-  "Many": "มาก",
-  "Very many": "มากมาย",
+  "None / very few": "ไม่มีหรือมีน้อยมาก",
+  "A few": "มีไม่กี่เรื่อง",
+  "Some": "มีอยู่บ้าง",
+  "Many": "มีหลายเรื่อง",
+  "Very many": "มีเยอะมาก",
   "Less than 4 hours": "น้อยกว่า 4 ชั่วโมง",
   "4–6 hours": "4–6 ชั่วโมง",
   "6–8 hours": "6–8 ชั่วโมง",
@@ -1277,87 +1171,72 @@ export const TH = {
 
   // Unofficial Thai renderings of the deep-only items (items shared with the
   // onboarding short forms are translated in the onboarding block above, and
-  // the two sets must read as one voice: questions end "…บ่อยแค่ไหน?",
+  // the two sets must read as one voice: questions end "…บ่อยแค่ไหน",
   // statements are first-person ฉัน without trailing punctuation).
 
   // CFPB-10 (the five items not in the onboarding CFPB-5)
   "I could handle a major unexpected expense.": "ฉันรับมือกับรายจ่ายก้อนใหญ่ที่ไม่คาดคิดได้",
-  "I am securing my financial future.": "ฉันกำลังสร้างความมั่นคงให้อนาคตทางการเงินของฉัน",
+  "I am securing my financial future.": "ฉันกำลังทำให้การเงินในอนาคตมั่นคงขึ้น",
   "I can enjoy life because of the way I'm managing my money.": "ฉันมีความสุขกับชีวิตได้ เพราะวิธีจัดการเงินของฉัน",
-  "Giving a gift for a wedding, birthday, or other occasion would put a strain on my finances for the month.":
-    "การให้ของขวัญในงานแต่งงาน วันเกิด หรือโอกาสอื่น ๆ ทำให้การเงินของฉันตึงมือไปทั้งเดือน",
-  "I am behind with my finances.": "ฉันมีภาระการเงินค้างจ่ายอยู่",
+  "Giving a gift for a wedding, birthday, or other occasion would put a strain on my finances for the month.": "ถ้าต้องให้ของขวัญงานแต่ง วันเกิด หรือโอกาสอื่น ๆ เดือนนั้นฉันคงเงินตึงมือ",
+  "I am behind with my finances.": "ฉันจ่ายค่าใช้จ่ายต่าง ๆ ไม่ค่อยทัน",
 
   // Sedentary time & sleep hygiene
-  "On a typical weekday, about how many hours do you spend sitting?": "ในวันธรรมดาทั่วไป คุณใช้เวลานั่งประมาณกี่ชั่วโมง?",
+  "On a typical weekday, about how many hours do you spend sitting?": "ปกติวันจันทร์ถึงศุกร์ คุณนั่งรวมแล้ววันละประมาณกี่ชั่วโมง",
   "I keep a consistent sleep and wake schedule.": "ฉันเข้านอนและตื่นนอนเป็นเวลาสม่ำเสมอ",
   "I avoid screens for at least 30 minutes before bed.": "ฉันงดใช้หน้าจออย่างน้อย 30 นาทีก่อนนอน",
 
   // PSS-10 (Cohen, past month)
   "In the last month, how often have you been upset because of something that happened unexpectedly?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกไม่สบายใจเพราะมีเรื่องไม่คาดคิดเกิดขึ้นบ่อยแค่ไหน?",
+    "ในเดือนที่ผ่านมา คุณรู้สึกไม่สบายใจเพราะมีเรื่องไม่คาดคิดเกิดขึ้นบ่อยแค่ไหน",
   "In the last month, how often have you felt unable to control the important things in your life?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกว่าควบคุมเรื่องสำคัญในชีวิตไม่ได้บ่อยแค่ไหน?",
+    "ในเดือนที่ผ่านมา คุณรู้สึกว่าควบคุมเรื่องสำคัญในชีวิตไม่ได้บ่อยแค่ไหน",
   "In the last month, how often have you felt nervous and stressed?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกเครียดและวิตกกังวลบ่อยแค่ไหน?",
-  "In the last month, how often have you felt confident about your ability to handle your personal problems?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกมั่นใจว่าจัดการปัญหาส่วนตัวของตัวเองได้บ่อยแค่ไหน?",
+    "ในเดือนที่ผ่านมา คุณรู้สึกเครียดและวิตกกังวลบ่อยแค่ไหน",
+  "In the last month, how often have you felt confident about your ability to handle your personal problems?": "ในเดือนที่ผ่านมา คุณมั่นใจว่าจัดการปัญหาส่วนตัวได้บ่อยแค่ไหน",
   "In the last month, how often have you felt that things were going your way?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกว่าสิ่งต่าง ๆ เป็นไปอย่างที่ใจต้องการบ่อยแค่ไหน?",
-  "In the last month, how often have you found that you could not cope with all the things you had to do?":
-    "ในเดือนที่ผ่านมา คุณพบว่ารับมือกับทุกเรื่องที่ต้องทำไม่ไหวบ่อยแค่ไหน?",
-  "In the last month, how often have you been able to control irritations in your life?":
-    "ในเดือนที่ผ่านมา คุณควบคุมความหงุดหงิดในชีวิตได้บ่อยแค่ไหน?",
+    "ในเดือนที่ผ่านมา คุณรู้สึกว่าสิ่งต่าง ๆ เป็นไปอย่างที่ใจต้องการบ่อยแค่ไหน",
+  "In the last month, how often have you found that you could not cope with all the things you had to do?": "ในเดือนที่ผ่านมา คุณรู้สึกว่าจัดการเรื่องที่ต้องทำทั้งหมดไม่ไหวบ่อยแค่ไหน",
+  "In the last month, how often have you been able to control irritations in your life?": "ในเดือนที่ผ่านมา คุณจัดการเรื่องที่คอยกวนใจได้บ่อยแค่ไหน",
   "In the last month, how often have you felt that you were on top of things?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกว่าจัดการทุกอย่างได้อยู่มือบ่อยแค่ไหน?",
-  "In the last month, how often have you been angered because of things that were outside of your control?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกโกรธเพราะเรื่องที่อยู่นอกเหนือการควบคุมบ่อยแค่ไหน?",
-  "In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?":
-    "ในเดือนที่ผ่านมา คุณรู้สึกว่าปัญหาสุมเข้ามามากจนก้าวข้ามไม่ไหวบ่อยแค่ไหน?",
+    "ในเดือนที่ผ่านมา คุณรู้สึกว่าจัดการทุกอย่างได้อยู่มือบ่อยแค่ไหน",
+  "In the last month, how often have you been angered because of things that were outside of your control?": "ในเดือนที่ผ่านมา คุณโกรธเพราะเจอเรื่องที่ตัวเองควบคุมไม่ได้บ่อยแค่ไหน",
+  "In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?": "ในเดือนที่ผ่านมา คุณรู้สึกว่าปัญหารุมเข้ามาจนแก้ไม่ไหวบ่อยแค่ไหน",
 
   // LSNS-R (the six contact/decision items the -6 short form doesn't have)
-  "How often do you see or hear from the relative with whom you have the most contact?":
-    "คุณได้พบหรือติดต่อกับญาติคนที่ติดต่อกันมากที่สุดบ่อยแค่ไหน?",
+  "How often do you see or hear from the relative with whom you have the most contact?": "ญาติที่คุณติดต่อด้วยมากที่สุด เจอหรือคุยกันบ่อยแค่ไหน",
   "When one of your relatives has an important decision to make, how often do they talk to you about it?":
-    "เมื่อญาติของคุณต้องตัดสินใจเรื่องสำคัญ เขามาปรึกษาคุณบ่อยแค่ไหน?",
+    "เมื่อญาติของคุณต้องตัดสินใจเรื่องสำคัญ เขามาปรึกษาคุณบ่อยแค่ไหน",
   "How often is one of your relatives available for you to talk to when you have an important decision to make?":
-    "เมื่อคุณต้องตัดสินใจเรื่องสำคัญ มีญาติพร้อมให้ปรึกษาบ่อยแค่ไหน?",
-  "How often do you see or hear from the friend with whom you have the most contact?":
-    "คุณได้พบหรือติดต่อกับเพื่อนคนที่ติดต่อกันมากที่สุดบ่อยแค่ไหน?",
+    "เมื่อคุณต้องตัดสินใจเรื่องสำคัญ มีญาติพร้อมให้ปรึกษาบ่อยแค่ไหน",
+  "How often do you see or hear from the friend with whom you have the most contact?": "เพื่อนที่คุณติดต่อด้วยมากที่สุด เจอหรือคุยกันบ่อยแค่ไหน",
   "When one of your friends has an important decision to make, how often do they talk to you about it?":
-    "เมื่อเพื่อนของคุณต้องตัดสินใจเรื่องสำคัญ เขามาปรึกษาคุณบ่อยแค่ไหน?",
+    "เมื่อเพื่อนของคุณต้องตัดสินใจเรื่องสำคัญ เขามาปรึกษาคุณบ่อยแค่ไหน",
   "How often is one of your friends available for you to talk to when you have an important decision to make?":
-    "เมื่อคุณต้องตัดสินใจเรื่องสำคัญ มีเพื่อนพร้อมให้ปรึกษาบ่อยแค่ไหน?",
+    "เมื่อคุณต้องตัดสินใจเรื่องสำคัญ มีเพื่อนพร้อมให้ปรึกษาบ่อยแค่ไหน",
 
   // RAS-7 (items 4-7 beyond the onboarding RAS-3)
-  "How often do you wish you hadn't gotten into this relationship?":
-    "คุณรู้สึกว่าไม่น่าเข้ามาอยู่ในความสัมพันธ์นี้เลยบ่อยแค่ไหน?",
-  "To what extent has your relationship met your original expectations?":
-    "ความสัมพันธ์ของคุณเป็นไปตามที่คาดหวังไว้แต่แรกมากน้อยแค่ไหน?",
-  "How much do you love your partner?": "คุณรักคู่ของคุณมากแค่ไหน?",
-  "How many problems are there in your relationship?": "ความสัมพันธ์ของคุณมีปัญหามากน้อยแค่ไหน?",
+  "How often do you wish you hadn't gotten into this relationship?": "คุณรู้สึกว่าไม่น่าคบกันตั้งแต่แรกเลยบ่อยแค่ไหน",
+  "To what extent has your relationship met your original expectations?": "ความสัมพันธ์นี้ตรงกับที่หวังไว้ตอนแรกแค่ไหน",
+  "How much do you love your partner?": "คุณรักคนรักของคุณมากแค่ไหน",
+  "How many problems are there in your relationship?": "ความสัมพันธ์ของคุณมีปัญหามากน้อยแค่ไหน",
 
   // GSE-10 (the four items not in the onboarding GSE-6)
-  "It is easy for me to stick to my aims and accomplish my goals.":
-    "เป็นเรื่องง่ายสำหรับฉันที่จะยึดมั่นกับความตั้งใจและทำเป้าหมายให้สำเร็จ",
-  "I can remain calm when facing difficulties because I can rely on my coping abilities.":
-    "ฉันใจเย็นได้เมื่อเจอความยากลำบาก เพราะพึ่งความสามารถรับมือของตัวเองได้",
+  "It is easy for me to stick to my aims and accomplish my goals.": "สำหรับฉัน การตั้งใจทำต่อจนถึงเป้าหมายเป็นเรื่องง่าย",
+  "I can remain calm when facing difficulties because I can rely on my coping abilities.": "เวลาเจอเรื่องยาก ฉันยังใจเย็นได้ เพราะรู้ว่าตัวเองรับมือไหว",
   "When I am confronted with a problem, I can usually find several solutions.": "เมื่อเจอปัญหา ฉันมักหาทางแก้ได้หลายทาง",
   "If I am in trouble, I can usually think of a solution.": "หากตกที่นั่งลำบาก ฉันมักคิดหาทางออกได้",
 
   // Grit-12 (the items not in the onboarding Grit-S)
-  "I have overcome setbacks to conquer an important challenge.": "ฉันเคยฝ่าอุปสรรคจนพิชิตความท้าทายสำคัญมาแล้ว",
-  "New ideas and projects sometimes distract me from previous ones.":
-    "ไอเดียหรือโปรเจกต์ใหม่ ๆ บางครั้งก็ดึงความสนใจฉันไปจากของเดิม",
+  "I have overcome setbacks to conquer an important challenge.": "ฉันเคยผ่านอุปสรรคจนทำเรื่องยากที่สำคัญได้สำเร็จ",
+  "New ideas and projects sometimes distract me from previous ones.": "บางครั้งพอมีไอเดียหรืองานใหม่ ฉันก็เขวไปจากเรื่องที่ทำอยู่",
   "My interests change from year to year.": "ความสนใจของฉันเปลี่ยนไปปีต่อปี",
   "Setbacks don't discourage me.": "อุปสรรคไม่ทำให้ฉันท้อ",
   "I have been obsessed with a certain idea or project for a short time but later lost interest.":
     "ฉันเคยหมกมุ่นกับไอเดียหรือโปรเจกต์หนึ่งอยู่ช่วงสั้น ๆ แล้วก็หมดความสนใจไป",
-  "I often set a goal but later choose to pursue a different one.":
-    "ฉันมักตั้งเป้าหมายไว้ แล้วภายหลังก็เปลี่ยนไปตามเป้าหมายอื่น",
-  "I have difficulty maintaining my focus on projects that take more than a few months to complete.":
-    "ฉันจดจ่อกับโปรเจกต์ที่ใช้เวลาหลายเดือนกว่าจะเสร็จได้ยาก",
-  "I have achieved a goal that took years of work.": "ฉันเคยทำเป้าหมายที่ใช้เวลาหลายปีจนสำเร็จ",
+  "I often set a goal but later choose to pursue a different one.": "ฉันมักตั้งเป้าไว้ แล้วเปลี่ยนใจไปทำอีกเป้าหนึ่ง",
+  "I have difficulty maintaining my focus on projects that take more than a few months to complete.": "ฉันจดจ่อได้ยากกับงานที่ต้องใช้เวลาเกินสองสามเดือนกว่าจะเสร็จ",
+  "I have achieved a goal that took years of work.": "ฉันเคยทำเป้าหมายสำเร็จ หลังจากพยายามมาหลายปี",
   "I become interested in new pursuits every few months.": "ฉันหันไปสนใจเรื่องใหม่ ๆ ทุกสองสามเดือน",
   "I am diligent.": "ฉันมุ่งมั่นพากเพียร",
 
@@ -1368,54 +1247,42 @@ export const TH = {
   "I am able to do things as well as most other people.": "ฉันทำสิ่งต่าง ๆ ได้ดีพอ ๆ กับคนส่วนใหญ่",
   "I feel I do not have much to be proud of.": "ฉันรู้สึกว่าตัวเองไม่ค่อยมีอะไรให้ภูมิใจ",
   "I certainly feel useless at times.": "บางครั้งฉันก็รู้สึกว่าตัวเองไร้ประโยชน์",
-  "I feel that I'm a person of worth, at least on an equal plane with others.":
-    "ฉันรู้สึกว่าตัวเองเป็นคนมีคุณค่า อย่างน้อยก็เท่าเทียมกับคนอื่น ๆ",
+  "I feel that I'm a person of worth, at least on an equal plane with others.": "ฉันรู้สึกว่าตัวเองมีคุณค่าไม่น้อยกว่าคนอื่น",
   "I wish I could have more respect for myself.": "ฉันอยากนับถือตัวเองได้มากกว่านี้",
-  "All in all, I am inclined to feel that I am a failure.": "เมื่อมองทุกอย่างรวมกัน ฉันค่อนไปทางรู้สึกว่าตัวเองล้มเหลว",
+  "All in all, I am inclined to feel that I am a failure.": "โดยรวมแล้ว ฉันค่อนข้างรู้สึกว่าตัวเองเป็นคนล้มเหลว",
   "I take a positive attitude toward myself.": "ฉันมองตัวเองในแง่ดี",
 
   // Giving & civic habits
-  "I give to or support causes I care about on a regular basis.": "ฉันบริจาคหรือสนับสนุนประเด็นที่ใส่ใจอย่างสม่ำเสมอ",
-  "I volunteer my time or skills for others or my community.": "ฉันสละเวลาหรือใช้ทักษะเป็นจิตอาสาเพื่อผู้อื่นหรือชุมชน",
-  "I take part in civic activities such as voting, community meetings, or petitions.":
-    "ฉันเข้าร่วมกิจกรรมพลเมือง เช่น เลือกตั้ง ประชุมชุมชน หรือลงชื่อเรียกร้อง",
-  "I go out of my way to help strangers when I see a need.": "ฉันเต็มใจออกแรงช่วยคนแปลกหน้าเมื่อเห็นว่าเขาเดือดร้อน",
+  "I give to or support causes I care about on a regular basis.": "ฉันบริจาคหรือสนับสนุนเรื่องที่ใส่ใจเป็นประจำ",
+  "I volunteer my time or skills for others or my community.": "ฉันอาสาใช้เวลาหรือทักษะช่วยคนอื่นหรือชุมชน",
+  "I take part in civic activities such as voting, community meetings, or petitions.": "ฉันมีส่วนร่วมในเรื่องส่วนรวม เช่น ไปเลือกตั้ง ประชุมชุมชน หรือลงชื่อเรียกร้อง",
+  "I go out of my way to help strangers when I see a need.": "ฉันยอมลำบากเพิ่มเพื่อช่วยคนแปลกหน้าที่เห็นว่ากำลังเดือดร้อน",
 
   // Everyday green habits
-  "I choose products with less packaging or more eco-friendly options.": "ฉันเลือกสินค้าที่บรรจุภัณฑ์น้อยหรือรักษ์โลกกว่า",
-  "I repair or reuse items instead of replacing them.": "ฉันซ่อมหรือใช้ซ้ำสิ่งของแทนการซื้อใหม่",
-  "I limit food waste and compost when I can.": "ฉันลดขยะอาหาร และทำปุ๋ยหมักเมื่อทำได้",
-  "I use energy- and water-saving practices at home.": "ฉันใช้วิธีประหยัดพลังงานและน้ำที่บ้าน",
+  "I choose products with less packaging or more eco-friendly options.": "ฉันเลือกของที่ใช้บรรจุภัณฑ์น้อย หรือเป็นมิตรกับสิ่งแวดล้อมมากกว่า",
+  "I repair or reuse items instead of replacing them.": "ฉันซ่อมหรือใช้ของเดิมซ้ำ แทนการซื้อใหม่",
+  "I limit food waste and compost when I can.": "ฉันพยายามทิ้งอาหารให้น้อยลง และทำปุ๋ยหมักเมื่อทำได้",
+  "I use energy- and water-saving practices at home.": "ที่บ้าน ฉันใช้ไฟและน้ำอย่างประหยัด",
 
   // CFC-12
-  "I consider how things might be in the future, and try to influence those things with my day-to-day behavior.":
-    "ฉันคำนึงว่าอนาคตจะเป็นอย่างไร และพยายามให้พฤติกรรมประจำวันของตัวเองส่งผลต่อสิ่งเหล่านั้น",
-  "Often I engage in a particular behavior in order to achieve outcomes that may not result for many years.":
-    "บ่อยครั้งฉันทำสิ่งต่าง ๆ เพื่อผลลัพธ์ที่อาจต้องรออีกหลายปีกว่าจะเกิด",
-  "I only act to satisfy immediate concerns, figuring the future will take care of itself.":
-    "ฉันทำเพียงเพื่อตอบโจทย์เรื่องเฉพาะหน้า โดยคิดว่าอนาคตจะดูแลตัวมันเอง",
-  "My behavior is only influenced by the immediate (a matter of days or weeks) outcomes of my actions.":
-    "พฤติกรรมของฉันขึ้นกับผลลัพธ์เฉพาะหน้า (ภายในไม่กี่วันหรือไม่กี่สัปดาห์) ของการกระทำเท่านั้น",
-  "My convenience is a big factor in the decisions I make or the actions I take.":
-    "ความสะดวกของตัวเองเป็นปัจจัยใหญ่ในการตัดสินใจหรือการลงมือทำของฉัน",
+  "I consider how things might be in the future, and try to influence those things with my day-to-day behavior.": "ฉันคิดว่าอนาคตอาจเป็นอย่างไร แล้วพยายามทำสิ่งต่าง ๆ ในแต่ละวันให้ส่งผลไปถึงตรงนั้น",
+  "Often I engage in a particular behavior in order to achieve outcomes that may not result for many years.": "ฉันมักทำสิ่งที่อาจต้องรออีกหลายปีกว่าจะเห็นผล",
+  "I only act to satisfy immediate concerns, figuring the future will take care of itself.": "ฉันจัดการแค่เรื่องตรงหน้า เพราะคิดว่าเรื่องในอนาคตจะลงตัวเอง",
+  "My behavior is only influenced by the immediate (a matter of days or weeks) outcomes of my actions.": "เวลาตัดสินใจทำอะไร ฉันดูแค่ผลที่จะตามมาในไม่กี่วันหรือไม่กี่สัปดาห์",
+  "My convenience is a big factor in the decisions I make or the actions I take.": "เวลาตัดสินใจหรือลงมือทำอะไร ฉันให้น้ำหนักกับความสะดวกของตัวเองมาก",
   "I am willing to sacrifice my immediate happiness or well-being in order to achieve future outcomes.":
     "ฉันยอมสละความสุขหรือความสบายในตอนนี้ เพื่อให้ได้ผลลัพธ์ในอนาคต",
-  "I think it is important to take warnings about negative outcomes seriously even if the negative outcome will not occur for many years.":
-    "ฉันคิดว่าการใส่ใจคำเตือนถึงผลเสียเป็นเรื่องสำคัญ แม้ผลเสียนั้นจะยังไม่เกิดไปอีกหลายปี",
-  "I think it is more important to perform a behavior with important distant consequences than a behavior with less-important immediate consequences.":
-    "ฉันคิดว่าการทำสิ่งที่ส่งผลสำคัญในระยะไกล สำคัญกว่าการทำสิ่งที่ให้ผลเฉพาะหน้าแต่สำคัญน้อยกว่า",
+  "I think it is important to take warnings about negative outcomes seriously even if the negative outcome will not occur for many years.": "ฉันคิดว่าควรจริงจังกับคำเตือนเรื่องผลเสีย แม้จะอีกหลายปีกว่าจะเกิดขึ้น",
+  "I think it is more important to perform a behavior with important distant consequences than a behavior with less-important immediate consequences.": "ฉันคิดว่าควรให้ความสำคัญกับสิ่งที่ส่งผลมากในระยะยาว มากกว่าสิ่งที่เห็นผลทันทีแต่ส่งผลน้อยกว่า",
   "I generally ignore warnings about possible future problems because I think the problems will be resolved before they reach crisis level.":
     "โดยทั่วไปฉันไม่ใส่ใจคำเตือนถึงปัญหาที่อาจเกิดในอนาคต เพราะคิดว่าปัญหาจะคลี่คลายก่อนถึงขั้นวิกฤต",
   "I think that sacrificing now is usually unnecessary since future outcomes can be dealt with at a later time.":
     "ฉันคิดว่าการเสียสละตอนนี้มักไม่จำเป็น เพราะเรื่องในอนาคตค่อยไปจัดการทีหลังได้",
-  "I only act to satisfy immediate concerns, figuring that I will take care of future problems that may occur at a later date.":
-    "ฉันทำเพียงเพื่อตอบโจทย์เรื่องเฉพาะหน้า โดยคิดว่าปัญหาในอนาคตค่อยไปแก้ทีหลัง",
-  "Since my day-to-day work has specific outcomes, it is more important to me than behavior that has distant outcomes.":
-    "เพราะงานประจำวันของฉันให้ผลลัพธ์ที่ชัดเจน มันจึงสำคัญกับฉันมากกว่าสิ่งที่ให้ผลในระยะไกล",
+  "I only act to satisfy immediate concerns, figuring that I will take care of future problems that may occur at a later date.": "ฉันจัดการแค่เรื่องตรงหน้า เพราะคิดว่าถ้ามีปัญหาในอนาคต ค่อยแก้ตอนนั้นก็ได้",
+  "Since my day-to-day work has specific outcomes, it is more important to me than behavior that has distant outcomes.": "ฉันให้ความสำคัญกับงานที่ทำทุกวันมากกว่าสิ่งที่ให้ผลระยะยาว เพราะงานประจำวันเห็นผลชัดเจน",
   // --- Profile & Data page (#/profile) ---
   "Profile": "โปรไฟล์",
-  "Update the slower-moving facts about you. Day-to-day quantities like sleep, water, and activity are asked when you close the week.":
-    "อัปเดตข้อมูลที่เปลี่ยนแปลงช้าเกี่ยวกับตัวคุณ ปริมาณรายวัน เช่น การนอน น้ำ และการออกกำลังกาย จะถามตอนปิดสัปดาห์",
+  "Update the slower-moving facts about you. Day-to-day quantities like sleep, water, and activity are asked when you close the week.": "แก้ข้อมูลส่วนตัวได้ที่นี่ ส่วนการนอน น้ำที่ดื่ม และการขยับตัว จะถามตอนปิดสัปดาห์",
   "Life Context": "บริบทชีวิต",
   "Finance & Body": "การเงินและร่างกาย",
   // The Landing (views/landing.js, redesign R2). The copy is the approved
@@ -1444,8 +1311,8 @@ export const TH = {
   "Score {n}": "คะแนน {n}",
   "Same as the week before": "เท่ากับสัปดาห์ก่อน",
   "{d} on the week before": "{d} จากสัปดาห์ก่อน",
-  "How was {region} this week?": "สัปดาห์นี้{region}เป็นอย่างไรบ้าง",
-  "And day to day: sleep, water, vegetables.": "แต่ละวัน: นอน ดื่มน้ำ กินผัก",
+  "How was {region} this week?": "สัปดาห์นี้ที่{region}เป็นยังไงบ้าง",
+  "And day to day: sleep, water, vegetables.": "แล้วปกติวันละเท่าไร: นอน ดื่มน้ำ กินผัก",
   "Added": "เพิ่มแล้ว",
   "Removed": "ลบแล้ว",
   // The rest of the map (yearreview.js, methodology.js,
@@ -1461,14 +1328,12 @@ export const TH = {
   "Reduce motion": "ลดการเคลื่อนไหว",
   "Your device already asks for less motion, so it stays reduced everywhere in this app.":
     "อุปกรณ์ของคุณตั้งค่าให้ลดการเคลื่อนไหวไว้แล้ว แอปนี้จึงลดการเคลื่อนไหวทุกหน้า",
-  "Keeps animations to quick fades and finished states. It can only reduce motion; your device's own setting always applies.":
-    "แสดงแอนิเมชันเป็นเพียงการค่อย ๆ ปรากฏ หรือแสดงผลลัพธ์สุดท้ายทันที ตัวเลือกนี้ลดการเคลื่อนไหวได้อย่างเดียว การตั้งค่าในอุปกรณ์ของคุณยังมีผลเสมอ",
+  "Pictures and words fade in or simply appear. This switch can only reduce movement: if your device asks for less, the app follows it either way.": "ภาพและตัวหนังสือจะค่อย ๆ ปรากฏ หรือขึ้นมาทันทีแทนการขยับ ถ้าตั้งค่าในเครื่องให้ลดการเคลื่อนไหวไว้ แอปก็จะทำตามอยู่แล้ว",
   // Connected apps — the sibling apps on this origin that can pre-fill the
   // Weekly Review. App names ("Midori", "Runaway") are proper nouns and are
   // deliberately not translated.
   "Connected apps": "แอปที่เชื่อมต่อ",
-  "Each app has its own sharing switch too. Turning one on here only means this app may read what that app chose to share.":
-    "แต่ละแอปมีสวิตช์แบ่งปันข้อมูลของตัวเองด้วย การเปิดที่นี่หมายความเพียงว่าแอปนี้อ่านสิ่งที่แอปนั้นเลือกแบ่งปันได้เท่านั้น",
+  "Each app has its own sharing switch too. Turning this on lets Asterism read only the totals that app shares, and you check them before they count.": "แต่ละแอปมีสวิตช์แบ่งปันของตัวเองด้วย เปิดตรงนี้แล้ว Asterism จะอ่านเฉพาะยอดรวมที่แอปนั้นแบ่งปัน และคุณได้ตรวจก่อนใช้",
   "Your ledger": "สมุดบัญชีของคุณ",
   "Your run log": "บันทึกการวิ่งของคุณ",
   "Monthly savings, when you close the week": "เงินออมต่อเดือน ตอนปิดสัปดาห์",
@@ -1486,48 +1351,37 @@ export const TH = {
     "ข้อมูลที่แบ่งปันล่าสุดครอบคลุมถึง {date} ซึ่งไม่ใช่ช่วงเวลาที่กำลังคิดคะแนน เปิดแอปนั้นเพื่ออัปเดตข้อมูล",
   "Connected — data through {date}.": "เชื่อมต่อแล้ว — ข้อมูลถึงวันที่ {date}",
   "Choose both a month and a day, or leave both blank.": "เลือกทั้งเดือนและวัน หรือเว้นว่างทั้งคู่",
-  "That isn't a real date — check the day for that month.": "วันที่นี้ไม่ถูกต้อง — ตรวจสอบวันของเดือนนั้นอีกครั้ง",
+  "That isn't a real date — check the day for that month.": "เดือนนี้ไม่มีวันที่นั้น ลองตรวจวันกับเดือนอีกครั้ง",
   "Profile updated.": "อัปเดตโปรไฟล์แล้ว",
   "Profile updated — {parts}": "อัปเดตโปรไฟล์แล้ว — {parts}",
   "Required.": "จำเป็นต้องกรอก",
   "Please answer every question before submitting.": "กรุณาตอบทุกคำถามก่อนส่ง",
 
   // Comparison populations — who each percentile is actually measured against.
-  "Thai workers": "แรงงานไทย",
-  "Bangkok workers": "แรงงานในกรุงเทพฯ",
-  "Thai adults": "ผู้ใหญ่ชาวไทย",
-  "adults in the reference sample": "ผู้ใหญ่ในกลุ่มตัวอย่างอ้างอิง",
-  "adults aged 16-24 in the reference sample": "ผู้ใหญ่อายุ 16-24 ปีในกลุ่มตัวอย่างอ้างอิง",
-  "adults aged 25-34 in the reference sample": "ผู้ใหญ่อายุ 25-34 ปีในกลุ่มตัวอย่างอ้างอิง",
-  "adults aged 35-44 in the reference sample": "ผู้ใหญ่อายุ 35-44 ปีในกลุ่มตัวอย่างอ้างอิง",
-  "adults aged 45-54 in the reference sample": "ผู้ใหญ่อายุ 45-54 ปีในกลุ่มตัวอย่างอ้างอิง",
-  "adults aged 55-64 in the reference sample": "ผู้ใหญ่อายุ 55-64 ปีในกลุ่มตัวอย่างอ้างอิง",
-  "adults aged 65-74 in the reference sample": "ผู้ใหญ่อายุ 65-74 ปีในกลุ่มตัวอย่างอ้างอิง",
-  "adults aged 75 and over in the reference sample": "ผู้ใหญ่อายุ 75 ปีขึ้นไปในกลุ่มตัวอย่างอ้างอิง",
+  "employees in Thailand": "ลูกจ้างในไทย",
+  "employees in Bangkok": "ลูกจ้างในกรุงเทพฯ",
+  "adults in Thailand": "ผู้ใหญ่ในไทย",
+  "adults in a German sample": "ผู้ใหญ่ในกลุ่มตัวอย่างที่เยอรมนี",
+  "people aged 16-24 in a German sample": "คนอายุ 16-24 ปีในกลุ่มตัวอย่างที่เยอรมนี",
+  "people aged 25-34 in a German sample": "คนอายุ 25-34 ปีในกลุ่มตัวอย่างที่เยอรมนี",
+  "people aged 35-44 in a German sample": "คนอายุ 35-44 ปีในกลุ่มตัวอย่างที่เยอรมนี",
+  "people aged 45-54 in a German sample": "คนอายุ 45-54 ปีในกลุ่มตัวอย่างที่เยอรมนี",
+  "people aged 55-64 in a German sample": "คนอายุ 55-64 ปีในกลุ่มตัวอย่างที่เยอรมนี",
+  "people aged 65-74 in a German sample": "คนอายุ 65-74 ปีในกลุ่มตัวอย่างที่เยอรมนี",
+  "people aged 75 and over in a German sample": "คนอายุ 75 ปีขึ้นไปในกลุ่มตัวอย่างที่เยอรมนี",
   "people like you": "คนที่คล้ายคุณ",
-  "Ahead of about {pct}% of {population}": "นำหน้าประมาณ {pct}% ของ{population}",
-  "{band} of {population}, from the population comparison below.":
-    "{band}ของ{population} จากการเปรียบเทียบกับประชากรด้านล่าง",
+  "{measure}: {band}, compared with {population}.": "{measure}: {band} เมื่อเทียบกับ{population}",
 
   // The unranked state — measured, but with no defensible population to rank against.
   "Not ranked": "ไม่จัดอันดับ",
-  "Not ranked against a population": "ไม่ได้จัดอันดับเทียบกับประชากรกลุ่มใด",
-  "Loneliness (UCLA-3) and social network (LSNS-6) — measured, not ranked":
-    "ความเหงา (UCLA-3) และเครือข่ายทางสังคม (LSNS-6) — วัดผลได้ แต่ไม่จัดอันดับ",
-  "Loneliness (UCLA-3) {ucla}/9 — lower is better. Social network (LSNS-6) {lsns}/30 — higher is better.":
-    "ความเหงา (UCLA-3) {ucla}/9 — ยิ่งต่ำยิ่งดี เครือข่ายทางสังคม (LSNS-6) {lsns}/30 — ยิ่งสูงยิ่งดี",
-  "Both scales are normed on older adults — UCLA-3 on US adults aged 57-85, LSNS-6 on European over-65s. No Thai working-age norm is published for either, so this app will not pretend to rank you on it. The closest all-ages reference, a national survey in England, publishes only three broad bands — enough to place your loneliness score, not to rank it. Your scores, that band and the isolation cutoff below are all real measurements.":
-    "แบบวัดทั้งสองชุดสร้างเกณฑ์อ้างอิงจากผู้สูงอายุ — UCLA-3 จากผู้ใหญ่ชาวอเมริกันอายุ 57-85 ปี และ LSNS-6 จากชาวยุโรปอายุเกิน 65 ปี ยังไม่มีเกณฑ์อ้างอิงของคนไทยวัยทำงานที่ตีพิมพ์สำหรับทั้งสองชุด แอปนี้จึงจะไม่แสร้งจัดอันดับให้คุณ แหล่งอ้างอิงที่ครอบคลุมทุกช่วงอายุและใกล้เคียงที่สุดคือการสำรวจระดับชาติในประเทศอังกฤษ ซึ่งตีพิมพ์เพียงสามช่วงกว้าง ๆ — พอจะบอกได้ว่าคะแนนความเหงาของคุณอยู่ช่วงใด แต่ไม่พอจะจัดอันดับ ทั้งคะแนนของคุณ ช่วงดังกล่าว และเกณฑ์ความโดดเดี่ยวด้านล่างล้วนเป็นการวัดผลจริง",
-  "A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the least-lonely band, where 56% of them sit; 44% score higher.":
-    "การสำรวจระดับชาติของผู้ใหญ่ 160,813 คนในประเทศอังกฤษ ตีพิมพ์คะแนน 3-9 ชุดเดียวกันนี้เป็นสามช่วง คะแนนของคุณคือ {n} อยู่ในช่วงที่เหงาน้อยที่สุด ซึ่งมีคนอยู่ 56% และอีก 44% ได้คะแนนสูงกว่าช่วงนี้",
-  "A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the middle band, where 35% of them sit; 56% score lower and 9% score higher.":
-    "การสำรวจระดับชาติของผู้ใหญ่ 160,813 คนในประเทศอังกฤษ ตีพิมพ์คะแนน 3-9 ชุดเดียวกันนี้เป็นสามช่วง คะแนนของคุณคือ {n} อยู่ในช่วงกลาง ซึ่งมีคนอยู่ 35% โดย 56% ได้คะแนนต่ำกว่า และ 9% ได้คะแนนสูงกว่า",
-  "A national survey of 160,813 adults in England publishes this same 3-9 score in three bands. Yours, {n}, is in the loneliest band, where 9% of them sit; 91% score lower.":
-    "การสำรวจระดับชาติของผู้ใหญ่ 160,813 คนในประเทศอังกฤษ ตีพิมพ์คะแนน 3-9 ชุดเดียวกันนี้เป็นสามช่วง คะแนนของคุณคือ {n} อยู่ในช่วงที่เหงาที่สุด ซึ่งมีคนอยู่ 9% และอีก 91% ได้คะแนนต่ำกว่า",
-  "In that survey {pct}% of adults aged {band} scored in this band.":
-    "ในการสำรวจนั้น ผู้ใหญ่อายุ {band} ปี จำนวน {pct}% ได้คะแนนอยู่ในช่วงนี้",
-  "Three bands can say which band you are in. They cannot say where you rank, because that would mean guessing your position inside a band.":
-    "สามช่วงบอกได้ว่าคุณอยู่ช่วงใด แต่บอกไม่ได้ว่าคุณอยู่อันดับใด เพราะการบอกอันดับต้องเดาตำแหน่งของคุณภายในช่วงนั้น",
+  "Loneliness (UCLA-3) and people you can turn to (LSNS-6). Shown, not ranked": "ความเหงา (UCLA-3) และคนที่พึ่งพาได้ (LSNS-6) แสดงผลอย่างเดียว ไม่จัดอันดับ",
+  "Loneliness (UCLA-3) {ucla} of 9, where lower is better. People you can turn to (LSNS-6) {lsns} of 30, where higher is better.": "ความเหงา (UCLA-3) ได้ {ucla} จาก 9 ยิ่งน้อยยิ่งดี คนที่พึ่งพาได้ (LSNS-6) ได้ {lsns} จาก 30 ยิ่งมากยิ่งดี",
+  "The published figures for these two questionnaires come from older adults: ages 57-85 in the US and over 65 in Europe. We have not found figures for working-age people in Thailand, so there is no rank here. A survey in England covers all adults, but only in three broad groups.": "ตัวเลขของแบบวัดทั้งสองชุดมาจากผู้สูงอายุ คืออายุ 57-85 ปีในสหรัฐฯ และเกิน 65 ปีในยุโรป เรายังไม่พบตัวเลขของคนไทยวัยทำงาน จึงไม่จัดอันดับ มีการสำรวจในอังกฤษที่ถามผู้ใหญ่ทุกวัย แต่แบ่งไว้กว้าง ๆ แค่สามกลุ่ม",
+  "A survey of 160,813 adults in England used the same three questions. Your score, {n}, is in the group that feels lonely least, with 56% of them.": "การสำรวจผู้ใหญ่ 160,813 คนในอังกฤษใช้คำถามสามข้อเดียวกัน คะแนนของคุณคือ {n} อยู่ในกลุ่มที่เหงาน้อยที่สุด ซึ่งมี 56%",
+  "A survey of 160,813 adults in England used the same three questions. Your score, {n}, is in the middle group, with 35% of them.": "การสำรวจผู้ใหญ่ 160,813 คนในอังกฤษใช้คำถามสามข้อเดียวกัน คะแนนของคุณคือ {n} อยู่ในกลุ่มกลาง ซึ่งมี 35%",
+  "A survey of 160,813 adults in England used the same three questions. Your score, {n}, is in the group that feels lonely most, with 9% of them.": "การสำรวจผู้ใหญ่ 160,813 คนในอังกฤษใช้คำถามสามข้อเดียวกัน คะแนนของคุณคือ {n} อยู่ในกลุ่มที่เหงามากที่สุด ซึ่งมี 9%",
+  "Of people aged {band} in that survey, {pct}% were in this group.": "ในการสำรวจนั้น คนอายุ {band} ปีอยู่ในกลุ่มนี้ {pct}%",
+  "Three groups can say which one you are in, not where you stand inside it.": "สามกลุ่มบอกได้ว่าคุณอยู่กลุ่มไหน แต่บอกไม่ได้ว่าอยู่ตรงไหนในกลุ่ม",
 
   // Methodology — the comparison-provenance table.
   "Who you are actually compared with": "คุณถูกเปรียบเทียบกับใครกันแน่",
@@ -1536,26 +1390,20 @@ export const TH = {
   "What is claimed": "สิ่งที่แอปอ้าง",
   "Ranked": "จัดอันดับ",
   "Ranked from a published table": "จัดอันดับจากตารางที่ตีพิมพ์",
-  "Band placement": "จัดช่วงตามอัตราการมีส่วนร่วม",
-  "Thailand · working age": "ไทย · วัยทำงาน",
+  "Thailand · employees": "ไทย · ลูกจ้าง",
   "Thailand · adults": "ไทย · ผู้ใหญ่",
   "Thailand · workers": "ไทย · แรงงาน",
   "Germany · adults": "เยอรมนี · ผู้ใหญ่",
   "Germany · adults, by age band": "เยอรมนี · ผู้ใหญ่ แยกตามช่วงอายุ",
-  "25 countries · adults": "25 ประเทศ · ผู้ใหญ่",
+  "25 countries · ages 12 to 94": "25 ประเทศ · อายุ 12 ถึง 94 ปี",
   "Not ranked — band placement only": "ไม่จัดอันดับ — บอกได้เพียงช่วงคะแนน",
   "None published — measured, not ranked": "ยังไม่มีที่เผยแพร่ — วัดผล แต่ไม่จัดอันดับ",
   "Norms: wrong age band. Band placement: England · adults 16+": "เกณฑ์อ้างอิง: ช่วงอายุไม่ตรง · การจัดช่วง: อังกฤษ · ผู้ใหญ่ 16 ปีขึ้นไป",
-  "A percentile is a claim about where you sit among a group of people — so the group matters as much as the number. A literature search in July 2026 found no representative Thai general-adult norm published for any of the questionnaires here. Every reference sample is therefore either foreign or non-representative, and this table says which is which instead of leaving you to assume the comparison is with Thai people your age.":
-    "เปอร์เซ็นไทล์คือการบอกว่าคุณอยู่ตรงไหนในกลุ่มคนกลุ่มหนึ่ง — กลุ่มที่ใช้เทียบจึงสำคัญพอ ๆ กับตัวเลข การค้นคว้าเอกสารวิชาการเมื่อกรกฎาคม 2569 ไม่พบเกณฑ์อ้างอิงของผู้ใหญ่ไทยทั่วไปที่เป็นตัวแทนประชากรสำหรับแบบสอบถามชุดใดเลยที่ใช้ในแอปนี้ กลุ่มอ้างอิงทุกกลุ่มจึงเป็นชาวต่างชาติหรือไม่ได้เป็นตัวแทนประชากร ตารางนี้จึงระบุให้ชัดว่าอันไหนเป็นอย่างไร แทนที่จะปล่อยให้คุณเข้าใจเองว่ากำลังถูกเทียบกับคนไทยวัยเดียวกัน",
-  "Relationships is the one aspect with no rank at all. Its two questionnaires are normed on people a generation older — UCLA-3 on US adults aged 57-85, LSNS-6 on European over-65s — and the size of that error is unknown and differs between the two scales. Your scores and the social-isolation cutoff are still shown, because those are real measurements; the rank is withheld, because it would be a guess wearing a number's clothes.":
-    "ความสัมพันธ์เป็นด้านเดียวที่ไม่มีการจัดอันดับเลย แบบสอบถามทั้งสองชุดสร้างเกณฑ์อ้างอิงจากคนที่อายุมากกว่าหนึ่งรุ่น — UCLA-3 จากผู้ใหญ่ชาวอเมริกันอายุ 57-85 ปี และ LSNS-6 จากชาวยุโรปอายุเกิน 65 ปี — และขนาดของความคลาดเคลื่อนนั้นไม่อาจทราบได้ ทั้งยังต่างกันระหว่างแบบวัดทั้งสองชุด คะแนนของคุณและเกณฑ์ความโดดเดี่ยวยังแสดงอยู่ เพราะนั่นคือการวัดผลจริง ส่วนอันดับถูกงดไว้ เพราะมันจะเป็นเพียงการเดาที่สวมเสื้อคลุมเป็นตัวเลข",
-  "It does now carry one real population reference. A national survey in England asks the same three loneliness questions on the same three-point scale and publishes the combined 3-9 score in three bands — 56% of adults score 3 or 4, 35% score 5 to 7, and 9% score 8 or 9, out of 160,813 people of every adult age. Your score is shown against those bands. It stops there deliberately: three bands are two dividing lines, and turning two lines into a percentile would mean guessing where inside a band you sit. That guess is the thing this aspect refuses to make.":
-    "อย่างไรก็ตาม ตอนนี้ด้านนี้มีแหล่งอ้างอิงประชากรจริงอยู่หนึ่งแหล่ง การสำรวจระดับชาติในประเทศอังกฤษถามคำถามความเหงาสามข้อเดียวกันบนมาตรวัดสามระดับเดียวกัน และตีพิมพ์คะแนนรวม 3-9 เป็นสามช่วง — ผู้ใหญ่ 56% ได้ 3 หรือ 4, 35% ได้ 5 ถึง 7 และ 9% ได้ 8 หรือ 9 จากผู้ตอบ 160,813 คนทุกช่วงวัยผู้ใหญ่ คะแนนของคุณจะถูกแสดงเทียบกับช่วงเหล่านี้ และหยุดอยู่เพียงเท่านั้นโดยตั้งใจ สามช่วงคือเส้นแบ่งสองเส้น การเปลี่ยนเส้นแบ่งสองเส้นให้เป็นเปอร์เซ็นไทล์ต้องเดาว่าคุณอยู่ตรงไหนภายในช่วง และการเดานั้นคือสิ่งที่ด้านนี้ปฏิเสธที่จะทำ",
-  "That survey is also the clearest evidence that withholding the rank is right rather than merely cautious. It reports the loneliest band by age: 11% of 16-24s score 8 or 9, falling to 6% of 65-74s before ticking back up to 7% at 75 and over. Younger adults are the lonelier group across almost the whole range. So a norm built on 57-to-85-year-olds is not just the wrong sample for a working-age user — it leans the wrong way, and ranking against it would quietly flatter you.":
-    "การสำรวจนั้นยังเป็นหลักฐานที่ชัดที่สุดว่าการงดแสดงอันดับเป็นสิ่งที่ถูกต้อง ไม่ใช่แค่ระมัดระวังเกินไป รายงานระบุช่วงที่เหงาที่สุดแยกตามอายุไว้ว่า ผู้มีอายุ 16-24 ปี 11% ได้ 8 หรือ 9 ลดลงเหลือ 6% ในกลุ่มอายุ 65-74 ปี ก่อนจะขยับขึ้นเป็น 7% ในกลุ่มอายุ 75 ปีขึ้นไป คนอายุน้อยกว่าเป็นกลุ่มที่เหงากว่าเกือบตลอดทั้งช่วง ดังนั้นเกณฑ์ที่สร้างจากคนอายุ 57-85 ปี ไม่เพียงเป็นกลุ่มตัวอย่างที่ผิดสำหรับผู้ใช้วัยทำงาน แต่ยังเอียงไปผิดทาง และการจัดอันดับเทียบกับเกณฑ์นั้นจะทำให้ผลของคุณดูดีเกินจริงอย่างเงียบ ๆ",
-  "Where a comparison is foreign but the age range fits — the German WHO-5 sample, the 25-country self-efficacy norms — the rank is shown and the sample is named next to it, on the aspect page as well as here. Read those as indicative rather than as your standing among Thai adults.":
-    "กรณีที่กลุ่มเทียบเป็นชาวต่างชาติแต่ช่วงอายุตรงกัน — กลุ่มตัวอย่าง WHO-5 ชาวเยอรมัน และเกณฑ์การรับรู้ความสามารถของตนเองจาก 25 ประเทศ — จะแสดงอันดับพร้อมระบุกลุ่มตัวอย่างกำกับไว้ ทั้งในหน้าด้านนั้นและที่นี่ ให้อ่านผลเหล่านั้นเป็นเพียงตัวชี้บอกคร่าว ๆ ไม่ใช่สถานะของคุณเมื่อเทียบกับผู้ใหญ่ชาวไทย",
+  "When the app says where you stand, it matters who you are compared with. In the searches we have done, we have not found a Thai general-adult table for these questionnaires, so some comparisons use people in other countries. This table says which.": "เวลาแอปบอกว่าคุณอยู่ตรงไหน ต้องดูด้วยว่าเทียบกับใคร เท่าที่ค้นมา เรายังไม่พบตารางของผู้ใหญ่ไทยทั่วไปสำหรับแบบสอบถามเหล่านี้ บางด้านจึงเทียบกับคนในประเทศอื่น ตารางนี้บอกว่าด้านไหนเทียบกับใคร",
+  "Relationships, Social Contribution, Environment and Humanity's Future have no rank. For Relationships, the published figures come from older adults in the US and Europe, so they may not fit someone of working age. Your own results are still shown.": "ความสัมพันธ์ การช่วยเหลือสังคม สิ่งแวดล้อม และอนาคตมนุษยชาติไม่จัดอันดับ สำหรับความสัมพันธ์ ตัวเลขที่ตีพิมพ์มาจากผู้สูงอายุในสหรัฐฯ และยุโรป จึงอาจไม่ตรงกับคนวัยทำงาน แต่เรายังแสดงผลของคุณไว้",
+  "A national survey in England asks the same three loneliness questions. Of 160,813 adults, 56% scored 3 or 4, 35% scored 5 to 7, and 9% scored 8 or 9. The app says which of these three groups your score falls in, and nothing finer.": "การสำรวจระดับประเทศในอังกฤษใช้คำถามเรื่องความเหงาสามข้อเดียวกัน จากผู้ใหญ่ 160,813 คน 56% ได้ 3 ถึง 4 คะแนน 35% ได้ 5 ถึง 7 คะแนน และ 9% ได้ 8 ถึง 9 คะแนน แอปบอกแค่ว่าคะแนนของคุณอยู่กลุ่มไหนในสามกลุ่มนี้",
+  "In that survey, 11% of people aged 16 to 24 were in the loneliest group, 6% of those aged 65 to 74, and 7% from 75 up. Loneliness differs with age, which is another reason not to compare you with older adults.": "ในการสำรวจเดียวกัน คนอายุ 16 ถึง 24 ปีอยู่ในกลุ่มที่เหงาที่สุด 11% อายุ 65 ถึง 74 ปี 6% และอายุ 75 ปีขึ้นไป 7% ความเหงาต่างกันไปตามวัย จึงไม่ควรเอาคุณไปเทียบกับผู้สูงอายุ",
+  "Two comparisons use people in other countries: the WHO-5 in Germany and the GSE in 25 countries. The page names the group next to the number. They do not show where you stand among people in Thailand.": "มีสองด้านที่เทียบกับคนในประเทศอื่น คือ WHO-5 จากเยอรมนี และ GSE จาก 25 ประเทศ หน้าผลจะบอกชื่อกลุ่มไว้ข้างตัวเลข ตัวเลขนี้ไม่ได้บอกว่าคุณอยู่ตรงไหนในหมู่คนไทย",
 
   // --- The share sheet (your constellation's card) and your star's page ---
   "Share": "แชร์",
@@ -1591,18 +1439,15 @@ export const TH = {
     "จาก {income} บาทที่เข้ามาในแต่ละเดือน คุณเก็บไว้ {amount} บาท",
   "Over a year, that is about {annual} baht.":
     "ตลอดหนึ่งปีคิดเป็นราว {annual} บาท",
-  "Of five statements about money, {n} described you well.":
-    "จากห้าข้อความเกี่ยวกับเรื่องเงิน มี {n} ข้อที่ตรงกับคุณ",
-  "Across Thailand, 63.1% of adults set aside money at some point last year. The survey deliberately never asked how much — only whether any was set aside at all.":
-    "ทั่วประเทศไทย ผู้ใหญ่ 63.1% เก็บเงินไว้บ้างในช่วงปีที่ผ่านมา แบบสำรวจตั้งใจไม่ถามว่าเก็บเท่าไร ถามเพียงว่าได้เก็บบ้างหรือไม่",
+  "Of five statements about money, {n} came out on the good side.": "จากห้าข้อเรื่องเงิน มี {n} ข้อที่คำตอบออกมาทางดี",
+  "In a 2024 survey, 63.1% of people in Thailand aged 15 and over had set money aside in the past 12 months. It asked only whether they had, not how much.": "จากการสำรวจปี 2567 คนไทยอายุ 15 ปีขึ้นไป 63.1% เก็บเงินไว้บ้างในรอบ 12 เดือน แบบสำรวจถามแค่ว่าเก็บหรือเปล่า ไม่ได้ถามว่าเท่าไหร่",
   "The Highlands":
     "ที่ราบสูง",
   "The climb your body does every day, whether or not you notice it.":
     "การไต่ที่ร่างกายคุณทำทุกวัน ไม่ว่าคุณจะรู้ตัวหรือไม่",
   "The basics":
     "ข้อมูลพื้นฐาน",
-  "Used for a BMI band and nothing else. It is never shown to anyone.":
-    "ใช้สำหรับคำนวณช่วงค่า BMI เท่านั้น และไม่ถูกแสดงให้ใครเห็น",
+  "Used for a BMI band and nothing else. It is never shown to anyone.": "ใช้หาช่วง BMI เท่านั้น ไม่แสดงให้ใครเห็น",
   "An ordinary day":
     "วันธรรมดาวันหนึ่ง",
   "{hours} hours a night — around {annual} hours of sleep a year.":
@@ -1611,20 +1456,16 @@ export const TH = {
     "คุณขยับร่างกายราว {mins} นาทีในหนึ่งสัปดาห์ปกติ",
   "{n} portions of vegetables a day is roughly {annual} across a year.":
     "ผัก {n} ส่วนต่อวัน คิดเป็นราว {annual} ส่วนตลอดหนึ่งปี",
-  "In a national time-use survey of 167,577 Thai adults, 56.4% slept within the recommended seven to nine hours. The other 43.6% are not a small group.":
-    "ในการสำรวจการใช้เวลาระดับประเทศจากคนไทยวัยผู้ใหญ่ 167,577 คน มี 56.4% ที่นอนอยู่ในช่วงเจ็ดถึงเก้าชั่วโมงตามคำแนะนำ อีก 43.6% ไม่ใช่กลุ่มเล็ก ๆ",
+  "In a 2015 time-use survey, 56.4% of Thai adults aged 18 to 59 slept seven to nine hours that day, naps included.": "การสำรวจการใช้เวลาปี 2558 พบว่าคนไทยอายุ 18 ถึง 59 ปี 56.4% นอนวันละเจ็ดถึงเก้าชั่วโมง นับรวมงีบระหว่างวันด้วย",
   "The Still Water":
     "ผืนน้ำนิ่ง",
   "Where the surface tells you something about what is underneath.":
     "ที่ซึ่งผิวน้ำบอกบางอย่างเกี่ยวกับสิ่งที่อยู่ข้างใต้",
   "You answered {n} questions about the past few weeks.":
     "คุณตอบคำถามเกี่ยวกับไม่กี่สัปดาห์ที่ผ่านมาไปแล้ว {n} ข้อ",
-  "In {n} of the five well-being questions, you said that was true of you most of the time or more.":
-    "ในห้าคำถามเรื่องความเป็นอยู่ที่ดี มี {n} ข้อที่คุณตอบว่าเป็นจริงกับคุณเกือบตลอดเวลาหรือมากกว่านั้น",
-  "None of the five well-being questions landed in the upper half for you. That is recorded exactly as you gave it.":
-    "ไม่มีข้อใดในห้าคำถามเรื่องความเป็นอยู่ที่ดีที่ตกอยู่ในครึ่งบนสำหรับคุณ คำตอบถูกบันทึกไว้ตามที่คุณให้มาทุกประการ",
-  "Thailand's national mental-health score has sat between 31.4 and 33.6 out of 45 every single year from 2008 to 2015. Whatever else changed in those eight years, that did not.":
-    "คะแนนสุขภาพจิตระดับประเทศของไทยอยู่ระหว่าง 31.4 ถึง 33.6 จาก 45 ทุกปีตั้งแต่ 2551 ถึง 2558 ไม่ว่าอะไรจะเปลี่ยนไปในแปดปีนั้น สิ่งนี้ไม่เปลี่ยน",
+  "In {n} of the five well-being questions, you said you felt that way more than half of the time.": "จากห้าข้อ มี {n} ข้อที่คุณรู้สึกแบบนั้นมากกว่าครึ่งของเวลา",
+  "Good feelings came by less than half of the time lately.": "ช่วงที่ผ่านมา ความรู้สึกดี ๆ มาเยือนไม่ถึงครึ่งของเวลา",
+  "Between 2008 and 2015, Thailand's national mental-health score stayed between 31.4 and 33.6 out of 45.": "ตั้งแต่ปี 2551 ถึง 2558 คะแนนสุขภาพจิตของคนไทยทั้งประเทศอยู่ระหว่าง 31.4 ถึง 33.6 จากเต็ม 45",
   "The Commons":
     "ลานกลางเมือง",
   "The people you would call, and the people who would call you.":
@@ -1635,8 +1476,7 @@ export const TH = {
     "ไม่มีข้อใดในสามคำถามเรื่องความเหงาที่ตรงกับคุณบ่อย ๆ",
   "{n} of the three loneliness questions described you at least some of the time.":
     "มี {n} ข้อจากสามคำถามเรื่องความเหงาที่ตรงกับคุณอย่างน้อยบางครั้ง",
-  "Asked whether they have relatives or friends they can count on whenever they need them, 87.6% of people in Thailand say yes. It is one of the country's strongest showings on any measure of this kind.":
-    "เมื่อถูกถามว่ามีญาติหรือเพื่อนที่พึ่งพาได้ยามต้องการหรือไม่ คนในประเทศไทย 87.6% ตอบว่ามี นี่เป็นหนึ่งในตัวเลขที่แข็งแรงที่สุดของประเทศในมาตรวัดลักษณะนี้",
+  "87.6% of people in Thailand say they have relatives or friends they can count on when they are in trouble (2022 to 2024).": "คนไทย 87.6% บอกว่ามีญาติหรือเพื่อนที่พึ่งได้ในยามลำบาก (ข้อมูลปี 2565 ถึง 2567)",
   "The Workshop":
     "โรงช่าง",
   "What you are building, and whether you believe you can finish it.":
@@ -1647,8 +1487,7 @@ export const TH = {
     "สัปดาห์นี้ไม่ได้กันเวลาไว้เรียนรู้ นี่เป็นแค่หนึ่งสัปดาห์ ไม่ใช่คำตัดสิน",
   "Of six statements about handling difficulty, {n} were true of you.":
     "จากหกข้อความเรื่องการรับมือกับความยากลำบาก มี {n} ข้อที่เป็นจริงกับคุณ",
-  "Of 57 million Thais aged 15 and over, 5.33 million said they wanted to develop a skill. Among those who did not, the reason given most often — by 22.24 million people — was having no free time.":
-    "จากคนไทยอายุ 15 ปีขึ้นไป 57 ล้านคน มี 5.33 ล้านคนที่บอกว่าอยากพัฒนาทักษะ ในกลุ่มที่ไม่อยาก เหตุผลที่ถูกให้มากที่สุดโดย 22.24 ล้านคนคือไม่มีเวลาว่าง",
+  "In a 2021 survey, 5.33 million of Thailand's 57 million people aged 15 and over wanted to develop a skill. Among the rest, the most common reason, from 22.24 million, was having no free time.": "จากการสำรวจปี 2564 คนไทยอายุ 15 ปีขึ้นไป 57 ล้านคน มี 5.33 ล้านคนที่อยากพัฒนาทักษะ ส่วนคนที่เหลือ เหตุผลที่ตอบมากที่สุดคือไม่มีเวลาว่าง 22.24 ล้านคน",
   "The Crossroads":
     "ทางแยก",
   "What you hand to people you will never meet again.":
@@ -1659,24 +1498,18 @@ export const TH = {
     "เดือนละ {amount} บาท คิดเป็นราว {annual} บาทต่อปีที่ส่งต่อออกไป",
   "{hours} hours a month adds up to roughly {annual} hours a year given to other people.":
     "เดือนละ {hours} ชั่วโมง รวมเป็นราว {annual} ชั่วโมงต่อปีที่มอบให้ผู้อื่น",
-  "No money and no hours this month — recorded as given, and not weighed against anything.":
-    "เดือนนี้ไม่มีทั้งเงินและเวลา บันทึกไว้ตามที่ให้มา และไม่ถูกนำไปชั่งกับสิ่งใด",
-  "The share of people in Thailand who volunteered their time in the past month went from 15% to 19% to 24% across three editions of the same global survey. It is one of the steepest rises anywhere in it.":
-    "สัดส่วนคนในประเทศไทยที่สละเวลาเป็นอาสาสมัครในเดือนที่ผ่านมาเพิ่มจาก 15% เป็น 19% และเป็น 24% ตลอดสามฉบับของแบบสำรวจระดับโลกฉบับเดียวกัน เป็นการเพิ่มขึ้นที่ชันที่สุดแห่งหนึ่งในแบบสำรวจนั้น",
+  "In a usual month you give neither money nor volunteer time yet.": "ปกติแต่ละเดือนยังไม่ได้บริจาคเงินหรือทำงานอาสา",
+  "19% of people in Thailand said in 2021 that they had volunteered in the past month. In 2023 it was 24%.": "ปี 2564 คนไทย 19% บอกว่าได้ทำงานอาสาในเดือนที่ผ่านมา ปี 2566 เพิ่มเป็น 24%",
   "The Wildwood":
     "ป่าใหญ่",
   "The mark a single ordinary day leaves behind it.":
     "ร่องรอยที่วันธรรมดาเพียงวันเดียวทิ้งไว้",
-  "Six everyday habits. Answer for what you actually do, not what you mean to.":
-    "หกพฤติกรรมประจำวัน ตอบตามที่คุณทำจริง ไม่ใช่ตามที่ตั้งใจจะทำ",
-  "{n} single-use items a day is about {annual} in a year.":
-    "ของใช้ครั้งเดียวทิ้ง {n} ชิ้นต่อวัน คิดเป็นราว {annual} ชิ้นต่อปี",
-  "Nothing single-use on an ordinary day.":
-    "วันธรรมดาไม่มีของใช้ครั้งเดียวทิ้งเลย",
+  "Six everyday habits. Answer for what you actually do, not what you mean to.": "หกข้อนี้ถามว่าปกติคุณทำบ่อยแค่ไหน ตอบตามที่ทำจริงได้เลย",
+  "{n} pieces of single-use plastic a day is about {annual} in a year.": "พลาสติกใช้แล้วทิ้งวันละ {n} ชิ้น รวมปีหนึ่งราว {annual} ชิ้น",
+  "No single-use plastic on an ordinary day.": "วันธรรมดาไม่ได้ใช้พลาสติกใช้แล้วทิ้งเลย",
   "Of six green habits, {n} are ones you do often or very often.":
     "จากหกพฤติกรรมรักษ์โลก มี {n} ข้อที่คุณทำบ่อยหรือบ่อยมาก",
-  "Thailand produced 27.76 million tonnes of municipal waste last year and put 10.62 million tonnes of it back to use — composted, recycled or burned for energy. That is 38.3%.":
-    "ปีที่ผ่านมาประเทศไทยมีขยะมูลฝอยชุมชน 27.76 ล้านตัน และนำกลับมาใช้ประโยชน์ได้ 10.62 ล้านตัน ทั้งการทำปุ๋ย รีไซเคิล และเผาเป็นพลังงาน คิดเป็น 38.3%",
+  "In 2025 Thailand produced 27.76 million tonnes of household and city waste. 10.62 million tonnes, or 38.3%, was put back to use: recycled, composted or burned for energy.": "ปี 2568 ประเทศไทยมีขยะชุมชน 27.76 ล้านตัน นำกลับมาใช้ประโยชน์ได้ 10.62 ล้านตัน หรือ 38.3% ทั้งรีไซเคิล ทำปุ๋ย และเผาเป็นพลังงาน",
   "The Lookout":
     "จุดชมวิว",
   "How far ahead you are looking, and who is standing there with you.":
@@ -1685,8 +1518,7 @@ export const TH = {
     "จากหกคำถามเรื่องระยะยาว มี {n} ข้อที่ตรงกับสิ่งที่คุณทำบ่อย",
   "That is the last of them. Every region on the ring is lit.":
     "นั่นคือข้อสุดท้าย ทุกดินแดนบนวงแหวนสว่างครบแล้ว",
-  "In 2015, 10.3% of Thailand's population was 65 or older. By 2024 it was 15.4%. The country the long term belongs to is not the one that exists now.":
-    "ในปี 2558 ประชากรไทย 10.3% มีอายุ 65 ปีขึ้นไป พอถึงปี 2567 ตัวเลขนี้เป็น 15.4% ประเทศที่ระยะยาวเป็นของมัน ไม่ใช่ประเทศที่มีอยู่ตอนนี้",
+  "In 2015, 10.3% of Thailand's population was 65 or older. By 2024 it was 15.4%.": "ปี 2558 คนไทยอายุ 65 ปีขึ้นไปมี 10.3% ของประชากร ปี 2567 เพิ่มเป็น 15.4%",
   "Meanwhile, in the world":
     "ขณะเดียวกันในโลกใบนี้",
   "Where this comes from":
@@ -1698,15 +1530,14 @@ export const TH = {
 
   // v118, approved by the owner 2026-09-29: the learning question and the painted
   // week (views/activity-fields.js).
-  "How much of your week goes to learning something on purpose?":
-    "แต่ละสัปดาห์ คุณใช้เวลาเรียนรู้สิ่งใหม่อย่างตั้งใจมากแค่ไหน",
-  "A video or an article here and there": "ดูคลิปหรืออ่านบทความบ้างเป็นครั้งคราว",
+  "How much of your week goes to learning something on purpose?": "ปกติในหนึ่งสัปดาห์ คุณตั้งใจเรียนรู้เรื่องใหม่ ๆ มากแค่ไหน",
+  "A video or an article here and there": "ดูคลิปหรืออ่านบทความบ้าง",
   "About one evening's worth": "ประมาณหนึ่งเย็น",
-  "A couple of evenings": "สองสามเย็น",
-  "A class plus some practice": "เรียนหนึ่งคลาสและฝึกเพิ่มเติม",
-  "Like a part-time course, or more": "เท่ากับเรียนคอร์สพาร์ตไทม์ หรือมากกว่านั้น",
+  "A couple of evenings": "สองเย็น",
+  "A class plus some practice": "เรียนหนึ่งคลาส แล้วฝึกเพิ่มเอง",
+  "Like a part-time course, or more": "เรียนจริงจังเหมือนลงคอร์ส หรือมากกว่านั้น",
   "about {n} h": "ประมาณ {n} ชม.",
-  "Paint the days you move in a normal week.": "ระบายวันที่คุณได้ขยับร่างกายในสัปดาห์ปกติ",
+  "Paint the days you move in a normal week.": "ในสัปดาห์ปกติ คุณขยับร่างกายวันไหนบ้าง",
   "Hard exercise": "ออกกำลังหนัก",
   "You breathe hard and can't chat: running, football, fast cycling, a gym workout.":
     "หายใจแรงจนคุยไม่ถนัด เช่น วิ่ง เตะฟุตบอล ปั่นจักรยานเร็ว เล่นเวทในยิม",
@@ -1716,42 +1547,42 @@ export const TH = {
   "Walking": "เดิน",
   "Any walk of 10 minutes or more: to the bus, around the market, with the dog.":
     "เดินครั้งละ 10 นาทีขึ้นไป เช่น เดินไปขึ้นรถ เดินตลาด พาสุนัขเดินเล่น",
-  "None of these in my week": "ไม่ได้ทำเลยสักอย่างในสัปดาห์",
-  "How long is a usual hard session?": "ออกกำลังหนักแต่ละครั้ง ปกตินานเท่าไร",
-  "How long is a usual moderate session?": "ออกกำลังปานกลางแต่ละครั้ง ปกตินานเท่าไร",
-  "How long is a usual walk?": "เดินแต่ละครั้ง ปกตินานเท่าไร",
+  "None of these in my week": "ไม่ได้ทำกิจกรรมเหล่านี้เลย",
+  "How long is a usual hard session?": "ปกติออกแรงหนักครั้งละกี่นาที",
+  "How long is a usual moderate session?": "ปกติออกแรงปานกลางครั้งละกี่นาที",
+  "How long is a usual walk?": "ปกติเดินครั้งละกี่นาที",
   "{n} min": "{n} นาที",
   "{n} h": "{n} ชม.",
   "{n} h or more": "{n} ชม. ขึ้นไป",
   // v120, approved by the owner 2026-09-29: donations, volunteering and the
   // plastic tally as everyday answers.
-  "What does your giving look like in a usual month?": "เดือนปกติ คุณให้หรือบริจาคประมาณไหน",
-  "Nothing this month": "เดือนนี้ไม่ได้ให้",
-  "Spare change in a donation box": "หยอดเศษเหรียญลงตู้บริจาค",
-  "Making merit at the temple now and then": "ทำบุญที่วัดเป็นครั้งคราว",
+  "What does your giving look like in a usual month?": "ปกติแต่ละเดือน คุณทำบุญหรือบริจาคประมาณไหน",
+  "Nothing this month": "ไม่ได้บริจาค",
+  "Spare change in a donation box": "หยอดเศษเงินลงตู้บริจาค",
+  "Making merit at the temple now and then": "ทำบุญที่วัดบ้าง",
   "A regular gift, like a monthly pledge": "บริจาคประจำ เช่น ตัดบัญชีรายเดือน",
   "Supporting a cause I care about every month": "สนับสนุนเรื่องที่ใส่ใจทุกเดือน",
-  "A big gift, like sponsoring a child's schooling": "ให้ก้อนใหญ่ เช่น ทุนเรียนให้เด็กหนึ่งคน",
+  "A big gift, like sponsoring a child's schooling": "ให้ก้อนใหญ่ เช่น ทุนเรียนของเด็กหนึ่งคน",
   "about {amount} baht": "ประมาณ {amount} บาท",
-  "How much time do you give to helping others, unpaid, in a usual month?": "เดือนปกติ คุณใช้เวลาช่วยเหลือผู้อื่นโดยไม่รับค่าตอบแทนประมาณไหน",
-  "None this month": "เดือนนี้ไม่ได้ทำ",
-  "A small favour for a group, about an hour": "ช่วยงานกลุ่มเล็กน้อย ราวหนึ่งชั่วโมง",
+  "How much time do you give to helping others, unpaid, in a usual month?": "ปกติแต่ละเดือน คุณให้เวลาช่วยคนอื่นแบบไม่รับเงินมากแค่ไหน",
+  "None this month": "ไม่ได้ทำ",
+  "A small favour for a group, about an hour": "ช่วยงานกลุ่มเล็ก ๆ น้อย ๆ",
   "One afternoon helping out": "ช่วยงานหนึ่งบ่าย",
-  "A couple of afternoons": "สองสามบ่าย",
-  "A few hours every week": "ทุกสัปดาห์ สัปดาห์ละไม่กี่ชั่วโมง",
+  "A couple of afternoons": "ช่วยงานสองบ่าย",
+  "A few hours every week": "ช่วยทุกสัปดาห์ ครั้งละไม่กี่ชั่วโมง",
   "Most weekends, or more": "เกือบทุกสุดสัปดาห์ หรือมากกว่านั้น",
   "about {n} h a month": "ประมาณเดือนละ {n} ชม.",
   // v175, the counted tally (await the owner's review).
-  "How many of each does a usual day bring you? Count each one you use once and throw away.": "วันปกติของคุณมีแต่ละอย่างกี่ชิ้น นับทุกชิ้นที่ใช้ครั้งเดียวแล้วทิ้ง",
-  "Shopping bags": "ถุงหิ้วใส่ของ",
-  "Bags for food to go (curry, soup, ice)": "ถุงใส่อาหาร (ถุงแกง ถุงน้ำซุป ถุงน้ำแข็ง)",
-  "Straws": "หลอด",
+  "How many of each does a usual day bring you? Count only plastic you use once and throw away.": "ปกติคุณใช้อย่างละกี่ชิ้นต่อวัน นับเฉพาะพลาสติกที่ใช้ครั้งเดียวแล้วทิ้ง",
+  "Shopping bags": "ถุงหิ้วพลาสติก",
+  "Bags for food to go (curry, soup, ice)": "ถุงพลาสติกใส่อาหาร เช่น ถุงแกง ถุงน้ำแข็ง",
+  "Straws": "หลอดพลาสติก",
   "Plastic cups (iced coffee, bubble tea)": "แก้วพลาสติก (กาแฟเย็น ชานมไข่มุก)",
-  "Food boxes or foam trays": "กล่องข้าวหรือถาดโฟม",
+  "Food boxes or foam trays": "กล่องข้าวพลาสติกหรือถาดโฟม",
   "Plastic spoons or forks": "ช้อนหรือส้อมพลาสติก",
-  "Bottles of water or soft drinks": "ขวดน้ำหรือขวดน้ำอัดลม",
+  "Bottles of water or soft drinks": "ขวดน้ำหรือขวดน้ำอัดลมพลาสติก",
   "Snack or sauce wrappers": "ซองขนมหรือซองซอส",
-  "Something else": "อย่างอื่น",
+  "Something else": "พลาสติกอื่น ๆ",
   "One fewer: {item}": "ลดหนึ่งชิ้น: {item}",
   "One more: {item}": "เพิ่มหนึ่งชิ้น: {item}",
   "{n} pieces a day": "วันละ {n} ชิ้น",
@@ -1760,7 +1591,7 @@ export const TH = {
   "Your character": "ตัวละครของคุณ",
   "The four characters in this region": "ตัวละครทั้งสี่ของดินแดนนี้",
   "What the research says": "งานวิจัยบอกว่าอะไร",
-  "These characters are made up for fun, not a professional assessment. The lines they are drawn on come from published research.": "ตัวละครเหล่านี้แต่งขึ้นเพื่อความสนุก ไม่ใช่การประเมินโดยผู้เชี่ยวชาญ แต่เกณฑ์ที่ใช้แบ่งมาจากงานวิจัยที่ตีพิมพ์แล้ว",
+  "The characters are made up for fun from your answers. The studies here are about the same topics; they did not invent the characters.": "ตัวละครแต่งขึ้นจากคำตอบของคุณเพื่อความสนุก งานวิจัยที่ยกมาพูดถึงเรื่องเดียวกัน แต่ไม่ได้เป็นที่มาของตัวละคร",
   "Earning": "รายได้",
   "Earns well": "หาได้ดี",
   "Earns modestly": "หาได้พอประมาณ",
@@ -1772,7 +1603,7 @@ export const TH = {
   "Give some of the surplus a job: a goal, or a gift.": "ให้เงินส่วนเกินมีหน้าที่ เช่น เป้าหมาย หรือของขวัญให้ใครสักคน",
   "Merchant": "นักค้า",
   "Good trade, but the till never quite feels settled.": "ค้าขายดี แต่ลิ้นชักเงินไม่เคยรู้สึกนิ่งเสียที",
-  "One automatic transfer on payday does more than a raise.": "ตั้งโอนอัตโนมัติสักรายการในวันเงินเดือนออก ช่วยได้มากกว่าการขึ้นเงินเดือน",
+  "If there is some left over, try an automatic transfer to savings on payday.": "ถ้ามีเงินเหลือ ลองตั้งโอนเข้าบัญชีออมในวันเงินออก",
   "Sage": "ปราชญ์",
   "Knows what enough looks like, and lives by it.": "รู้ว่าแค่ไหนคือพอ และใช้ชีวิตตามนั้น",
   "A small emergency pot protects the calm you've built.": "เงินสำรองฉุกเฉินก้อนเล็ก ๆ ช่วยปกป้องความสงบที่คุณสร้างไว้",
@@ -1816,16 +1647,16 @@ export const TH = {
   "Nothing pressing, but the colour has faded a little.": "ไม่มีอะไรกดดัน แต่สีสันจางลงไปบ้าง",
   "Do one thing you used to enjoy, this week.": "สัปดาห์นี้ลองทำสิ่งที่เคยชอบสักอย่าง",
   "Wayfarer": "ผู้เดินทางไกล",
-  "Carrying a lot right now. It passes, and you don't have to carry it alone.": "ตอนนี้แบกไว้เยอะ มันจะผ่านไป และคุณไม่ต้องแบกไว้คนเดียว",
-  "The free, 24-hour numbers are at the top of this page.": "เบอร์โทรฟรี 24 ชั่วโมงอยู่ด้านบนของหน้านี้",
+  "Carrying a lot right now. Someone is ready to listen.": "ช่วงนี้แบกไว้หลายเรื่อง มีคนพร้อมรับฟังนะ",
+  "The free, 24-hour number is at the top of this page.": "เบอร์โทรฟรี 24 ชั่วโมงอยู่ด้านบนของหน้านี้",
   "The WHO-5 Well-Being Index is one of the most widely used short checks of well-being (Topp et al., 2015).": "ดัชนีสุขภาวะ WHO-5 เป็นแบบวัดสุขภาวะฉบับสั้นที่ใช้กันแพร่หลายที่สุดชุดหนึ่ง (Topp et al., 2015)",
   "The ST-5 is the Thai Department of Mental Health's own five-question stress check.": "ST-5 คือแบบวัดความเครียด 5 ข้อของกรมสุขภาพจิต",
   "Circle": "วงสังคม",
   "A wide circle": "วงกว้าง",
   "A small circle": "วงเล็ก",
-  "Bonds": "ความผูกพัน",
-  "Close bonds": "ผูกพันลึก",
-  "Lighter bonds": "ผูกพันเบา ๆ",
+  "Feeling lonely": "ความเหงา",
+  "Seldom lonely": "ไม่ค่อยเหงา",
+  "Lonely at times": "เหงาเป็นบางครั้ง",
   "Elder": "ผู้ใหญ่บ้าน",
   "Knows everyone, and is close to many.": "รู้จักทุกคน และสนิทกับหลายคน",
   "Introduce two friends who would get along.": "แนะนำเพื่อนสองคนที่น่าจะเข้ากันได้ให้รู้จักกัน",
@@ -1838,7 +1669,7 @@ export const TH = {
   "Newcomer": "คนมาใหม่",
   "Still on the way to finding your people.": "ยังอยู่ระหว่างทางไปหาคนที่ใช่",
   "A class or club gives you the same faces every week.": "คลาสเรียนหรือชมรม ทำให้ได้เจอหน้าเดิมทุกสัปดาห์",
-  "Across 148 studies, people with stronger social ties were 50% more likely to survive over the study period (Holt-Lunstad et al., PLOS Medicine, 2010).": "จาก 148 งานวิจัย คนที่มีความสัมพันธ์ทางสังคมแน่นแฟ้นมีโอกาสรอดชีวิตตลอดช่วงการศึกษาสูงกว่า 50% (Holt-Lunstad et al., PLOS Medicine, 2010)",
+  "Across 148 studies, people with stronger social ties were more likely to be alive when the study ended (Holt-Lunstad et al., PLOS Medicine, 2010).": "งานวิจัย 148 ชิ้นพบว่า คนที่มีสายสัมพันธ์แน่นแฟ้นมีแนวโน้มอยู่รอดจนจบการศึกษามากกว่า (Holt-Lunstad et al., PLOS Medicine, 2010)",
   "In the Harvard Study of Adult Development, satisfaction with relationships at 50 predicted health at 80 better than cholesterol did (Waldinger and Schulz, 2023).": "ในงานวิจัยพัฒนาการผู้ใหญ่ของฮาร์วาร์ด ความพอใจในความสัมพันธ์ตอนอายุ 50 ทำนายสุขภาพตอนอายุ 80 ได้ดีกว่าระดับคอเลสเตอรอล (Waldinger และ Schulz, 2023)",
   "Finishing": "การทำให้สำเร็จ",
   "Gets things done": "ทำจนเสร็จ",
@@ -1858,18 +1689,18 @@ export const TH = {
   "Tinkerer": "นักประดิษฐ์",
   "Ideas on the bench, waiting their turn.": "ไอเดียวางอยู่บนโต๊ะ รอคิวอยู่",
   "Give one idea 20 minutes this week.": "สัปดาห์นี้ให้เวลาไอเดียหนึ่งเรื่องสัก 20 นาที",
-  "Grit, the passion and perseverance for long-term goals, predicted achievement beyond talent (Duckworth et al., 2007).": "ความมุ่งมั่น (grit) คือความหลงใหลและความเพียรต่อเป้าหมายระยะยาว ทำนายความสำเร็จได้มากกว่าพรสวรรค์ (Duckworth et al., 2007)",
+  "Grit, keeping up interest and effort over years, went together with reaching long-term goals (Duckworth et al., 2007).": "ความสนใจและความพยายามที่ต่อเนื่องเป็นปี ๆ มักมาคู่กับการไปถึงเป้าหมายระยะยาว (Duckworth et al., 2007)",
   "Belief in your own ability to cope and learn is measured by the General Self-Efficacy Scale (Schwarzer and Jerusalem, 1995).": "ความเชื่อในความสามารถของตนเองที่จะรับมือและเรียนรู้ วัดด้วยแบบวัดการรับรู้ความสามารถของตนเอง (Schwarzer และ Jerusalem, 1995)",
-  "Gives often": "ให้บ่อย",
-  "Gives rarely": "ให้นาน ๆ ครั้ง",
-  "Instinct": "แรงผลักดันภายใน",
-  "A strong urge to help": "อยากช่วยเหลือมาก",
-  "Helps less by instinct": "ไม่ค่อยช่วยโดยสัญชาตญาณ",
+  "Gives money or time often": "ให้เงินหรือเวลาบ่อย",
+  "Gives money or time now and then": "ให้เงินหรือเวลานาน ๆ ครั้ง",
+  "Helping people around you": "การช่วยคนรอบตัว",
+  "Helps often": "ช่วยบ่อย",
+  "Helps now and then": "ช่วยนาน ๆ ครั้ง",
   "Wayfinder": "ผู้ชี้ทาง",
   "Gives time, money and heart.": "ให้ทั้งเวลา เงิน และใจ",
   "Bring a friend along; giving spreads.": "ชวนเพื่อนไปด้วย การให้แพร่ต่อกันได้",
   "Almsgiver": "ผู้ใส่บาตร",
-  "Gives steadily, out of habit and duty.": "ให้อย่างสม่ำเสมอ ด้วยความเคยชินและหน้าที่",
+  "Shares money or time steadily.": "แบ่งเงินหรือเวลาให้คนอื่นอย่างสม่ำเสมอ",
   "Pick one cause you care about yourself.": "เลือกเรื่องที่คุณใส่ใจเองสักเรื่อง",
   "Helper": "ผู้ช่วย",
   "Wants to help; the time or money hasn't come yet.": "อยากช่วย แต่เวลาหรือเงินยังมาไม่ถึง",
@@ -1889,7 +1720,7 @@ export const TH = {
   "Careful habits and a light footprint.": "นิสัยรอบคอบ และทิ้งร่องรอยไว้น้อย",
   "Share one habit; habits spread.": "แบ่งปันนิสัยดี ๆ สักอย่าง นิสัยแพร่ต่อกันได้",
   "Gardener": "คนสวน",
-  "Cares a lot, but city life keeps handing you plastic.": "ใส่ใจมาก แต่ชีวิตในเมืองยื่นพลาสติกให้ไม่หยุด",
+  "Cares for nature, and still uses some plastic.": "ใส่ใจธรรมชาติ แต่ยังใช้พลาสติกอยู่บ้าง",
   "Keep a bottle and a bag by the door.": "วางขวดน้ำกับถุงผ้าไว้ข้างประตู",
   "Hermit": "ฤๅษี",
   "A light footprint, without really trying.": "ทิ้งร่องรอยไว้น้อย โดยไม่ได้ตั้งใจเท่าไร",
@@ -1898,10 +1729,10 @@ export const TH = {
   "Just arriving at the edge of the woods.": "เพิ่งมาถึงชายป่า",
   "Say no to the straw and the bag for one week.": "ลองปฏิเสธหลอดและถุงพลาสติกดูหนึ่งสัปดาห์",
   "The General Ecological Behavior scale measures green living as everyday actions, not attitudes (Kaiser, 1998).": "แบบวัดพฤติกรรมเชิงนิเวศทั่วไป (GEB) วัดการใช้ชีวิตรักษ์โลกจากการกระทำในแต่ละวัน ไม่ใช่ทัศนคติ (Kaiser, 1998)",
-  "Thailand ranked among the top six sources of plastic reaching the ocean (Jambeck et al., Science, 2015).": "ไทยติดอันดับหนึ่งในหกประเทศที่ปล่อยพลาสติกลงทะเลมากที่สุด (Jambeck et al., Science, 2015)",
-  "Safety net": "เงินสำรอง",
-  "A strong safety net": "มีเงินสำรองมั่นคง",
-  "A thin safety net": "มีเงินสำรองน้อย",
+  "One study of 2010 data estimated Thailand to be sixth in plastic waste reaching the sea (Jambeck et al., Science, 2015).": "งานวิจัยที่ใช้ข้อมูลปี 2553 ประเมินว่าไทยมีขยะพลาสติกลงทะเลมากเป็นอันดับหกของโลก (Jambeck et al., Science, 2015)",
+  "Share of income saved": "สัดส่วนเงินออม",
+  "Saves 10% or more": "ออมตั้งแต่ 10% ขึ้นไป",
+  "Saves less than 10%": "ออมไม่ถึง 10%",
   "Skills": "ทักษะ",
   "Keeps learning": "เรียนรู้อยู่เสมอ",
   "Captain": "กัปตัน",
@@ -1917,7 +1748,7 @@ export const TH = {
   "Looking ahead, with the view just opening.": "มองไปข้างหน้า และทิวทัศน์เพิ่งเริ่มเปิด",
   "Start with one: a small savings pot, or a free online course.": "เริ่มจากหนึ่งอย่าง เงินออมก้อนเล็ก หรือคอร์สออนไลน์ฟรี",
   "A widely used guideline is an emergency fund covering 3 to 6 months of expenses.": "คำแนะนำที่ใช้กันทั่วไปคือมีเงินสำรองฉุกเฉินพอใช้ 3 ถึง 6 เดือน",
-  "Employers expect 44% of workers' core skills to change within five years (World Economic Forum, Future of Jobs Report, 2023).": "นายจ้างคาดว่าทักษะหลักของแรงงาน 44% จะเปลี่ยนไปภายในห้าปี (World Economic Forum, Future of Jobs Report, 2023)",
+  "In 2023, employers expected 44% of workers' core skills to change by 2027 (World Economic Forum, Future of Jobs Report, 2023).": "ปี 2566 นายจ้างคาดว่าทักษะหลักของคนทำงาน 44% จะเปลี่ยนไปภายในปี 2570 (World Economic Forum, Future of Jobs Report, 2023)",
   "Pause motion": "หยุดการเคลื่อนไหว",
   "Play motion": "เล่นการเคลื่อนไหว",
   "Lumi": "ลูมิ",
@@ -1933,7 +1764,7 @@ export const TH = {
   "Small steps": "ทำทีละนิด",
   "Week closed": "ปิดสัปดาห์",
   "Close each week to keep your star current and see how you move.": "ปิดสัปดาห์ทุกสัปดาห์ เพื่อให้ดาวของคุณเป็นปัจจุบันและเห็นว่าคุณขยับไปแค่ไหน",
-  "This deletes every week you closed, your goals, and your baseline assessment.": "การดำเนินการนี้จะลบทุกสัปดาห์ที่ปิดแล้ว เป้า และผลประเมินพื้นฐานของคุณ",
+  "This deletes your results, goals, past weeks and unfinished answers.": "ผล เป้าหมาย สัปดาห์ที่ผ่านมา และคำตอบที่ค้างไว้จะถูกลบทั้งหมด",
   "A week to close.": "มีสัปดาห์รอปิด",
   "This week is already closed.": "สัปดาห์นี้ปิดไปแล้ว",
   "Six slow breaths": "หายใจช้า ๆ หกครั้ง",
@@ -1963,37 +1794,37 @@ export const TH = {
   "Remove this goal?": "เอาเป้านี้ออกไหม",
   "Remove this goal? Its streak will be lost.": "เอาเป้านี้ออกไหม สถิติต่อเนื่องจะหายไป",
   "Breathe in, as the lantern fills.": "หายใจเข้า ให้แสงค่อย ๆ เต็มโคม",
-  "And slowly out. Let one light go.": "ค่อย ๆ หายใจออก ปล่อยไฟลอยไปหนึ่งดวง",
+  "And slowly out. Let one light go.": "ค่อย ๆ หายใจออก ให้แสงลอยไปหนึ่งดวง",
   "The water is still.": "น้ำนิ่งแล้ว",
-  "Six lights, out on the water. That is enough for today.": "ไฟหกดวงลอยออกไปแล้ว วันนี้เท่านี้ก็พอ",
-  "Breathe with me. Each breath out lets one light go.": "หายใจไปด้วยกันนะ หายใจออกหนึ่งครั้ง ปล่อยไฟลอยไปหนึ่งดวง",
+  "Six lights, out on the water. That is enough for today.": "แสงทั้งหกดวงลอยอยู่บนน้ำแล้วค่ะ วันนี้เท่านี้ก็พอแล้วนะคะ",
+  "Breathe with me. Each breath out lets one light go.": "หายใจไปด้วยกันนะคะ หายใจออกแต่ละครั้ง แสงจะลอยไปหนึ่งดวง",
   "Back to my week": "กลับไปสัปดาห์ของฉัน",
   "Follow the lantern": "หายใจตามโคม",
   "Let go to breathe out": "ปล่อยเพื่อหายใจออก",
   "Hold to breathe in": "แตะค้างเพื่อหายใจเข้า",
   "I'll hold it": "ขอกดเอง",
   "Lead me": "ให้โคมนำ",
-  "How hard was it?": "หนักแค่ไหน",
+  "How hard was it?": "ขยับแบบไหน",
   "Can still talk": "ยังคุยได้",
-  "Out of breath": "หอบ",
+  "Out of breath": "หอบเหนื่อย",
   "Minutes you moved today": "วันนี้ขยับร่างกายกี่นาที",
   "Take the last one back": "เอาครั้งล่าสุดออก",
   "Add {n} minutes": "เพิ่ม {n} นาที",
   "Move Kao up the path": "เลื่อนก้าวขึ้นไปตามทาง",
-  "We made it to the arch! Legs feel good?": "ถึงซุ้มหินแล้ว ขาเป็นไงบ้าง",
-  "{n} minutes? Let's go.": "{n} นาทีเหรอ ไปกันเลย",
-  "{n} minutes to the arch. I'll wait here.": "อีก {n} นาทีถึงซุ้มหิน เดี๋ยวรอตรงนี้นะ",
-  "How long did you move today? Drag me along the path.": "วันนี้ขยับร่างกายกี่นาที ลากฉันไปตามทางได้เลย",
+  "We made it to the arch! Legs feel good?": "ถึงซุ้มหินแล้วครับ ขาเป็นยังไงบ้าง",
+  "{n} minutes? Let's go.": "{n} นาที ไปกันเลยครับ",
+  "{n} minutes to the arch. I'll wait here.": "อีก {n} นาทีก็ถึงซุ้มแล้ว ผมรอตรงนี้นะครับ",
+  "How long did you move today? Drag me along the path.": "วันนี้ขยับตัวกี่นาทีครับ ลากผมไปตามทางได้เลย",
   "No real money moves": "แค่จดไว้ ไม่ได้โอนเงินจริง",
   "Take one out": "หยิบออก",
-  "The jar is full! What was it for?": "เต็มโหลแล้ว เก็บไว้ทำอะไรเอ่ย",
-  "In it goes. ฿{n} left to fill.": "ใส่ให้แล้ว อีก ฿{n} จะเต็มโหล",
-  "Kept something today? I'll put it in the jar.": "วันนี้เก็บเงินได้บ้างมั้ย เดี๋ยวใส่โหลให้",
+  "The jar is full! What was it for?": "เต็มโหลแล้วค่ะ! ตั้งใจเก็บไว้ทำอะไรคะ",
+  "In it goes. ฿{n} left to fill.": "ใส่ให้แล้วค่ะ อีก ฿{n} ก็เต็มโหล",
+  "Kept something today? I'll put it in the jar.": "วันนี้เก็บเงินได้บ้างไหมคะ เดี๋ยวลูมิใส่โหลให้",
   "Your goals": "เป้าของคุณ",
-  "Which days did we breathe together?": "วันไหนบ้างที่เราหายใจด้วยกัน",
+  "Which days did we breathe together?": "สัปดาห์นี้หายใจด้วยกันวันไหนบ้างคะ",
   "Days we breathed together": "วันที่หายใจด้วยกัน",
-  "You moved {n} minutes this week. Is that right?": "สัปดาห์นี้คุณขยับร่างกาย {n} นาที ใช่ไหม",
-  "฿{n} went in the jar this week. How much do you save in a usual month?": "สัปดาห์นี้ใส่โหลไป ฿{n} ปกติเก็บเงินได้เดือนละเท่าไหร่",
+  "You moved {n} minutes this week. Is that right?": "สัปดาห์นี้ขยับตัวรวม {n} นาที ตรงไหมครับ",
+  "฿{n} went in the jar this week. How much do you save in a usual month?": "สัปดาห์นี้ใส่โหลไป ฿{n} ค่ะ แล้วปกติเก็บได้เดือนละเท่าไหร่คะ",
   "From your last four jars.": "จากโหลสี่สัปดาห์ล่าสุดของคุณ",
   "Closing the week · {i} / {n}": "ปิดสัปดาห์ · {i} / {n}",
   "That's right": "ตามนี้เลย",
@@ -2018,7 +1849,7 @@ export const TH = {
   "This week I aim for {n} days": "สัปดาห์นี้ตั้งเป้า {n} วัน",
   "This week I aim for {n} minutes": "สัปดาห์นี้ตั้งเป้า {n} นาที",
   "This week I aim for ฿{n}": "สัปดาห์นี้ตั้งเป้า ฿{n}",
-  "Good company makes a long day shorter.": "มีเพื่อนร่วมทาง วันยาว ๆ ก็สั้นลงนะ",
+  "Good company makes a long day shorter.": "มีเพื่อนไปด้วยกัน วันยาว ๆ ก็ผ่านไปไวนะจ๊ะ",
   "The long table": "โต๊ะยาว",
   "{n} of {goal} bowls": "{n} จาก {goal} ชาม",
   "A long call counts too": "โทรคุยกันนาน ๆ ก็นับ",
@@ -2026,15 +1857,15 @@ export const TH = {
   "Family": "ครอบครัว",
   "Work or school": "ที่ทำงานหรือที่เรียน",
   "Someone else": "คนอื่น ๆ",
-  "Family. I'll keep theirs warm.": "คนในบ้านสินะ ยายอุ่นไว้ให้ร้อน ๆ",
-  "A friend! A big spoon for them, then.": "เพื่อนมาด้วย งั้นตักให้พูน ๆ เลย",
-  "There's always room for one more.": "มาเลย โต๊ะนี้มีที่ว่างเสมอ",
+  "Family. I'll keep theirs warm.": "คนที่บ้านเหรอจ๊ะ เดี๋ยวยายอุ่นไว้ให้",
+  "A friend! A big spoon for them, then.": "เพื่อนมาด้วยเหรอจ๊ะ งั้นยายตักให้พูน ๆ เลย",
+  "There's always room for one more.": "มาเลยจ้ะ โต๊ะนี้มีที่ว่างเสมอ",
   "Take one back": "เก็บคืนหนึ่งชาม",
-  "The table is full. Come and eat with me.": "เต็มโต๊ะแล้ว มา กินข้าวด้วยกัน",
-  "Who did you spend time with today? I'll set them a bowl.": "วันนี้ได้ใช้เวลากับใครบ้าง ยายตักเผื่อให้คนละชาม",
-  "We set {n} bowls this week. Is that everyone?": "สัปดาห์นี้ตั้งไว้ {n} ชาม ครบทุกคนแล้วใช่ไหม",
-  "We set 1 bowl this week. Is that everyone?": "สัปดาห์นี้ตั้งไว้ 1 ชาม ครบทุกคนแล้วใช่ไหม",
-  "No bowls this week. Did we forget anyone?": "สัปดาห์นี้ยังไม่ได้ตั้งชามเลย ลืมใครไปหรือเปล่า",
+  "The table is full. Come and eat with me.": "เต็มโต๊ะแล้ว มากินข้าวด้วยกันนะจ๊ะ",
+  "Who did you spend time with today? I'll set them a bowl.": "วันนี้หลานได้ใช้เวลากับใครบ้างจ๊ะ ยายจะตักเผื่อคนละชาม",
+  "We set {n} bowls this week. Is that everyone?": "สัปดาห์นี้ตั้งไว้ {n} ชาม ครบทุกคนแล้วใช่ไหมจ๊ะ",
+  "We set 1 bowl this week. Is that everyone?": "สัปดาห์นี้ตั้งไว้ 1 ชาม ครบทุกคนแล้วใช่ไหมจ๊ะ",
+  "No bowls this week. Did we forget anyone?": "สัปดาห์นี้ยังไม่ได้ตั้งชามเลย มีใครที่ลืมไปไหมจ๊ะ",
   "{n} bowls": "{n} ชาม",
   "1 bowl": "1 ชาม",
   "Bowls you set this week": "จำนวนชามที่ตั้งในสัปดาห์นี้",
@@ -2060,7 +1891,23 @@ export const TH = {
   "A bench full of ideas.": "โต๊ะทำงานที่เต็มไปด้วยไอเดีย",
   "A heart that wants to help.": "มีใจอยากช่วยคนอื่นเสมอ",
   "Walks a road of their own.": "เดินบนเส้นทางของตัวเอง",
-  "Cares a lot, even in the middle of the city.": "ใส่ใจธรรมชาติ แม้อยู่กลางเมือง",
+  "Cares for nature every day.": "ใส่ใจธรรมชาติในทุกวัน",
   "Treads lightly, without even trying.": "ใช้ชีวิตแบบรบกวนโลกน้อย โดยไม่ต้องพยายาม",
-  "At the edge of the woods, ready to explore.": "อยู่ที่ชายป่า พร้อมออกสำรวจ"
+  "At the edge of the woods, ready to explore.": "อยู่ที่ชายป่า พร้อมออกสำรวจ",
+  "Weekly activity": "การขยับตัวในหนึ่งสัปดาห์",
+  "Belief that you can handle problems (GSE)": "ความเชื่อว่ารับมือปัญหาได้ (GSE)",
+  "people in a 25-country sample": "กลุ่มตัวอย่างจาก 25 ประเทศ",
+  "men": "ผู้ชาย",
+  "women": "ผู้หญิง",
+  "people": "คน",
+  "{measure}: about {pct}% of {population} score the same or lower": "{measure}: {population}ราว {pct}% ได้เท่านี้หรือต่ำกว่า",
+  "{measure}: by our estimate, above about {pct}% of {population}": "{measure}: แอปประมาณว่าสูงกว่า{population} ราว {pct}%",
+  "{measure}: above about {pct}% of {population}": "{measure}: สูงกว่า{population} ราว {pct}%",
+  "This guideline is for adults aged 18 and over.": "คำแนะนำนี้ใช้กับผู้ใหญ่อายุ 18 ปีขึ้นไป",
+  "Not for your age": "ใช้กับวัยนี้ไม่ได้",
+  "Below the range": "ต่ำกว่าช่วงแนะนำ",
+  "Above the range": "สูงกว่าช่วงแนะนำ",
+  "Cannot tell": "ยังบอกไม่ได้",
+  "Stress {n} of 15 on the ST-5: {band}. The ranges are the Thai Department of Mental Health's.": "ความเครียดจาก ST-5 ได้ {n} จาก 15 {band}ตามเกณฑ์ของกรมสุขภาพจิต",
+  "{portions} portions of vegetables a day. That alone reaches the guideline of about {target} portions of fruit and vegetables.": "กินผักวันละ {portions} ส่วน ผักอย่างเดียวก็ถึงคำแนะนำผักและผลไม้รวมกันราว {target} ส่วนแล้ว"
 };

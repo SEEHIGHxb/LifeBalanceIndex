@@ -18,7 +18,7 @@ export const KEEPER_LINES = {
   opening: {
     name: "Lumi",
     intro: ["Good morning! Welcome to the Star Dial. I'm Lumi. I keep the lantern here.",
-      "Before you set out, may I ask a little about you? Five short ones, and nothing here is scored."],
+      "Before you set out, may I ask a little about you? Just five short ones."],
     close: "Thank you! Eight places wait out there, one for each part of a life. Finish one, and its star lights on the dial.",
     // Reopened once all eight are done (quality round 3: she still said they were waiting).
     closeWhole: "All eight stars on the dial are lit. Come back any time, and see how they change with you."
@@ -67,7 +67,7 @@ export const KEEPER_LINES = {
   personalGoals: {
     name: "Fah",
     intro: ["You made it up here! I'm Fah. I'm mapping the way to the top of this tower.",   // A2
-      "Can I ask about your own goals? Four short sets, then one about learning."],
+      "Can I ask about your own goals? Three short sets, then one about learning."],
     between: "Got it. Every map starts somewhere.",   // A2
     close: "Thanks! I'll mark that on the map. Here's what you said."   // A2
   },

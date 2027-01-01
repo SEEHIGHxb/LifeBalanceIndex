@@ -110,7 +110,7 @@ test("Methodology is a text page with its full text", () => {
   assert.match(out, /class="stage-page textpage methodology"/);
   assert.doesNotMatch(out, /class="hero"|aspect-back/, "no hero and no old back link");
   // The full formula, not the prototype's first sentence.
-  assert.match(out, /Savings is entered in baht/);
+  assert.match(out, /Savings is shown but not scored/);
   assert.doesNotMatch(out, /dashboard radar/, "no line still points at the retired radar");
 });
 

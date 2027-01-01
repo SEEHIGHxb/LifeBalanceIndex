@@ -31,107 +31,107 @@ const RULES = {
     income: (p) => ({
       title: "Raise your earning power",
       text: {
-        "Freelancer": "Review your rates against the market and pitch one new client this month — freelance income moves fastest through rate and volume.",
-        "Business Owner": "Audit your margins: raising prices 5% or cutting one recurring cost usually beats chasing new customers.",
+        "Freelancer": "Compare your rates with similar work, and pitch one new client this month.",
+        "Business Owner": "Check what is left from each sale, and look for one regular cost you can cut.",
         "Student": "A paid internship or part-time role in your field raises income now and your starting salary later.",
         "Unemployed": "Focus applications on roles matching your strongest skill, and treat upskilling hours as your day job."
       }[p.employment] || "Certifications and a documented win file are the strongest levers for your next salary negotiation."
     }),
     cfpb: () => ({
       title: "Reduce money stress",
-      text: "Write a simple monthly budget — knowing exactly where you stand improves financial well-being even before income changes."
+      text: "Write down what comes in and what goes out this month, so you can see what is left."
     })
   },
   physical: {
     activity: (p) => ({
       title: "Move more each week",
       text: isBangkok(p)
-        ? "Get off the BTS/MRT one station early or walk a park loop (Benjakitti, Lumphini) — the WHO guideline is 600 MET-min/week and brisk walking counts."
-        : "Brisk walks or cycling around your neighborhood count — the WHO guideline is 600 MET-min/week, about 150 minutes of moderate movement."
+        ? "Get off the train one station early and walk the rest, or walk a loop of a park. Brisk walking counts."
+        : "Brisk walks or cycling near home count. About 150 minutes a week of moderate movement is the WHO guideline."
     }),
     body: () => ({
-      title: "Rebalance body composition",
-      text: "Composition follows the activity and nutrition components — pair regular movement with regular meals, not crash changes."
+      title: "Look at your BMI",
+      text: "BMI comes from height and weight only. Read it beside how you eat and move day to day, and skip sudden changes."
     }),
     sleep: () => ({
       title: "Protect your sleep window",
       text: "Anchor a fixed wake time and go screens-off 30 minutes before bed — 7-9 hours is the target band."
     }),
     nutrition: () => ({
-      title: "Hit 5 portions and 2.5L",
-      text: "Add one vegetable portion to lunch and keep a water bottle at your desk — 5 portions and 2.5L/day max this component."
+      title: "Vegetables and water each day",
+      text: "Add one portion of vegetables to lunch, and keep a bottle of water near you. This part is full at 5 portions and 2.5 litres a day."
     })
   },
   mental: {
     who5: () => ({
       title: "Schedule something to look forward to",
-      text: "Low WHO-5 improves with planned positive activities — book one small enjoyable thing this week and journal how it went."
+      text: "Plan one small thing you enjoy this week, and note down how it felt."
     }),
     st5: () => ({
       title: "Downshift stress daily",
-      text: "Two quick nasal inhales and one long exhale (the physiological sigh) is the fastest evidence-backed stress reset — do 3 before stressful blocks."
+      text: "When you need a pause, try two short breaths in through the nose, then one long breath out. A few rounds are enough."
     })
   },
   relationships: {
     lsns: () => ({
       title: "Widen your circle",
-      text: "Message one relative and one friend you haven't spoken to this month — social networks grow with regular contact, not grand gestures."
+      text: "Message one relative and one friend you haven't spoken to this month."
     }),
     ucla: () => ({
       title: "Counter loneliness with contact",
-      text: "Loneliness drops fastest with voice or face time, not feeds — call one person today instead of scrolling."
+      text: "Is there a voice you would like to hear today? Give them a call."
     }),
     ras: () => ({
       title: "Invest in your relationship",
-      text: "Plan one distraction-free date this week — satisfaction tracks shared, novel experiences."
+      text: "Find time this week to try something new together, phones away."
     })
   },
   personalGoals: {
     gse: () => ({
       title: "Stack small wins",
-      text: "Self-efficacy grows from completed challenges — pick one finishable task each morning and see it through."
+      text: "Each morning, pick one job you can finish that day, and see it through."
     }),
     grit: () => ({
       title: "Build a streak",
-      text: "Choose one skill and touch it daily for 10 minutes — consistency, not intensity, moves grit."
+      text: "Choose one skill and practise it for 10 minutes a day."
     }),
     learning: () => ({
       title: "Block learning hours",
-      text: "Put 2-3 recurring study blocks on your calendar — 5h/week maxes this component."
+      text: "Put two or three learning slots a week on your calendar. Time counts up to 5 hours a week."
     })
   },
   socialContribution: {
     giving: () => ({
       title: "Give a little, regularly",
-      text: "Small recurring giving beats occasional large gifts — even 100 THB/month of merit-making or charity moves this."
+      text: "If you would like to give, choose an amount you are comfortable with. Small and regular counts too."
     }),
     volunteering: () => ({
       title: "Volunteer a few hours",
-      text: "4 hours a month maxes this — one weekend morning at a local temple, shelter, or community event is enough."
+      text: "Pick a free morning for a temple, a shelter, or a community event. Time counts up to 4 hours a month."
     }),
     ptm: () => ({
       title: "Practice everyday prosociality",
-      text: "Help one stranger or neighbor this week — directions, carrying things, a genuine check-in all count."
+      text: "This week, if someone looks like they need a hand, give directions or help carry something."
     })
   },
   environment: {
     plastic: (p) => ({
       title: "Cut single-use plastics",
       text: isBangkok(p)
-        ? "Carry a bottle and a bag — refill stations and no-bag discounts are common around Bangkok, and the Thai average is ~3 pieces/day."
-        : "Carry a reusable bottle and bag on every errand — the Thai average is ~3 single-use pieces/day; beating it is very achievable."
+        ? "Carry a water bottle and a cloth bag, and refill the bottle when you pass a refill point."
+        : "Take a water bottle and a cloth bag along when you go out."
     }),
     geb: (p) => ({
       title: "Green your commute and home",
       text: isBangkok(p)
-        ? "Swap two car trips for the BTS/MRT this week and set the aircon to 25°C or higher."
-        : "Walk or cycle short errands and set the aircon to 25°C or higher — everyday habits are the whole green-behavior score."
+        ? "Take the train instead of the car twice this week, and keep the aircon at 25°C or higher."
+        : "Walk or cycle when it is close, and keep the aircon at 25°C or higher."
     })
   },
   humanityFuture: {
     skills: () => ({
       title: "Upskill for the future",
-      text: "One hour of AI/data study per week already scores — 4h/week maxes this component."
+      text: "Spend an hour a week on something you want to be good at. Time counts up to 4 hours a week."
     }),
     // NO `security` RULE. Removed in v67 after round 9. It read "Open an
     // SSF/RMF or index fund with any amount", which was product-specific
@@ -259,8 +259,8 @@ export function getMentalHealthNotice(state) {
     level: "concern",
     lowWellbeing,
     highStress,
-    title: t("If things feel heavy, you don't have to face it alone"),
-    body: t("Your recent well-being and stress answers suggest you may be going through a difficult time. This is a self-check, not a diagnosis — talking to a professional can help."),
+    title: t("If things feel heavy right now, someone is ready to listen"),
+    body: t("Your latest answers suggest this may be a hard time. This is a way to check in with yourself and cannot diagnose anything. If you would like to talk, these people can help."),
     resources: [
       { label: t("Dept. of Mental Health hotline (free, 24 hrs)"), tel: "1323" },
       { label: t("Samaritans of Thailand"), tel: "02-113-6789" },

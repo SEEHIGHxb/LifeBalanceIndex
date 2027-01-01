@@ -51,7 +51,7 @@ export const CHAT_INSTRUMENTS = {
   physical: ["jss"],
   mental: ["st5", "who5"],
   relationships: ["lsns", "ucla", "ras"],
-  personalGoals: ["gse", "citacc", "citlearn", "grit"],
+  personalGoals: ["gse", "citacc", "citlearn"],
   socialContribution: ["ptm"],
   environment: ["geb"],
   humanityFuture: ["lfis"]

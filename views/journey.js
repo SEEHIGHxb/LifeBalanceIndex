@@ -48,15 +48,16 @@ function fieldsScreen(id, title, stem, body, source = "") {
 
 // --- THE PROLOGUE --------------------------------------------------------
 //
-// Not a chapter and deliberately outside the ring: none of these six answers
-// scores an aspect, they choose which population norms the scoring compares
-// against. Putting them inside The Market -- where step 1 used to bury them
+// Not a chapter and deliberately outside the ring: these choose which
+// questions are asked and who the results are compared with. Age and where you
+// live also reach the money score (the CFPB table by age, the income middle by
+// region). Putting them inside The Market -- where step 1 used to bury them
 // under a header promising benchmark comparison -- was the original reason a
 // tester read the finance step as three unrelated money questions.
 const buildPrologue = () => fieldsScreen(
   "prologue",
   t("Before you set out"),
-  t("Used to compare you with people like you. Nothing here is scored."),
+  t("These choose your questions and who you are compared with. Age and where you live also count in the money score."),
   `
     ${numberField("onb-age", t("Age"), "", 'min="15" max="100"', { required: true, line: "age" })}
     ${selectField("onb-gender", t("Gender"), [
@@ -151,13 +152,13 @@ const buildChapters = () => [
       }
       const wellCount = highCount(read.answers("cfpb"));
       if (wellCount !== null) {
-        lines.push(tp("Of five statements about money, {n} described you well.", { n: wellCount }));
+        lines.push(tp("Of five statements about money, {n} came out on the good side.", { n: wellCount }));
       }
       return lines;
     },
     fact: {
       source: "findexSaving",
-      text: t("Across Thailand, 63.1% of adults set aside money at some point last year. The survey deliberately never asked how much — only whether any was set aside at all.")
+      text: t("In a 2024 survey, 63.1% of people in Thailand aged 15 and over had set money aside in the past 12 months. It asked only whether they had, not how much.")
     }
   },
 
@@ -231,7 +232,7 @@ const buildChapters = () => [
     },
     fact: {
       source: "thaiSleep2015",
-      text: t("In a national time-use survey of 167,577 Thai adults, 56.4% slept within the recommended seven to nine hours. The other 43.6% are not a small group.")
+      text: t("In a 2015 time-use survey, 56.4% of Thai adults aged 18 to 59 slept seven to nine hours that day, naps included.")
     }
   },
 
@@ -266,14 +267,14 @@ const buildChapters = () => [
       const good = highCount(who5);
       if (good !== null) {
         lines.push(good > 0
-          ? tp("In {n} of the five well-being questions, you said that was true of you most of the time or more.", { n: good })
-          : t("None of the five well-being questions landed in the upper half for you. That is recorded exactly as you gave it."));
+          ? tp("In {n} of the five well-being questions, you said you felt that way more than half of the time.", { n: good })
+          : t("Good feelings came by less than half of the time lately."));
       }
       return lines;
     },
     fact: {
       source: "nsoHappiness",
-      text: t("Thailand's national mental-health score has sat between 31.4 and 33.6 out of 45 every single year from 2008 to 2015. Whatever else changed in those eight years, that did not.")
+      text: t("Between 2008 and 2015, Thailand's national mental-health score stayed between 31.4 and 33.6 out of 45.")
     }
   },
 
@@ -308,7 +309,7 @@ const buildChapters = () => [
     },
     fact: {
       source: "whrThaiSupport",
-      text: t("Asked whether they have relatives or friends they can count on whenever they need them, 87.6% of people in Thailand say yes. It is one of the country's strongest showings on any measure of this kind.")
+      text: t("87.6% of people in Thailand say they have relatives or friends they can count on when they are in trouble (2022 to 2024).")
     }
   },
 
@@ -323,7 +324,6 @@ const buildChapters = () => [
       instrumentScreen("gse", t("Handling difficulty")),
       instrumentScreen("citacc", t("Finishing things")),
       instrumentScreen("citlearn", t("Learning things")),
-      instrumentScreen("grit", t("Sticking with things")),
       fieldsScreen(
         "learning",
         t("Time spent learning"),
@@ -349,7 +349,7 @@ const buildChapters = () => [
     },
     fact: {
       source: "nsoSkillDev",
-      text: t("Of 57 million Thais aged 15 and over, 5.33 million said they wanted to develop a skill. Among those who did not, the reason given most often — by 22.24 million people — was having no free time.")
+      text: t("In a 2021 survey, 5.33 million of Thailand's 57 million people aged 15 and over wanted to develop a skill. Among the rest, the most common reason, from 22.24 million, was having no free time.")
     }
   },
 
@@ -384,13 +384,13 @@ const buildChapters = () => [
         }));
       }
       if (donations === 0 && hours === 0) {
-        lines.push(t("No money and no hours this month — recorded as given, and not weighed against anything."));
+        lines.push(t("In a usual month you give neither money nor volunteer time yet."));
       }
       return lines;
     },
     fact: {
       source: "cafTrend",
-      text: t("The share of people in Thailand who volunteered their time in the past month went from 15% to 19% to 24% across three editions of the same global survey. It is one of the steepest rises anywhere in it.")
+      text: t("19% of people in Thailand said in 2021 that they had volunteered in the past month. In 2023 it was 24%.")
     }
   },
 
@@ -411,8 +411,8 @@ const buildChapters = () => [
       instrumentScreen("geb", t("Everyday green habits"), t("Six everyday habits. Answer for what you actually do, not what you mean to.")),
       fieldsScreen(
         "plastics",
-        t("Single-use items"),
-        t("Bags, straws, cups, cutlery, bottles: anything used once and thrown away."),
+        t("Single-use plastic"),
+        t("Bags, straws, cups, cutlery, bottles: any plastic you use once and throw away."),
         tallyMarkup("onb-plastics")
       )
     ],
@@ -421,10 +421,10 @@ const buildChapters = () => [
       const plastics = read.num("onb-plastics");
       if (plastics !== null) {
         lines.push(plastics > 0
-          ? tp("{n} single-use items a day is about {annual} in a year.", {
+          ? tp("{n} pieces of single-use plastic a day is about {annual} in a year.", {
               n: plastics, annual: Math.round(plastics * 365).toLocaleString()
             })
-          : t("Nothing single-use on an ordinary day."));
+          : t("No single-use plastic on an ordinary day."));
       }
       const habits = highCount(read.answers("geb"));
       if (habits !== null) {
@@ -434,7 +434,7 @@ const buildChapters = () => [
     },
     fact: {
       source: "pcdWaste",
-      text: t("Thailand produced 27.76 million tonnes of municipal waste last year and put 10.62 million tonnes of it back to use — composted, recycled or burned for energy. That is 38.3%.")
+      text: t("In 2025 Thailand produced 27.76 million tonnes of household and city waste. 10.62 million tonnes, or 38.3%, was put back to use: recycled, composted or burned for energy.")
     }
   },
 
@@ -459,7 +459,7 @@ const buildChapters = () => [
     },
     fact: {
       source: "unWppAgeing",
-      text: t("In 2015, 10.3% of Thailand's population was 65 or older. By 2024 it was 15.4%. The country the long term belongs to is not the one that exists now.")
+      text: t("In 2015, 10.3% of Thailand's population was 65 or older. By 2024 it was 15.4%.")
     }
   }
 ];

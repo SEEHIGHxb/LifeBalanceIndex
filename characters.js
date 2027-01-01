@@ -121,7 +121,7 @@ const buildCast = () => ({
     ],
     cast: [
       { name: t("Treasurer"), line: t("A good income, and a steady hand on it."), tip: t("Give some of the surplus a job: a goal, or a gift.") },
-      { name: t("Merchant"), line: t("Good trade, but the till never quite feels settled."), tip: t("One automatic transfer on payday does more than a raise.") },
+      { name: t("Merchant"), line: t("Good trade, but the till never quite feels settled."), tip: t("If there is some left over, try an automatic transfer to savings on payday.") },
       { name: t("Sage"), line: t("Knows what enough looks like, and lives by it."), tip: t("A small emergency pot protects the calm you've built.") },
       { name: t("Vendor"), line: t("Building up, one stall at a time."), tip: t("Track one week of spending; control grows before income does.") }
     ],
@@ -155,7 +155,7 @@ const buildCast = () => ({
       { name: t("Poet"), line: t("Calm, and able to notice the good things."), tip: t("Notice what keeps you here, and protect it.") },
       { name: t("Boatman"), line: t("Feeling good while rowing hard against the current."), tip: t("Plan a quiet day before the current picks one for you.") },
       { name: t("Fisher"), line: t("Nothing pressing, but the colour has faded a little."), tip: t("Do one thing you used to enjoy, this week.") },
-      { name: t("Wayfarer"), line: t("Carrying a lot right now. It passes, and you don't have to carry it alone."), tip: t("The free, 24-hour numbers are at the top of this page.") }
+      { name: t("Wayfarer"), line: t("Carrying a lot right now. Someone is ready to listen."), tip: t("The free, 24-hour number is at the top of this page.") }
     ],
     research: [
       t("The WHO-5 Well-Being Index is one of the most widely used short checks of well-being (Topp et al., 2015)."),
@@ -165,7 +165,7 @@ const buildCast = () => ({
   relationships: {
     sides: [
       [t("Circle"), t("A wide circle"), t("A small circle")],
-      [t("Bonds"), t("Close bonds"), t("Lighter bonds")]
+      [t("Feeling lonely"), t("Seldom lonely"), t("Lonely at times")]
     ],
     cast: [
       { name: t("Elder"), line: t("Knows everyone, and is close to many."), tip: t("Introduce two friends who would get along.") },
@@ -174,7 +174,7 @@ const buildCast = () => ({
       { name: t("Newcomer"), line: t("Still on the way to finding your people."), tip: t("A class or club gives you the same faces every week.") }
     ],
     research: [
-      t("Across 148 studies, people with stronger social ties were 50% more likely to survive over the study period (Holt-Lunstad et al., PLOS Medicine, 2010)."),
+      t("Across 148 studies, people with stronger social ties were more likely to be alive when the study ended (Holt-Lunstad et al., PLOS Medicine, 2010)."),
       t("In the Harvard Study of Adult Development, satisfaction with relationships at 50 predicted health at 80 better than cholesterol did (Waldinger and Schulz, 2023).")
     ]
   },
@@ -190,18 +190,18 @@ const buildCast = () => ({
       { name: t("Tinkerer"), line: t("Ideas on the bench, waiting their turn."), tip: t("Give one idea 20 minutes this week.") }
     ],
     research: [
-      t("Grit, the passion and perseverance for long-term goals, predicted achievement beyond talent (Duckworth et al., 2007)."),
+      t("Grit, keeping up interest and effort over years, went together with reaching long-term goals (Duckworth et al., 2007)."),
       t("Belief in your own ability to cope and learn is measured by the General Self-Efficacy Scale (Schwarzer and Jerusalem, 1995).")
     ]
   },
   socialContribution: {
     sides: [
-      [t("Giving"), t("Gives often"), t("Gives rarely")],
-      [t("Instinct"), t("A strong urge to help"), t("Helps less by instinct")]
+      [t("Giving"), t("Gives money or time often"), t("Gives money or time now and then")],
+      [t("Helping people around you"), t("Helps often"), t("Helps now and then")]
     ],
     cast: [
       { name: t("Wayfinder"), line: t("Gives time, money and heart."), tip: t("Bring a friend along; giving spreads.") },
-      { name: t("Almsgiver"), line: t("Gives steadily, out of habit and duty."), tip: t("Pick one cause you care about yourself.") },
+      { name: t("Almsgiver"), line: t("Shares money or time steadily."), tip: t("Pick one cause you care about yourself.") },
       { name: t("Helper"), line: t("Wants to help; the time or money hasn't come yet."), tip: t("An hour a month counts. Start there.") },
       { name: t("Traveller"), line: t("On your own road for now."), tip: t("A small kindness to a stranger is a first step.") }
     ],
@@ -217,18 +217,18 @@ const buildCast = () => ({
     ],
     cast: [
       { name: t("Ranger"), line: t("Careful habits and a light footprint."), tip: t("Share one habit; habits spread.") },
-      { name: t("Gardener"), line: t("Cares a lot, but city life keeps handing you plastic."), tip: t("Keep a bottle and a bag by the door.") },
+      { name: t("Gardener"), line: t("Cares for nature, and still uses some plastic."), tip: t("Keep a bottle and a bag by the door.") },
       { name: t("Hermit"), line: t("A light footprint, without really trying."), tip: t("Add one green habit on purpose.") },
       { name: t("Scout"), line: t("Just arriving at the edge of the woods."), tip: t("Say no to the straw and the bag for one week.") }
     ],
     research: [
       t("The General Ecological Behavior scale measures green living as everyday actions, not attitudes (Kaiser, 1998)."),
-      t("Thailand ranked among the top six sources of plastic reaching the ocean (Jambeck et al., Science, 2015).")
+      t("One study of 2010 data estimated Thailand to be sixth in plastic waste reaching the sea (Jambeck et al., Science, 2015).")
     ]
   },
   humanityFuture: {
     sides: [
-      [t("Safety net"), t("A strong safety net"), t("A thin safety net")],
+      [t("Share of income saved"), t("Saves 10% or more"), t("Saves less than 10%")],
       [t("Skills"), t("Keeps learning"), t("Learning less right now")]
     ],
     cast: [
@@ -239,7 +239,7 @@ const buildCast = () => ({
     ],
     research: [
       t("A widely used guideline is an emergency fund covering 3 to 6 months of expenses."),
-      t("Employers expect 44% of workers' core skills to change within five years (World Economic Forum, Future of Jobs Report, 2023).")
+      t("In 2023, employers expected 44% of workers' core skills to change by 2027 (World Economic Forum, Future of Jobs Report, 2023).")
     ]
   }
 });
@@ -268,4 +268,4 @@ export function characterFor(state, key) {
 }
 
 export const characterDisclaimer = () =>
-  t("These characters are made up for fun, not a professional assessment. The lines they are drawn on come from published research.");
+  t("The characters are made up for fun from your answers. The studies here are about the same topics; they did not invent the characters.");

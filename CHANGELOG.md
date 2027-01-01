@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Two version numbers, on purpose
 
-- **`APP_VERSION`** (`version.js`, currently `204`) is a monotonic **cache-bust
+- **`APP_VERSION`** (`version.js`, currently `205`) is a monotonic **cache-bust
   counter**, not semver. It appears in the `?v=N` query on every versioned
   asset and in the service worker's `CACHE_NAME`. Bump it on *any* release that
   changes a shipped file. `tests/consistency.test.mjs` fails CI if the sites
@@ -17,6 +17,23 @@ They are deliberately independent: a one-character CSS fix needs a cache bust
 but not a minor version.
 
 ## [Unreleased]
+
+## [2.125.0] - 2027-01-01 · v205
+
+### Added
+- Before the first question: a sample card, and a note that places can be answered one at a time.
+- A device set to Thai starts in Thai.
+
+### Changed
+- Plainer Thai and English in the notes, keepers' lines, results, methodology, privacy and backup texts.
+- A comparison names what it compares and with whom. Social contribution is no longer ranked.
+- Health checks follow the person's age, and a BMI under 18.5 no longer counts as meeting the range.
+- Income reaches full marks at the 35% tax band, 5,000,000 THB a year.
+- The four grit questions, never scored, are only in the longer section.
+
+### Fixed
+- The same answers always give the same score, and BMI bands have no gaps.
+- Erase also clears unfinished answers and chats.
 
 ## [2.124.1] - 2026-12-30 · v204
 
